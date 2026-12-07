@@ -1,9 +1,7 @@
 """Build the V2 report from verified ledgers and seed-level benchmark files."""
 import argparse
-from pathlib import Path
-from statistics import mean
-
 import csv
+import json
 
 from PIL import Image
 
@@ -48,6 +46,7 @@ def v1_text():
     n=sum(int(r["episodes"]) for r in data)
     stable=sum(int(r["pre_stable_n"]) for r in data)
     early=sum(int(r["before_push_failures"]) for r in data)
+    recovered_all=sum(round(int(r["episodes"])*float(r["recovery"])) for r in data)
     stable_no=sum(int(r["prestable_not_recovered"]) for r in data)
     unstable_yes=sum(int(r["unstable_recovered"]) for r in data)
     unavailable=sum(int(r["baseline_virtual_ok_then_fail"]) for r in data)
@@ -62,7 +61,9 @@ def v1_text():
     lines+=["",f"按三个速度档各自平均前向速度均低于目标的 25% 判定近乎站立，命中 {len(stationary)}/12 个模型。"
               f"模型为 {'、'.join(stationary) if stationary else '无'}。该标签仅用于描述，全部种子进入所有分母。",
             "",f"正幅值计划受推共有 {n} 回合，其中 {early} 回合在计划施力前已经失败。"
-               f"有 {stable} 回合在施力前连续稳定跟踪，其中 {stable_no} 未恢复。"
+               f"总体恢复率为 {recovered_all}/{n}（{rate(recovered_all/n)}）。"
+               f"有 {stable} 回合在施力前连续稳定跟踪，条件恢复率为 {stable-stable_no}/{stable}"
+               f"（{rate((stable-stable_no)/stable)}）。"
                f"施力前不稳定的 {n-stable} 回合中有 {unstable_yes} 后来满足恢复窗口。",
             f"把每次受推与同初始状态、同种子的无推虚拟窗口比较，有 {unavailable} 对从达成变为未达成，"
             f"有 {rescued} 对反向变化。这些配对结果区分了基础跟踪不足与受扰后的额外表现下降，不能独立证明训练中形成某种策略的原因。",
@@ -121,7 +122,7 @@ def main():
             "- Stage 2 装载相同种子的策略、价值网络和归一化统计，初始化新的 Adam。B3 只在 Stage 2 移除动作变化代价。"
             "各模型使用同一预算的最终权重。",
             "",f"原版 PPO、48/123 维 actor/critic 观测、12 维动作及分通道噪声的来源见 [V1 源码审计]"
-              "(../../results/source_audit.md) 和 MuJoCo Playground v0.2.0。方法灵感来自 [Rapid Locomotion 的网格课程](https://arxiv.org/html/2205.02824)。",
+              "(../../results/source_audit.md) 和 MuJoCo Playground v0.2.0。方法灵感来自 [Rapid Locomotion 的网格课程](https://arxiv.org/abs/2205.02824)。",
             ""]
     report+=v1_text()
     report+=["","## 公共基础策略验收","",
@@ -165,6 +166,8 @@ def main():
               "- B2 对 B1 的最差速度档恢复差为 "+contrast(diffs,"B2-B1","worst_band_recovery",True),
               "", "### RQ3｜跟踪、姿态和动作","",
               "- B2 对 B1 的无扰速度 RMSE 差为 "+contrast(diffs,"B2-B1","normal_rmse")+" RMSE 单位为 m/s。",
+              "- B2 对 B1 的无扰横滚 RMS 差为 "+contrast(diffs,"B2-B1","normal_roll")+" 角度单位为度。",
+              "- B2 对 B1 的无扰俯仰 RMS 差为 "+contrast(diffs,"B2-B1","normal_pitch")+" 角度单位为度。",
               "- B2 对 B1 的受推时横滚 RMS 差为 "+contrast(diffs,"B2-B1","push_roll")+" 角度单位为度。",
               "- B2 对 B1 的受推时俯仰 RMS 差为 "+contrast(diffs,"B2-B1","push_pitch")+" 角度单位为度。",
               "- B2 对 B3 的单位步动作变化差为 "+contrast(diffs,"B2-B3","push_action_delta"),
@@ -176,7 +179,7 @@ def main():
                       f"{short(val(g,'paired_rmse_increase'))} | {short(val(g,'push_roll'))} | {short(val(g,'push_pitch'))} | "
                       f"{short(val(g,'push_action_delta'))} |")
     report+=["","### RQ4｜实际课程难度","",
-             "| 配置/种子 | 低速 / 中速 / 高速最终上界 | 计划受扰 | 提前失败 | 进入反馈 | 排除的过期回合 | 版本推进 |",
+             "| 配置/种子 | 低速 / 中速 / 高速最终上界 | 计划受扰 | 提前失败 | 满足反馈筛选 | 排除的过期回合 | 版本推进 |",
              "|---|---|---:|---:|---:|---:|---:|"]
     for r in audit:
         if r["phase"]=="push":
@@ -185,8 +188,18 @@ def main():
                           f"{r['frontier_accepted']} | {r['expired_planned_episodes']} | {r['version_updates']} |")
     b2=[r for r in audit if r["group"]=="B2"]
     count=sum(max(r["final_caps"])-min(r["final_caps"])>1e-6 for r in b2)
-    report+=["",f"B2 有 {count}/{len(b2)} 个正式种子的最终三档上界存在差异。"
-                  "上界差异说明同一反馈机制在不同速度档遇到了不同成功率，判断分档是否带来收益仍以 B2 对 B1 的固定评估对比为依据。",
+    history={}
+    for row in b2:
+        seed=row["seed"]
+        with (ROOT/"logs/push/B2"/str(seed)/"course_updates.jsonl").open() as stream:
+            updates=[entry for entry in map(json.loads,stream) if entry["iteration"]>0]
+        history[seed]=sum(max(entry["caps"])-min(entry["caps"])>1e-6 for entry in updates)
+    ever=sum(value>0 for value in history.values())
+    detail="、".join(f"{seed} 为 {value}" for seed,value in sorted(history.items()))
+    report+=["","表中的筛选计数对固定上界 B0 也计算，B0 无自适应更新。"
+                  f"B2 有 {ever}/{len(b2)} 个种子曾出现档间上界差异。各训练种子在上界不等的状态下记录的更新数分别为 {detail}。"
+                  f"最终有 {count}/{len(b2)} 个种子的三档上界不同。",
+             "上界差异说明同一反馈机制在不同速度档曾有不同的恢复反馈。分档收益需结合 B2 对 B1 的固定评估差值。",
              "", "## 样本效率、评估参数与数值检查","",
              "样本效率使用 251、501、751 次更新的既定检查点和最终模型。在每个阶段用相同速度、种子和 a=1.5 的受推组报告恢复率。"
              "这些按预算选定的检查点只用于绘制曲线。最终测试权重按固定训练预算选取。",
@@ -202,7 +215,7 @@ def main():
              f"S4 实际设定为 {matrix['ood']['layout']['ood_torso_kg']:.3f} kg。"
              f"摩擦系数 {matrix['ood']['layout']['test_friction']} 低于训练下限 {matrix['ood']['layout']['training_friction_min']}。",
              "", "## 局限与复核","",
-             "这次训练统计以五个训练种子为独立单位。每一回合只增加策略行为测量精度。差值使用同一训练种子配对；"
+             "这次训练统计以五个训练种子为独立单位。每一回合只增加策略行为测量精度。差值使用同一训练种子配对。"
              "百分比的 t 区间保留未裁剪的端点。V1、V2 的种子不同，跨版本图按描述性比较。"
              "虚拟窗口与受推恢复的同案例差值不能直接外推到未评估的速度、推力方向或真机。",
              f"最终评估清单 SHA-256 为 `{manifest_hash}`。",
