@@ -160,7 +160,22 @@ def main():
         values=[display(g,k,k!="normal_rmse") for k in ("normal_task","normal_rmse","recovery","recovery_and_survival",
                                                         "recovery_auc","worst_band_recovery","rough_task","ood_task")]
         report.append(f"| {g} | "+" | ".join(values)+" |")
-    report+=["","### RQ1 与 RQ2｜固定随机、全局自适应与分速度","",
+    gate_spec=fixed["gate"]
+    normal_qualified={}
+    for g in GROUPS:
+        passed=0
+        for seed in spec["formal_seeds"]:
+            bands=[r for r in cells if r["group"]==g and int(r["seed"])==seed
+                   and r["scene"]=="flat" and float(r["a"])==0]
+            assert len(bands)==3
+            passed+=all(float(r["survival"])>=gate_spec["survival_min"]
+                        and float(r["tracking_score"])>=gate_spec["tracking_min"]
+                        and float(r["rmse"])<=gate_spec["rmse_max"] for r in bands)
+        normal_qualified[g]=passed
+    qualifiers="、".join(f"{g} 为 {n}/{len(spec['formal_seeds'])}" for g,n in normal_qualified.items())
+    report+=["",f"将基础运动门槛原样应用于固定清单的最终无推评估，三档均达标的模型数分别为 {qualifiers}。"
+                 "这些是诊断数，所有最终模型仍计入主结果。",
+             "", "### RQ1 与 RQ2｜固定随机、全局自适应与分速度","",
               "- B2 对 B0 的恢复 AUC 差为 "+contrast(diffs,"B2-B0","recovery_auc",True),
               "- B2 对 B1 的恢复 AUC 差为 "+contrast(diffs,"B2-B1","recovery_auc",True),
               "- B2 对 B1 的最差速度档恢复差为 "+contrast(diffs,"B2-B1","worst_band_recovery",True),
@@ -196,7 +211,13 @@ def main():
         history[seed]=sum(max(entry["caps"])-min(entry["caps"])>1e-6 for entry in updates)
     ever=sum(value>0 for value in history.values())
     detail="、".join(f"{seed} 为 {value}" for seed,value in sorted(history.items()))
-    report+=["","表中的筛选计数对固定上界 B0 也计算，B0 无自适应更新。"
+    floor=float(spec["course"].get("minimum",study["course"]["minimum"]))
+    floor_counts={g:sum(max(r["final_caps"])<=floor+1e-6 for r in audit
+                        if r["phase"]=="push" and r["group"]==g) for g in ("B1","B2","B3")}
+    floor_text="、".join(f"{g} 有 {n}/{len(spec['formal_seeds'])}" for g,n in floor_counts.items())
+    report+=["",f"结束时三个速度档均在下界 {floor:.1f} 的种子数为 {floor_text}。"
+                 "共同下界会限制后续档间强度差异。解释该情况时可对照预定受扰数、提前失败数和更新时的近上界反馈。",
+             "表中的筛选计数对固定上界 B0 也计算，B0 无自适应更新。"
                   f"B2 有 {ever}/{len(b2)} 个种子曾出现档间上界差异。各训练种子在上界不等的状态下记录的更新数分别为 {detail}。"
                   f"最终有 {count}/{len(b2)} 个种子的三档上界不同。",
              "上界差异说明同一反馈机制在不同速度档曾有不同的恢复反馈。分档收益需结合 B2 对 B1 的固定评估差值。",
