@@ -175,6 +175,8 @@ def main():
     qualifiers="、".join(f"{g} 为 {n}/{len(spec['formal_seeds'])}" for g,n in normal_qualified.items())
     report+=["",f"将基础运动门槛原样应用于固定清单的最终无推评估，三档均达标的模型数分别为 {qualifiers}。"
                  "这些是诊断数，所有最终模型仍计入主结果。",
+             f"按前文的近乎站立描述口径，V2 有 {len(coverage['stationary'])}/{coverage['models']} 个最终模型命中。"
+             "所有 V2 Stage 1 共同起点均通过门槛，因而不能把本轮最终模型的运动退化归到基础模型未达标。",
              "", "### RQ1 与 RQ2｜固定随机、全局自适应与分速度","",
               "- B2 对 B0 的恢复 AUC 差为 "+contrast(diffs,"B2-B0","recovery_auc",True),
               "- B2 对 B1 的恢复 AUC 差为 "+contrast(diffs,"B2-B1","recovery_auc",True),
@@ -251,6 +253,11 @@ def main():
              "虚拟窗口与受推恢复的同案例差值不能直接外推到未评估的速度、推力方向或真机。",
              f"最终评估清单 SHA-256 为 `{manifest_hash}`。",
              "", "## 图与数据索引",""]
+    frames=load_json(ROOT/"results/v2_frame_receipt.json")
+    observed=frames["observed"]
+    states="、".join(f"{r['group']} 在 {r['steps']*.02:.2f} s 结束，实际峰值力 {r['peak_force_N']:.1f} N"
+                  for r in observed)
+    report.append(f"配对关键帧用同一预定事件和实际保存状态。{states}。空格表示该时刻之前回合已结束。")
     for name,source in FIGURES.items():
         with Image.open(ROOT/"figures"/name) as image:
             assert image.format=="PNG" and image.width>=1280 and image.height>=720

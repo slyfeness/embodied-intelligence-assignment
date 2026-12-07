@@ -7,7 +7,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageDraw, ImageFont
 
 from go1study.project import ROOT,load_json,write_json
 from tools.v2_stats import load_csv
@@ -160,24 +160,63 @@ def render():
     assert cases[0]["trace_case"]==cases[1]["trace_case"]
     conditions=cases[0]["trace_case"]
     tick=conditions["start_step"]
+    groups=("B0","B2")
     files=[ROOT/r["trace"] for r in cases]
-    with np.load(files[0]) as a,np.load(files[1]) as b:
-        common=min(len(a["qpos"]),len(b["qpos"]))
-    points=[tick-12,tick+3,tick+24,tick+80]
-    if points[-1]>=common:
+    observations=[]
+    for group,path in zip(groups,files):
+        rows=load_csv(path.with_suffix(".csv"))
+        row=next(r for r in rows if int(r["episode"])==conditions["episode"])
+        with np.load(path) as traces:
+            assert len(traces["qpos"])==int(row["steps"])
+        observations.append({"group":group,"steps":int(row["steps"]),
+                             "exposed":row["actual_exposed"]=="True",
+                             "failed":row["failed"]=="True","peak_force_N":float(row["force_peak_n"])})
+    common=min(obs["steps"] for obs in observations)
+    intended=[tick-12,tick+3,tick+24,tick+80]
+    if max(intended)<common:
+        points=intended
+    else:
         points=np.rint(np.linspace(0,common-1,4)).astype(int).tolist()
-    assert len(set(points))==4
-    canvas=Image.new("RGB",(1920,900),"#19252c")
-    for j,(group,path) in enumerate(zip(("B0","B2"),files)):
-        frames,observed=draw(path,points,scene="S2",title=f"{group} / seed 404",
+        longest=max(obs["steps"] for obs in observations)
+        points.extend(i for i in (tick+3,tick+24) if common<=i<longest)
+    assert len(points)>=4 and len(set(points))==len(points)
+    cell_width=480
+    row_height=410
+    top=90
+    canvas=Image.new("RGB",(cell_width*len(points),top+2*row_height),"#19252c")
+    writer=ImageDraw.Draw(canvas)
+    font_root=Path(matplotlib.get_data_path())/"fonts/ttf/DejaVuSans.ttf"
+    heading=ImageFont.truetype(str(font_root),28)
+    label=ImageFont.truetype(str(font_root),19)
+    writer.text((22,14),"Go1 paired disturbance evaluation | seed 404",font=heading,fill="#f1f4f6")
+    writer.text((22,49),
+                f"{conditions['pair_id']} | target {conditions['command'][0]} m/s | a={conditions['a']} | scheduled push {tick*.02:.2f} s",
+                font=label,fill="#bccbd4")
+    for j,(group,path,obs) in enumerate(zip(groups,files,observations)):
+        valid=[p for p in points if p<obs["steps"]]
+        frames,observed=draw(path,valid,scene="S2",title=f"{group} / seed 404",
                              labels=f"{conditions['pair_id']} | v={conditions['command'][0]} m/s | a={conditions['a']}")
-        assert observed==points
-        for i,picture in enumerate(frames):
-            picture.thumbnail((480,450))
-            canvas.paste(picture,(480*i+(480-picture.width)//2,450*j+(450-picture.height)//2))
+        assert observed==valid
+        views=dict(zip(valid,frames))
+        y=top+j*row_height
+        end=obs["steps"]*.02
+        writer.text((22,y+4),f"{group} | ended at {end:.2f} s | actual force peak {obs['peak_force_N']:.1f} N",
+                    font=label,fill="#f1f4f6")
+        for i,point in enumerate(points):
+            x=i*cell_width
+            picture=views.get(point)
+            if picture is None:
+                writer.rectangle((x+5,y+42,x+cell_width-5,y+350),fill="#273641")
+                writer.text((x+28,y+175),f"Episode ended at {end:.2f} s",font=label,fill="#cbd9de")
+            else:
+                picture.thumbnail((cell_width-10,324))
+                canvas.paste(picture,(x+(cell_width-picture.width)//2,y+49+(324-picture.height)//2))
+            writer.text((x+22,y+374),f"t={(point+1)*.02:.2f} s",font=label,fill="#d9e3e8")
     canvas.save(ROOT/"figures/v2_paired_keyframes.png")
-    write_json(ROOT/"results/v2_frame_receipt.json",{"trace":[str(f.relative_to(ROOT)) for f in files],
-               "ticks":points,"pair":conditions,"source":"native saved states and per-case physical randomization"})
+    write_json(ROOT/"results/v2_frame_receipt.json",
+               {"trace":[str(f.relative_to(ROOT)) for f in files],"ticks":points,"pair":conditions,
+                "observed":observations,"source":"native saved states and per-case physical randomization"})
+
 
 
 def main():
