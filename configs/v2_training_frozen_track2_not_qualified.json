@@ -1,0 +1,92 @@
+{
+  "variant": "track2",
+  "weights": {
+    "tracking_lin_vel": 2.0,
+    "pose": 0.5
+  },
+  "budget": {
+    "environments": 4096,
+    "steps_per_update": 24,
+    "updates": 1000,
+    "processes_per_gpu": 2
+  },
+  "gate": {
+    "survival_min": 0.95,
+    "tracking_min": 0.8,
+    "rmse_max": 0.25
+  },
+  "v2_spec_sha256": "afe46b2829068ed864a596dcf2fa82bae620c63e7e90c7bf1ad03fface4e7b96",
+  "development_receipt": {
+    "all_passed": true,
+    "phase": "dev",
+    "variant": "track2",
+    "thresholds": {
+      "survival_min": 0.95,
+      "tracking_min": 0.8,
+      "rmse_max": 0.25
+    },
+    "rows": [
+      {
+        "seed": 9021,
+        "band": 0,
+        "survival": 1,
+        "task_success": 1,
+        "tracking": 0.9787335370667921,
+        "rmse": 0.08024763752815005,
+        "mean_vx": 0.3693560674786568,
+        "passed": true
+      },
+      {
+        "seed": 9021,
+        "band": 1,
+        "survival": 1,
+        "task_success": 1,
+        "tracking": 0.9750926430737689,
+        "rmse": 0.09919038922272126,
+        "mean_vx": 0.7713942259550095,
+        "passed": true
+      },
+      {
+        "seed": 9021,
+        "band": 2,
+        "survival": 1,
+        "task_success": 1,
+        "tracking": 0.9668025280665653,
+        "rmse": 0.12699895750868276,
+        "mean_vx": 1.1584379732608796,
+        "passed": true
+      },
+      {
+        "seed": 9022,
+        "band": 0,
+        "survival": 1,
+        "task_success": 1,
+        "tracking": 0.9746106620966654,
+        "rmse": 0.08155594976026087,
+        "mean_vx": 0.34548417627811434,
+        "passed": true
+      },
+      {
+        "seed": 9022,
+        "band": 1,
+        "survival": 1,
+        "task_success": 1,
+        "tracking": 0.9773018967174145,
+        "rmse": 0.08426317169001173,
+        "mean_vx": 0.7610852032899856,
+        "passed": true
+      },
+      {
+        "seed": 9022,
+        "band": 2,
+        "survival": 1,
+        "task_success": 1,
+        "tracking": 0.9687443398026833,
+        "rmse": 0.11226179777720223,
+        "mean_vx": 1.165708029270172,
+        "passed": true
+      }
+    ],
+    "manifest_sha256": "bd3b5087263d8d430263761ea08bdb1ef4fbcd51e60ba5cd700e50b01e24fe6b"
+  }
+}

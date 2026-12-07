@@ -81,6 +81,9 @@ VARIANTS = {
     "track2":{"tracking_lin_vel":2.0,"pose":.5},
     "track2_pose025":{"tracking_lin_vel":2.0,"pose":.25},
     "track2_pose025_signed":{"tracking_lin_vel":2.0,"pose":.25,"signed_reward":True},
+    "track2_base750":{"tracking_lin_vel":2.0,"pose":.5,"base_updates":750},
+    "track2_base750_half_lr":{"tracking_lin_vel":2.0,"pose":.5,"base_updates":750,"base_learning_rate":.00015},
+    "track2_base850_half_lr":{"tracking_lin_vel":2.0,"pose":.5,"base_updates":850,"base_learning_rate":.00015},
 }
 
 
@@ -108,15 +111,15 @@ def main():
         weights=VARIANTS[args.variant]
     elif args.phase=="dev":
         assert args.seed in spec["development_seeds"] and args.group=="BASE"
-        budget=spec["training"]
+        weights=VARIANTS[args.variant]
+        budget=dict(spec["training"],updates=weights.get("base_updates",spec["training"]["updates"]))
         env_count, update_count, steps = (budget[x] for x in ("environments","updates","steps_per_update"))
         folder=ROOT/"logs/dev"/args.variant/str(args.seed)
-        weights=VARIANTS[args.variant]
     else:
         assert args.seed in spec["formal_seeds"]
         frozen=load_json(ROOT/"configs/v2_training_frozen.json")
         assert frozen["v2_spec_sha256"]==digest(ROOT/"configs/v2.json")
-        budget=frozen["budget"]
+        budget=frozen.get("base_budget",frozen["budget"]) if args.phase=="base" else frozen["budget"]
         env_count, update_count, steps = (budget[x] for x in ("environments","updates","steps_per_update"))
         weights=frozen["weights"]
         if args.phase=="base":
@@ -146,6 +149,8 @@ def main():
     bridge = StudyBridge(study,env_count,effective_seed,ledger,steps,device_rank=0,
                          randomization_fn=registry.get_domain_randomizer(settings["task"]))
     rl = get_rl_config(settings["task"])
+    if args.phase!="push" and "base_learning_rate" in weights:
+        rl.algorithm.learning_rate=weights["base_learning_rate"]
     rl.obs_groups = {"policy": ["state"], "critic": ["privileged_state"]}
     rl.seed = effective_seed
     rl.logger = "tensorboard"

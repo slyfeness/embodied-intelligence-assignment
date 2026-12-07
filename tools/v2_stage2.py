@@ -13,7 +13,7 @@ PHYSICS=ROOT/"configs/eval_physics.json"
 
 
 def warnings(label):
-    pat=re.compile(r"nefc overflow|naccdmax overflow|naconmax overflow|opt.ccd_iterations|non-finite",re.I)
+    pat=re.compile(r"overflow|opt.ccd_iterations|non-finite",re.I)
     queue=ROOT/"logs/queues"/label
     items=[]
     current=load_json(queue/"receipt.json")

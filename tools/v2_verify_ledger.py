@@ -18,7 +18,7 @@ def audit(job):
     receipt=load_json(path/"receipt.json")
     assert receipt["checkpoint_sha256"]==digest(path/"final.pt")
     freeze=load_json(ROOT/"configs/v2_training_frozen.json")
-    budget=freeze["budget"]
+    budget=freeze.get("base_budget",freeze["budget"]) if phase=="base" else freeze["budget"]
     assert receipt["environment_steps"]==budget["environments"]*budget["steps_per_update"]*budget["updates"]
     with (path/"course_updates.jsonl").open() as file:
         updates={item["iteration"]:item for item in map(json.loads,file)}

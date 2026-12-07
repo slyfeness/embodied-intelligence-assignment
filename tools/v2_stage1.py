@@ -74,6 +74,7 @@ def main():
     parser=argparse.ArgumentParser()
     parser.add_argument("--develop",action="store_true")
     parser.add_argument("--formal",action="store_true")
+    parser.add_argument("--start-variant",choices=tuple(VARIANTS),default="original")
     args=parser.parse_args()
     spec=load_json(CONFIG)
     if args.develop:
@@ -84,12 +85,14 @@ def main():
         assert load_json(ROOT/"results/v1/coverage.json")["models"]==12
         seeds=spec["development_seeds"]
         smoke(seeds[0])
-        for variant in VARIANTS:
+        order=list(VARIANTS)
+        for variant in order[order.index(args.start_variant):]:
             run_grid(f"M2-dev-{variant}-train",[task("dev",seed,variant) for seed in seeds])
             run_grid(f"M2-dev-{variant}-eval",[eval_task("dev",seed,variant) for seed in seeds])
             verdict=qualification("dev",seeds,variant,spec["base_gate"])
             if verdict["all_passed"]:
-                freeze={"variant":variant,"weights":VARIANTS[variant],"budget":spec["training"],
+                base_budget=dict(spec["training"],updates=VARIANTS[variant].get("base_updates",spec["training"]["updates"]))
+                freeze={"variant":variant,"weights":VARIANTS[variant],"budget":spec["training"],"base_budget":base_budget,
                         "gate":spec["base_gate"],"v2_spec_sha256":digest(CONFIG),
                         "development_receipt":verdict}
                 path=ROOT/"configs/v2_training_frozen.json"

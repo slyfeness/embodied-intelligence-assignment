@@ -3,6 +3,8 @@ import argparse
 from pathlib import Path
 from statistics import mean
 
+import csv
+
 from PIL import Image
 
 from go1study.project import ROOT,digest,load_json,write_json
@@ -89,6 +91,8 @@ def main():
     manifest_hash=digest(ROOT/"configs/eval_manifest_v2.json")
     budget=fixed["budget"]
     model_steps=budget["environments"]*budget["steps_per_update"]*budget["updates"]
+    base_budget=fixed.get("base_budget",budget)
+    base_steps=base_budget["environments"]*base_budget["steps_per_update"]*base_budget["updates"]
     study=load_json(ROOT/"configs/study.json")
     cells=load_csv(ROOT/"results/push/cells.csv")
     sub={(r["group"],r["metric"]):r for r in summary}
@@ -101,7 +105,7 @@ def main():
             "", "## 摘要", "",
             "本实验将公共行走学习与抗扰动强化分开。每个训练种子的四种扰动课程从同一基础模型出发，"
             "并用配对、多强度评估区分行走不足与受扰后的能力下降。",
-            f"正式训练共 5 个基础模型、20 个抗扰动模型。每次使用 {model_steps:,} 环境步。"
+            f"正式训练共 5 个基础模型、20 个抗扰动模型。基础模型各用 {base_steps:,} 环境步，抗扰动模型各用 {model_steps:,} 环境步。"
             f"正式最终评估覆盖 {coverage['episodes']:,} 回合。"
             f"B2 的三档正幅值恢复曲线面积为 {rate(val('B2','recovery_auc'))}。",
             "", "## 修订与实验控制","",
@@ -129,6 +133,20 @@ def main():
     for r in gate["rows"]:
         report.append(f"| {r['seed']} | {(.4,.8,1.2)[r['band']]} | {rate(r['survival'])} | {rate(r['task_success'])} | "
                       f"{r['tracking']:.3f} | {r['rmse']:.3f} |")
+    archives=sorted((ROOT/"results/failed_base_cohorts").glob("*/archive_receipt.json"))
+    if archives:
+        report+=["","### 未通过门槛的完整基础训练批次",""]
+        for archived in archives:
+            rejected=load_json(archived)
+            failed=sorted({r["seed"] for r in rejected["failed_cells"]})
+            report.append(
+                f"- `{rejected['original_recipe']}` 的 {rejected['models_preserved']} 个原权重及全部评估已封存。"
+                f"未达标种子为 {'、'.join(map(str,failed))}，未达标速度档共 {len(rejected['failed_cells'])} 个。"
+                f"随后从独立开发的 `{rejected['next_development_recipe']}` 配方继续核验。"
+            )
+        report.append("后续基础训练整批重做，使用同一配方覆盖所有正式种子。旧批次不进入抗扰动训练。")
+    if fixed.get("base_budget",fixed["budget"])!=fixed["budget"]:
+        report.append("缩短基础训练只在独立开发种子验证后统一冻结。所有正式基础模型均重新从头训练至同一预算，Stage 2 仍用原预算。")
     report+=["","## 五种子正式结果","",
              "以下为均值 ± 种子间样本标准差。基础运动指平地无扰。最差速度档先确保每种子内按正幅值等权，再取最小档。"
              "完整每种子、每速度和每幅值数据及配对区间见 [逐条件](../results/push/cells.csv)、"
@@ -191,13 +209,32 @@ def main():
             assert image.format=="PNG" and image.width>=1280 and image.height>=720
             image.verify()
         report.append(f"- [{name}](../figures/{name}) 数据来源 `{source}`。")
-    report+=["","## AI 工具使用声明","",
+    report+=["","## 计算时间与显存","",
+             "| 执行阶段 | 并行队列墙钟秒 | 进程合计秒 | GPU 峰值 MiB |",
+             "|---|---:|---:|---:|"]
+    elapsed=[]
+    queues=ROOT/"logs/queues"
+    variants=sorted(p.name for p in queues.glob("M2-dev-*-train"))
+    labels=["M1-v1-paired",*variants,"M2-stage1-formal","M2-stage1-gate","M4-rough-numerics",
+            "M4-stage2-train","M4-stage2-eval","M4-efficiency"]
+    for label in labels:
+        place=queues/label
+        job=load_json(place/"receipt.json")
+        with (place/"gpu.csv").open() as file:
+            ram=[int(r[4]) for r in csv.reader(file) if len(r)>4 and r[4].strip().isdigit()]
+        wall=job["wall_seconds"]
+        elapsed.append({"phase":label,"wall":wall,"sum_process_seconds":sum(r["elapsed_seconds"] for r in job["done"]),
+                        "gpu_peak_mib":max(ram) if ram else None})
+        report.append(f"| {label} | {wall:.1f} | {elapsed[-1]['sum_process_seconds']:.1f} | {max(ram) if ram else '—'} |")
+    report+=["","显存是阶段内整张卡的采样峰值，包含同卡并发进程。逐模型使用的设备、训练时间、稳态环境步每秒与首次编译耗时见原训练回执。",
+             "", "## AI 工具使用声明","",
              "Codex 参与代码修订、回归测试、作业调度、指标复算和报告撰写。图表和数字来自实际运行日志与评估文件。"]
     path=ROOT/"report/REPORT_V2.md"
     path.write_text("\n".join(report)+"\n")
     official={"base_models":5,"push_models":20,"formal_each_steps":model_steps,
-              "formal_total_steps":25*model_steps,"v2_final_episodes":coverage["episodes"],"figures":len(FIGURES),
-              "report_sha256":digest(path),"manifest_sha256":manifest_hash}
+              "base_each_steps":base_steps,"formal_total_steps":5*base_steps+20*model_steps,"rejected_base_training_runs":5*len(archives),
+              "v2_final_episodes":coverage["episodes"],"figures":len(FIGURES),
+              "report_sha256":digest(path),"manifest_sha256":manifest_hash,"timing":elapsed}
     write_json(ROOT/"results/v2_final_receipt.json",official)
     print(official,flush=True)
 
