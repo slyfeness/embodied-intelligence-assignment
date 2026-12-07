@@ -11,7 +11,9 @@ def main():
     spec=load_json(ROOT/"configs/v2.json")
     schedules=(250,500,750)
     groups=("B0","B1","B2","B3")
-    assert load_json(ROOT/"results/push/coverage.json")["models"]==20
+    matched=load_json(ROOT/"logs/queues/M4-stage2-eval/receipt.json")
+    expected={f"{g}-{s}" for g in groups for s in spec["formal_seeds"]}
+    assert not matched["failures"] and {item["task"] for item in matched["done"]}==expected
     tasks=[]
     for update in schedules:
         for seed in spec["formal_seeds"]:

@@ -126,7 +126,8 @@ def main():
     report+=v1_text()
     report+=["","## 公共基础策略验收","",
              f"独立开发种子为 {'、'.join(map(str,spec['development_seeds']))}。验收后冻结的训练配方为 `{fixed['variant']}`，"
-             f"平移跟踪权重 {fixed['weights']['tracking_lin_vel']}、默认姿态权重 {fixed['weights']['pose']}。"
+             f"平移跟踪权重 {fixed['weights']['tracking_lin_vel']}、默认姿态权重 {fixed['weights']['pose']}，"
+             f"Stage 1 学习率 {fixed['weights']['base_learning_rate']:.6f}。"
              "配方试验、失败种子及中间账本均随版本存档。开发、正式基线验收与最终评估使用独立清单。",
              "", "| 训练种子 | 速度 m/s | 存活率 | 任务成功率 | 跟踪分 | 完整时域 RMSE |",
              "|---|---:|---:|---:|---:|---:|"]
@@ -191,9 +192,11 @@ def main():
              "这些按预算选定的检查点只用于绘制曲线。最终测试权重按固定训练预算选取。",
              "", "[固定扰动学习曲线](../figures/stage2_learning.png) 与 [原始效率表](../results/efficiency/learning_curve.csv) "
              "列出实际每个种子的取样点。Stage 1 的训练期间成功曲线另外按回合完成的速度档统计。",
-             "",f"粗糙环境使用已通过双迭代上限核验的求解配置。"
-             f"验证使用 {numerical['iterations']} 两档及 {len(numerical['pairs'])} 个开发模型。"
-             "诊断结果与正式数据分别保存。",
+             "",f"粗糙地形的正式评估使用 {numerical.get('backend','warp').upper()} 后端和 "
+             f"{numerical.get('device','GPU').upper()}，迭代上限验证为 {numerical['iterations']}。"
+             f"独立开发模型 {len({pair['seed'] for pair in numerical['pairs']})} 个。"
+             "逐回合一致性、输入证据与初始 Warp 检查保存在 [正式数值回执](../results/rough_protocol.json)"
+             "和 [未通过的 Warp 数值预检](../results/rough_protocol_unqualified.json)。",
              f"S4 的名义 trunk 质量为 {matrix['ood']['layout']['torso_nominal_kg']:.3f} kg，"
              f"训练支持上界为 {matrix['ood']['layout']['training_torso_max_kg']:.3f} kg，"
              f"S4 实际设定为 {matrix['ood']['layout']['ood_torso_kg']:.3f} kg。"
@@ -226,6 +229,10 @@ def main():
         elapsed.append({"phase":label,"wall":wall,"sum_process_seconds":sum(r["elapsed_seconds"] for r in job["done"]),
                         "gpu_peak_mib":max(ram) if ram else None})
         report.append(f"| {label} | {wall:.1f} | {elapsed[-1]['sum_process_seconds']:.1f} | {max(ram) if ram else '—'} |")
+    if numerical.get("device")=="cpu":
+        rough=load_json(ROOT/"results/rough_formal_receipt.json")
+        report+=["",f"正式粗糙评估的 CPU 作业为 {rough['job']}，覆盖 {rough['models']} 个模型的 "
+                    f"{rough['episodes']} 个回合，仿真进程评估时间合计 {rough['eval_seconds']:.1f} 秒。"]
     report+=["","显存是阶段内整张卡的采样峰值，包含同卡并发进程。逐模型使用的设备、训练时间、稳态环境步每秒与首次编译耗时见原训练回执。",
              "", "## AI 工具使用声明","",
              "Codex 参与代码修订、回归测试、作业调度、指标复算和报告撰写。图表和数字来自实际运行日志与评估文件。"]

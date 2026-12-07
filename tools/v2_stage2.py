@@ -65,26 +65,51 @@ def main():
     parser=argparse.ArgumentParser()
     parser.add_argument("--train-only",action="store_true")
     parser.add_argument("--evaluate-only",action="store_true")
+    parser.add_argument("--summarize-only",action="store_true")
+    parser.add_argument("--rough-job")
     args=parser.parse_args()
     spec=load_json(ROOT/"configs/v2.json")
     frozen=load_json(ROOT/"configs/v2_training_frozen.json")
     base=load_json(ROOT/"results/base_gate.json")
     assert base["all_passed"] and (ROOT/"results/M3_smoke_receipt.json").exists()
-    validate_rough(spec,frozen)
     seeds=spec["formal_seeds"]
+    if args.summarize_only:
+        protocol=load_json(ROOT/"results/rough_protocol.json")
+        assert protocol["validated"] and protocol["formal_physics_sha256"]==digest(PHYSICS)
+        if protocol.get("device")=="cpu":
+            if args.rough_job is None:
+                parser.error("--summarize-only requires --rough-job for CPU evaluation")
+            logs=sorted((ROOT/"logs").glob(f"M4-rough-formal-{args.rough_job}_*.log"))
+            assert len(logs)==len(seeds)*len(GROUPS)
+            pattern=re.compile(r"overflow|opt.ccd_iterations|non-finite|FloatingPointError",re.I)
+            alerts=[{"log":str(log.relative_to(ROOT)),"line":i} for log in logs
+                    for i,line in enumerate(log.read_text().splitlines(),1) if pattern.search(line)]
+            if alerts:
+                write_json(ROOT/"results/formal_rough_numerical_issues.json",alerts)
+                raise RuntimeError("Rough evaluation reported numerical warnings")
+            receipts=[load_json(ROOT/f"results/push/{group}_{seed}_rough.json") for seed in seeds for group in GROUPS]
+            write_json(ROOT/"results/rough_formal_receipt.json",
+                       {"job":args.rough_job,"backend":"jax","device":"cpu","models":len(receipts),
+                        "episodes":sum(item["rows"] for item in receipts),
+                        "eval_seconds":sum(item["evaluation_seconds"] for item in receipts),
+                        "logs":[str(log.relative_to(ROOT)) for log in logs],"warnings":alerts})
+        summarize("push",GROUPS,seeds,("flat","rough","ood"))
+        return
     if not args.evaluate_only:
         jobs=[task("push",seed,frozen["variant"],group) for seed in seeds for group in GROUPS]
         run_grid("M4-stage2-train",jobs)
     if args.train_only:
         return
+    validate_rough(spec,frozen)
     for seed in seeds:
         for group in GROUPS:
             item=load_json(ROOT/"logs/push"/group/str(seed)/"receipt.json")
             assert item["init"]["checkpoint_sha256"]==base["checkpoint_sha256"][str(seed)]
+    scenes=("flat","ood") if load_json(PHYSICS).get("device")=="cpu" else ("flat","rough","ood")
     tasks=[]
     for seed in seeds:
         for group in GROUPS:
-            flags=["--phase","push","--group",group,"--seed",str(seed),"--scenario","flat","rough","ood"]
+            flags=["--phase","push","--group",group,"--seed",str(seed),"--scenario",*scenes]
             if seed==seeds[0] and group in ("B0","B2"):
                 flags.append("--trace")
             tasks.append((f"{group}-{seed}","eval.evaluate",flags))
@@ -93,7 +118,8 @@ def main():
     if alerts:
         write_json(ROOT/"results/formal_eval_numerical_issues.json",alerts)
         raise RuntimeError("Numerical diagnostics during evaluation require preserving the affected scene and uniform re-evaluation")
-    summarize("push",GROUPS,seeds,("flat","rough","ood"))
+    if "rough" in scenes:
+        summarize("push",GROUPS,seeds,("flat","rough","ood"))
 
 
 if __name__=="__main__":

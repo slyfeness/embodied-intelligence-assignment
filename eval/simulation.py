@@ -30,16 +30,21 @@ class EvaluationGo1(joystick.Joystick):
         self.scenario = kind
         cfg = joystick.default_config()
         cfg.impl = settings["sim_impl"]
+        if kind == "S3":
+            capacity = load_json(ROOT / "configs/eval_physics.json")
+            cfg.impl = settings.get("rough_backend_override",capacity["backend"])
         cfg.pert_config.enable = kind == "S2"
         super().__init__("rough_terrain" if kind == "S3" else "flat_terrain", cfg)
         if kind == "S3":
-            capacity = load_json(ROOT / "configs/eval_physics.json")
             self.mj_model.hfield_size[:, 2] *= terrain_scale
             self.mj_model.opt.ccd_iterations = settings.get("rough_iterations_override",capacity["rough_ccd_iterations"])
+            self.mj_model.opt.iterations = settings.get(
+                "rough_solver_iterations_override", capacity.get("rough_solver_iterations", self.mj_model.opt.iterations)
+            )
             self._mjx_model = mjx.put_model(self.mj_model, impl=cfg.impl)
         self._config.naconmax = max(2048, 8 * n)
         self.rough_ccd_capacity = None
-        if kind == "S3":
+        if kind == "S3" and cfg.impl=="warp":
             workspace = load_json(ROOT / "configs/runtime_capacity.json")
             self._config.njmax = workspace["rough_constraint_rows_per_env"]
             self._config.naconmax = capacity["rough_contact_capacity"]

@@ -89,7 +89,14 @@ def run(args, settings):
     if args.diagnostic_rough_iterations:
         assert args.phase=="dev" and args.scenario==["rough"] and not args.smoke
         settings["rough_iterations_override"]=args.diagnostic_rough_iterations
-        prefix=prefix.with_name(prefix.name+f"_ccd{args.diagnostic_rough_iterations}")
+        suffix=f"_ccd{args.diagnostic_rough_iterations}"
+        if args.rough_backend:
+            settings["rough_backend_override"]=args.rough_backend
+            suffix+=f"_{args.rough_backend}_{args.diagnostic_repeat}"
+        if args.rough_solver_iterations:
+            settings["rough_solver_iterations_override"]=args.rough_solver_iterations
+            suffix+=f"_solver{args.rough_solver_iterations}"
+        prefix=prefix.with_name(prefix.name+suffix)
     prefix.parent.mkdir(parents=True,exist_ok=True)
     key={"dev":"dev_eval","base":"gate_eval"}.get(args.phase,"eval")
     path=ROOT/"configs"/f"{key}_manifest_v2.json"
@@ -97,7 +104,7 @@ def run(args, settings):
     assert source["spec_sha256"]==digest(SETTINGS) and source["study_sha256"]==digest(ROOT/"configs/study.json")
     config_sha=digest(path)
     scenarios={"flat":"S2","normal":"S1","rough":"S3","ood":"S4"}
-    actor=load_actor(checkpoint)
+    actor=load_actor(checkpoint,device=args.device)
     for scenario in args.scenario:
         task=source["flat" if scenario=="normal" else scenario]
         cases=task["cases"]
@@ -137,7 +144,10 @@ def run(args, settings):
             "phase":args.phase,"group":args.group,"seed":args.seed,"variant":args.variant,
             "scenario":scenario,"checkpoint_sha256":model_sha,"manifest_sha256":config_sha,
             "rows":len(rows),"rough_iterations":int(sim.env.mj_model.opt.ccd_iterations) if scenario=="rough" else None,
-            "rough_workspace":int(sim.env._config.njmax) if scenario=="rough" else None, "trace":str(trace_path.relative_to(ROOT)) if trace_path else None,
+            "rough_solver_iterations":int(sim.env.mj_model.opt.iterations) if scenario=="rough" else None,
+            "physics_sha256":digest(ROOT/"configs/eval_physics.json") if scenario=="rough" else None,
+            "rough_workspace":int(sim.env._config.njmax) if scenario=="rough" else None,
+            "backend":sim.env._config.impl,"device":args.device, "trace":str(trace_path.relative_to(ROOT)) if trace_path else None,
             "trace_case":cases[trace_idx] if trace else None,**timing})
         print(f"{args.phase} {args.group}/{args.seed} {scenario} n={len(rows)} eval_s={timing['evaluation_seconds']:.2f}",flush=True)
 
@@ -154,6 +164,10 @@ def main():
     parser.add_argument("--trace",action="store_true")
     parser.add_argument("--diagnostic-rough-iterations",type=int)
     parser.add_argument("--progress-update",type=int,choices=(250,500,750))
+    parser.add_argument("--device",choices=("cpu","cuda:0"),default="cuda:0")
+    parser.add_argument("--rough-backend",choices=("jax","warp"))
+    parser.add_argument("--rough-solver-iterations",type=int)
+    parser.add_argument("--diagnostic-repeat",choices=("a","b"),default="a")
     args=parser.parse_args()
     warp.config.kernel_cache_dir=os.environ["WARP_CACHE_PATH"]
     settings=config()

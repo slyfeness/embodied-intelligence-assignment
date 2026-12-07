@@ -10,13 +10,25 @@ Go1 的第二版实验分支使用公共基础模型与三个速度档的受扰�
 
 ## 祝融复现入口
 
-运行环境沿用 V1 MuJoCo Playground v0.2.0、RSL-RL 3.2.0、JAX 和 MuJoCo Warp。参见 [原环境说明](reproduction/server_README.md)。复现前调整 `tools/runtime.sh` 和 `tools/v2_launch.sh` 中的路径与作业配置，输入 V1 的 12 个正式最终权重作为 M1 的只读输入。以下每个模块都通过 Slurm 执行。CPU 单测在独立 CPU 作业运行。
+运行环境沿用 V1 MuJoCo Playground v0.2.0、RSL-RL 3.2.0、JAX 和 MuJoCo Warp。参见 [原环境说明](reproduction/server_README.md)。复现前调整 `tools/runtime.sh` 和 `tools/v2_launch.sh` 中的路径与作业配置，输入 V1 的 12 个正式最终权重作为 M1 的只读输入。以下每个模块都通过 Slurm 执行。CPU 的 Python 命令须在 CPU 作业内、从 V2 项目根目录加载 `tools/runtime.sh` 后运行。已发布的冻结配置和回执可按 SHA-256 核验，复现实验使用独立输出目录。
 
 ```bash
 bash tools/v2_launch.sh "$ALLOCATION" tools.v2_m1
-bash tools/v2_launch.sh "$ALLOCATION" tools.v2_stage1 --develop --formal
-bash tools/v2_launch.sh "$ALLOCATION" tools.v2_stage2
-bash tools/v2_launch.sh "$ALLOCATION" tools.v2_efficiency
+bash tools/v2_launch.sh "$ALLOCATION" tools.v2_stage1 --develop --formal --start-variant track2_base850_half_lr
+bash tools/v2_launch.sh "$ALLOCATION" tools.v2_stage2 --train-only
+
+# 先完成开发种子的粗糙地形诊断，再由验证器冻结求解配置。
+sbatch --array=0-5%3 -c 8 --mem=24G -o 'logs/M4-rough-cpu-diag-%A_%a.log' tools/v2_rough_cpu.sh diagnostic
+# CPU Slurm 步骤中使用实际诊断作业号，等全部 array 元素完成。
+python -m tools.v2_rough_validation --job "$ROUGH_DIAGNOSTIC_JOB"
+
+bash tools/v2_launch.sh "$ALLOCATION" tools.v2_stage2 --evaluate-only
+sbatch --array=0-19%8 -c 8 --mem=24G -o 'logs/M4-rough-formal-%A_%a.log' tools/v2_rough_cpu.sh formal
+# 两批评估均完成后，在 CPU Slurm 步骤使用正式粗糙评估作业号。
+python -m tools.v2_stage2 --summarize-only --rough-job "$ROUGH_FORMAL_JOB"
+
+bash tools/v2_launch.sh "$ALLOCATION" tools.v2_m5_gpu
+sbatch -c 8 --mem=16G tools/v2_m5_cpu.sh
 ```
 
 评估指标和验收由各模块落盘。结果整理使用 `tools.v2_verify_ledger`、`tools.v2_plots` 和 `tools.v2_report`。真实关键帧通过 `tools.v2_plots --render-only` 在获配 GPU 的步骤中生成。

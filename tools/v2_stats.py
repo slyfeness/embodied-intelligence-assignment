@@ -97,6 +97,13 @@ def summarize(phase,groups,seeds,scenarios):
                 assert info["manifest_sha256"]==signature and info["group"]==group and info["seed"]==seed
                 source=ROOT.parent/"logs/train" if phase=="v1" else ROOT/"logs/push"
                 assert info["checkpoint_sha256"]==load_json(source/group/str(seed)/"receipt.json")["checkpoint_sha256"]
+                if phase=="push" and scene=="rough":
+                    protocol=load_json(ROOT/"results/rough_protocol.json")
+                    assert protocol["validated"] and protocol["formal_physics_sha256"]==digest(ROOT/"configs/eval_physics.json")
+                    if protocol.get("device")=="cpu":
+                        assert (info["backend"],info["device"],info["rough_solver_iterations"],info["physics_sha256"])==(
+                            protocol["backend"],protocol["device"],protocol["iterations"][0],protocol["formal_physics_sha256"]
+                        )
                 rows=load_csv(target.with_suffix(".csv"))
                 cases=manifest[scene]["cases"]
                 assert len(rows)==len(cases)==info["rows"]
