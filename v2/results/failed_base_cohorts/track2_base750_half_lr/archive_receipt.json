@@ -1,0 +1,20 @@
+{
+  "original_recipe": "track2_base750_half_lr",
+  "frozen_sha": "1e0183a21c8fd5ced596d35be8d96db5de27903ae8e31654bd10c68a8ed54d55",
+  "failed_stage": "207439.127",
+  "models_preserved": 5,
+  "failed_cells": [
+    {
+      "seed": 707,
+      "band": 2,
+      "survival": 0.95,
+      "task_success": 0.95,
+      "tracking": 0.883853553790603,
+      "rmse": 0.279830949325055,
+      "mean_vx": 1.1237122505903243,
+      "passed": false
+    }
+  ],
+  "next_development_recipe": "track2_base850_half_lr",
+  "rule": "No individual seed is removed. The next recipe is selected in development before all five formal seeds are trained anew."
+}

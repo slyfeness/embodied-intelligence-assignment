@@ -1,0 +1,21 @@
+{
+  "phase": "dev",
+  "group": "BASE",
+  "seed": 9022,
+  "variant": "track2_base850_half_lr",
+  "scenario": "rough",
+  "checkpoint_sha256": "b7e31f649dba438953dde41a0322a50e22bc8f45f50b47415c967a4c7f304124",
+  "manifest_sha256": "bd3b5087263d8d430263761ea08bdb1ef4fbcd51e60ba5cd700e50b01e24fe6b",
+  "rows": 20,
+  "rough_iterations": 384,
+  "rough_solver_iterations": 32,
+  "physics_sha256": "efd05c4e86ca833435218d8ec7cc9bb8d67ed56bcbfdea58e4490313136c349b",
+  "rough_workspace": 60,
+  "backend": "jax",
+  "device": "cpu",
+  "trace": null,
+  "trace_case": null,
+  "first_step_seconds": 3.925697752274573,
+  "reset_seconds": 9.601874968968332,
+  "evaluation_seconds": 126.05138309299946
+}

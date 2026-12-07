@@ -1,0 +1,19 @@
+{
+  "native_force_ratio": 2.0,
+  "force_N_for_two_caps": [
+    [
+      5.461009979248047,
+      11.696307182312012,
+      0.0
+    ],
+    [
+      10.922019958496094,
+      23.392614364624023,
+      0.0
+    ]
+  ],
+  "terminal_cases": 4,
+  "terminal_episode_step": 1000,
+  "terminal_version": 0,
+  "new_episode_version": 3
+}

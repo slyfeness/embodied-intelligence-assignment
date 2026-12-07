@@ -1,0 +1,21 @@
+{
+  "phase": "push",
+  "group": "B3",
+  "seed": 505,
+  "variant": "original",
+  "scenario": "rough",
+  "checkpoint_sha256": "287096745ccaaae9298ecbb165236a2571e11a3b27bff5e8f283cf65ea777f22",
+  "manifest_sha256": "20cff04b83c4130b54e1f60e79b12a4ccfe8a58127d4a6b193287f3574c4bd86",
+  "rows": 20,
+  "rough_iterations": 384,
+  "rough_solver_iterations": 16,
+  "physics_sha256": "2f84c9288e3b376d0ca15c9af9af6ea530edc4ccabe690302e54b0ddd84c8dc9",
+  "rough_workspace": 60,
+  "backend": "jax",
+  "device": "cpu",
+  "trace": null,
+  "trace_case": null,
+  "first_step_seconds": 4.324492320418358,
+  "reset_seconds": 12.008679430931807,
+  "evaluation_seconds": 89.19533971324563
+}

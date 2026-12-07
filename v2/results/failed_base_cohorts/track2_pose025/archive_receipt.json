@@ -1,0 +1,50 @@
+{
+  "original_recipe": "track2_pose025",
+  "frozen_sha": "f200e1f6dcd84c1833512220047035ae6dddbcc71eb378569a32faf2f6d6b9a6",
+  "failed_stage": "207439.124",
+  "models_preserved": 5,
+  "failed_cells": [
+    {
+      "seed": 505,
+      "band": 2,
+      "survival": 0.9,
+      "task_success": 0.9,
+      "tracking": 0.8673572573639768,
+      "rmse": 0.35541462389115563,
+      "mean_vx": 1.0986817091703416,
+      "passed": false
+    },
+    {
+      "seed": 707,
+      "band": 0,
+      "survival": 0.45,
+      "task_success": 0,
+      "tracking": 0.24295819418916642,
+      "rmse": 1.5360941376725097,
+      "mean_vx": -0.19520504706306382,
+      "passed": false
+    },
+    {
+      "seed": 707,
+      "band": 1,
+      "survival": 0.25,
+      "task_success": 0,
+      "tracking": 0.023071376183358534,
+      "rmse": 2.021600020834589,
+      "mean_vx": -0.2760413285752293,
+      "passed": false
+    },
+    {
+      "seed": 707,
+      "band": 2,
+      "survival": 0.15,
+      "task_success": 0,
+      "tracking": 0.0007707542209265177,
+      "rmse": 2.2793778293433986,
+      "mean_vx": -0.28207183023914695,
+      "passed": false
+    }
+  ],
+  "next_development_recipe": "track2_pose025_signed",
+  "rule": "No individual seed is removed. The next recipe is selected in development before all five formal seeds are trained anew."
+}

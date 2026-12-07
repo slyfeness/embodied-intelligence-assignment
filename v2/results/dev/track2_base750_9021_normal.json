@@ -1,0 +1,17 @@
+{
+  "phase": "dev",
+  "group": "BASE",
+  "seed": 9021,
+  "variant": "track2_base750",
+  "scenario": "normal",
+  "checkpoint_sha256": "a985f505b96c147b42bbb47ffec28a332058030df7b0da0e3ef8d32359c4e7d4",
+  "manifest_sha256": "bd3b5087263d8d430263761ea08bdb1ef4fbcd51e60ba5cd700e50b01e24fe6b",
+  "rows": 60,
+  "rough_iterations": null,
+  "rough_workspace": null,
+  "trace": null,
+  "trace_case": null,
+  "first_step_seconds": 1.2949214559048414,
+  "reset_seconds": 6.4427792597562075,
+  "evaluation_seconds": 30.504165383055806
+}

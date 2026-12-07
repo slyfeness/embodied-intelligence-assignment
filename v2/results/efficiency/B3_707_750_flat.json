@@ -1,0 +1,21 @@
+{
+  "phase": "push",
+  "group": "B3",
+  "seed": 707,
+  "variant": "original",
+  "scenario": "flat",
+  "checkpoint_sha256": "acb81c0e0bd18f581b60754924b73deba1024bc55415676d830046ad9f78ec4e",
+  "manifest_sha256": "20cff04b83c4130b54e1f60e79b12a4ccfe8a58127d4a6b193287f3574c4bd86",
+  "rows": 60,
+  "rough_iterations": null,
+  "rough_solver_iterations": null,
+  "physics_sha256": null,
+  "rough_workspace": null,
+  "backend": "warp",
+  "device": "cuda:0",
+  "trace": null,
+  "trace_case": null,
+  "first_step_seconds": 1.3893636837601662,
+  "reset_seconds": 6.385969774797559,
+  "evaluation_seconds": 31.553956920281053
+}

@@ -1,0 +1,31 @@
+{
+  "job": "214140",
+  "backend": "jax",
+  "device": "cpu",
+  "models": 20,
+  "episodes": 400,
+  "eval_seconds": 1889.5640818616375,
+  "logs": [
+    "logs/M4-rough-formal-214140_0.log",
+    "logs/M4-rough-formal-214140_1.log",
+    "logs/M4-rough-formal-214140_10.log",
+    "logs/M4-rough-formal-214140_11.log",
+    "logs/M4-rough-formal-214140_12.log",
+    "logs/M4-rough-formal-214140_13.log",
+    "logs/M4-rough-formal-214140_14.log",
+    "logs/M4-rough-formal-214140_15.log",
+    "logs/M4-rough-formal-214140_16.log",
+    "logs/M4-rough-formal-214140_17.log",
+    "logs/M4-rough-formal-214140_18.log",
+    "logs/M4-rough-formal-214140_19.log",
+    "logs/M4-rough-formal-214140_2.log",
+    "logs/M4-rough-formal-214140_3.log",
+    "logs/M4-rough-formal-214140_4.log",
+    "logs/M4-rough-formal-214140_5.log",
+    "logs/M4-rough-formal-214140_6.log",
+    "logs/M4-rough-formal-214140_7.log",
+    "logs/M4-rough-formal-214140_8.log",
+    "logs/M4-rough-formal-214140_9.log"
+  ],
+  "warnings": []
+}

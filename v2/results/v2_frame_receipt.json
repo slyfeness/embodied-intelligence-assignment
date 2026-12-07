@@ -1,0 +1,93 @@
+{
+  "trace": [
+    "results/push/B0_404_flat.npz",
+    "results/push/B2_404_flat.npz"
+  ],
+  "ticks": [
+    0,
+    12,
+    23,
+    35,
+    253,
+    274
+  ],
+  "pair": {
+    "episode": 121,
+    "speed_bin": 1,
+    "command": [
+      0.8,
+      0.0,
+      0.0
+    ],
+    "qpos": [
+      0.48844668258578394,
+      0.09222348078876641,
+      0.278,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.1,
+      0.9,
+      -1.8,
+      -0.1,
+      0.9,
+      -1.8,
+      0.1,
+      0.9,
+      -1.8,
+      -0.1,
+      0.9,
+      -1.8
+    ],
+    "qvel": [
+      0.14824253653777875,
+      -0.2179259767470595,
+      -0.48705588010390666,
+      0.1672914353392715,
+      0.4839113924837811,
+      0.25653466880953146,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "direction": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "a": 1.5,
+    "duration": 0.16,
+    "start_step": 250,
+    "noise_seed": 1419602905,
+    "reset_seed": 1143778820,
+    "dynamics_seed": 301663290,
+    "pair_id": "flat-001"
+  },
+  "observed": [
+    {
+      "group": "B0",
+      "steps": 1000,
+      "exposed": true,
+      "failed": false,
+      "peak_force_N": 59.73491668701172
+    },
+    {
+      "group": "B2",
+      "steps": 36,
+      "exposed": false,
+      "failed": true,
+      "peak_force_N": 0.0
+    }
+  ],
+  "source": "native saved states and per-case physical randomization"
+}

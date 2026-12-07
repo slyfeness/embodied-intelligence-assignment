@@ -1,0 +1,17 @@
+{
+  "phase": "base",
+  "group": "BASE",
+  "seed": 808,
+  "variant": "original",
+  "scenario": "normal",
+  "checkpoint_sha256": "622436cccf78ab7d5267318b256fa61ed0167f439606ebe03f78cf466025d945",
+  "manifest_sha256": "6adcb5a42a0408eea8d188a04abd49aa0ef4d066177869550aac048d1ee36b45",
+  "rows": 60,
+  "rough_iterations": null,
+  "rough_workspace": null,
+  "trace": null,
+  "trace_case": null,
+  "first_step_seconds": 1.2258032262325287,
+  "reset_seconds": 6.844360558316112,
+  "evaluation_seconds": 30.8142421040684
+}

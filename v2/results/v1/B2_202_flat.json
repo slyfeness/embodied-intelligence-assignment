@@ -1,0 +1,15 @@
+{
+  "phase": "v1",
+  "group": "B2",
+  "seed": 202,
+  "variant": "original",
+  "scenario": "flat",
+  "checkpoint_sha256": "5acdaa13f734160dff3496ee7262b71dc503aa909539b5ac755594ad697c35dc",
+  "manifest_sha256": "20cff04b83c4130b54e1f60e79b12a4ccfe8a58127d4a6b193287f3574c4bd86",
+  "rows": 300,
+  "trace": null,
+  "trace_case": null,
+  "first_step_seconds": 1.6538802441209555,
+  "reset_seconds": 149.79249083064497,
+  "evaluation_seconds": 31.94938143528998
+}

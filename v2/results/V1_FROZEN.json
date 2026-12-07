@@ -1,0 +1,24 @@
+{
+  "repository": "https://github.com/slyfeness/embodied-intelligence-assignment",
+  "release": "https://github.com/slyfeness/embodied-intelligence-assignment/releases/tag/go1-study-20261207",
+  "main_sha": "95b8e8d2bbc97c33b2089d39d87a0593c740ae9a",
+  "original_files": 1080,
+  "asset_bytes": 2349249577,
+  "verification": "anonymous API checked repository visibility, release tag, sizes and all SHA-256 digests",
+  "original_report_sha256": "d9ad36f41cfec4af5659a944cd57425bcc53cdef70b1a809d423a068471e9535",
+  "official_model_sha256": {
+    "logs/train/B0/101/final.pt": "843c349c2349c523b16d33e3b849231014db0775e52411e2e2cb6ca86ca457b4",
+    "logs/train/B0/202/final.pt": "71abbf0d9fc3a3ebd0156fcd45bc82c921f05b514e0103085713942c87f6a348",
+    "logs/train/B0/303/final.pt": "74b9f3e4721fea4cccfd9a92f8a63793ba63a2a6cd07131765fc0cfa1c40c945",
+    "logs/train/B0/9001/final.pt": "ffbe6736c688a96b6853791888f6cfdd9779f3a2bd39c5f761be7764bff12d48",
+    "logs/train/B1/101/final.pt": "11e1cefdaf71972bc00b2f53207c52892e5f4079908e292ddb0f834c6f811797",
+    "logs/train/B1/202/final.pt": "01d973899d655e36236976e892cbf1ea9e47c75f412ff140e90ccb9ced628761",
+    "logs/train/B1/303/final.pt": "9dc1c15a27922380e9fcec3ed75da609e6999dcc48e3f49890b16db692537501",
+    "logs/train/B2/101/final.pt": "efbed0fd348ce530b195736017550b2cf8faee5adef167fcdb36fcd10c4a9b1c",
+    "logs/train/B2/202/final.pt": "5acdaa13f734160dff3496ee7262b71dc503aa909539b5ac755594ad697c35dc",
+    "logs/train/B2/303/final.pt": "611b6b8e8bbb722ec24cdf405c9e66e477e68bb54d481280e72cb4e8be8d701e",
+    "logs/train/B3/101/final.pt": "53fd4571dc71f1f0a31b6363cc8b02209acf25d34a6a044dd44a48b6bda40229",
+    "logs/train/B3/202/final.pt": "fe194b68edc6c507bcac7237e713b0c9a083834c4c783b8709cab32d583df89d",
+    "logs/train/B3/303/final.pt": "48568c321635b36a05b2d51d40dd296f78f60c70ac0b0ac9e065b0ba6a8dca8e"
+  }
+}

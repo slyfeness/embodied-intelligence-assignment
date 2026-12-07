@@ -1,0 +1,77 @@
+{
+  "original_recipe": "original",
+  "frozen_sha": "e500d34d221ab8158e9a92c026b529d9fd107b76f4d1c0331c52de683b875bc8",
+  "failed_stage": "207439.122",
+  "models_preserved": 5,
+  "failed_cells": [
+    {
+      "seed": 505,
+      "band": 0,
+      "survival": 1,
+      "task_success": 0,
+      "tracking": 0.6060833820190125,
+      "rmse": 0.3590910793632934,
+      "mean_vx": 0.052563442033715546,
+      "passed": false
+    },
+    {
+      "seed": 505,
+      "band": 1,
+      "survival": 1,
+      "task_success": 0,
+      "tracking": 0.08141685853072744,
+      "rmse": 0.7963565705597001,
+      "mean_vx": 0.00461783055216074,
+      "passed": false
+    },
+    {
+      "seed": 505,
+      "band": 2,
+      "survival": 0.95,
+      "task_success": 0,
+      "tracking": 0.003528373534823467,
+      "rmse": 1.2581231420181163,
+      "mean_vx": 0.0012850039784098044,
+      "passed": false
+    },
+    {
+      "seed": 606,
+      "band": 0,
+      "survival": 1,
+      "task_success": 0,
+      "tracking": 0.5327804466249063,
+      "rmse": 0.3975835411180589,
+      "mean_vx": 0.0073641777038574215,
+      "passed": false
+    },
+    {
+      "seed": 606,
+      "band": 1,
+      "survival": 0.95,
+      "task_success": 0,
+      "tracking": 0.07763527657174787,
+      "rmse": 0.8798942539134195,
+      "mean_vx": -0.0013499282125849278,
+      "passed": false
+    },
+    {
+      "seed": 606,
+      "band": 2,
+      "survival": 0.85,
+      "task_success": 0,
+      "tracking": 0.0035354083705238484,
+      "rmse": 1.382487339929308,
+      "mean_vx": 0.04858249107492156,
+      "passed": false
+    }
+  ],
+  "next_development_recipe": "track2",
+  "rule": "No individual seed is removed. The next recipe is selected in development before all five formal seeds are trained anew.",
+  "path_remap": {
+    "logs/base": "logs/failed_base_cohorts/original/models",
+    "results/base": "results/failed_base_cohorts/original/eval",
+    "logs/queues/M2-stage1-formal": "logs/failed_base_cohorts/original/M2-stage1-formal",
+    "logs/queues/M2-stage1-gate": "logs/failed_base_cohorts/original/M2-stage1-gate",
+    "configs/v2_training_frozen.json": "configs/v2_training_frozen_original_not_qualified.json"
+  }
+}

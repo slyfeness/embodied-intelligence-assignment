@@ -1,0 +1,170 @@
+{
+  "all_passed": false,
+  "phase": "base",
+  "variant": "track2_base750_half_lr",
+  "thresholds": {
+    "survival_min": 0.95,
+    "tracking_min": 0.8,
+    "rmse_max": 0.25
+  },
+  "rows": [
+    {
+      "seed": 404,
+      "band": 0,
+      "survival": 1,
+      "task_success": 1,
+      "tracking": 0.9610102090787316,
+      "rmse": 0.10169555655326093,
+      "mean_vx": 0.354183591902256,
+      "passed": true
+    },
+    {
+      "seed": 404,
+      "band": 1,
+      "survival": 1,
+      "task_success": 1,
+      "tracking": 0.9537158631556754,
+      "rmse": 0.1248084945505818,
+      "mean_vx": 0.7809674829244614,
+      "passed": true
+    },
+    {
+      "seed": 404,
+      "band": 2,
+      "survival": 1,
+      "task_success": 1,
+      "tracking": 0.932232847794228,
+      "rmse": 0.18074315273138042,
+      "mean_vx": 1.1467680931091309,
+      "passed": true
+    },
+    {
+      "seed": 505,
+      "band": 0,
+      "survival": 1,
+      "task_success": 1,
+      "tracking": 0.9781865168540369,
+      "rmse": 0.07745608265436023,
+      "mean_vx": 0.3946467310190201,
+      "passed": true
+    },
+    {
+      "seed": 505,
+      "band": 1,
+      "survival": 1,
+      "task_success": 1,
+      "tracking": 0.9670928606575517,
+      "rmse": 0.10168759053797717,
+      "mean_vx": 0.8009555250406265,
+      "passed": true
+    },
+    {
+      "seed": 505,
+      "band": 2,
+      "survival": 1,
+      "task_success": 1,
+      "tracking": 0.9504171876633776,
+      "rmse": 0.1394737831628801,
+      "mean_vx": 1.1693665027618407,
+      "passed": true
+    },
+    {
+      "seed": 606,
+      "band": 0,
+      "survival": 1,
+      "task_success": 1,
+      "tracking": 0.9809981542116698,
+      "rmse": 0.07074315639972109,
+      "mean_vx": 0.4115027278661728,
+      "passed": true
+    },
+    {
+      "seed": 606,
+      "band": 1,
+      "survival": 1,
+      "task_success": 1,
+      "tracking": 0.9730464181564268,
+      "rmse": 0.09166851489058797,
+      "mean_vx": 0.7902007967233657,
+      "passed": true
+    },
+    {
+      "seed": 606,
+      "band": 2,
+      "survival": 1,
+      "task_success": 1,
+      "tracking": 0.9524374776095047,
+      "rmse": 0.13767393646148063,
+      "mean_vx": 1.1627286672592163,
+      "passed": true
+    },
+    {
+      "seed": 707,
+      "band": 0,
+      "survival": 1,
+      "task_success": 1,
+      "tracking": 0.9713817381986491,
+      "rmse": 0.0863820298099979,
+      "mean_vx": 0.37388456612825394,
+      "passed": true
+    },
+    {
+      "seed": 707,
+      "band": 1,
+      "survival": 1,
+      "task_success": 1,
+      "tracking": 0.9588562017078613,
+      "rmse": 0.10947405509829554,
+      "mean_vx": 0.7774604946374893,
+      "passed": true
+    },
+    {
+      "seed": 707,
+      "band": 2,
+      "survival": 0.95,
+      "task_success": 0.95,
+      "tracking": 0.883853553790603,
+      "rmse": 0.279830949325055,
+      "mean_vx": 1.1237122505903243,
+      "passed": false
+    },
+    {
+      "seed": 808,
+      "band": 0,
+      "survival": 1,
+      "task_success": 1,
+      "tracking": 0.9689331372423389,
+      "rmse": 0.09079087696017492,
+      "mean_vx": 0.3664428949356079,
+      "passed": true
+    },
+    {
+      "seed": 808,
+      "band": 1,
+      "survival": 1,
+      "task_success": 1,
+      "tracking": 0.9622718035021421,
+      "rmse": 0.11101693580602452,
+      "mean_vx": 0.7738270074129104,
+      "passed": true
+    },
+    {
+      "seed": 808,
+      "band": 2,
+      "survival": 1,
+      "task_success": 1,
+      "tracking": 0.942214923706855,
+      "rmse": 0.16182620903624192,
+      "mean_vx": 1.1632798969745637,
+      "passed": true
+    }
+  ],
+  "manifest_sha256": "6adcb5a42a0408eea8d188a04abd49aa0ef4d066177869550aac048d1ee36b45",
+  "checkpoint_sha256": {
+    "404": "2209a3e5e40bba255cb55a6367a2185fc2a60efc1aa5096b55831bcbdc06090f",
+    "505": "6bb22c108bd2b9bec15b2a6ed3a739bed9186b4fe229b98048d052805f810b80",
+    "606": "736e3f1cd43343b584e078674ae3a23800453058bbbad889679e6ee7058cab7b",
+    "707": "53299907234cbfdc368951d7d8b2af16f93d96044f0f81ffa23ca2f607211ef2",
+    "808": "cc651bff950d0465168bd5b5d0c6c1eff225a8cfb3fdf4d923e6d1df9544b06d"
+  }
+}

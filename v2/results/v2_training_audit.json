@@ -1,0 +1,502 @@
+[
+  {
+    "phase": "base",
+    "group": "BASE",
+    "seed": 404,
+    "episodes": 239727,
+    "planned": 0,
+    "exposed": 0,
+    "early_failures": 0,
+    "recovered": 0,
+    "recovered_and_survived": 0,
+    "frontier_accepted": 0,
+    "expired_planned_episodes": 0,
+    "version_updates": 0,
+    "final_caps": [
+      0.6000000238418579,
+      0.6000000238418579,
+      0.6000000238418579
+    ],
+    "environment_steps": 83558400
+  },
+  {
+    "phase": "base",
+    "group": "BASE",
+    "seed": 505,
+    "episodes": 270317,
+    "planned": 0,
+    "exposed": 0,
+    "early_failures": 0,
+    "recovered": 0,
+    "recovered_and_survived": 0,
+    "frontier_accepted": 0,
+    "expired_planned_episodes": 0,
+    "version_updates": 0,
+    "final_caps": [
+      0.6000000238418579,
+      0.6000000238418579,
+      0.6000000238418579
+    ],
+    "environment_steps": 83558400
+  },
+  {
+    "phase": "base",
+    "group": "BASE",
+    "seed": 606,
+    "episodes": 268443,
+    "planned": 0,
+    "exposed": 0,
+    "early_failures": 0,
+    "recovered": 0,
+    "recovered_and_survived": 0,
+    "frontier_accepted": 0,
+    "expired_planned_episodes": 0,
+    "version_updates": 0,
+    "final_caps": [
+      0.6000000238418579,
+      0.6000000238418579,
+      0.6000000238418579
+    ],
+    "environment_steps": 83558400
+  },
+  {
+    "phase": "base",
+    "group": "BASE",
+    "seed": 707,
+    "episodes": 278006,
+    "planned": 0,
+    "exposed": 0,
+    "early_failures": 0,
+    "recovered": 0,
+    "recovered_and_survived": 0,
+    "frontier_accepted": 0,
+    "expired_planned_episodes": 0,
+    "version_updates": 0,
+    "final_caps": [
+      0.6000000238418579,
+      0.6000000238418579,
+      0.6000000238418579
+    ],
+    "environment_steps": 83558400
+  },
+  {
+    "phase": "base",
+    "group": "BASE",
+    "seed": 808,
+    "episodes": 227260,
+    "planned": 0,
+    "exposed": 0,
+    "early_failures": 0,
+    "recovered": 0,
+    "recovered_and_survived": 0,
+    "frontier_accepted": 0,
+    "expired_planned_episodes": 0,
+    "version_updates": 0,
+    "final_caps": [
+      0.6000000238418579,
+      0.6000000238418579,
+      0.6000000238418579
+    ],
+    "environment_steps": 83558400
+  },
+  {
+    "phase": "push",
+    "group": "B0",
+    "seed": 404,
+    "episodes": 161171,
+    "planned": 112985,
+    "exposed": 67205,
+    "early_failures": 45779,
+    "recovered": 62463,
+    "recovered_and_survived": 62340,
+    "frontier_accepted": 22693,
+    "expired_planned_episodes": 0,
+    "version_updates": 0,
+    "final_caps": [
+      3.0,
+      3.0,
+      3.0
+    ],
+    "environment_steps": 98304000
+  },
+  {
+    "phase": "push",
+    "group": "B0",
+    "seed": 505,
+    "episodes": 837772,
+    "planned": 586190,
+    "exposed": 56243,
+    "early_failures": 529927,
+    "recovered": 21088,
+    "recovered_and_survived": 21078,
+    "frontier_accepted": 116626,
+    "expired_planned_episodes": 0,
+    "version_updates": 0,
+    "final_caps": [
+      3.0,
+      3.0,
+      3.0
+    ],
+    "environment_steps": 98304000
+  },
+  {
+    "phase": "push",
+    "group": "B0",
+    "seed": 606,
+    "episodes": 498664,
+    "planned": 349682,
+    "exposed": 57802,
+    "early_failures": 291879,
+    "recovered": 33502,
+    "recovered_and_survived": 33454,
+    "frontier_accepted": 70020,
+    "expired_planned_episodes": 0,
+    "version_updates": 0,
+    "final_caps": [
+      3.0,
+      3.0,
+      3.0
+    ],
+    "environment_steps": 98304000
+  },
+  {
+    "phase": "push",
+    "group": "B0",
+    "seed": 707,
+    "episodes": 2267325,
+    "planned": 1588364,
+    "exposed": 23774,
+    "early_failures": 1564546,
+    "recovered": 0,
+    "recovered_and_survived": 0,
+    "frontier_accepted": 317933,
+    "expired_planned_episodes": 0,
+    "version_updates": 0,
+    "final_caps": [
+      3.0,
+      3.0,
+      3.0
+    ],
+    "environment_steps": 98304000
+  },
+  {
+    "phase": "push",
+    "group": "B0",
+    "seed": 808,
+    "episodes": 841527,
+    "planned": 589286,
+    "exposed": 60121,
+    "early_failures": 529129,
+    "recovered": 2,
+    "recovered_and_survived": 0,
+    "frontier_accepted": 117893,
+    "expired_planned_episodes": 0,
+    "version_updates": 0,
+    "final_caps": [
+      3.0,
+      3.0,
+      3.0
+    ],
+    "environment_steps": 98304000
+  },
+  {
+    "phase": "push",
+    "group": "B1",
+    "seed": 404,
+    "episodes": 98707,
+    "planned": 69269,
+    "exposed": 68689,
+    "early_failures": 579,
+    "recovered": 64649,
+    "recovered_and_survived": 64500,
+    "frontier_accepted": 7029,
+    "expired_planned_episodes": 34046,
+    "version_updates": 12,
+    "final_caps": [
+      3.0,
+      3.0,
+      3.0
+    ],
+    "environment_steps": 98304000
+  },
+  {
+    "phase": "push",
+    "group": "B1",
+    "seed": 505,
+    "episodes": 123599,
+    "planned": 86396,
+    "exposed": 66285,
+    "early_failures": 20109,
+    "recovered": 343,
+    "recovered_and_survived": 333,
+    "frontier_accepted": 6339,
+    "expired_planned_episodes": 54592,
+    "version_updates": 22,
+    "final_caps": [
+      0.30000001192092896,
+      0.30000001192092896,
+      0.30000001192092896
+    ],
+    "environment_steps": 98304000
+  },
+  {
+    "phase": "push",
+    "group": "B1",
+    "seed": 606,
+    "episodes": 787166,
+    "planned": 551735,
+    "exposed": 54072,
+    "early_failures": 497647,
+    "recovered": 8754,
+    "recovered_and_survived": 8746,
+    "frontier_accepted": 95654,
+    "expired_planned_episodes": 74653,
+    "version_updates": 36,
+    "final_caps": [
+      0.30000001192092896,
+      0.30000001192092896,
+      0.30000001192092896
+    ],
+    "environment_steps": 98304000
+  },
+  {
+    "phase": "push",
+    "group": "B1",
+    "seed": 707,
+    "episodes": 629113,
+    "planned": 440253,
+    "exposed": 61881,
+    "early_failures": 378370,
+    "recovered": 0,
+    "recovered_and_survived": 0,
+    "frontier_accepted": 73933,
+    "expired_planned_episodes": 73294,
+    "version_updates": 34,
+    "final_caps": [
+      0.30000001192092896,
+      0.30000001192092896,
+      0.30000001192092896
+    ],
+    "environment_steps": 98304000
+  },
+  {
+    "phase": "push",
+    "group": "B1",
+    "seed": 808,
+    "episodes": 98617,
+    "planned": 68978,
+    "exposed": 68463,
+    "early_failures": 515,
+    "recovered": 59571,
+    "recovered_and_survived": 59564,
+    "frontier_accepted": 6999,
+    "expired_planned_episodes": 34164,
+    "version_updates": 12,
+    "final_caps": [
+      3.0,
+      3.0,
+      3.0
+    ],
+    "environment_steps": 98304000
+  },
+  {
+    "phase": "push",
+    "group": "B2",
+    "seed": 404,
+    "episodes": 710588,
+    "planned": 497782,
+    "exposed": 53255,
+    "early_failures": 444512,
+    "recovered": 3,
+    "recovered_and_survived": 3,
+    "frontier_accepted": 84398,
+    "expired_planned_episodes": 74793,
+    "version_updates": 38,
+    "final_caps": [
+      0.30000001192092896,
+      0.30000001192092896,
+      0.30000001192092896
+    ],
+    "environment_steps": 98304000
+  },
+  {
+    "phase": "push",
+    "group": "B2",
+    "seed": 505,
+    "episodes": 180183,
+    "planned": 125849,
+    "exposed": 65567,
+    "early_failures": 60279,
+    "recovered": 25770,
+    "recovered_and_survived": 25744,
+    "frontier_accepted": 15564,
+    "expired_planned_episodes": 47024,
+    "version_updates": 19,
+    "final_caps": [
+      0.30000001192092896,
+      0.30000001192092896,
+      0.30000001192092896
+    ],
+    "environment_steps": 98304000
+  },
+  {
+    "phase": "push",
+    "group": "B2",
+    "seed": 606,
+    "episodes": 1893393,
+    "planned": 1326569,
+    "exposed": 32038,
+    "early_failures": 1294504,
+    "recovered": 19853,
+    "recovered_and_survived": 19829,
+    "frontier_accepted": 247051,
+    "expired_planned_episodes": 87389,
+    "version_updates": 33,
+    "final_caps": [
+      0.30000001192092896,
+      0.30000001192092896,
+      0.30000001192092896
+    ],
+    "environment_steps": 98304000
+  },
+  {
+    "phase": "push",
+    "group": "B2",
+    "seed": 707,
+    "episodes": 1463741,
+    "planned": 1024362,
+    "exposed": 35755,
+    "early_failures": 988543,
+    "recovered": 440,
+    "recovered_and_survived": 343,
+    "frontier_accepted": 185917,
+    "expired_planned_episodes": 95441,
+    "version_updates": 39,
+    "final_caps": [
+      0.30000001192092896,
+      0.30000001192092896,
+      0.30000001192092896
+    ],
+    "environment_steps": 98304000
+  },
+  {
+    "phase": "push",
+    "group": "B2",
+    "seed": 808,
+    "episodes": 100575,
+    "planned": 70337,
+    "exposed": 68151,
+    "early_failures": 2186,
+    "recovered": 55175,
+    "recovered_and_survived": 55167,
+    "frontier_accepted": 6703,
+    "expired_planned_episodes": 37343,
+    "version_updates": 14,
+    "final_caps": [
+      3.0,
+      2.999999761581421,
+      1.2000000476837158
+    ],
+    "environment_steps": 98304000
+  },
+  {
+    "phase": "push",
+    "group": "B3",
+    "seed": 404,
+    "episodes": 141245,
+    "planned": 99057,
+    "exposed": 67346,
+    "early_failures": 31707,
+    "recovered": 59731,
+    "recovered_and_survived": 59359,
+    "frontier_accepted": 12386,
+    "expired_planned_episodes": 37312,
+    "version_updates": 15,
+    "final_caps": [
+      2.1000001430511475,
+      2.1000001430511475,
+      1.7999999523162842
+    ],
+    "environment_steps": 98304000
+  },
+  {
+    "phase": "push",
+    "group": "B3",
+    "seed": 505,
+    "episodes": 163067,
+    "planned": 114029,
+    "exposed": 64733,
+    "early_failures": 49295,
+    "recovered": 5399,
+    "recovered_and_survived": 5384,
+    "frontier_accepted": 11667,
+    "expired_planned_episodes": 55581,
+    "version_updates": 27,
+    "final_caps": [
+      0.30000001192092896,
+      0.30000001192092896,
+      0.30000001192092896
+    ],
+    "environment_steps": 98304000
+  },
+  {
+    "phase": "push",
+    "group": "B3",
+    "seed": 606,
+    "episodes": 109147,
+    "planned": 76640,
+    "exposed": 67893,
+    "early_failures": 8747,
+    "recovered": 65054,
+    "recovered_and_survived": 65048,
+    "frontier_accepted": 7196,
+    "expired_planned_episodes": 40910,
+    "version_updates": 16,
+    "final_caps": [
+      1.7999999523162842,
+      1.5,
+      1.2000000476837158
+    ],
+    "environment_steps": 98304000
+  },
+  {
+    "phase": "push",
+    "group": "B3",
+    "seed": 707,
+    "episodes": 246361,
+    "planned": 172165,
+    "exposed": 64045,
+    "early_failures": 108106,
+    "recovered": 46069,
+    "recovered_and_survived": 45762,
+    "frontier_accepted": 23004,
+    "expired_planned_episodes": 57783,
+    "version_updates": 25,
+    "final_caps": [
+      0.30000001192092896,
+      0.30000001192092896,
+      0.30000001192092896
+    ],
+    "environment_steps": 98304000
+  },
+  {
+    "phase": "push",
+    "group": "B3",
+    "seed": 808,
+    "episodes": 1258569,
+    "planned": 881313,
+    "exposed": 51007,
+    "early_failures": 830304,
+    "recovered": 26102,
+    "recovered_and_survived": 26074,
+    "frontier_accepted": 162857,
+    "expired_planned_episodes": 67169,
+    "version_updates": 28,
+    "final_caps": [
+      0.30000001192092896,
+      0.30000001192092896,
+      0.30000001192092896
+    ],
+    "environment_steps": 98304000
+  }
+]

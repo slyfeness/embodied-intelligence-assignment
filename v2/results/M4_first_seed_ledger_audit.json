@@ -1,0 +1,102 @@
+[
+  {
+    "phase": "base",
+    "group": "BASE",
+    "seed": 404,
+    "episodes": 239727,
+    "planned": 0,
+    "exposed": 0,
+    "early_failures": 0,
+    "recovered": 0,
+    "recovered_and_survived": 0,
+    "frontier_accepted": 0,
+    "expired_planned_episodes": 0,
+    "version_updates": 0,
+    "final_caps": [
+      0.6000000238418579,
+      0.6000000238418579,
+      0.6000000238418579
+    ],
+    "environment_steps": 83558400
+  },
+  {
+    "phase": "push",
+    "group": "B0",
+    "seed": 404,
+    "episodes": 161171,
+    "planned": 112985,
+    "exposed": 67205,
+    "early_failures": 45779,
+    "recovered": 62463,
+    "recovered_and_survived": 62340,
+    "frontier_accepted": 22693,
+    "expired_planned_episodes": 0,
+    "version_updates": 0,
+    "final_caps": [
+      3.0,
+      3.0,
+      3.0
+    ],
+    "environment_steps": 98304000
+  },
+  {
+    "phase": "push",
+    "group": "B1",
+    "seed": 404,
+    "episodes": 98707,
+    "planned": 69269,
+    "exposed": 68689,
+    "early_failures": 579,
+    "recovered": 64649,
+    "recovered_and_survived": 64500,
+    "frontier_accepted": 7029,
+    "expired_planned_episodes": 34046,
+    "version_updates": 12,
+    "final_caps": [
+      3.0,
+      3.0,
+      3.0
+    ],
+    "environment_steps": 98304000
+  },
+  {
+    "phase": "push",
+    "group": "B2",
+    "seed": 404,
+    "episodes": 710588,
+    "planned": 497782,
+    "exposed": 53255,
+    "early_failures": 444512,
+    "recovered": 3,
+    "recovered_and_survived": 3,
+    "frontier_accepted": 84398,
+    "expired_planned_episodes": 74793,
+    "version_updates": 38,
+    "final_caps": [
+      0.30000001192092896,
+      0.30000001192092896,
+      0.30000001192092896
+    ],
+    "environment_steps": 98304000
+  },
+  {
+    "phase": "push",
+    "group": "B3",
+    "seed": 404,
+    "episodes": 141245,
+    "planned": 99057,
+    "exposed": 67346,
+    "early_failures": 31707,
+    "recovered": 59731,
+    "recovered_and_survived": 59359,
+    "frontier_accepted": 12386,
+    "expired_planned_episodes": 37312,
+    "version_updates": 15,
+    "final_caps": [
+      2.1000001430511475,
+      2.1000001430511475,
+      1.7999999523162842
+    ],
+    "environment_steps": 98304000
+  }
+]

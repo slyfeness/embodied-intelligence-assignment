@@ -1,0 +1,103 @@
+{
+  "validated": true,
+  "iterations": [
+    16,
+    32
+  ],
+  "pairs": [
+    {
+      "seed": 9021,
+      "cases": 20,
+      "test": "same_setting_repeat",
+      "exact_rows": true,
+      "task_disagreements": 0,
+      "survival_disagreements": 0,
+      "mean_abs_rmse_change": 0.0
+    },
+    {
+      "seed": 9021,
+      "cases": 20,
+      "test": "double_solver_cap",
+      "exact_rows": true,
+      "task_disagreements": 0,
+      "survival_disagreements": 0,
+      "mean_abs_rmse_change": 0.0
+    },
+    {
+      "seed": 9022,
+      "cases": 20,
+      "test": "same_setting_repeat",
+      "exact_rows": true,
+      "task_disagreements": 0,
+      "survival_disagreements": 0,
+      "mean_abs_rmse_change": 0.0
+    },
+    {
+      "seed": 9022,
+      "cases": 20,
+      "test": "double_solver_cap",
+      "exact_rows": true,
+      "task_disagreements": 0,
+      "survival_disagreements": 0,
+      "mean_abs_rmse_change": 0.0
+    }
+  ],
+  "warnings": [],
+  "backend": "jax",
+  "device": "cpu",
+  "job": "214103",
+  "iteration_parameter": "mjModel.opt.iterations",
+  "ccd_iterations": 384,
+  "workspace_sha256": "57e6926a5a0a0af39f22dde171adbd83aa2e23f29b785f5a0688e47ef2520dea",
+  "sources": [
+    {
+      "seed": 9021,
+      "repeat": "a",
+      "iterations": 16,
+      "csv_sha256": "dbc1e5fb6bc1cfd4f17e09c9344f82c7cb3aa83791356a7735ac744b44359e1f",
+      "record": "results/dev/track2_base850_half_lr_9021_ccd384_jax_a_solver16_rough.json",
+      "eval_seconds": 133.85536327585578
+    },
+    {
+      "seed": 9021,
+      "repeat": "b",
+      "iterations": 16,
+      "csv_sha256": "dbc1e5fb6bc1cfd4f17e09c9344f82c7cb3aa83791356a7735ac744b44359e1f",
+      "record": "results/dev/track2_base850_half_lr_9021_ccd384_jax_b_solver16_rough.json",
+      "eval_seconds": 133.88513704296201
+    },
+    {
+      "seed": 9021,
+      "repeat": "a",
+      "iterations": 32,
+      "csv_sha256": "dbc1e5fb6bc1cfd4f17e09c9344f82c7cb3aa83791356a7735ac744b44359e1f",
+      "record": "results/dev/track2_base850_half_lr_9021_ccd384_jax_a_solver32_rough.json",
+      "eval_seconds": 133.4040390914306
+    },
+    {
+      "seed": 9022,
+      "repeat": "a",
+      "iterations": 16,
+      "csv_sha256": "40532ef4a6f26580624e500c1856249d0533e13e7151866309b569cffdbbf689",
+      "record": "results/dev/track2_base850_half_lr_9022_ccd384_jax_a_solver16_rough.json",
+      "eval_seconds": 126.49109942372888
+    },
+    {
+      "seed": 9022,
+      "repeat": "b",
+      "iterations": 16,
+      "csv_sha256": "40532ef4a6f26580624e500c1856249d0533e13e7151866309b569cffdbbf689",
+      "record": "results/dev/track2_base850_half_lr_9022_ccd384_jax_b_solver16_rough.json",
+      "eval_seconds": 126.50803227629513
+    },
+    {
+      "seed": 9022,
+      "repeat": "a",
+      "iterations": 32,
+      "csv_sha256": "40532ef4a6f26580624e500c1856249d0533e13e7151866309b569cffdbbf689",
+      "record": "results/dev/track2_base850_half_lr_9022_ccd384_jax_a_solver32_rough.json",
+      "eval_seconds": 126.05138309299946
+    }
+  ],
+  "formal_physics_sha256": "2f84c9288e3b376d0ca15c9af9af6ea530edc4ccabe690302e54b0ddd84c8dc9"
+}

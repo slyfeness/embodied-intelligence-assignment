@@ -1,0 +1,98 @@
+{
+  "base_models": 5,
+  "push_models": 20,
+  "formal_each_steps": 98304000,
+  "base_each_steps": 83558400,
+  "formal_total_steps": 2383872000,
+  "rejected_base_training_runs": 20,
+  "v2_final_episodes": 7600,
+  "figures": 8,
+  "report_sha256": "d305e5e0b1601950a4fd0eaa7f0350bc02096fd28e5e66812b8bc197ebf91e91",
+  "manifest_sha256": "20cff04b83c4130b54e1f60e79b12a4ccfe8a58127d4a6b193287f3574c4bd86",
+  "timing": [
+    {
+      "phase": "M1-v1-paired",
+      "wall": 244.80403409153223,
+      "sum_process_seconds": 1719.5947057101876,
+      "gpu_peak_mib": 1771
+    },
+    {
+      "phase": "M2-dev-original-train",
+      "wall": 618.2943359054625,
+      "sum_process_seconds": 1228.075120570138,
+      "gpu_peak_mib": 1853
+    },
+    {
+      "phase": "M2-dev-track2-train",
+      "wall": 568.2749269474298,
+      "sum_process_seconds": 1124.071985423565,
+      "gpu_peak_mib": 1853
+    },
+    {
+      "phase": "M2-dev-track2_base750-train",
+      "wall": 442.77224073186517,
+      "sum_process_seconds": 878.0548846144229,
+      "gpu_peak_mib": 1853
+    },
+    {
+      "phase": "M2-dev-track2_base750_half_lr-train",
+      "wall": 436.58578396588564,
+      "sum_process_seconds": 870.0503608006984,
+      "gpu_peak_mib": 1853
+    },
+    {
+      "phase": "M2-dev-track2_base850_half_lr-train",
+      "wall": 514.2392222117633,
+      "sum_process_seconds": 1020.0593191497028,
+      "gpu_peak_mib": 1853
+    },
+    {
+      "phase": "M2-dev-track2_pose025-train",
+      "wall": 572.2770646549761,
+      "sum_process_seconds": 1134.0630044993013,
+      "gpu_peak_mib": 1853
+    },
+    {
+      "phase": "M2-dev-track2_pose025_signed-train",
+      "wall": 596.3333823122084,
+      "sum_process_seconds": 1172.0783842168748,
+      "gpu_peak_mib": 1855
+    },
+    {
+      "phase": "M2-stage1-formal",
+      "wall": 868.3433605656028,
+      "sum_process_seconds": 3246.236086221412,
+      "gpu_peak_mib": 3703
+    },
+    {
+      "phase": "M2-stage1-gate",
+      "wall": 64.21912698447704,
+      "sum_process_seconds": 312.0867287516594,
+      "gpu_peak_mib": 1271
+    },
+    {
+      "phase": "M4-rough-numerics",
+      "wall": 114.77919950149953,
+      "sum_process_seconds": 438.0701770093292,
+      "gpu_peak_mib": 2537
+    },
+    {
+      "phase": "M4-stage2-train",
+      "wall": 2983.190104369074,
+      "sum_process_seconds": 19318.04021985829,
+      "gpu_peak_mib": 3771
+    },
+    {
+      "phase": "M4-stage2-eval",
+      "wall": 303.1853301357478,
+      "sum_process_seconds": 2054.7665775455534,
+      "gpu_peak_mib": 1447
+    },
+    {
+      "phase": "M4-efficiency",
+      "wall": 485.4485546927899,
+      "sum_process_seconds": 3640.4012345075607,
+      "gpu_peak_mib": 1273
+    }
+  ]
+}

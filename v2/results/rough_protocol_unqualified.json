@@ -1,0 +1,26 @@
+{
+  "validated": false,
+  "iterations": [
+    384,
+    768
+  ],
+  "pairs": [
+    {
+      "seed": 9021,
+      "cases": 20,
+      "task_disagreements": 3,
+      "survival_disagreements": 3,
+      "mean_abs_rmse_change": 0.34143843452443123
+    },
+    {
+      "seed": 9022,
+      "cases": 20,
+      "task_disagreements": 0,
+      "survival_disagreements": 0,
+      "mean_abs_rmse_change": 0.030689338527839963
+    }
+  ],
+  "warnings": [],
+  "formal_physics_sha256": "efd05c4e86ca833435218d8ec7cc9bb8d67ed56bcbfdea58e4490313136c349b",
+  "workspace_sha256": "57e6926a5a0a0af39f22dde171adbd83aa2e23f29b785f5a0688e47ef2520dea"
+}

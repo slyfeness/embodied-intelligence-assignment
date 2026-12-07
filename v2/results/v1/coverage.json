@@ -1,0 +1,11 @@
+{
+  "models": 12,
+  "episodes": 3600,
+  "stationary": [
+    "B0/101",
+    "B1/202",
+    "B3/101"
+  ],
+  "scope": "v1",
+  "manifest_sha256": "20cff04b83c4130b54e1f60e79b12a4ccfe8a58127d4a6b193287f3574c4bd86"
+}
