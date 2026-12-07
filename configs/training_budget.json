@@ -1,0 +1,9 @@
+{
+  "environments": 4096,
+  "updates": 1000,
+  "steps_per_update": 24,
+  "environment_steps": 98304000,
+  "processes_per_gpu": 2,
+  "source": "observed production-size probe; identical budgets for B0–B3 and B0/9001",
+  "probe_config_sha256": "57c8ddf4fb4b8eac033ec5fde3dc4f5e8f401959876d8a92db8d343788924d01"
+}

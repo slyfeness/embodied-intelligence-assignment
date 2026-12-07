@@ -1,0 +1,145 @@
+[
+  {
+    "group": "B0",
+    "seed": 101,
+    "finished_episodes": 457673,
+    "exposed_episodes": 69060,
+    "episodes_started_after_warmup": 151548,
+    "episodes_scheduled_for_push": 106383,
+    "exact_event_impulses_in_finished_episodes": 538010,
+    "decisions_checked": 40,
+    "status": "verified"
+  },
+  {
+    "group": "B0",
+    "seed": 202,
+    "finished_episodes": 290287,
+    "exposed_episodes": 61047,
+    "episodes_started_after_warmup": 88962,
+    "episodes_scheduled_for_push": 62422,
+    "exact_event_impulses_in_finished_episodes": 564316,
+    "decisions_checked": 40,
+    "status": "verified"
+  },
+  {
+    "group": "B0",
+    "seed": 303,
+    "finished_episodes": 377901,
+    "exposed_episodes": 63426,
+    "episodes_started_after_warmup": 107339,
+    "episodes_scheduled_for_push": 75268,
+    "exact_event_impulses_in_finished_episodes": 567764,
+    "decisions_checked": 40,
+    "status": "verified"
+  },
+  {
+    "group": "B1",
+    "seed": 101,
+    "finished_episodes": 454452,
+    "exposed_episodes": 65662,
+    "episodes_started_after_warmup": 146112,
+    "episodes_scheduled_for_push": 102586,
+    "exact_event_impulses_in_finished_episodes": 563320,
+    "decisions_checked": 40,
+    "status": "verified"
+  },
+  {
+    "group": "B1",
+    "seed": 202,
+    "finished_episodes": 338835,
+    "exposed_episodes": 63742,
+    "episodes_started_after_warmup": 116399,
+    "episodes_scheduled_for_push": 81619,
+    "exact_event_impulses_in_finished_episodes": 574536,
+    "decisions_checked": 40,
+    "status": "verified"
+  },
+  {
+    "group": "B1",
+    "seed": 303,
+    "finished_episodes": 372145,
+    "exposed_episodes": 62705,
+    "episodes_started_after_warmup": 101533,
+    "episodes_scheduled_for_push": 71154,
+    "exact_event_impulses_in_finished_episodes": 572074,
+    "decisions_checked": 40,
+    "status": "verified"
+  },
+  {
+    "group": "B2",
+    "seed": 101,
+    "finished_episodes": 467646,
+    "exposed_episodes": 63197,
+    "episodes_started_after_warmup": 155199,
+    "episodes_scheduled_for_push": 108794,
+    "exact_event_impulses_in_finished_episodes": 560890,
+    "decisions_checked": 40,
+    "status": "verified"
+  },
+  {
+    "group": "B2",
+    "seed": 202,
+    "finished_episodes": 304425,
+    "exposed_episodes": 62398,
+    "episodes_started_after_warmup": 95898,
+    "episodes_scheduled_for_push": 67216,
+    "exact_event_impulses_in_finished_episodes": 572751,
+    "decisions_checked": 40,
+    "status": "verified"
+  },
+  {
+    "group": "B2",
+    "seed": 303,
+    "finished_episodes": 363053,
+    "exposed_episodes": 61270,
+    "episodes_started_after_warmup": 95079,
+    "episodes_scheduled_for_push": 66577,
+    "exact_event_impulses_in_finished_episodes": 566899,
+    "decisions_checked": 40,
+    "status": "verified"
+  },
+  {
+    "group": "B3",
+    "seed": 101,
+    "finished_episodes": 445308,
+    "exposed_episodes": 63770,
+    "episodes_started_after_warmup": 140212,
+    "episodes_scheduled_for_push": 98285,
+    "exact_event_impulses_in_finished_episodes": 566399,
+    "decisions_checked": 40,
+    "status": "verified"
+  },
+  {
+    "group": "B3",
+    "seed": 202,
+    "finished_episodes": 286541,
+    "exposed_episodes": 61483,
+    "episodes_started_after_warmup": 89995,
+    "episodes_scheduled_for_push": 63142,
+    "exact_event_impulses_in_finished_episodes": 562059,
+    "decisions_checked": 40,
+    "status": "verified"
+  },
+  {
+    "group": "B3",
+    "seed": 303,
+    "finished_episodes": 352501,
+    "exposed_episodes": 60993,
+    "episodes_started_after_warmup": 92918,
+    "episodes_scheduled_for_push": 65086,
+    "exact_event_impulses_in_finished_episodes": 565906,
+    "decisions_checked": 40,
+    "status": "verified"
+  },
+  {
+    "group": "B0",
+    "seed": 9001,
+    "finished_episodes": 360609,
+    "exposed_episodes": 62978,
+    "episodes_started_after_warmup": 106730,
+    "episodes_scheduled_for_push": 74504,
+    "exact_event_impulses_in_finished_episodes": 565422,
+    "decisions_checked": 40,
+    "status": "verified"
+  }
+]

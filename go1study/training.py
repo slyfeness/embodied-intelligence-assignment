@@ -1,0 +1,196 @@
+"""Use the pinned upstream RSL-RL runner, its config and its JAX/Torch bridge."""
+import argparse
+from functools import partial
+import json
+import os
+import random
+import time
+
+import jax
+from jax import numpy as jnp
+import numpy as np
+import torch
+import warp
+
+from learning.train_rsl_rl import get_rl_config
+from mujoco_playground import registry
+from mujoco_playground._src.wrapper_torch import RSLRLBraxWrapper, _jax_to_torch
+from rsl_rl.runners import OnPolicyRunner
+
+from go1study.environment import CourseJoystick
+from go1study.ledger import EpisodeLedger
+from go1study.project import ROOT, config, digest, load_json, write_json
+from go1study.scheduler import CapScheduler
+
+
+class StudyBridge(RSLRLBraxWrapper):
+    """Extend the native bridge only to collect traces and inject per-iteration caps."""
+    def __init__(self, raw, envs, seed, ledger, steps, **kwargs):
+        self.reset_seconds = []
+        self.first_step_seconds = None
+        self.pending = []
+        self.cfg = raw._config.to_dict()
+        self.ledger = ledger
+        self.steps_per_update = steps
+        super().__init__(raw, envs, seed, raw._config.episode_length, 1, **kwargs)
+        self.step_fn = jax.jit(partial(raw.batched_step, self.env))
+
+    def reset(self):
+        tick = time.perf_counter()
+        obs = super().reset()
+        jax.block_until_ready(self.env_state.obs["state"])
+        self.reset_seconds.append(time.perf_counter() - tick)
+        return obs
+
+    def step(self, action):
+        start = time.perf_counter()
+        obs, reward, done, info = super().step(action)
+        if self.first_step_seconds is None:
+            self.first_step_seconds = time.perf_counter() - start
+        packet = _jax_to_torch(self.env_state.info["study_packet"])
+        self.pending.append(torch.cat((packet, done.reshape(-1, 1), info["time_outs"].reshape(-1, 1)), dim=1))
+        return obs, reward, done, info
+
+    def complete_update(self, iteration):
+        if len(self.pending) != self.steps_per_update:
+            raise RuntimeError(f"Unexpected rollout length at update {iteration}")
+        rows = torch.stack(self.pending).cpu().numpy()
+        self.pending.clear()
+        previous = self.ledger.course.caps.copy()
+        row = self.ledger.consume(rows, iteration)
+        if not np.array_equal(previous, self.ledger.course.caps):
+            caps = jnp.asarray(self.ledger.course.caps)
+            self.env_state.info["study_caps"] = jnp.broadcast_to(caps, (self.num_envs, 3))
+        return row
+
+
+class TimedRunner(OnPolicyRunner):
+    def __init__(self, *args, **kwargs):
+        self.checkpoint_seconds = []
+        super().__init__(*args, **kwargs)
+
+    def save(self, path, infos=None):
+        tick = time.perf_counter()
+        super().save(path, infos=infos)
+        self.checkpoint_seconds.append(time.perf_counter() - tick)
+
+
+def args_for():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--group", choices=["B0", "B1", "B2", "B3"], required=True)
+    parser.add_argument("--seed", type=int, required=True)
+    parser.add_argument("--smoke", action="store_true")
+    parser.add_argument("--probe", action="store_true")
+    parser.add_argument("--probe-name", default="single")
+    parser.add_argument("--phase", choices=["formal", "development"], default="formal")
+    return parser.parse_args()
+
+
+def main():
+    args = args_for()
+    begin = time.perf_counter()
+    settings = config()
+    options = settings["training"]
+    formal = not args.smoke and not args.probe
+    if formal:
+        spec = load_json(ROOT / "configs/training_budget.json")
+        env_count, update_count = spec["environments"], spec["updates"]
+    elif args.smoke:
+        spec = {"phase": "smoke"}
+        env_count, update_count = options["smoke_envs"], options["smoke_updates"]
+    else:
+        spec = {"phase": args.probe_name}
+        env_count, update_count = options["envs"], options["probe_updates"]
+    if (formal and args.phase == "formal" and args.seed not in options["seeds"]) or (
+        (not formal or args.phase == "development") and args.seed != options["development_seed"]
+    ):
+        raise RuntimeError("Seed is not permitted for this phase")
+    if formal and args.phase == "development" and args.group != "B0":
+        raise RuntimeError("The only full-budget development model is B0")
+    phase = "train" if formal else ("smoke" if args.smoke else "probe")
+    folder = ROOT / "logs" / phase / (args.probe_name if args.probe else args.group) / str(args.seed)
+    folder.mkdir(parents=True, exist_ok=True)
+    if (folder / "receipt.json").exists():
+        raise RuntimeError(f"Completed run already exists: {folder}")
+    if torch.cuda.device_count() != 1 or len(jax.devices("gpu")) != 1:
+        raise RuntimeError("Each policy process must see exactly one CUDA device")
+    print("Devices", jax.devices("gpu"), torch.cuda.get_device_name(0), flush=True)
+    random.seed(args.seed)
+    np.random.seed(args.seed)
+    torch.manual_seed(args.seed)
+    torch.set_num_threads(2)
+    warp.config.kernel_cache_dir = str(ROOT / "cache/warp")
+    study = CourseJoystick(settings, args.group, update_count, options["steps"], env_count)
+    scheduler = CapScheduler(settings["course"], settings["groups"][args.group]["caps"])
+    ledger = EpisodeLedger(folder, scheduler, study._config.episode_length, study.dt)
+    bridge = StudyBridge(study, env_count, args.seed, ledger, options["steps"], device_rank=0,
+                         randomization_fn=registry.get_domain_randomizer(settings["task"]))
+    rl = get_rl_config(settings["task"])
+    rl.obs_groups = {"policy": ["state"], "critic": ["privileged_state"]}
+    rl.seed = args.seed
+    rl.logger = "tensorboard"
+    rl.run_name = f"{args.group}-{args.seed}"
+    rl.num_steps_per_env = options["steps"]
+    rl.max_iterations = update_count
+    rl.save_interval = options["checkpoint_interval"]
+    train_cfg = rl.to_dict()
+    write_json(folder / "configuration.json", {
+        "args": vars(args), "budget": spec, "environment": study._config.to_dict(), "rsl_rl": train_cfg,
+        "device_mask": os.environ.get("CUDA_VISIBLE_DEVICES"), "slurm_job": os.environ.get("SLURM_JOB_ID"),
+        "slurm_step": os.environ.get("SLURM_STEP_ID"), "project_config_sha256": digest(ROOT / "configs/study.json"),
+    })
+    runner = TimedRunner(bridge, train_cfg, log_dir=str(folder), device="cuda:0")
+    status = []
+    native_log = runner.logger.log
+    with (folder / "iteration_times.jsonl").open("w", buffering=1) as log:
+        def measure(**kwargs):
+            completed = kwargs["it"] + 1
+            result = bridge.complete_update(completed)
+            item = {"update": completed, "collection_seconds": kwargs["collect_time"],
+                    "learning_seconds": kwargs["learn_time"], **result}
+            for k, value in kwargs["loss_dict"].items():
+                item[k] = float(value)
+                if not np.isfinite(item[k]):
+                    raise FloatingPointError(f"{k} failed at update {completed}")
+            log.write(json.dumps(item) + "\n")
+            status.append(item)
+            native_log(**kwargs)
+        runner.logger.log = measure
+        try:
+            runner.learn(num_learning_iterations=update_count, init_at_random_ep_len=False)
+        finally:
+            ledger.close()
+    if len(status) != update_count:
+        raise RuntimeError("The experiment did not execute the frozen budget")
+    source = folder / f"model_{update_count-1}.pt"
+    final = folder / "final.pt"
+    source.replace(final)
+    state = torch.load(final, map_location="cpu", weights_only=False)
+    norm = [name for name in state["model_state_dict"] if "obs_normalizer" in name]
+    assert any(name.startswith("actor_obs_normalizer.") for name in norm)
+    assert any(name.startswith("critic_obs_normalizer.") for name in norm)
+    if bridge.num_obs != (48,) and bridge.num_obs != 48:
+        raise RuntimeError(f"Unexpected actor observation shape {bridge.num_obs}")
+    wall = time.perf_counter() - begin
+    actual_steps = env_count * options["steps"] * update_count
+    steady = status[1:] or status
+    measured = sum(r["collection_seconds"] + r["learning_seconds"] for r in steady)
+    write_json(folder / "receipt.json", {
+        "group": args.group, "seed": args.seed, "phase": args.phase, "smoke": args.smoke, "probe": args.probe,
+        "envs": env_count, "updates": update_count, "rollout_steps": options["steps"], "environment_steps": actual_steps,
+        "actor_obs": bridge.num_obs, "critic_obs": bridge.num_privileged_obs, "actions": bridge.num_actions,
+        "rendered_backend": settings["sim_impl"], "completed_episodes": ledger.total_episodes,
+        "exposed_episodes": ledger.exposed_episodes, "perturbation_events": ledger.event_total,
+        "first_step_seconds": bridge.first_step_seconds, "reset_seconds": bridge.reset_seconds,
+        "steady_steps_per_second": (env_count * options["steps"] * len(steady)) / measured,
+        "steady_training_seconds": measured, "wall_seconds": wall, "effective_steps_per_second": actual_steps / wall,
+        "checkpoint_write_seconds": sum(runner.checkpoint_seconds), "checkpoint_sha256": digest(final),
+        "checkpoint": str(final), "normalization_state": norm, "final_caps": scheduler.caps.tolist(),
+        "joints": [study.mj_model.joint(i).name for i in range(1, study.mj_model.njnt)],
+        "default_pose": np.asarray(study._default_pose).tolist(),
+    })
+
+
+if __name__ == "__main__":
+    main()
+

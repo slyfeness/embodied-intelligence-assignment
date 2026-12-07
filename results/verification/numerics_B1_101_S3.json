@@ -1,0 +1,31 @@
+{
+  "formal_ccd_iterations": 96,
+  "diagnostic_ccd_iterations": 192,
+  "episodes": 100,
+  "different_outcomes": {
+    "episode": 0,
+    "success": 4,
+    "failed": 4,
+    "steps": 4
+  },
+  "metric_absolute_differences": {
+    "fixed_horizon_rmse": {
+      "max_abs": 2.2265201717612118,
+      "mean_abs": 0.05875238116126894
+    },
+    "roll_rms_deg": {
+      "max_abs": 18.708489418029785,
+      "mean_abs": 0.5161765038967132
+    },
+    "pitch_rms_deg": {
+      "max_abs": 6.86707329750061,
+      "mean_abs": 0.3762907660007477
+    },
+    "mean_action_delta": {
+      "max_abs": 0.23637135326862335,
+      "mean_abs": 0.008495203852653503
+    }
+  },
+  "manifest_sha256": "7794fe2ca1c0b7937ac342ae4038f188f3764da9dc30929e6368254ee9f16163",
+  "diagnostic_only": true
+}

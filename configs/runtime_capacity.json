@@ -1,0 +1,4 @@
+{
+  "rough_constraint_rows_per_env": 128,
+  "scope": "S3 solver workspace capacity only; preserves the frozen evaluation cases, tolerances, and physics inputs"
+}

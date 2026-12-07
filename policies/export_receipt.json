@@ -1,0 +1,20 @@
+[
+  {
+    "group": "B0",
+    "seed": 101,
+    "source": "/file_storage01/home/weiyu/lanyi/projects/go1_push_curriculum/logs/train/B0/101/final.pt",
+    "source_sha256": "843c349c2349c523b16d33e3b849231014db0775e52411e2e2cb6ca86ca457b4",
+    "file": "B0_101.jit",
+    "sha256": "521316f996e097c2efb68bf5d747192153871ddf0558ab194728cd135d2faa8a",
+    "max_abs_difference": 0.0
+  },
+  {
+    "group": "B2",
+    "seed": 101,
+    "source": "/file_storage01/home/weiyu/lanyi/projects/go1_push_curriculum/logs/train/B2/101/final.pt",
+    "source_sha256": "efbed0fd348ce530b195736017550b2cf8faee5adef167fcdb36fcd10c4a9b1c",
+    "file": "B2_101.jit",
+    "sha256": "c6a8bae2be0b621f7ea21fbd97da36978f74a7312f1b0234485947c3cf873b68",
+    "max_abs_difference": 0.0
+  }
+]

@@ -1,0 +1,433 @@
+{
+  "observation": [
+    {
+      "index": 0,
+      "term": "机体系线速度 x/y/z · x",
+      "unit": "m/s",
+      "noise_half_width": 0.1
+    },
+    {
+      "index": 1,
+      "term": "机体系线速度 x/y/z · y",
+      "unit": "m/s",
+      "noise_half_width": 0.1
+    },
+    {
+      "index": 2,
+      "term": "机体系线速度 x/y/z · z",
+      "unit": "m/s",
+      "noise_half_width": 0.1
+    },
+    {
+      "index": 3,
+      "term": "陀螺仪角速度 x/y/z · x",
+      "unit": "rad/s",
+      "noise_half_width": 0.2
+    },
+    {
+      "index": 4,
+      "term": "陀螺仪角速度 x/y/z · y",
+      "unit": "rad/s",
+      "noise_half_width": 0.2
+    },
+    {
+      "index": 5,
+      "term": "陀螺仪角速度 x/y/z · z",
+      "unit": "rad/s",
+      "noise_half_width": 0.2
+    },
+    {
+      "index": 6,
+      "term": "机体系投影重力 x/y/z · x",
+      "unit": "无量纲",
+      "noise_half_width": 0.05
+    },
+    {
+      "index": 7,
+      "term": "机体系投影重力 x/y/z · y",
+      "unit": "无量纲",
+      "noise_half_width": 0.05
+    },
+    {
+      "index": 8,
+      "term": "机体系投影重力 x/y/z · z",
+      "unit": "无量纲",
+      "noise_half_width": 0.05
+    },
+    {
+      "index": 9,
+      "term": "关节位置减默认姿态 · FR_hip_joint",
+      "unit": "rad",
+      "noise_half_width": 0.03
+    },
+    {
+      "index": 10,
+      "term": "关节位置减默认姿态 · FR_thigh_joint",
+      "unit": "rad",
+      "noise_half_width": 0.03
+    },
+    {
+      "index": 11,
+      "term": "关节位置减默认姿态 · FR_calf_joint",
+      "unit": "rad",
+      "noise_half_width": 0.03
+    },
+    {
+      "index": 12,
+      "term": "关节位置减默认姿态 · FL_hip_joint",
+      "unit": "rad",
+      "noise_half_width": 0.03
+    },
+    {
+      "index": 13,
+      "term": "关节位置减默认姿态 · FL_thigh_joint",
+      "unit": "rad",
+      "noise_half_width": 0.03
+    },
+    {
+      "index": 14,
+      "term": "关节位置减默认姿态 · FL_calf_joint",
+      "unit": "rad",
+      "noise_half_width": 0.03
+    },
+    {
+      "index": 15,
+      "term": "关节位置减默认姿态 · RR_hip_joint",
+      "unit": "rad",
+      "noise_half_width": 0.03
+    },
+    {
+      "index": 16,
+      "term": "关节位置减默认姿态 · RR_thigh_joint",
+      "unit": "rad",
+      "noise_half_width": 0.03
+    },
+    {
+      "index": 17,
+      "term": "关节位置减默认姿态 · RR_calf_joint",
+      "unit": "rad",
+      "noise_half_width": 0.03
+    },
+    {
+      "index": 18,
+      "term": "关节位置减默认姿态 · RL_hip_joint",
+      "unit": "rad",
+      "noise_half_width": 0.03
+    },
+    {
+      "index": 19,
+      "term": "关节位置减默认姿态 · RL_thigh_joint",
+      "unit": "rad",
+      "noise_half_width": 0.03
+    },
+    {
+      "index": 20,
+      "term": "关节位置减默认姿态 · RL_calf_joint",
+      "unit": "rad",
+      "noise_half_width": 0.03
+    },
+    {
+      "index": 21,
+      "term": "关节速度 · FR_hip_joint",
+      "unit": "rad/s",
+      "noise_half_width": 1.5
+    },
+    {
+      "index": 22,
+      "term": "关节速度 · FR_thigh_joint",
+      "unit": "rad/s",
+      "noise_half_width": 1.5
+    },
+    {
+      "index": 23,
+      "term": "关节速度 · FR_calf_joint",
+      "unit": "rad/s",
+      "noise_half_width": 1.5
+    },
+    {
+      "index": 24,
+      "term": "关节速度 · FL_hip_joint",
+      "unit": "rad/s",
+      "noise_half_width": 1.5
+    },
+    {
+      "index": 25,
+      "term": "关节速度 · FL_thigh_joint",
+      "unit": "rad/s",
+      "noise_half_width": 1.5
+    },
+    {
+      "index": 26,
+      "term": "关节速度 · FL_calf_joint",
+      "unit": "rad/s",
+      "noise_half_width": 1.5
+    },
+    {
+      "index": 27,
+      "term": "关节速度 · RR_hip_joint",
+      "unit": "rad/s",
+      "noise_half_width": 1.5
+    },
+    {
+      "index": 28,
+      "term": "关节速度 · RR_thigh_joint",
+      "unit": "rad/s",
+      "noise_half_width": 1.5
+    },
+    {
+      "index": 29,
+      "term": "关节速度 · RR_calf_joint",
+      "unit": "rad/s",
+      "noise_half_width": 1.5
+    },
+    {
+      "index": 30,
+      "term": "关节速度 · RL_hip_joint",
+      "unit": "rad/s",
+      "noise_half_width": 1.5
+    },
+    {
+      "index": 31,
+      "term": "关节速度 · RL_thigh_joint",
+      "unit": "rad/s",
+      "noise_half_width": 1.5
+    },
+    {
+      "index": 32,
+      "term": "关节速度 · RL_calf_joint",
+      "unit": "rad/s",
+      "noise_half_width": 1.5
+    },
+    {
+      "index": 33,
+      "term": "上一步裁剪动作 · FR_hip_joint",
+      "unit": "无量纲",
+      "noise_half_width": 0
+    },
+    {
+      "index": 34,
+      "term": "上一步裁剪动作 · FR_thigh_joint",
+      "unit": "无量纲",
+      "noise_half_width": 0
+    },
+    {
+      "index": 35,
+      "term": "上一步裁剪动作 · FR_calf_joint",
+      "unit": "无量纲",
+      "noise_half_width": 0
+    },
+    {
+      "index": 36,
+      "term": "上一步裁剪动作 · FL_hip_joint",
+      "unit": "无量纲",
+      "noise_half_width": 0
+    },
+    {
+      "index": 37,
+      "term": "上一步裁剪动作 · FL_thigh_joint",
+      "unit": "无量纲",
+      "noise_half_width": 0
+    },
+    {
+      "index": 38,
+      "term": "上一步裁剪动作 · FL_calf_joint",
+      "unit": "无量纲",
+      "noise_half_width": 0
+    },
+    {
+      "index": 39,
+      "term": "上一步裁剪动作 · RR_hip_joint",
+      "unit": "无量纲",
+      "noise_half_width": 0
+    },
+    {
+      "index": 40,
+      "term": "上一步裁剪动作 · RR_thigh_joint",
+      "unit": "无量纲",
+      "noise_half_width": 0
+    },
+    {
+      "index": 41,
+      "term": "上一步裁剪动作 · RR_calf_joint",
+      "unit": "无量纲",
+      "noise_half_width": 0
+    },
+    {
+      "index": 42,
+      "term": "上一步裁剪动作 · RL_hip_joint",
+      "unit": "无量纲",
+      "noise_half_width": 0
+    },
+    {
+      "index": 43,
+      "term": "上一步裁剪动作 · RL_thigh_joint",
+      "unit": "无量纲",
+      "noise_half_width": 0
+    },
+    {
+      "index": 44,
+      "term": "上一步裁剪动作 · RL_calf_joint",
+      "unit": "无量纲",
+      "noise_half_width": 0
+    },
+    {
+      "index": 45,
+      "term": "局部 x/y 指令、偏航率指令 · x",
+      "unit": "m/s、rad/s",
+      "noise_half_width": 0
+    },
+    {
+      "index": 46,
+      "term": "局部 x/y 指令、偏航率指令 · y",
+      "unit": "m/s、rad/s",
+      "noise_half_width": 0
+    },
+    {
+      "index": 47,
+      "term": "局部 x/y 指令、偏航率指令 · yaw",
+      "unit": "m/s、rad/s",
+      "noise_half_width": 0
+    }
+  ],
+  "policy_obs": 48,
+  "critic_obs": 123,
+  "action": 12,
+  "joint_order": [
+    "FR_hip_joint",
+    "FR_thigh_joint",
+    "FR_calf_joint",
+    "FL_hip_joint",
+    "FL_thigh_joint",
+    "FL_calf_joint",
+    "RR_hip_joint",
+    "RR_thigh_joint",
+    "RR_calf_joint",
+    "RL_hip_joint",
+    "RL_thigh_joint",
+    "RL_calf_joint"
+  ],
+  "pose": [
+    0.1,
+    0.9,
+    -1.8,
+    -0.1,
+    0.9,
+    -1.8,
+    0.1,
+    0.9,
+    -1.8,
+    -0.1,
+    0.9,
+    -1.8
+  ],
+  "ctrl_dt": 0.02,
+  "sim_dt": 0.004,
+  "episode_length": 1000,
+  "config": {
+    "Kd": 0.5,
+    "Kp": 35.0,
+    "action_repeat": 1,
+    "action_scale": 0.5,
+    "command_config": {
+      "a": [
+        1.5,
+        0.8,
+        1.2
+      ],
+      "b": [
+        0.9,
+        0.25,
+        0.5
+      ]
+    },
+    "ctrl_dt": 0.02,
+    "episode_length": 1000,
+    "history_len": 1,
+    "impl": "warp",
+    "naconmax": 32768,
+    "njmax": 40,
+    "noise_config": {
+      "level": 1.0,
+      "scales": {
+        "gravity": 0.05,
+        "gyro": 0.2,
+        "joint_pos": 0.03,
+        "joint_vel": 1.5,
+        "linvel": 0.1
+      }
+    },
+    "pert_config": {
+      "enable": false,
+      "kick_durations": [
+        0.05,
+        0.2
+      ],
+      "kick_wait_times": [
+        1.0,
+        3.0
+      ],
+      "velocity_kick": [
+        0.0,
+        3.0
+      ]
+    },
+    "reward_config": {
+      "max_foot_height": 0.1,
+      "scales": {
+        "action_rate": -0.01,
+        "ang_vel_xy": -0.05,
+        "dof_pos_limits": -1.0,
+        "energy": -0.001,
+        "feet_air_time": 0.1,
+        "feet_clearance": -2.0,
+        "feet_height": -0.2,
+        "feet_slip": -0.1,
+        "lin_vel_z": -0.5,
+        "orientation": -5.0,
+        "pose": 0.5,
+        "stand_still": -1.0,
+        "termination": -1.0,
+        "torques": -0.0002,
+        "tracking_ang_vel": 0.5,
+        "tracking_lin_vel": 1.0
+      },
+      "tracking_sigma": 0.25
+    },
+    "sim_dt": 0.004,
+    "soft_joint_pos_limit_factor": 0.95
+  },
+  "reward_terms": {
+    "tracking_lin_vel": "exp(−Σxy(c−v_body)²/0.25)",
+    "tracking_ang_vel": "exp(−(c_yaw−ω_gyro,z)²/0.25)",
+    "lin_vel_z": "v_world,z²",
+    "ang_vel_xy": "Σxy ω_world²",
+    "orientation": "Σxy u²，其中 u 是机身向上轴在世界系的表达",
+    "dof_pos_limits": "Σ[max(软下限−q,0)+max(q−软上限,0)]",
+    "pose": "exp(−Σ α(q−q0)²)，每条腿 α=(1,1,0.1)",
+    "termination": "I(upvector_z<0)，不惩罚外层时间截断",
+    "stand_still": "Σ|q−q0| I(‖cmd‖<0.01)",
+    "torques": "‖τ‖₂+‖τ‖₁",
+    "action_rate": "Σ(a_t−a_{t−1})²",
+    "energy": "Σ|q̇|·|τ|",
+    "feet_clearance": "Σ|foot_z−0.1| sqrt(‖v_foot,xy‖₂)，world frame",
+    "feet_height": "Σ(peak_z/0.1−1)² I_first I(‖cmd‖>0.01)",
+    "feet_slip": "Σ‖v_foot,xy‖² I_contact I(‖cmd‖>0.01)",
+    "feet_air_time": "Σ(t_air−0.1) I_first I(‖cmd‖>0.01)"
+  },
+  "source_sha256": {
+    "mujoco_playground/_src/locomotion/go1/joystick.py": "573d88885e40db3d03d9af30f85b960a730f8fe71782cc91a9c92013684e0bca",
+    "mujoco_playground/_src/locomotion/go1/randomize.py": "9aa450fdeee54efa8d98f4881c22d63737ab61746078b35322ffc000de84cc5f",
+    "mujoco_playground/_src/wrapper_torch.py": "c7b0773a0afea6426c50316589b011b7837b86e5d7718a63cd170cdfdc302f17",
+    "mujoco_playground/config/locomotion_params.py": "130ddebcddeb5a4403639f3f2f3d08630146e66cbdb2e57f6184dcd08f9a01a8",
+    "learning/train_rsl_rl.py": "aba4a2803f5fb5d9103afe349d41f99903df79330898b127e5c9ab2882b2e808",
+    "mujoco_playground/_src/mjx_env.py": "0f51d368c77e9a7d1e63674f091fb8c983ccd7a0bd82f9e5603d3b126ad37f1b"
+  },
+  "asymmetric": {
+    "policy": [
+      "state"
+    ],
+    "critic": [
+      "privileged_state"
+    ]
+  }
+}

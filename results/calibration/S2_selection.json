@@ -1,0 +1,137 @@
+{
+  "checkpoint": "/file_storage01/home/weiyu/lanyi/projects/go1_push_curriculum/logs/train/B0/9001/final.pt",
+  "checkpoint_sha256": "ffbe6736c688a96b6853791888f6cfdd9779f3a2bd39c5f761be7764bff12d48",
+  "candidates": [
+    {
+      "candidate": 0,
+      "parameters": {
+        "amplitude": 0.4
+      },
+      "successes": 0,
+      "episodes": 60,
+      "success_rate": 0.0,
+      "source": "results/calibration/S2_00.csv",
+      "first_step_seconds": 5.924511069431901,
+      "reset_seconds": 10.842593900859356,
+      "evaluation_seconds": 39.74968468397856
+    },
+    {
+      "candidate": 1,
+      "parameters": {
+        "amplitude": 1
+      },
+      "successes": 0,
+      "episodes": 60,
+      "success_rate": 0.0,
+      "source": "results/calibration/S2_01.csv",
+      "first_step_seconds": 6.1756547298282385,
+      "reset_seconds": 6.411768136546016,
+      "evaluation_seconds": 40.38005640730262
+    },
+    {
+      "candidate": 2,
+      "parameters": {
+        "amplitude": 1.5
+      },
+      "successes": 0,
+      "episodes": 60,
+      "success_rate": 0.0,
+      "source": "results/calibration/S2_02.csv",
+      "first_step_seconds": 5.948691561818123,
+      "reset_seconds": 6.50690490193665,
+      "evaluation_seconds": 39.76322338357568
+    },
+    {
+      "candidate": 3,
+      "parameters": {
+        "amplitude": 2
+      },
+      "successes": 0,
+      "episodes": 60,
+      "success_rate": 0.0,
+      "source": "results/calibration/S2_03.csv",
+      "first_step_seconds": 5.781821891665459,
+      "reset_seconds": 6.41634002700448,
+      "evaluation_seconds": 39.90532973408699
+    },
+    {
+      "candidate": 4,
+      "parameters": {
+        "amplitude": 2.5
+      },
+      "successes": 0,
+      "episodes": 60,
+      "success_rate": 0.0,
+      "source": "results/calibration/S2_04.csv",
+      "first_step_seconds": 5.857484970241785,
+      "reset_seconds": 6.489942857995629,
+      "evaluation_seconds": 39.02740523405373
+    },
+    {
+      "candidate": 5,
+      "parameters": {
+        "amplitude": 3
+      },
+      "successes": 0,
+      "episodes": 60,
+      "success_rate": 0.0,
+      "source": "results/calibration/S2_05.csv",
+      "first_step_seconds": 6.150077760219574,
+      "reset_seconds": 6.377612775191665,
+      "evaluation_seconds": 39.11980074644089
+    },
+    {
+      "candidate": 6,
+      "parameters": {
+        "amplitude": 4
+      },
+      "successes": 0,
+      "episodes": 60,
+      "success_rate": 0.0,
+      "source": "results/calibration/S2_06.csv",
+      "first_step_seconds": 5.923068752512336,
+      "reset_seconds": 6.760823143646121,
+      "evaluation_seconds": 39.41876343078911
+    },
+    {
+      "candidate": 7,
+      "parameters": {
+        "amplitude": 5
+      },
+      "successes": 0,
+      "episodes": 60,
+      "success_rate": 0.0,
+      "source": "results/calibration/S2_07.csv",
+      "first_step_seconds": 5.853411685675383,
+      "reset_seconds": 6.376761397346854,
+      "evaluation_seconds": 39.16456440836191
+    },
+    {
+      "candidate": 8,
+      "parameters": {
+        "amplitude": 6
+      },
+      "successes": 0,
+      "episodes": 60,
+      "success_rate": 0.0,
+      "source": "results/calibration/S2_08.csv",
+      "first_step_seconds": 5.82473000138998,
+      "reset_seconds": 6.453934883698821,
+      "evaluation_seconds": 39.375942496582866
+    }
+  ],
+  "picked": {
+    "candidate": 0,
+    "parameters": {
+      "amplitude": 0.4
+    },
+    "successes": 0,
+    "episodes": 60,
+    "success_rate": 0.0,
+    "source": "results/calibration/S2_00.csv",
+    "first_step_seconds": 5.924511069431901,
+    "reset_seconds": 10.842593900859356,
+    "evaluation_seconds": 39.74968468397856
+  },
+  "in_target_band": false
+}

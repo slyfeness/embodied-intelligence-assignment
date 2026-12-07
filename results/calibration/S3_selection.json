@@ -1,0 +1,109 @@
+{
+  "checkpoint": "/file_storage01/home/weiyu/lanyi/projects/go1_push_curriculum/logs/train/B0/9001/final.pt",
+  "checkpoint_sha256": "ffbe6736c688a96b6853791888f6cfdd9779f3a2bd39c5f761be7764bff12d48",
+  "candidates": [
+    {
+      "candidate": 0,
+      "parameters": {
+        "spawn": [
+          0,
+          0
+        ],
+        "terrain_scale": 1
+      },
+      "successes": 0,
+      "episodes": 60,
+      "success_rate": 0.0,
+      "source": "results/calibration/S3_00.csv",
+      "first_step_seconds": 5.420553447678685,
+      "reset_seconds": 62.36311017163098,
+      "evaluation_seconds": 33.27501653134823
+    },
+    {
+      "candidate": 1,
+      "parameters": {
+        "spawn": [
+          2,
+          2
+        ],
+        "terrain_scale": 2
+      },
+      "successes": 0,
+      "episodes": 60,
+      "success_rate": 0.0,
+      "source": "results/calibration/S3_01.csv",
+      "first_step_seconds": 5.468774663284421,
+      "reset_seconds": 6.182813603430986,
+      "evaluation_seconds": 33.52344090864062
+    },
+    {
+      "candidate": 2,
+      "parameters": {
+        "spawn": [
+          -2,
+          -2
+        ],
+        "terrain_scale": 3
+      },
+      "successes": 0,
+      "episodes": 60,
+      "success_rate": 0.0,
+      "source": "results/calibration/S3_02.csv",
+      "first_step_seconds": 5.661677027121186,
+      "reset_seconds": 6.171694803982973,
+      "evaluation_seconds": 33.379294857382774
+    },
+    {
+      "candidate": 3,
+      "parameters": {
+        "spawn": [
+          3,
+          -3
+        ],
+        "terrain_scale": 4
+      },
+      "successes": 0,
+      "episodes": 60,
+      "success_rate": 0.0,
+      "source": "results/calibration/S3_03.csv",
+      "first_step_seconds": 5.813233852386475,
+      "reset_seconds": 6.183950221166015,
+      "evaluation_seconds": 33.37174339406192
+    },
+    {
+      "candidate": 4,
+      "parameters": {
+        "spawn": [
+          -3,
+          3
+        ],
+        "terrain_scale": 5
+      },
+      "successes": 0,
+      "episodes": 60,
+      "success_rate": 0.0,
+      "source": "results/calibration/S3_04.csv",
+      "first_step_seconds": 5.654169199988246,
+      "reset_seconds": 6.15597290918231,
+      "evaluation_seconds": 33.423373432829976
+    }
+  ],
+  "picked": {
+    "candidate": 0,
+    "parameters": {
+      "spawn": [
+        0,
+        0
+      ],
+      "terrain_scale": 1
+    },
+    "successes": 0,
+    "episodes": 60,
+    "success_rate": 0.0,
+    "source": "results/calibration/S3_00.csv",
+    "first_step_seconds": 5.420553447678685,
+    "reset_seconds": 62.36311017163098,
+    "evaluation_seconds": 33.27501653134823
+  },
+  "in_target_band": false
+}

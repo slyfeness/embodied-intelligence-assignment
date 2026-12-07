@@ -1,0 +1,7 @@
+{
+  "backend": "egl",
+  "width": 1280,
+  "height": 720,
+  "contrast_sd": 56.09125059387172,
+  "image": "figures/go1_render_probe.png"
+}

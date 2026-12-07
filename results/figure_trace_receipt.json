@@ -1,0 +1,48 @@
+{
+  "backend": "egl",
+  "images": {
+    "push_keyframes.png": {
+      "trace": "results/traces/B2_101_S2.npz",
+      "requested_ticks": [
+        240,
+        253,
+        268,
+        305
+      ],
+      "rendered_ticks": [
+        240,
+        253,
+        268,
+        305
+      ],
+      "stopped_before_requested_window": false
+    },
+    "rough_keyframes.png": {
+      "trace": "results/traces/B2_101_S3.npz",
+      "requested_ticks": [
+        0,
+        333,
+        666,
+        999
+      ],
+      "rendered_ticks": [
+        0,
+        333,
+        666,
+        999
+      ],
+      "stopped_before_requested_window": false
+    },
+    "B0": {
+      "requested_tick": 268,
+      "rendered_tick": 268,
+      "trace": "results/traces/B0_101_S2.npz"
+    },
+    "B2": {
+      "requested_tick": 268,
+      "rendered_tick": 268,
+      "trace": "results/traces/B2_101_S2.npz"
+    }
+  },
+  "comparison_tick": 268
+}

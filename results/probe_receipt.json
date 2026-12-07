@@ -1,0 +1,269 @@
+{
+  "measurements": [
+    {
+      "processes": 1,
+      "elapsed_seconds": 69.20047710090876,
+      "end_to_end_steps_per_second": 28411.365970211573,
+      "median_nonidle_gpu_utilization": 52.5,
+      "peak_gpu_mib": 1853,
+      "memory_total_mib": 81920,
+      "combined_steady_steps_per_second": 209902.08358234246,
+      "runs": [
+        {
+          "group": "B0",
+          "seed": 9001,
+          "phase": "formal",
+          "smoke": false,
+          "probe": true,
+          "envs": 4096,
+          "updates": 20,
+          "rollout_steps": 24,
+          "environment_steps": 1966080,
+          "actor_obs": [
+            48
+          ],
+          "critic_obs": [
+            123
+          ],
+          "actions": 12,
+          "rendered_backend": "warp",
+          "completed_episodes": 65335,
+          "exposed_episodes": 167,
+          "perturbation_events": 185,
+          "first_step_seconds": 10.026759730651975,
+          "reset_seconds": [
+            8.099902352318168,
+            0.03592419996857643
+          ],
+          "steady_steps_per_second": 209902.08358234246,
+          "steady_training_seconds": 8.898320436477661,
+          "wall_seconds": 46.164273196831346,
+          "effective_steps_per_second": 42588.77837450605,
+          "checkpoint_write_seconds": 0.10895777121186256,
+          "checkpoint_sha256": "b3a0b226a2afe4ea960beff45d6f7f1a0ec1150d3df4aca27a106f431db66cfd",
+          "checkpoint": "/file_storage01/home/weiyu/lanyi/projects/go1_push_curriculum/logs/probe/parallel1-0/9001/final.pt",
+          "normalization_state": [
+            "actor_obs_normalizer._mean",
+            "actor_obs_normalizer._var",
+            "actor_obs_normalizer._std",
+            "actor_obs_normalizer.count",
+            "critic_obs_normalizer._mean",
+            "critic_obs_normalizer._var",
+            "critic_obs_normalizer._std",
+            "critic_obs_normalizer.count"
+          ],
+          "final_caps": [
+            3.0,
+            3.0,
+            3.0
+          ],
+          "joints": [
+            "FR_hip_joint",
+            "FR_thigh_joint",
+            "FR_calf_joint",
+            "FL_hip_joint",
+            "FL_thigh_joint",
+            "FL_calf_joint",
+            "RR_hip_joint",
+            "RR_thigh_joint",
+            "RR_calf_joint",
+            "RL_hip_joint",
+            "RL_thigh_joint",
+            "RL_calf_joint"
+          ],
+          "default_pose": [
+            0.10000000149011612,
+            0.8999999761581421,
+            -1.7999999523162842,
+            -0.10000000149011612,
+            0.8999999761581421,
+            -1.7999999523162842,
+            0.10000000149011612,
+            0.8999999761581421,
+            -1.7999999523162842,
+            -0.10000000149011612,
+            0.8999999761581421,
+            -1.7999999523162842
+          ]
+        }
+      ],
+      "sample_count": 69
+    },
+    {
+      "processes": 2,
+      "elapsed_seconds": 61.19703689403832,
+      "end_to_end_steps_per_second": 64254.094052505345,
+      "median_nonidle_gpu_utilization": 95.5,
+      "peak_gpu_mib": 3703,
+      "memory_total_mib": 81920,
+      "combined_steady_steps_per_second": 275974.41763577214,
+      "runs": [
+        {
+          "group": "B0",
+          "seed": 9001,
+          "phase": "formal",
+          "smoke": false,
+          "probe": true,
+          "envs": 4096,
+          "updates": 20,
+          "rollout_steps": 24,
+          "environment_steps": 1966080,
+          "actor_obs": [
+            48
+          ],
+          "critic_obs": [
+            123
+          ],
+          "actions": 12,
+          "rendered_backend": "warp",
+          "completed_episodes": 65208,
+          "exposed_episodes": 156,
+          "perturbation_events": 170,
+          "first_step_seconds": 2.0428300090134144,
+          "reset_seconds": [
+            1.7996024433523417,
+            0.03642104007303715
+          ],
+          "steady_steps_per_second": 138697.600127076,
+          "steady_training_seconds": 13.46653437614441,
+          "wall_seconds": 31.912503303959966,
+          "effective_steps_per_second": 61608.45425611073,
+          "checkpoint_write_seconds": 0.09593746811151505,
+          "checkpoint_sha256": "95c07d607032652d7810a21e3381e83318390aba14c61b64f3eecd2c2785ffc5",
+          "checkpoint": "/file_storage01/home/weiyu/lanyi/projects/go1_push_curriculum/logs/probe/parallel2-0/9001/final.pt",
+          "normalization_state": [
+            "actor_obs_normalizer._mean",
+            "actor_obs_normalizer._var",
+            "actor_obs_normalizer._std",
+            "actor_obs_normalizer.count",
+            "critic_obs_normalizer._mean",
+            "critic_obs_normalizer._var",
+            "critic_obs_normalizer._std",
+            "critic_obs_normalizer.count"
+          ],
+          "final_caps": [
+            3.0,
+            3.0,
+            3.0
+          ],
+          "joints": [
+            "FR_hip_joint",
+            "FR_thigh_joint",
+            "FR_calf_joint",
+            "FL_hip_joint",
+            "FL_thigh_joint",
+            "FL_calf_joint",
+            "RR_hip_joint",
+            "RR_thigh_joint",
+            "RR_calf_joint",
+            "RL_hip_joint",
+            "RL_thigh_joint",
+            "RL_calf_joint"
+          ],
+          "default_pose": [
+            0.10000000149011612,
+            0.8999999761581421,
+            -1.7999999523162842,
+            -0.10000000149011612,
+            0.8999999761581421,
+            -1.7999999523162842,
+            0.10000000149011612,
+            0.8999999761581421,
+            -1.7999999523162842,
+            -0.10000000149011612,
+            0.8999999761581421,
+            -1.7999999523162842
+          ]
+        },
+        {
+          "group": "B0",
+          "seed": 9001,
+          "phase": "formal",
+          "smoke": false,
+          "probe": true,
+          "envs": 4096,
+          "updates": 20,
+          "rollout_steps": 24,
+          "environment_steps": 1966080,
+          "actor_obs": [
+            48
+          ],
+          "critic_obs": [
+            123
+          ],
+          "actions": 12,
+          "rendered_backend": "warp",
+          "completed_episodes": 64542,
+          "exposed_episodes": 169,
+          "perturbation_events": 187,
+          "first_step_seconds": 2.0671733617782593,
+          "reset_seconds": [
+            1.8410663697868586,
+            0.038494937121868134
+          ],
+          "steady_steps_per_second": 137276.81750869614,
+          "steady_training_seconds": 13.605909824371338,
+          "wall_seconds": 32.24521055445075,
+          "effective_steps_per_second": 60972.77599350721,
+          "checkpoint_write_seconds": 0.10667867586016655,
+          "checkpoint_sha256": "0460474a0950de3b1aca43efa507c28e29878279a6da0aa1c2fa5129f1b4b0ed",
+          "checkpoint": "/file_storage01/home/weiyu/lanyi/projects/go1_push_curriculum/logs/probe/parallel2-1/9001/final.pt",
+          "normalization_state": [
+            "actor_obs_normalizer._mean",
+            "actor_obs_normalizer._var",
+            "actor_obs_normalizer._std",
+            "actor_obs_normalizer.count",
+            "critic_obs_normalizer._mean",
+            "critic_obs_normalizer._var",
+            "critic_obs_normalizer._std",
+            "critic_obs_normalizer.count"
+          ],
+          "final_caps": [
+            3.0,
+            3.0,
+            3.0
+          ],
+          "joints": [
+            "FR_hip_joint",
+            "FR_thigh_joint",
+            "FR_calf_joint",
+            "FL_hip_joint",
+            "FL_thigh_joint",
+            "FL_calf_joint",
+            "RR_hip_joint",
+            "RR_thigh_joint",
+            "RR_calf_joint",
+            "RL_hip_joint",
+            "RL_thigh_joint",
+            "RL_calf_joint"
+          ],
+          "default_pose": [
+            0.10000000149011612,
+            0.8999999761581421,
+            -1.7999999523162842,
+            -0.10000000149011612,
+            0.8999999761581421,
+            -1.7999999523162842,
+            0.10000000149011612,
+            0.8999999761581421,
+            -1.7999999523162842,
+            -0.10000000149011612,
+            0.8999999761581421,
+            -1.7999999523162842
+          ]
+        }
+      ],
+      "sample_count": 61
+    }
+  ],
+  "chosen_parallel": 2,
+  "budget": {
+    "environments": 4096,
+    "updates": 1000,
+    "steps_per_update": 24,
+    "environment_steps": 98304000,
+    "processes_per_gpu": 2,
+    "source": "observed production-size probe; identical budgets for B0–B3 and B0/9001",
+    "probe_config_sha256": "57c8ddf4fb4b8eac033ec5fde3dc4f5e8f401959876d8a92db8d343788924d01"
+  }
+}

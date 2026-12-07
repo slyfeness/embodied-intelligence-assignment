@@ -1,0 +1,38 @@
+[
+  {
+    "group": "B0",
+    "seed": 9001,
+    "finished_episodes": 700,
+    "exposed_episodes": 5,
+    "exact_event_impulses_in_finished_episodes": 5,
+    "decisions_checked": 0,
+    "status": "verified"
+  },
+  {
+    "group": "B1",
+    "seed": 9001,
+    "finished_episodes": 707,
+    "exposed_episodes": 4,
+    "exact_event_impulses_in_finished_episodes": 5,
+    "decisions_checked": 0,
+    "status": "verified"
+  },
+  {
+    "group": "B2",
+    "seed": 9001,
+    "finished_episodes": 699,
+    "exposed_episodes": 3,
+    "exact_event_impulses_in_finished_episodes": 3,
+    "decisions_checked": 0,
+    "status": "verified"
+  },
+  {
+    "group": "B3",
+    "seed": 9001,
+    "finished_episodes": 731,
+    "exposed_episodes": 4,
+    "exact_event_impulses_in_finished_episodes": 5,
+    "decisions_checked": 0,
+    "status": "verified"
+  }
+]

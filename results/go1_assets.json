@@ -1,0 +1,59 @@
+{
+  "revision": "1b86ece576591213e2b666ebf59508454200ca97",
+  "files": [
+    {
+      "path": "unitree_go1/LICENSE",
+      "source_git_sha": "e472bbd9217c60020b6949b6d8f3b3ede72acb11",
+      "sha256": "2b794acf1e250f5545ae5a47d81e5685ea5488ce077d1087ed8be5f81e9ba5c0",
+      "bytes": 1559
+    },
+    {
+      "path": "unitree_go1/README.md",
+      "source_git_sha": "e693a5797c4c85d38aae5c1537589ea72d56b376",
+      "sha256": "a4b63613124da20b09f9f8c550482d670ab2b784a272a489f94e2288df43f151",
+      "bytes": 1016
+    },
+    {
+      "path": "unitree_go1/go1.xml",
+      "source_git_sha": "2d1d4ebcbffa3f1df6e89cf4a54360521cb80505",
+      "sha256": "d5a7466784c8e72fd174cc7fa5a92754a1a0a6d458a1dec79e7ca0abc9525c4a",
+      "bytes": 10875
+    },
+    {
+      "path": "unitree_go1/scene.xml",
+      "source_git_sha": "ebf481aea2846ed9fb3c3ad96c15c5363843e6b4",
+      "sha256": "29756f129f663b91f3c11251308d8f10d36f909441a2920b10bce2dcea6fb7a6",
+      "bytes": 861
+    },
+    {
+      "path": "unitree_go1/assets/calf.stl",
+      "source_git_sha": "3e8ac94d7e1cd6831fd27facf604b5d832193995",
+      "sha256": "ad3685e132454fd64e4ca3e5089f0d812fb53958e95c14913a22e3193e9e9ed8",
+      "bytes": 1447984
+    },
+    {
+      "path": "unitree_go1/assets/hip.stl",
+      "source_git_sha": "ae590bfc874b9c6f65bd0280a33891015175cb65",
+      "sha256": "b6599b9dd2751ebd87449203223f5683a6c235268b76fcc443e00e0d974a06c0",
+      "bytes": 1505284
+    },
+    {
+      "path": "unitree_go1/assets/thigh.stl",
+      "source_git_sha": "353801bb05ff40db35bc93e53e15d510d158960d",
+      "sha256": "bbf7c0a441323088c59276dbec8a32e708a1c61f42d30a6f6775176366ea23f8",
+      "bytes": 793584
+    },
+    {
+      "path": "unitree_go1/assets/thigh_mirror.stl",
+      "source_git_sha": "11ef770c11e972aedfe15d3a16d0fb740a1da642",
+      "sha256": "1a90b89de47a57cb12a2d703f6b008a6ace8a1890a381c27723296fd0d00b9d8",
+      "bytes": 950834
+    },
+    {
+      "path": "unitree_go1/assets/trunk.stl",
+      "source_git_sha": "2659eb1c0ec2dca8bbbf3907ebaf2a536a1f7bba",
+      "sha256": "051a57995dc6f892fc9bc53cd94e9a894f3dc209fd646e94d55d764150013970",
+      "bytes": 5619284
+    }
+  ]
+}

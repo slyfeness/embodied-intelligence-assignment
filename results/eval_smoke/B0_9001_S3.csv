@@ -1,0 +1,3 @@
+episode,speed_bin,vx,steps,failed,failed_before_push,success,recovered,actual_exposed,push_start_tick,push_end_tick,recovered_tick,push_amplitude_a,force_peak_n,impulse_x_ns,impulse_y_ns,survival_rmse,fixed_horizon_rmse,failure_error_penalty,roll_rms_deg,pitch_rms_deg,mean_action_delta,action_delta_sum,tracking_reward_full_horizon,mean_step_reward
+0,0,0.4,20,False,False,False,,False,,,,0.0,0.0,0.0,0.0,0.34803718670461053,0.34803718670461053,2.5,2.9397547245025635,4.354086875915527,0.04037315770983696,0.8074631690979004,0.6272116701491527,0.01595957949757576
+1,0,0.4,20,False,False,False,,False,,,,0.0,0.0,0.0,0.0,0.48130518823502516,0.48130518823502516,2.5,3.177750825881958,3.0913381576538086,0.0368591770529747,0.7371835708618164,0.4189328469884546,0.019051212817430496

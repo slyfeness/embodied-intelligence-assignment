@@ -1,0 +1,11 @@
+{
+  "models": 12,
+  "scenario_count": 4,
+  "episodes": 4800,
+  "figures": 7,
+  "elapsed_seconds": 5474.339974403381,
+  "models_exported": 2,
+  "manifest_sha256": "7794fe2ca1c0b7937ac342ae4038f188f3764da9dc30929e6368254ee9f16163",
+  "report_sha256": "d9ad36f41cfec4af5659a944cd57425bcc53cdef70b1a809d423a068471e9535",
+  "each_model_environment_steps": 98304000
+}

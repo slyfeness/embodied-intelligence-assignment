@@ -1,0 +1,20 @@
+[
+  {
+    "group": "B0",
+    "seed": 9001,
+    "finished_episodes": 360609,
+    "exposed_episodes": 62978,
+    "exact_event_impulses_in_finished_episodes": 565422,
+    "decisions_checked": 40,
+    "status": "verified"
+  },
+  {
+    "group": "B2",
+    "seed": 202,
+    "finished_episodes": 304425,
+    "exposed_episodes": 62398,
+    "exact_event_impulses_in_finished_episodes": 572751,
+    "decisions_checked": 40,
+    "status": "verified"
+  }
+]

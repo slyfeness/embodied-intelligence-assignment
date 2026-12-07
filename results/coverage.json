@@ -1,0 +1,11 @@
+{
+  "models": 12,
+  "scenes": 4,
+  "rows": 4800,
+  "manifest_sha256": "7794fe2ca1c0b7937ac342ae4038f188f3764da9dc30929e6368254ee9f16163",
+  "seeds": [
+    101,
+    202,
+    303
+  ]
+}
