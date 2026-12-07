@@ -215,8 +215,18 @@ def main():
     floor_counts={g:sum(max(r["final_caps"])<=floor+1e-6 for r in audit
                         if r["phase"]=="push" and r["group"]==g) for g in ("B1","B2","B3")}
     floor_text="、".join(f"{g} 有 {n}/{len(spec['formal_seeds'])}" for g,n in floor_counts.items())
+    early_by_group={}
+    for g in GROUPS:
+        rates=[row["early_failures"]/row["planned"] for row in audit if row["phase"]=="push" and row["group"]==g]
+        assert len(rates)==len(spec["formal_seeds"])
+        early_by_group[g]=(sum(rates)/len(rates),min(rates),max(rates))
+    early_text="、".join(f"{g} 为 {rate(middle)}（{rate(low)}–{rate(high)}）"
+                         for g,(middle,low,high) in early_by_group.items())
     report+=["",f"结束时三个速度档均在下界 {floor:.1f} 的种子数为 {floor_text}。"
                  "共同下界会限制后续档间强度差异。解释该情况时可对照预定受扰数、提前失败数和更新时的近上界反馈。",
+             f"各组计划受扰回合的推前失败率，以种子等权平均并附种子最小到最大值，分别为 {early_text}。"
+             "提前失败计入恢复反馈，说明课程有时是在应对推力尚未发生前的运动失败。"
+             "这一现象与上界下调同时出现。本实验未单独操纵造成提前失败的因素。", "",
              "表中的筛选计数对固定上界 B0 也计算，B0 无自适应更新。"
                   f"B2 有 {ever}/{len(b2)} 个种子曾出现档间上界差异。各训练种子在上界不等的状态下记录的更新数分别为 {detail}。"
                   f"最终有 {count}/{len(b2)} 个种子的三档上界不同。",
