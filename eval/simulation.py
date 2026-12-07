@@ -35,7 +35,7 @@ class EvaluationGo1(joystick.Joystick):
         if kind == "S3":
             capacity = load_json(ROOT / "configs/eval_physics.json")
             self.mj_model.hfield_size[:, 2] *= terrain_scale
-            self.mj_model.opt.ccd_iterations = capacity["rough_ccd_iterations"]
+            self.mj_model.opt.ccd_iterations = settings.get("rough_iterations_override",capacity["rough_ccd_iterations"])
             self._mjx_model = mjx.put_model(self.mj_model, impl=cfg.impl)
         self._config.naconmax = max(2048, 8 * n)
         self.rough_ccd_capacity = None
@@ -173,7 +173,7 @@ class Simulator:
         jax.block_until_ready(self.state.obs)
         self.reset_seconds = time.perf_counter() - tick
 
-    def simulate(self, actor, trace=False, horizon=None):
+    def simulate(self, actor, trace=False, horizon=None, trace_case=0):
         env = self.env
         length = env._config.episode_length if horizon is None else horizon
         samples, history = [], []
@@ -190,13 +190,13 @@ class Simulator:
                     jax.block_until_ready(packet)
                     first = time.perf_counter() - tick
                 if trace:
-                    history.append({key: _jax_to_torch(getattr(self.state.data,key)[0]) for key in TRACE_FIELDS})
+                    history.append({key: _jax_to_torch(getattr(self.state.data,key)[trace_case]) for key in TRACE_FIELDS})
         metrics = torch.stack(samples).cpu().numpy()
         physical = None
         if trace:
             physical = {key: np.stack([entry[key].cpu().numpy() for entry in history]) for key in TRACE_FIELDS}
             for name in ("geom_friction", "body_ipos", "body_mass", "qpos0", "dof_frictionloss", "dof_armature"):
-                physical[name] = np.array(getattr(self.models, name)[0])
+                physical[name] = np.array(getattr(self.models, name)[trace_case])
             physical["hfield_size"] = env.mj_model.hfield_size.copy()
             physical["hfield_data"] = env.mj_model.hfield_data.copy()
         return metrics, physical, {"first_step_seconds": first, "reset_seconds": self.reset_seconds,

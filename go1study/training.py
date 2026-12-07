@@ -56,11 +56,12 @@ class StudyBridge(RSLRLBraxWrapper):
             raise RuntimeError(f"Unexpected rollout length at update {iteration}")
         rows = torch.stack(self.pending).cpu().numpy()
         self.pending.clear()
-        previous = self.ledger.course.caps.copy()
+        previous_version = self.ledger.course.version
         row = self.ledger.consume(rows, iteration)
-        if not np.array_equal(previous, self.ledger.course.caps):
+        if previous_version != self.ledger.course.version:
             caps = jnp.asarray(self.ledger.course.caps)
             self.env_state.info["study_caps"] = jnp.broadcast_to(caps, (self.num_envs, 3))
+            self.env_state.info["study_version"] = jnp.full((self.num_envs,), self.ledger.course.version, jnp.int32)
         return row
 
 
@@ -75,14 +76,21 @@ class TimedRunner(OnPolicyRunner):
         self.checkpoint_seconds.append(time.perf_counter() - tick)
 
 
+VARIANTS = {
+    "original":{"tracking_lin_vel":1.0,"pose":.5},
+    "track2":{"tracking_lin_vel":2.0,"pose":.5},
+    "track2_pose025":{"tracking_lin_vel":2.0,"pose":.25},
+    "track2_pose025_signed":{"tracking_lin_vel":2.0,"pose":.25,"signed_reward":True},
+}
+
+
 def args_for():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--group", choices=["B0", "B1", "B2", "B3"], required=True)
+    parser.add_argument("--group", choices=["BASE", "B0", "B1", "B2", "B3"], required=True)
     parser.add_argument("--seed", type=int, required=True)
     parser.add_argument("--smoke", action="store_true")
-    parser.add_argument("--probe", action="store_true")
-    parser.add_argument("--probe-name", default="single")
-    parser.add_argument("--phase", choices=["formal", "development"], default="formal")
+    parser.add_argument("--phase", choices=["dev","base","push"],required=True)
+    parser.add_argument("--variant", choices=tuple(VARIANTS),default="original")
     return parser.parse_args()
 
 
@@ -90,56 +98,85 @@ def main():
     args = args_for()
     begin = time.perf_counter()
     settings = config()
+    spec = load_json(ROOT/"configs/v2.json")
     options = settings["training"]
-    formal = not args.smoke and not args.probe
-    if formal:
-        spec = load_json(ROOT / "configs/training_budget.json")
-        env_count, update_count = spec["environments"], spec["updates"]
-    elif args.smoke:
-        spec = {"phase": "smoke"}
-        env_count, update_count = options["smoke_envs"], options["smoke_updates"]
+    settings["course"].update(spec["course"])
+    if args.smoke:
+        env_count, update_count, steps = (1024, 60, 24) if args.phase=="push" else (128,8,24)
+        folder=ROOT/"logs/smoke_v2"/args.phase/args.group/str(args.seed)
+        budget={"environments":env_count,"updates":update_count,"steps_per_update":steps}
+        weights=VARIANTS[args.variant]
+    elif args.phase=="dev":
+        assert args.seed in spec["development_seeds"] and args.group=="BASE"
+        budget=spec["training"]
+        env_count, update_count, steps = (budget[x] for x in ("environments","updates","steps_per_update"))
+        folder=ROOT/"logs/dev"/args.variant/str(args.seed)
+        weights=VARIANTS[args.variant]
     else:
-        spec = {"phase": args.probe_name}
-        env_count, update_count = options["envs"], options["probe_updates"]
-    if (formal and args.phase == "formal" and args.seed not in options["seeds"]) or (
-        (not formal or args.phase == "development") and args.seed != options["development_seed"]
-    ):
-        raise RuntimeError("Seed is not permitted for this phase")
-    if formal and args.phase == "development" and args.group != "B0":
-        raise RuntimeError("The only full-budget development model is B0")
-    phase = "train" if formal else ("smoke" if args.smoke else "probe")
-    folder = ROOT / "logs" / phase / (args.probe_name if args.probe else args.group) / str(args.seed)
+        assert args.seed in spec["formal_seeds"]
+        frozen=load_json(ROOT/"configs/v2_training_frozen.json")
+        assert frozen["v2_spec_sha256"]==digest(ROOT/"configs/v2.json")
+        budget=frozen["budget"]
+        env_count, update_count, steps = (budget[x] for x in ("environments","updates","steps_per_update"))
+        weights=frozen["weights"]
+        if args.phase=="base":
+            assert args.group=="BASE"
+            folder=ROOT/"logs/base"/str(args.seed)
+        else:
+            assert args.group in settings["groups"]
+            folder=ROOT/"logs/push"/args.group/str(args.seed)
     folder.mkdir(parents=True, exist_ok=True)
-    if (folder / "receipt.json").exists():
-        raise RuntimeError(f"Completed run already exists: {folder}")
+    if (folder/"receipt.json").exists():
+        print(f"Already finished {folder}")
+        return
+    if (folder/"configuration.json").exists():
+        raise RuntimeError(f"Incomplete run exists: {folder}")
     if torch.cuda.device_count() != 1 or len(jax.devices("gpu")) != 1:
         raise RuntimeError("Each policy process must see exactly one CUDA device")
     print("Devices", jax.devices("gpu"), torch.cuda.get_device_name(0), flush=True)
-    random.seed(args.seed)
-    np.random.seed(args.seed)
-    torch.manual_seed(args.seed)
+    effective_seed=args.seed+spec["stage2_rng_offset"] if args.phase=="push" else args.seed
+    random.seed(effective_seed)
+    np.random.seed(effective_seed)
+    torch.manual_seed(effective_seed)
     torch.set_num_threads(2)
-    warp.config.kernel_cache_dir = str(ROOT / "cache/warp")
-    study = CourseJoystick(settings, args.group, update_count, options["steps"], env_count)
-    scheduler = CapScheduler(settings["course"], settings["groups"][args.group]["caps"])
-    ledger = EpisodeLedger(folder, scheduler, study._config.episode_length, study.dt)
-    bridge = StudyBridge(study, env_count, args.seed, ledger, options["steps"], device_rank=0,
+    warp.config.kernel_cache_dir = os.environ["WARP_CACHE_PATH"]
+    study = CourseJoystick(settings,args.group,update_count,steps,env_count,args.phase,weights)
+    scheduler = CapScheduler(settings["course"],settings["groups"].get(args.group,{"caps":"off"})["caps"])
+    ledger = EpisodeLedger(folder,scheduler,study._config.episode_length,study.dt)
+    bridge = StudyBridge(study,env_count,effective_seed,ledger,steps,device_rank=0,
                          randomization_fn=registry.get_domain_randomizer(settings["task"]))
     rl = get_rl_config(settings["task"])
     rl.obs_groups = {"policy": ["state"], "critic": ["privileged_state"]}
-    rl.seed = args.seed
+    rl.seed = effective_seed
     rl.logger = "tensorboard"
     rl.run_name = f"{args.group}-{args.seed}"
-    rl.num_steps_per_env = options["steps"]
+    rl.num_steps_per_env = steps
     rl.max_iterations = update_count
     rl.save_interval = options["checkpoint_interval"]
     train_cfg = rl.to_dict()
     write_json(folder / "configuration.json", {
-        "args": vars(args), "budget": spec, "environment": study._config.to_dict(), "rsl_rl": train_cfg,
+        "args":vars(args), "budget":budget, "seed_runtime":effective_seed, "reward_weights":weights, "environment": study._config.to_dict(), "rsl_rl": train_cfg,
         "device_mask": os.environ.get("CUDA_VISIBLE_DEVICES"), "slurm_job": os.environ.get("SLURM_JOB_ID"),
         "slurm_step": os.environ.get("SLURM_STEP_ID"), "project_config_sha256": digest(ROOT / "configs/study.json"),
     })
     runner = TimedRunner(bridge, train_cfg, log_dir=str(folder), device="cuda:0")
+    initial = None
+    if args.phase=="push":
+        base=ROOT/"logs/base"/str(args.seed) if not args.smoke else ROOT/"logs/smoke_v2/base/BASE"/str(args.seed)
+        source=base/"final.pt"
+        base_sha=digest(source)
+        assert base_sha==load_json(base/"receipt.json")["checkpoint_sha256"]
+        if not args.smoke:
+            gate=load_json(ROOT/"results/base_gate.json")
+            assert gate["all_passed"] and gate["checkpoint_sha256"][str(args.seed)]==base_sha
+        snapshot=torch.load(source,map_location="cpu",weights_only=False)
+        runner.alg.policy.load_state_dict(snapshot["model_state_dict"],strict=True)
+        actual=runner.alg.policy.state_dict()
+        assert all(torch.equal(value.cpu(),snapshot["model_state_dict"][name]) for name,value in actual.items())
+        assert not runner.alg.optimizer.state
+        initial={"checkpoint_sha256":base_sha,"seed":args.seed,"optimizer":"fresh Adam",
+                 "state_keys_verified":len(actual),"observation_normalization_included":True}
+        write_json(folder/"initialization.json",initial)
     status = []
     native_log = runner.logger.log
     with (folder / "iteration_times.jsonl").open("w", buffering=1) as log:
@@ -172,17 +209,17 @@ def main():
     if bridge.num_obs != (48,) and bridge.num_obs != 48:
         raise RuntimeError(f"Unexpected actor observation shape {bridge.num_obs}")
     wall = time.perf_counter() - begin
-    actual_steps = env_count * options["steps"] * update_count
+    actual_steps = env_count * steps * update_count
     steady = status[1:] or status
     measured = sum(r["collection_seconds"] + r["learning_seconds"] for r in steady)
     write_json(folder / "receipt.json", {
-        "group": args.group, "seed": args.seed, "phase": args.phase, "smoke": args.smoke, "probe": args.probe,
-        "envs": env_count, "updates": update_count, "rollout_steps": options["steps"], "environment_steps": actual_steps,
+        "group": args.group, "seed": args.seed, "phase": args.phase, "smoke": args.smoke, "init":initial,
+        "envs": env_count, "updates": update_count, "rollout_steps":steps, "environment_steps": actual_steps,
         "actor_obs": bridge.num_obs, "critic_obs": bridge.num_privileged_obs, "actions": bridge.num_actions,
         "rendered_backend": settings["sim_impl"], "completed_episodes": ledger.total_episodes,
         "exposed_episodes": ledger.exposed_episodes, "perturbation_events": ledger.event_total,
         "first_step_seconds": bridge.first_step_seconds, "reset_seconds": bridge.reset_seconds,
-        "steady_steps_per_second": (env_count * options["steps"] * len(steady)) / measured,
+        "steady_steps_per_second": (env_count * steps * len(steady)) / measured,
         "steady_training_seconds": measured, "wall_seconds": wall, "effective_steps_per_second": actual_steps / wall,
         "checkpoint_write_seconds": sum(runner.checkpoint_seconds), "checkpoint_sha256": digest(final),
         "checkpoint": str(final), "normalization_state": norm, "final_caps": scheduler.caps.tolist(),

@@ -1,6 +1,6 @@
 
-export GO1_PROJECT=/file_storage01/home/weiyu/lanyi/projects/go1_push_curriculum
-export PYTHONPATH="$GO1_PROJECT:$GO1_PROJECT/vendor/mujoco_playground"
+export GO1_PROJECT="${GO1_PROJECT:-/file_storage01/home/weiyu/lanyi/projects/go1_push_curriculum/v2-20261207}"
+export PYTHONPATH="$(dirname "$(realpath "$GO1_PROJECT/go1study")"):$GO1_PROJECT/vendor/mujoco_playground"
 export PATH="$GO1_PROJECT/env/bin:$PATH"
 export XLA_PYTHON_CLIENT_PREALLOCATE=false
 export JAX_COMPILATION_CACHE_DIR="$GO1_PROJECT/cache/jax"

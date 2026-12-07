@@ -1,4 +1,28 @@
-# 具身智能作业
+# 具身智能作业 · Go1 V2
+
+Go1 的第二版实验分支使用公共基础模型与三个速度档的受扰恢复训练。V1 冻结在 [原提交](https://github.com/slyfeness/embodied-intelligence-assignment/tree/95b8e8d2bbc97c33b2089d39d87a0593c740ae9a) 和 [原数据发布](https://github.com/slyfeness/embodied-intelligence-assignment/releases/tag/go1-study-20261207)。
+
+- [V2 实验报告](v2/report/REPORT_V2.md)、[V1 新口径逐模型复评](v2/report/M1_V1_REEVALUATION.md)、[修改清单](V2_CHANGES.md)。
+- [正式逐回合评估与统计](v2/results/push/)、[基础模型验收](v2/results/base/)、[图表](v2/figures/)。
+- [完整训练数据与权重](https://github.com/slyfeness/embodied-intelligence-assignment/releases/tag/go1-v2-20261207)、[SHA-256](v2/RELEASE_SHA256SUMS.txt)、[逐文件清单](v2/MANIFEST.json)。
+
+用 Release 的 SHA256SUMS.txt 核对压缩包，再解压到独立的 V2 实验输出根。原日志路径为 `logs/base`、`logs/push`、`logs/dev` 和 `logs/queues`。Git 中的 V1 文件属于历史快照，V2 发布结果在 `v2/`。
+
+## 祝融复现入口
+
+运行环境沿用 V1 MuJoCo Playground v0.2.0、RSL-RL 3.2.0、JAX 和 MuJoCo Warp。参见 [原环境说明](reproduction/server_README.md)。复现前调整 `tools/runtime.sh` 和 `tools/v2_launch.sh` 中的路径与作业配置，输入 V1 的 12 个正式最终权重作为 M1 的只读输入。以下每个模块都通过 Slurm 执行。CPU 单测在独立 CPU 作业运行。
+
+```bash
+bash tools/v2_launch.sh "$ALLOCATION" tools.v2_m1
+bash tools/v2_launch.sh "$ALLOCATION" tools.v2_stage1 --develop --formal
+bash tools/v2_launch.sh "$ALLOCATION" tools.v2_stage2
+bash tools/v2_launch.sh "$ALLOCATION" tools.v2_efficiency
+```
+
+评估指标和验收由各模块落盘。结果整理使用 `tools.v2_verify_ledger`、`tools.v2_plots` 和 `tools.v2_report`。真实关键帧通过 `tools.v2_plots --render-only` 在获配 GPU 的步骤中生成。
+
+## V1 历史项目入口
+
 
 ## Go1 分速度扰动课程
 

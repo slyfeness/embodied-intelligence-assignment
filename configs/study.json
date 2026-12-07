@@ -53,7 +53,7 @@
     "push_episode_probability": 0.7,
     "success_length_fraction": 0.9,
     "success_tracking_fraction": 0.8,
-    "force_epsilon": 1e-8
+    "force_epsilon": 1e-08
   },
   "groups": {
     "B0": {
@@ -131,7 +131,7 @@
     "post_failure_speed_error": 2.5,
     "success_tracking_rough": 0.8,
     "ood_friction": 0.2,
-    "ood_torso_added_mass": 1.5,
+    "ood_torso_added_mass": 3.0,
     "render_width": 1280,
     "render_height": 720,
     "rough_height_scales": [
@@ -140,6 +140,7 @@
       3,
       4,
       5
-    ]
+    ],
+    "task_tracking_threshold": 0.8
   }
 }

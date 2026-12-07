@@ -1,0 +1,16 @@
+{
+  "v1_commit": "95b8e8d2bbc97c33b2089d39d87a0593c740ae9a",
+  "v1_release": "go1-study-20261207",
+  "formal_seeds": [404, 505, 606, 707, 808],
+  "development_seeds": [9021, 9022],
+  "stage2_rng_offset": 10000,
+  "eval_seed": 873219,
+  "dev_eval_seed": 902180,
+  "gate_eval_seed": 942841,
+  "cases_per_cell": 20,
+  "amplitudes": [0, 0.4, 1.5, 3.0, 4.5],
+  "rough_layout": {"spawn": [0, 0], "terrain_scale": 1},
+  "training": {"environments": 4096, "steps_per_update": 24, "updates": 1000, "processes_per_gpu": 2},
+  "base_gate": {"survival_min": 0.95, "tracking_min": 0.8, "rmse_max": 0.25},
+  "course": {"frontier_fraction": 0.8, "push_time_s": [3, 6]}
+}

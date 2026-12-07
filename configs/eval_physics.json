@@ -1,7 +1,7 @@
 {
-  "rough_contact_capacity": 8192,
-  "rough_ccd_capacity": 8192,
+  "rough_contact_capacity": 16384,
+  "rough_ccd_capacity": 16384,
   "backend": "warp",
   "scope": "Go1JoystickRoughTerrain evaluation and calibration only",
-  "rough_ccd_iterations": 96
+  "rough_ccd_iterations": 384
 }
