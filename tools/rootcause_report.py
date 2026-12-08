@@ -145,7 +145,7 @@ def mechanisms(lines,controls):
     if isinstance(static,dict):
         static=list(static.values())
     ranges=[f"{item['seed']}：{min(item['action_std']):.3f}–{max(item['action_std']):.3f}" for item in static]
-    lines.extend(["",f"保存的五个基础 Gaussian 的逐维标准差范围为 {'；'.join(ranges)}。"
+    lines.extend(["",f"保存的五个基础 Gaussian 的逐维标准差范围为 {'，'.join(ranges)}。"
                   "动作分布较窄，均值偏移相对标准差越大，同一固定观测上的 KL 越高。"])
     d=next(r for r in scale if r["seed"]==404 and r["variant"]=="original")
     d1=phase(controls,"D1",404,1)

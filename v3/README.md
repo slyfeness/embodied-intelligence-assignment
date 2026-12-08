@@ -43,6 +43,8 @@ python -m unittest discover -s tests -v
 
 [Release](https://github.com/slyfeness/embodied-intelligence-assignment/releases/tag/go1-v3-rootcause-20261208) 分包提供三个冻结种子的全批次、诊断权重、短训练检查点和日志。直接可查的数据与大包内相对路径、文件字节数及 SHA-256 一起登记在 [MANIFEST.json](MANIFEST.json)，包 SHA-256 见 [SHA256SUMS.txt](SHA256SUMS.txt)。如需校验归档，下载到独立目录，在目录内执行 sha256sum -c SHA256SUMS.txt，再用 tar -tzf 列出内容，校验解出的文件与 Manifest 一致。
 
+可用 [完整性校验工具](../tools/rootcause_verify.py) 直接验证检出的 Git 文件及下载归档，不必解压。运行 python tools/rootcause_verify.py . --assets /path/to/downloaded-release。
+
 基础和短控制检查点保存 Actor、Critic、各归一化缓冲、动作标准差和 Adam。训练检查点另外保存完成更新数和诊断运行信息。独立 PPO 更新权重记录对应输入批次哈希，冻结 rollout 包存有统一批次和固定环境的状态证据。检查点未序列化整个模拟器、在途环境状态与完整随机数生成器状态，因此从旧权重启动是新分叉。恢复 Adam 也不会恢复旧仿真进程的随机轨迹。
 
 作者许可证沿用仓库和各上游文件。V3 改动详见 [CHANGELOG.md](CHANGELOG.md)。
