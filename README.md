@@ -1,5 +1,8 @@
 # 具身智能作业 · Go1 V2
 
+[Go1 V4 长期稳定性与分速度抗扰动课程](v4/README.md)。
+
+
 [Go1 V3 根因诊断与可复算材料](v3/README.md)。
 
 Go1 的第二版实验分支使用公共基础模型与三个速度档的受扰恢复训练。V1 冻结在 [原提交](https://github.com/slyfeness/embodied-intelligence-assignment/tree/95b8e8d2bbc97c33b2089d39d87a0593c740ae9a) 和 [原数据发布](https://github.com/slyfeness/embodied-intelligence-assignment/releases/tag/go1-study-20261207)。
