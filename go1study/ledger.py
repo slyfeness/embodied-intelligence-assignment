@@ -19,7 +19,7 @@ class EpisodeLedger:
         self.active_forces=set()
         self.total_episodes=self.exposed_episodes=self.event_total=0
         self.steps=0
-        self.updates.write(json.dumps({"iteration":0,"caps":scheduler.caps.tolist(),"version":0})+"\n")
+        self.updates.write(json.dumps({"iteration":0,"caps":scheduler.caps.tolist(),"version":scheduler.version})+"\n")
 
     def consume(self,rollout,iteration):
         col={name:i for i,name in enumerate(PACKET_COLUMNS)}
