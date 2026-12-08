@@ -1,0 +1,10 @@
+{
+  "frozen_cases": [404, 606, 808],
+  "minibatch_seed": 602410,
+  "variants": {
+    "original": {},
+    "lower_lr": {"learning_rate": 0.00003},
+    "resume_adam": {"resume_adam": true},
+    "adaptive_kl": {"schedule": "adaptive"}
+  }
+}

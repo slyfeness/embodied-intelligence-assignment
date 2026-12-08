@@ -142,6 +142,7 @@ def main():
     p=argparse.ArgumentParser()
     p.add_argument("--sample-only",action="store_true")
     p.add_argument("--seeds",type=int,nargs="+")
+    p.add_argument("--weights",type=Path,help="Directory containing <seed>/final.pt from the base-input release")
     a=p.parse_args()
     settings=load_json(SPEC)
     seeds=a.seeds or settings["frozen_rollout_seeds"]
@@ -151,7 +152,7 @@ def main():
     for seed in seeds:
         folder=ROOT/"results/frozen_rollout"/str(seed)
         receipt=load_json(folder/"receipt.json")
-        checkpoint=base_path(seed)
+        checkpoint=a.weights/str(seed)/"final.pt" if a.weights else base_path(seed)
         assert receipt["model_sha256"]==digest(checkpoint)
         policy=load_actor(checkpoint,"cpu")
         with torch.inference_mode():
