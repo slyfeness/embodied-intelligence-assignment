@@ -143,8 +143,9 @@ def main():
         print("No pending runs under the frozen V4 stage",a.action)
         return
     if a.action=="test":
+        trace_seed=next((s for g,s in sets if g=="BASE" and (f"B1_{s}",s) in sets and (f"B2_{s}",s) in sets),None)
         jobs=[(f"{g}-{s}","tools.v4_eval",["--cohort","formal","--label",g,"--seed",str(s),"--extras",
-                                           *(["--trace"] if g in ("BASE",f"B1_{s}",f"B2_{s}") and s==sets[0][1] else [])]) for g,s in sets]
+                                           *(["--trace"] if g in ("BASE",f"B1_{s}",f"B2_{s}") and s==trace_seed else [])]) for g,s in sets]
     else:
         jobs=[(f"{g}-{s}","tools.v4_formal",[a.action,"--label",g,"--seed",str(s)]) for g,s in sets]
     run_grid(f"V4-formal-{a.action}-{a.batch}",jobs,slots=a.slots)

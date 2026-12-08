@@ -21,7 +21,7 @@ def percent(number):
 
 
 def points(number):
-    return f"{100*float(number):+.1f}"
+    return f"{100*float(number):+.1f}" if number not in (None,"") else "—"
 
 
 def save(fig,name):
@@ -61,8 +61,9 @@ def group_figure(data,groups):
                            ("Strong recovery and survival AUC","Rough task success","Low friction and added mass task success")):
         for i,group in enumerate(groups):
             scores=[float(r[key]) for r in data if r["group"]==group]
-            ax.scatter(i+np.linspace(-.12,.12,len(scores)),scores,color=COLORS[group])
-            ax.errorbar(i,mean(scores),yerr=stdev(scores),fmt="_",capsize=4,color="#263644")
+            if scores:
+                ax.scatter(i+np.linspace(-.12,.12,len(scores)),scores,color=COLORS[group])
+                ax.errorbar(i,mean(scores),yerr=stdev(scores) if len(scores)>1 else None,fmt="_",capsize=4,color="#263644")
         ax.set(xticks=range(len(groups)),xticklabels=groups,title=title,ylim=(-.03,1.05))
         ax.grid(axis="y",alpha=.2)
     save(fig,"03_model_performance.png")
@@ -73,6 +74,8 @@ def response_figure(cells,groups,spec):
     for band,ax in enumerate(axes):
         for group in groups:
             support=[a for a in spec["amplitudes"] if a]
+            if not any(r["group"]==group for r in cells):
+                continue
             values=[mean(float(r["recovery_and_survival"]) for r in cells if r["scene"]=="flat"
                          and int(r["band"])==band and r["group"]==group and float(r["a"])==a) for a in support]
             ax.plot(support,values,marker="o",color=COLORS[group],label=group)
@@ -85,13 +88,14 @@ def response_figure(cells,groups,spec):
 
 def paired_figure(models,summary):
     fig,ax=plt.subplots(figsize=(10,5),layout="constrained")
-    for start,stop,seed in zip((r for r in models if r["group"]=="B1"),
-                               (r for r in models if r["group"]=="B2"),summary["seeds"]):
-        assert int(start["seed"])==seed==int(stop["seed"])
+    found={(r["group"],int(r["seed"])):r for r in models}
+    for seed in summary["seeds"]:
+        start,stop=(found[g,seed] for g in ("B1","B2"))
         y=[float(r["strong_recovered_survived_auc"]) for r in (start,stop)]
         ax.plot((0,1),y,marker="o",label=str(seed))
     ax.set(xticks=[0,1],xticklabels=["B1","B2"],ylabel="Strong recovery and survival AUC",ylim=(0,1.025))
-    ax.legend(title="Seed")
+    if summary["seeds"]:
+        ax.legend(title="Seed")
     ax.grid(axis="y",alpha=.2)
     save(fig,"05_primary_paired_seeds.png")
 
@@ -101,6 +105,8 @@ def course_figure(seeds):
     for ax,group in zip(axes,("B1","B2")):
         for seed in seeds:
             file=ROOT/"logs/diagnostic"/f"{group}_{seed}"/str(seed)/"course_updates.jsonl"
+            if not file.exists():
+                continue
             rows=[json.loads(line) for line in file.read_text().splitlines()]
             for band,c in zip((0,1,2),("#325c83","#bb603b","#418367")):
                 if group=="B1" and band:
@@ -146,7 +152,11 @@ def tradeoff_figure(models,groups):
 def frames(seeds):
     from PIL import Image,ImageDraw
     from tools.render_traces import draw
-    first=seeds[0]
+    first=next((s for s in seeds if all((ROOT/"results/v4/formal"/f"{g}_{s}"/str(s)/"1000_flat.npz").exists()
+                                        for g in ("B1","B2"))),None)
+    if first is None:
+        write_json(OUT/"frame_provenance.json",{"status":"No paired final state traces were available"})
+        return
     files=[ROOT/"results/v4/formal"/f"{name}_{first}"/str(first)/"1000_flat.npz" for name in ("B1","B2")]
     case,other=[load_json(f.with_suffix(".json"))["trace_case"] for f in files]
     assert case==other
@@ -266,7 +276,11 @@ def formal(lines,gate):
         if row["metric"]=="strong_recovered_survived_auc":
             lines.append(f"| {row['comparison']} | {points(row['mean'])} | [{points(row['ci_low'])}, {points(row['ci_high'])}] | {row['n_seeds']} |")
     lines.append("")
-    if summary["ci_low"]>0:
+    terminal=load_json(ROOT/"results/v4_formal_terminal.json")
+    lines.append(f"\n预定 {terminal['planned_models']} 个模型，{terminal['evaluable_models']} 个有可评分最终权重。终态账本保留未完成或数值失败的原因。")
+    if summary["n_seeds"]<cfg["minimum_eligible_seeds"]:
+        lines.append("有效完整配对数低于预定最小种子数，主比较仅作描述。")
+    elif summary["ci_low"]>0:
         lines.append("主比较的配对区间完全高于零，当前协议下 B2 的强扰动恢复且存活优于 B1。")
     elif summary["ci_high"]<0:
         lines.append("主比较的配对区间完全低于零，当前协议下 B2 的强扰动表现低于 B1。")
@@ -291,7 +305,7 @@ def formal(lines,gate):
         ("RQ6 最终能力","B2","BASE","strong_recovered_survived_auc","强扰恢复且存活 AUC"),
     ):
         evidence=next(r for r in rows if r["comparison"]==f"{a}-{b}" and r["metric"]==metric)
-        value=(f"{float(evidence['mean']):+.4f}" if metric in ("normal_rmse","strong_action_delta") else
+        value=(f"{float(evidence['mean']):+.4f}" if evidence["mean"] not in (None,"") and metric in ("normal_rmse","strong_action_delta") else
                points(evidence["mean"])+" 个百分点")
         lines.append(f"| {question} | {a}−{b} | {title} | {value} |")
     motion=load_csv(OUT/"formal_long_run_motion.csv")

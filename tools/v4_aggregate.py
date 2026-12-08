@@ -29,13 +29,17 @@ def verify_rows(path, cases, sig):
     return rows,evidence
 
 
-def model_rows(evaluations, final_manifest, gate, spec):
+def model_rows(evaluations, final_manifest, gate, spec, terminal):
     cohort=load_json(final_manifest)
     sig=digest(final_manifest)
     rows=[]
     cells=[]
+    audited={(r["group"],r["seed"]):r for r in terminal["records"]}
     for seed in gate["eligible"]:
         for group in spec["groups"]:
+            status=audited[group,seed]
+            if not status["evaluable"]:
+                continue
             label=group if group=="BASE" else f"{group}_{seed}"
             step=spec["base_updates"] if group=="BASE" else spec["stage2_updates"]
             directory=evaluations/label/str(seed)
@@ -44,7 +48,7 @@ def model_rows(evaluations, final_manifest, gate, spec):
             raw,proof=verify_rows(flat,cohort["flat"]["cases"],sig)
             assert proof["native_backend"]=="warp"
             spot=evaluate_csv(flat,cohort["flat"]["cases"],sig)
-            row=key|calculate(spot,spec["motion_gate"])
+            row=key|{"training_status":status["status"]}|calculate(spot,spec["motion_gate"])
             row["strong_recovered_survived_auc"]=amplitude_auc(spot,"recovery_and_survival",spec["primary_amplitudes"])
             row["v2_v3_common_recovery_auc"]=amplitude_auc(spot,"recovery",(1.5,3.0,4.5))
             row["high_speed_strong_recovery_rate"]=mean(r["recovery"] for r in spot if r["band"]==2 and r["a"] in spec["primary_amplitudes"])
@@ -69,21 +73,24 @@ def model_rows(evaluations, final_manifest, gate, spec):
     return rows,cells
 
 
-def summarize(rows,output):
+def summarize(rows,output,spec):
     models={(r["group"],r["seed"]):r for r in rows}
     seeds=sorted({r["seed"] for r in rows})
-    groups=list(dict.fromkeys(r["group"] for r in rows))
+    groups=spec["groups"]
     fields=("strong_recovered_survived_auc","recovery_auc","normal_success","normal_rmse",
             "worst_band_recovery","high_speed_strong_recovery_rate","strong_action_delta",
             "strong_roll_rms","strong_pitch_rms","strong_rmse","pre_push_failure","rough_task_success","ood_task_success")
     group_summary=[]
     pairs=[]
+    empty={"n_seeds":0,"mean":None,"sd":None,"ci_low":None,"ci_high":None,"seed_scores":[]}
     for key in fields:
         for name in groups:
-            group_summary.append({"group":name,"metric":key,**interval([models[name,i][key] for i in seeds])})
+            values=[models[name,i][key] for i in seeds if (name,i) in models]
+            group_summary.append({"group":name,"metric":key,**(interval(values) if values else empty)})
         for a,b in PAIRS:
-            paired=[models[a,seed][key]-models[b,seed][key] for seed in seeds]
-            pairs.append({"comparison":f"{a}-{b}","metric":key,"seeds":seeds,**interval(paired)})
+            matched=[i for i in seeds if (a,i) in models and (b,i) in models]
+            paired=[models[a,seed][key]-models[b,seed][key] for seed in matched]
+            pairs.append({"comparison":f"{a}-{b}","metric":key,"seeds":matched,**(interval(paired) if paired else empty)})
     dump(output/"formal_models.csv",rows)
     dump(output/"formal_groups.csv",group_summary)
     dump(output/"formal_paired_contrasts.csv",pairs)
@@ -120,16 +127,25 @@ def exposure(ledger_root, output):
         dump(output/"training_exposure.csv",rows)
 
 
-def summarize_motion_checkpoints(gate,spec,out):
+def summarize_motion_checkpoints(gate,spec,terminal,out):
     from tools.v4_gates import evaluated
     from tools.v3_stats import retreat
     rows=[]
     paths=[]
+    by_label={r["label"]:r for r in terminal["records"]}
     for seed in gate["eligible"]:
         for group in spec["groups"]:
             if group=="BASE":
                 continue
             label=f"{group}_{seed}"
+            record=by_label[label]
+            if not record["evaluable"]:
+                rows.append({"group":group,"seed":seed,"first_failed_gate_update":None,
+                             "first_sustained_failure_update":None,"initial_pass":None,"final_pass":False,
+                             "all_updates_finite":False,"adjacent_probe_kl_max":None,
+                             "final_cumulative_probe_kl":None,"final_executed_action_probe_change":None,
+                             "status":record["status"]})
+                continue
             checks=[]
             for step in spec["checkpoints"]:
                 summary,_=evaluated("base",label,seed,step,True)
@@ -146,8 +162,9 @@ def summarize_motion_checkpoints(gate,spec,out):
                          "adjacent_probe_kl_max":max((x["previous_to_current_kl_on_frozen_probe"] for x in optimizer
                                                      if x["previous_to_current_kl_on_frozen_probe"] is not None),default=None),
                          "final_cumulative_probe_kl":optimizer[-1]["base_to_current_kl_on_frozen_probe"],
-                         "final_executed_action_probe_change":optimizer[-1]["clipped_probe_action_from_base_mean"]})
-    dump(out/"formal_motion_checkpoints.csv",paths)
+                         "final_executed_action_probe_change":optimizer[-1]["clipped_probe_action_from_base_mean"],"status":record["status"]})
+    if paths:
+        dump(out/"formal_motion_checkpoints.csv",paths)
     dump(out/"formal_long_run_motion.csv",rows)
 
 
@@ -156,6 +173,7 @@ def main():
     parser.add_argument("--evaluations",type=Path,default=ROOT/"results/v4/formal")
     parser.add_argument("--manifest",type=Path,default=ROOT/"configs/v4_formal_manifest.json")
     parser.add_argument("--gate",type=Path,default=ROOT/"results/v4_base_gate.json")
+    parser.add_argument("--terminal",type=Path,default=ROOT/"results/v4_formal_terminal.json")
     parser.add_argument("--spec",type=Path,default=ROOT/"configs/v4.json")
     parser.add_argument("--output",type=Path,default=ROOT/"results/v4/summary")
     parser.add_argument("--skip-exposure",action="store_true")
@@ -163,10 +181,13 @@ def main():
     args=parser.parse_args()
     args.output.mkdir(parents=True,exist_ok=True)
     if not args.dev_only:
-        rows,cells=model_rows(args.evaluations,args.manifest,load_json(args.gate),load_json(args.spec))
-        summarize(rows,args.output)
+        spec=load_json(args.spec)
+        terminal=load_json(args.terminal)
+        rows,cells=model_rows(args.evaluations,args.manifest,load_json(args.gate),spec,terminal)
+        assert len(rows)==terminal["evaluable_models"]
+        summarize(rows,args.output,spec)
         dump(args.output/"formal_cells.csv",cells)
-        summarize_motion_checkpoints(load_json(args.gate),load_json(args.spec),args.output)
+        summarize_motion_checkpoints(load_json(args.gate),spec,terminal,args.output)
         assert sum(r["episodes"] for r in cells)==len(rows)*440
         print("Formal models / episodes:",len(rows),len(rows)*440,flush=True)
     if not args.skip_exposure:
