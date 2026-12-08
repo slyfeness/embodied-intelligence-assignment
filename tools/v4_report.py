@@ -192,7 +192,23 @@ def report():
         initial,final=row["checks"][0],row["checks"][-1]
         lines.append(f"| {row['label']} | {row['with_push']} | {row['final_motion_pass']} | {row['sustained_failure']} | "
                      f"{percent(initial['recovery_auc'])} → {percent(final['recovery_auc'])} | {row['passed']} |")
-    lines.extend(["","开发门槛按各速度档检查，每点使用固定清单。记录学习率后核对实际 Adam，所有策略变化和失败行均保留。"])
+    lines.extend(["","开发门槛按各速度档检查，每点使用固定清单。记录学习率后核对实际 Adam，所有策略变化和失败行均保留。",
+                  "", "| 环境与种子 | 壁钟秒 | 稳态收集加优化秒/更新 | 实测施力活跃步 | 最大实际力 N |",
+                  "|---|---:|---:|---:|---:|"])
+    for run in runs:
+        force=run["verified_actual_force"]
+        lines.append(f"| {run['label']} | {run['wall_seconds']:.1f} | {run['steady_update_seconds_median']:.3f} | "
+                     f"{force['active_samples']:,} | {force['max_abs_force_N']:.2f} |")
+    lines.extend(["","### 开发高幅值和同条件复跑","","| 种子 | a | 三档恢复且存活 | 平均峰值力 N | 平均绝对冲量 N·s |",
+                  "|---:|---:|---|---:|---:|"])
+    for observed in known[0]["strong_calibration"]:
+        row=" / ".join(map(percent,observed["recovery_and_survival_by_speed"]))
+        lines.append(f"| {observed['seed']} | {observed['amplitude']} | {row} | "
+                     f"{observed['mean_force_N']:.2f} | {observed['mean_abs_impulse_Ns']:.3f} |")
+    repeat=known[0]["warp_same_conditions_repeat"]
+    if repeat:
+        lines.append(f"\n同一权重和输入清单分别初始化，{repeat['matched_cases']} 个回合中 "
+                     f"{repeat['success_flag_disagreement']} 个成功标记不同，{repeat['survival_flag_disagreement']} 个存活标记不同。")
     gate_file=ROOT/"results/v4_base_gate.json"
     if not accepted:
         lines.extend(["","开发配置未通过长期验收。正式对照未启动，因此 RQ2–RQ6 暂无来自 V4 的正式证据。"])
@@ -241,6 +257,30 @@ def formal(lines,gate):
     lines.extend(["","正式范围同时报告无扰、粗糙地形和质量与摩擦分布外指标。"
         "共同强度上限允许的实际暴露仍可能不同，课程上限和幅值统计用于解释配对差而不能单独充当机制证据。",
         "[主指标可复算数据](../results/v4/summary/formal_models.csv) · [配对区间](../results/v4/summary/formal_paired_contrasts.csv)"])
+    lines.extend(["","### RQ1–RQ6 的直接比较","",
+                  "区间按同种子训练条件配对。以下同时保留常规运动与主指标，即使方向相反也分别报告。",
+                  "", "| 问题 | 比较 | 对应指标 | 平均变化 |",
+                  "|---|---|---|---:|"])
+    for question,a,b,metric,title in (
+        ("RQ1 长期微调","C0","BASE","normal_success","无扰成功率"),
+        ("RQ1 运动质量","C0","BASE","normal_rmse","无扰 RMSE（m/s）"),
+        ("RQ2 相对基础","B0","BASE","strong_recovered_survived_auc","强扰恢复且存活 AUC"),
+        ("RQ2 相对等预算无扰","B0","C0","strong_recovered_survived_auc","强扰恢复且存活 AUC"),
+        ("RQ3 自适应课程","B1","B0","strong_recovered_survived_auc","强扰恢复且存活 AUC"),
+        ("RQ4 分速度","B2","B1","strong_recovered_survived_auc","强扰恢复且存活 AUC"),
+        ("RQ4 高速","B2","B1","high_speed_strong_recovery_rate","高速强扰恢复率"),
+        ("RQ5 平滑惩罚","B2","B3","strong_action_delta","强扰动作变化量"),
+        ("RQ6 最终能力","B2","BASE","strong_recovered_survived_auc","强扰恢复且存活 AUC"),
+    ):
+        evidence=next(r for r in rows if r["comparison"]==f"{a}-{b}" and r["metric"]==metric)
+        value=(f"{float(evidence['mean']):+.4f}" if metric in ("normal_rmse","strong_action_delta") else
+               points(evidence["mean"])+" 个百分点")
+        lines.append(f"| {question} | {a}−{b} | {title} | {value} |")
+    verification=load_json(ROOT/"results/v4_run_verification.json")
+    actual_b2=[r for r in verification["runs"] if r["label"].startswith("B2_")]
+    lines.extend(["",f"在 B2 的 {len(actual_b2)} 个实际运行中，"
+                  f"{sum(r['beyond_common_cap'] for r in actual_b2)} 个形成过不同档的扰动上界。"
+                  "结论结合实际暴露分布和每速度档恢复曲线，不能从上界差单独推导。"])
     group_figure(models,groups)
     response_figure(cells,groups,cfg)
     paired_figure(models,summary)

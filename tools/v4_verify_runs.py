@@ -6,7 +6,7 @@ from collections import defaultdict
 import numpy as np
 import torch
 
-from eval.model import load_actor
+from eval.model import load_actor,policy_input
 from go1study.project import ROOT,digest,load_json,write_json
 from tools.v4_eval import freeze_source,SPEC
 from tools.v4_protocol import optimizer_receipt
@@ -64,10 +64,10 @@ def complete_runs():
     for source,arms in by_source.items():
         first,ref,probe=arms[0]
         with torch.inference_mode():
-            consistent=ref.act_inference({"state":torch.from_numpy(probe)})
+            consistent=ref.act_inference(policy_input(torch.from_numpy(probe)))
             for lab,policy,_ in arms:
                 assert all(torch.equal(a,b) for a,b in zip(ref.state_dict().values(),policy.state_dict().values()))
-                actual=policy.act_inference({"state":torch.from_numpy(probe)})
+                actual=policy.act_inference(policy_input(torch.from_numpy(probe)))
                 assert torch.equal(actual,consistent)
         equality.append({"source_sha256":source,"branches":[a[0] for a in arms],"same_weights_norms_and_outputs":True})
     return {"runs":results,"common_probe_output_equality":equality,"evaluation_manifests":
