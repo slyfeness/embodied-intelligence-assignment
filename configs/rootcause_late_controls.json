@@ -1,0 +1,10 @@
+{
+  "purpose": "Fresh paired branches around two observed historical failure windows; resume the checkpoint's policy and Adam; restore observed course state; replace environment state and RNG from seed.",
+  "checks": [0, 1, 5, 10, 25, 49],
+  "runs": {
+    "L0_404": {"group": "B0", "seed": 404, "v2_checkpoint_index": 900, "updates": 49, "resume_adam": true, "learning_rate": 0.0003},
+    "L1_404": {"group": "B0", "seed": 404, "v2_checkpoint_index": 900, "updates": 49, "resume_adam": true, "learning_rate": 0.00003},
+    "L0_606": {"group": "B2", "seed": 606, "v2_checkpoint_index": 400, "updates": 49, "resume_adam": true, "learning_rate": 0.0003},
+    "L1_606": {"group": "B2", "seed": 606, "v2_checkpoint_index": 400, "updates": 49, "resume_adam": true, "learning_rate": 0.00003}
+  }
+}

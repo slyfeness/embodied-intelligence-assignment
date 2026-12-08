@@ -17,6 +17,7 @@ from go1study.scheduler import CapScheduler
 from go1study.v3_ppo_audit import PPOAudit,policy_on
 from go1study.v3_training import finite_json
 from tools.v2_grid import run_grid
+from tools.v3_eval import V2
 
 PLAN=ROOT/"configs/rootcause_controls.json"
 
@@ -39,8 +40,9 @@ def save_sample(path,storage,policy,count=48):
     np.savez_compressed(path,**items)
 
 
-def run(label):
-    plan=load_json(PLAN)
+def run(label, late=False):
+    plan_path=ROOT/"configs/rootcause_late_controls.json" if late else PLAN
+    plan=load_json(plan_path)
     item=plan["runs"][label]
     seed,updates=item["seed"],item["updates"]
     folder=ROOT/"logs/diagnostic"/label/str(seed)
@@ -52,11 +54,26 @@ def run(label):
     if (folder/"configuration.json").exists():
         raise RuntimeError(f"Incomplete control {label}")
     begin=time.perf_counter()
-    runner,env,fixed,initial_checkpoint=construct(seed,item["group"],folder,may_push=item.get("may_push",True))
+    source=None
+    course_start=None
+    if late:
+        from tools.rootcause_late import exact_ledger_state
+        origin=V2/"logs/push"/item["group"]/str(seed)
+        index=item["v2_checkpoint_index"]
+        source=origin/f"model_{index}.pt"
+        cadence=load_json(ROOT/"configs/v2.json")["course"]["cadence"]
+        course_start=exact_ledger_state(origin,index+1,cadence)
+        write_json(folder/"historical_start.json",course_start|{"original_checkpoint":str(source),"checkpoint_sha256":digest(source)})
+    runner,env,fixed,initial_checkpoint=construct(seed,item["group"],folder,may_push=item.get("may_push",True),
+                                                  source=source,course_start=course_start)
+    if late:
+        assert initial_checkpoint["iter"] == item["v2_checkpoint_index"]
+        assert initial_checkpoint["optimizer_state_dict"]["state"]
+
     alg,bridge=runner.alg,runner.env
     control_file=folder/"control.json"
     code=subprocess.check_output(["git","-C",str(Path(__file__).resolve().parents[1]),"rev-parse","HEAD"],text=True).strip()
-    write_json(control_file,{"experiment":label, "condition":item,"plan_sha256":digest(PLAN),
+    write_json(control_file,{"experiment":label, "condition":item,"plan_sha256":digest(plan_path),
                              "code_version":code,"source_sha256":digest(Path(__file__)),
                              "initial_checkpoint":load_json(folder/"initialization.json")["baseline_sha256"]})
     if "learning_rate" in item:
@@ -74,6 +91,12 @@ def run(label):
         alg.policy.critic.register_forward_pre_hook(mask_for(item["masked_critic_channels"]))
     monitor=PPOAudit(alg,fixed,bridge)
     scheduler=CapScheduler(env.course,env.study["groups"][item["group"]]["caps"])
+    if course_start is not None:
+        scheduler.caps[:]=course_start["caps"]
+        scheduler.version=course_start["version"]
+        scheduler.counts[:]=course_start["counts"]
+        scheduler.successes[:]=course_start["successes"]
+    start_index=course_start["completed_updates"] if course_start else 0
     ledger=EpisodeLedger(folder,scheduler,env._config.episode_length,env.dt)
     original_update=alg.update
     checks=[0,*sorted(set([n for n in (1,5,10,25,50,100) if n<=updates]+[updates]))]
@@ -101,7 +124,7 @@ def run(label):
             shape=len(PACKET_COLUMNS)
             executed=torch.cat((rows[:,:,:shape],torch.stack(done).unsqueeze(-1),rows[:,:,-1:]),dim=-1).cpu().numpy()
             last=scheduler.version
-            courses=ledger.consume(executed,n)
+            courses=ledger.consume(executed,start_index+n)
             if last!=scheduler.version:
                 bridge.env_state.info["study_caps"]=jnp.broadcast_to(jnp.asarray(scheduler.caps),(bridge.num_envs,3))
                 bridge.env_state.info["study_version"]=jnp.full((bridge.num_envs,),scheduler.version,jnp.int32)
@@ -136,11 +159,12 @@ def run(label):
 def main():
     p=argparse.ArgumentParser()
     p.add_argument("--label")
+    p.add_argument("--late",action="store_true")
     p.add_argument("--labels",nargs="+")
     p.add_argument("--queue",default="first-switch")
     a=p.parse_args()
     if a.label:
-        run(a.label)
+        run(a.label,a.late)
     else:
         assert a.labels
         run_grid("V3-root-"+a.queue,[(l,"go1study.rootcause_updates",["--label",l]) for l in a.labels],1)

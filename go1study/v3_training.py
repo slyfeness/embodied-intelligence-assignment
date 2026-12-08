@@ -26,6 +26,9 @@ from tools.v3_eval import SPEC, VARIANT, V2, base_path
 class MeasuredCourse(CourseJoystick):
     def reset(self, rng):
         state=super().reset(rng)
+        if hasattr(self,"starting_version"):
+            version=jnp.int32(self.starting_version)
+            state.info.update(study_version=version, study_episode_version=version)
         state.info.update(v3_totals=jnp.zeros(5,jnp.float32), v3_packet=jnp.zeros(5,jnp.float32),
                           v3_action=jnp.zeros(12,jnp.float32), v3_finite=jnp.bool_(True))
         return state

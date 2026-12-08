@@ -5,6 +5,7 @@ import random
 from pathlib import Path
 
 import jax
+import jax.numpy as jnp
 import numpy as np
 import torch
 import warp
@@ -48,7 +49,7 @@ def stacks(series):
     return {k:numpy(torch.stack(v)) for k,v in series.items()}
 
 
-def construct(seed,group,folder,may_push=True,envs=4096):
+def construct(seed,group,folder,may_push=True,envs=4096,source=None,course_start=None):
     frozen=load_json(V2/"configs/v2_training_frozen.json")
     core=load_json(ROOT/"configs/v2.json")
     settings=config()
@@ -62,6 +63,9 @@ def construct(seed,group,folder,may_push=True,envs=4096):
     torch.set_num_threads(2)
     warp.config.kernel_cache_dir=os.environ["WARP_CACHE_PATH"]
     course=MeasuredCourse(settings,group,1000,24,envs,"push",frozen["weights"])
+    if course_start is not None:
+        course.base_caps=jnp.asarray(course_start["caps"],dtype=jnp.float32)
+        course.starting_version=course_start["version"]
     bridge=MeasuredBridge(course,envs,runtime_seed,None,24,device_rank=0,
                          randomization_fn=registry.get_domain_randomizer(settings["task"]))
     cfg=get_rl_config(settings["task"])
@@ -77,7 +81,7 @@ def construct(seed,group,folder,may_push=True,envs=4096):
                "config_sha256":digest(PROBE),"slurm_job":os.environ.get("SLURM_JOB_ID"),
                "slurm_step":os.environ.get("SLURM_STEP_ID"),"gpu":torch.cuda.get_device_name(0)})
     runner=DiagnosticRunner(bridge,raw,log_dir=str(folder),device="cuda:0")
-    source=base_path(seed)
+    source=source if source is not None else base_path(seed)
     raw_state=torch.load(source,map_location="cpu",weights_only=False)
     runner.alg.policy.load_state_dict(raw_state["model_state_dict"],strict=True)
     probe,initial=check_initial(runner,source,raw_state,folder)
