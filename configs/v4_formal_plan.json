@@ -1,0 +1,180 @@
+{
+  "cohort": "formal",
+  "checks": [
+    0,
+    1,
+    5,
+    10,
+    25,
+    50,
+    100,
+    250,
+    500,
+    750,
+    1000
+  ],
+  "stable_receipt_sha256": "7d271366ca0c58b9e6684eeaaea36cf25ed1de173f69110cc68ec6e3a39b8cba",
+  "base_gate_sha256": "814d2cc3fecc8884dfd5cbf676673e271928336e0539918e8266b3c2848540e8",
+  "runs": {
+    "C0_9111": {
+      "seed": 9111,
+      "group": "B1",
+      "may_push": false,
+      "updates": 1000,
+      "learning_rate": 3e-05,
+      "epochs": 5
+    },
+    "B0_9111": {
+      "seed": 9111,
+      "group": "B0",
+      "may_push": true,
+      "updates": 1000,
+      "learning_rate": 3e-05,
+      "epochs": 5
+    },
+    "B1_9111": {
+      "seed": 9111,
+      "group": "B1",
+      "may_push": true,
+      "updates": 1000,
+      "learning_rate": 3e-05,
+      "epochs": 5
+    },
+    "B2_9111": {
+      "seed": 9111,
+      "group": "B2",
+      "may_push": true,
+      "updates": 1000,
+      "learning_rate": 3e-05,
+      "epochs": 5
+    },
+    "B3_9111": {
+      "seed": 9111,
+      "group": "B3",
+      "may_push": true,
+      "updates": 1000,
+      "learning_rate": 3e-05,
+      "epochs": 5
+    },
+    "C0_9222": {
+      "seed": 9222,
+      "group": "B1",
+      "may_push": false,
+      "updates": 1000,
+      "learning_rate": 3e-05,
+      "epochs": 5
+    },
+    "B0_9222": {
+      "seed": 9222,
+      "group": "B0",
+      "may_push": true,
+      "updates": 1000,
+      "learning_rate": 3e-05,
+      "epochs": 5
+    },
+    "B1_9222": {
+      "seed": 9222,
+      "group": "B1",
+      "may_push": true,
+      "updates": 1000,
+      "learning_rate": 3e-05,
+      "epochs": 5
+    },
+    "B2_9222": {
+      "seed": 9222,
+      "group": "B2",
+      "may_push": true,
+      "updates": 1000,
+      "learning_rate": 3e-05,
+      "epochs": 5
+    },
+    "B3_9222": {
+      "seed": 9222,
+      "group": "B3",
+      "may_push": true,
+      "updates": 1000,
+      "learning_rate": 3e-05,
+      "epochs": 5
+    },
+    "C0_9333": {
+      "seed": 9333,
+      "group": "B1",
+      "may_push": false,
+      "updates": 1000,
+      "learning_rate": 3e-05,
+      "epochs": 5
+    },
+    "B0_9333": {
+      "seed": 9333,
+      "group": "B0",
+      "may_push": true,
+      "updates": 1000,
+      "learning_rate": 3e-05,
+      "epochs": 5
+    },
+    "B1_9333": {
+      "seed": 9333,
+      "group": "B1",
+      "may_push": true,
+      "updates": 1000,
+      "learning_rate": 3e-05,
+      "epochs": 5
+    },
+    "B2_9333": {
+      "seed": 9333,
+      "group": "B2",
+      "may_push": true,
+      "updates": 1000,
+      "learning_rate": 3e-05,
+      "epochs": 5
+    },
+    "B3_9333": {
+      "seed": 9333,
+      "group": "B3",
+      "may_push": true,
+      "updates": 1000,
+      "learning_rate": 3e-05,
+      "epochs": 5
+    },
+    "C0_9555": {
+      "seed": 9555,
+      "group": "B1",
+      "may_push": false,
+      "updates": 1000,
+      "learning_rate": 3e-05,
+      "epochs": 5
+    },
+    "B0_9555": {
+      "seed": 9555,
+      "group": "B0",
+      "may_push": true,
+      "updates": 1000,
+      "learning_rate": 3e-05,
+      "epochs": 5
+    },
+    "B1_9555": {
+      "seed": 9555,
+      "group": "B1",
+      "may_push": true,
+      "updates": 1000,
+      "learning_rate": 3e-05,
+      "epochs": 5
+    },
+    "B2_9555": {
+      "seed": 9555,
+      "group": "B2",
+      "may_push": true,
+      "updates": 1000,
+      "learning_rate": 3e-05,
+      "epochs": 5
+    },
+    "B3_9555": {
+      "seed": 9555,
+      "group": "B3",
+      "may_push": true,
+      "updates": 1000,
+      "learning_rate": 3e-05,
+      "epochs": 5
+    }
+  }
+}
