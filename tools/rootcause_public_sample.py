@@ -64,7 +64,8 @@ def main():
             kl_rows.append({"seed": seed, "variant": variant, "recomputed": kl, "reported": reference})
 
     a.output.write_text(json.dumps({"source":"downloaded public GitHub files","m1_recomputation":result,
-                                   "matched_all_1500_case_outcomes":True,"raw_behavior_logp_samples":int(logp.size),
+                                   "baseline_episode_rows_used":sum(r["rows"] for r in result),
+                                   "all_public_baseline_aggregates_matched":True,"raw_behavior_logp_samples":int(logp.size),
                                    "fixed_observation_kl": kl_rows,
                                    "max_absolute_behavior_logp_error":error},indent=2)+"\n")
     print("Public recomputation matched",sum(r["rows"] for r in result),"episodes and",logp.size,"raw behavior log probabilities and", len(kl_rows), "PPO update KL checks")
