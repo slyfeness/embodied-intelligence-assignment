@@ -1,0 +1,9 @@
+{
+  "code_version": "8dc5a381966a28f812a0eeb4f292141c5411eee3",
+  "decision_based_on": ["results/recomputed/404_critic.json", "results/recomputed/606_critic.json", "results/recomputed/808_critic.json", "results/recomputed/404_probability.json"],
+  "runs": {
+    "A0": {"seed": 404, "group": "B2", "updates": 10},
+    "A1": {"seed": 404, "group": "B2", "updates": 10, "masked_critic_channels": [119, 120, 121, 122]},
+    "D1": {"seed": 404, "group": "B2", "updates": 10, "may_push": false}
+  }
+}
