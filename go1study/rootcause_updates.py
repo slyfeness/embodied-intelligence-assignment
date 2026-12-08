@@ -18,6 +18,7 @@ from go1study.v3_ppo_audit import PPOAudit,policy_on
 from go1study.v3_training import finite_json
 from tools.v2_grid import run_grid
 from tools.v3_eval import V2
+from tools.v4_protocol import force_receipt,optimizer_receipt
 
 PLAN=ROOT/"configs/rootcause_controls.json"
 
@@ -40,8 +41,8 @@ def save_sample(path,storage,policy,count=48):
     np.savez_compressed(path,**items)
 
 
-def run(label, late=False):
-    plan_path=ROOT/"configs/rootcause_late_controls.json" if late else PLAN
+def run(label, late=False, v4_plan=None):
+    plan_path=ROOT/"configs"/v4_plan if v4_plan else (ROOT/"configs/rootcause_late_controls.json" if late else PLAN)
     plan=load_json(plan_path)
     item=plan["runs"][label]
     seed,updates=item["seed"],item["updates"]
@@ -56,6 +57,13 @@ def run(label, late=False):
     begin=time.perf_counter()
     source=None
     course_start=None
+    if v4_plan and plan["cohort"]=="formal":
+        gate=load_json(ROOT/"results/v4_base_gate.json")
+        stable=load_json(ROOT/"results/v4_stable.json")
+        assert stable["passed"] and seed in gate["eligible"]
+        assert (item["learning_rate"],item["epochs"])==(stable["learning_rate"],stable["epochs"])
+        source=ROOT/"logs/base"/str(seed)/"final.pt"
+        assert gate["checkpoint_sha256"][str(seed)]==digest(source)
     if late:
         from tools.rootcause_late import exact_ledger_state
         origin=V2/"logs/push"/item["group"]/str(seed)
@@ -89,6 +97,22 @@ def run(label, late=False):
     if item.get("masked_critic_channels"):
         assert set(item["masked_critic_channels"])<=set(CHANNELS)
         alg.policy.critic.register_forward_pre_hook(mask_for(item["masked_critic_channels"]))
+    if v4_plan:
+        declared=load_json(ROOT/"configs/v4.json")
+        runtime=load_json(folder/"configuration.json")
+        alg.num_learning_epochs=item["epochs"]
+        params=optimizer_receipt(item["learning_rate"],[float(g["lr"]) for g in alg.optimizer.param_groups],alg.learning_rate)
+        assert not alg.optimizer.state and alg.schedule=="fixed" and alg.clip_param==declared["clip_param"]
+        assert alg.num_mini_batches==declared["minibatches"] and bridge.num_envs==declared["environments"]
+        assert runtime["rsl_rl"]["num_steps_per_env"]==declared["steps_per_update"]
+        assert item["updates"]==declared["stage2_updates"] and env.push_training
+        allowed_probability=.7 if item["may_push"] else 0.0
+        assert env.course["push_episode_probability"]==allowed_probability
+        runtime["rsl_rl"]["algorithm"].update(learning_rate=alg.learning_rate,num_learning_epochs=alg.num_learning_epochs)
+        write_json(folder/"effective_configuration.json",runtime|{"condition":item,"optimizer_param_groups_lr":params,
+                  "full_stage2_command_range":True,"native_rewards":env._config.reward_config.scales.to_dict(),
+                  "plan_sha256":digest(plan_path),"experiment_config_sha256":digest(ROOT/"configs/v4.json"),
+                  "git_commit":code,"source_model_sha256":load_json(folder/"initialization.json")["baseline_sha256"]})
     monitor=PPOAudit(alg,fixed,bridge)
     scheduler=CapScheduler(env.course,env.study["groups"][item["group"]]["caps"])
     if course_start is not None:
@@ -99,7 +123,9 @@ def run(label, late=False):
     start_index=course_start["completed_updates"] if course_start else 0
     ledger=EpisodeLedger(folder,scheduler,env._config.episode_length,env.dt)
     original_update=alg.update
-    checks=[0,*sorted(set([n for n in (1,5,10,25,50,100) if n<=updates]+[updates]))]
+    checks=plan["checks"] if v4_plan else [0,*sorted(set([n for n in (1,5,10,25,50,100) if n<=updates]+[updates]))]
+    total_force={"active_samples":0,"max_abs_force_N":0.0}
+    previous_mean=None
     files={}
     proof={}
     with torch.no_grad():
@@ -118,6 +144,7 @@ def run(label, late=False):
     save(0)
     with (folder/"ppo_updates.jsonl").open("w",buffering=1) as stream:
         def log(**kw):
+            nonlocal previous_mean
             n=kw["it"]+1
             packets,done=zip(*bridge.pending)
             rows=torch.stack(packets)
@@ -136,6 +163,26 @@ def run(label, late=False):
                      "rollout_seconds":kw["collect_time"],"learning_seconds":kw["learn_time"]},
                  "motion":physical,"course":courses,"probe_actor_abs_delta_mean":change.mean().item(),
                  "probe_actor_abs_delta_max":change.max().item(),"probe_value_mean":value.mean().item(),**monitor.update_log}
+            if v4_plan:
+                force=executed[:,:,PACKET_COLUMNS.index("signed_force_n")]
+                actual=force_receipt(item["may_push"],int(np.count_nonzero(force)),float(np.abs(force).max()))
+                total_force["active_samples"]+=actual["active_samples"]
+                total_force["max_abs_force_N"]=max(total_force["max_abs_force_N"],actual["max_abs_force_N"])
+                actual["cumulative_abs_impulse_Ns"]=float(np.abs(force).sum()*env.dt)
+                row["actual_force"]=actual
+                reference=baseline_mean if previous_mean is None else previous_mean
+                row["clipped_probe_action_delta_mean"]=(mu.clamp(-1,1)-reference.clamp(-1,1)).abs().mean().item()
+                row["clipped_probe_action_from_base_mean"]=(mu.clamp(-1,1)-baseline_mean.clamp(-1,1)).abs().mean().item()
+                previous_mean=mu
+                numeric_keys=("gradient_preclip_max","probe_value_mean","base_to_current_kl_on_frozen_probe")
+                bad=(physical["nonfinite_actions"] or physical["nonfinite_physics"] or row["nonfinite_ratios"]
+                     or not all(np.isfinite(row[k]) for k in numeric_keys)
+                     or any(x["nonfinite"] for x in row["rollout_statistics"].values())
+                     or not all(np.isfinite(float(v)) for v in row["loss"].values()))
+                row["finite_update"]=not bool(bad)
+                if bad:
+                    write_json(folder/"numerical_anomaly.json",{"update":n,"row":finite_json(row)})
+                optimizer_receipt(item["learning_rate"],row["lr_by_minibatch"],alg.learning_rate)
             stream.write(json.dumps(finite_json(row),allow_nan=False,separators=(",",":"))+"\n")
             if n in checks:
                 save(n)
@@ -153,18 +200,19 @@ def run(label, late=False):
     write_json(folder/"receipt.json",{"condition":item,"checked":checks,"completed_updates":updates,
                 "checkpoint_hashes":files,"environment_steps":updates*24*bridge.num_envs,
                 "wall_seconds":time.perf_counter()-begin,"actual_learning_rate":alg.learning_rate,
-                "checkpoint_seconds":sum(runner.checkpoint_seconds)})
+                "checkpoint_seconds":sum(runner.checkpoint_seconds),**({"actual_force":total_force} if v4_plan else {})})
 
 
 def main():
     p=argparse.ArgumentParser()
     p.add_argument("--label")
     p.add_argument("--late",action="store_true")
+    p.add_argument("--v4-plan")
     p.add_argument("--labels",nargs="+")
     p.add_argument("--queue",default="first-switch")
     a=p.parse_args()
     if a.label:
-        run(a.label,a.late)
+        run(a.label,a.late,a.v4_plan)
     else:
         assert a.labels
         run_grid("V3-root-"+a.queue,[(l,"go1study.rootcause_updates",["--label",l]) for l in a.labels],1)
