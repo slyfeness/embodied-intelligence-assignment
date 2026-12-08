@@ -161,12 +161,20 @@ def mechanics(cohort):
         items,cross=exposure(label,seed,spec["mechanism_gate"],stage/"episode_exposure"/f"{label}.csv.gz",
                              actual,other,split_b2)
         dose.extend(items)
+        qualified=[d for r in actual if (d:=r.get("decision")) and min(d["seen"])>=schedule["min_episodes"]]
+        threshold=schedule["raise_threshold"]
+        frontier_checks={"qualified":len(qualified),
+                         "all_bands_ge_raise":sum(min(d["rates"])>=threshold for d in qualified),
+                         "straddled_raise":sum(min(d["rates"])<threshold<=max(d["rates"]) for d in qualified),
+                         "any_band_lt_drop":sum(min(d["rates"])<schedule["lower_threshold"] for d in qualified),
+                         "min_band_rate":min((min(d["rates"]) for d in qualified),default=None),
+                         "max_sampled_previous_cap":max((max(d["previous"]) for d in qualified),default=None)}
         course_records.append({"label":label,"seed":seed,"group":group,
                                "split_updates":sum(split[:-1]),"split_fraction":sum(split[:-1])/old["stage2_updates"],
                                "maximum_spread":max(max(x["caps"])-min(x["caps"]) for x in actual),
                                "different_from_other_by_band":[sum(abs(x["caps"][i]-y["caps"][i])>=schedule["increment"]-2e-6
                                     for x,y in zip(actual[:-1],other[:-1],strict=True)) for i in range(3)] if other else None,
-                               "actual_exposures_outside_pair_cap_by_band":cross,"finite":finite})
+                               "actual_exposures_outside_pair_cap_by_band":cross,"frontier_checks":frontier_checks,"finite":finite})
     if conditions:
         dump(stage/"motion_and_recovery.csv",conditions)
     dump(stage/"training_exposure.csv",dose)

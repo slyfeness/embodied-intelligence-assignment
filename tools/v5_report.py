@@ -180,14 +180,17 @@ def report():
     text=["# Go1 V5｜扰动难度与速度条件化课程","",
           "[冻结协议](../EXPERIMENT_PLAN.md) · [证据索引](../EVIDENCE_INDEX.md) · [配置](../configs/)","",
           "## V1–V5 的研究过程","",
-          "V1 建立 Go1 复现基线。V2 公开了分速度方法没有稳定优势的结果。V3 将早期退化追到首轮 PPO 策略变化。"
-          "V4 以低学习率稳定长期续训，并实测全局、分档两套课表产生相同上界。V5 首先在真实训练分布中定位难度边界，再单独检验分档课表能否改变实际施力。",
+          "| 版本 | 研究问题 | 证据 |","|---|---|---|",
+          "| V1 | 建立 Go1 抗扰复现与基础控制 | [原实验固定提交](https://github.com/slyfeness/embodied-intelligence-assignment/tree/95b8e8d2bbc97c33b2089d39d87a0593c740ae9a) |",
+          "| V2 | 在共同基础策略下比较课程，保留分速度未建立稳定优势的结果 | [V2 报告](../../v2/report/REPORT_V2.md) |",
+          "| V3 | 工程与优化诊断，复现首轮 PPO 策略偏移 | [V3 报告](../../v3/report/REPORT_V3.md) |",
+          "| V4 | 低学习率支持长期稳定；两种课表的实际轨迹重合 | [V4 报告](../../v4/report/REPORT_V4.md) |",
+          "| V5 | 用真实训练条件标定难度，再用实际分离和施力判断课程算法是否具备有效对照 | [冻结计划](../EXPERIMENT_PLAN.md) |",
           "",f"V4 基础策略在 3.0、4.5、6.0 的恢复且存活率依次为 {100*v4['3.0']:.2f}%、{100*v4['4.5']:.2f}%、{100*v4['6.0']:.2f}%。",
           "", "## 无更新难度标定","",
           f"实际收集 {cal['total']:,} 个回合、{cal['n_cells']} 个条件单元。两种动作方式各有 600 个无扰回合、4,200 个正幅值回合及 4,200 个前沿回合。"
           "同一工作进程在各剂量间精确恢复同一初态与随机流，含施力前失败。随机动作数据用于冻结，均值动作仅作辅助。全部策略和归一化参数核验逐项相同，优化器未执行。",
-          "",
-          "| 开发种子 | 速度档 | 固定幅值 80% 交点 | 课程前沿 80% 交点 |","|---:|---|---:|---:|"]
+          ""]
     audit_path=ROOT/"results/v5_calibration_initial_state_audit.json"
     if audit_path.exists():
         observations=load_json(audit_path)["cross_worker_comparisons"]
@@ -195,7 +198,8 @@ def report():
         critic_margin=max(c["comparisons"]["critic_observation"]["max_abs_difference"] for c in observations.values())
         note=f"跨进程 Actor 输入、保存的物理状态和域随机化字段{'均逐元素相同' if actor_match else '出现差异'}。"
         note+=f"附带 Critic 观测最大差为 {critic_margin:.2e}，标定动作由 Actor 独立产生。"
-        text[10:10]=[note,"[初态逐数组核验](../results/v5_calibration_initial_state_audit.json)",""]
+        text.extend(["",note,"[初态逐数组核验](../results/v5_calibration_initial_state_audit.json)",""])
+    text.extend(["| 开发种子 | 速度档 | 固定幅值 80% 交点 | 课程前沿 80% 交点 |","|---:|---|---:|---:|"])
     label={"below_at_first_level":"最低测试幅值已低于阈值","always_at_or_above":"测试范围内未下穿"}
     for seed in spec["development_seeds"]:
         for i,band in enumerate(("低速","中速","高速")):
@@ -231,6 +235,15 @@ def report():
                      "|---|---:|---:|---:|"])
         for row in dev["course_comparison"]:
             text.append(f"| {row['label']} | {row['split_updates']} | {row['maximum_spread']:.2f} | {sum(row['actual_exposures_outside_pair_cap_by_band'])} |")
+        text.extend(["","| 开发课表 | 达到反馈样本门槛的检查 | 全档至少 80% | 跨 80% 的检查 | 至少一档低于 60% | 有效检查时的最高上界 |",
+                     "|---|---:|---:|---:|---:|---:|"])
+        for row in dev["course_comparison"]:
+            g=row["group"]
+            if g in ("B1","B2"):
+                f=row["frontier_checks"]
+                maximum="—" if f["max_sampled_previous_cap"] is None else f"{f['max_sampled_previous_cap']:.1f}"
+                text.append(f"| {row['label']} | {f['qualified']} | {f['all_bands_ge_raise']} | {f['straddled_raise']} | {f['any_band_lt_drop']} | {maximum} |")
+        text.append("标定测的是冻结基础策略，训练检查测的是当时正在更新的策略及该课程版本的前沿回合。对比上表可区分实际未进入挑战区间、进入后各档均保持升级资格，以及仅短暂出现分离。")
         text.extend(["",f"M3 门槛为 {'通过' if dev['passed'] else '未通过'}。通过差异与实际施力联动核验的种子为 {dev['activation_seeds']}。",
                      "[完整门槛账本](../results/v5_mechanism_gate.json) · [逐档暴露](../results/v5_dev/training_exposure.csv)"])
         reporting="formal" if (ROOT/"results/v5_formal/course_comparison.json").exists() else "dev"
@@ -266,6 +279,9 @@ def report():
                    r["split_updates"]>=spec["mechanism_gate"]["min_split_updates"]]
             text.append(f"| {group} | {len(subset)} | {sum(r['evaluable'] for r in subset)} | "
                         f"{sum('numerical' in r['status'] for r in subset)} | {split if group=='B2' else '—'} |")
+        numeric=sum(load_json(f).get("nonfinite_evaluation_episodes",0)
+                    for f in (ROOT/"results/v5/formal").glob("*/*/*_*.json"))
+        text.append(f"正式评价记录 {numeric} 个非有限仿真终态，按未恢复且未存活计入对应预定分母。")
         text.append("[全部模型终态](../results/v5_formal_terminal.json) · [逐种子课表分离与实际施力](../results/v5_formal/course_comparison.json)")
         low,high=primary["ci_low"],primary["ci_high"]
         if primary["n_seeds"]<spec["min_formal_seeds"]:
