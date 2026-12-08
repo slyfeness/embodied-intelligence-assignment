@@ -64,3 +64,21 @@ class TestV4CourseRegression(unittest.TestCase):
         result,_=summarize(rows,cases,config(),"S2",.02)
         self.assertTrue(result[0]["scheduled_push"] and result[0]["failed_before_push"])
         self.assertFalse(result[0]["recovered_and_survived"])
+
+
+class TestV4FormalRouting(unittest.TestCase):
+    def test_single_model_formal_test_never_enters_training(self):
+        from unittest.mock import patch
+        from tools import v4_formal
+        with (patch.object(v4_formal,"approved_test_set",return_value=[("B2_9111",9111),("BASE",9111)]),
+              patch.object(v4_formal,"formal_plan",return_value={"B2_9111":{"seed":9111}}),
+              patch.object(v4_formal,"call") as run):
+            v4_formal.model("B2_9111",9111,"test")
+            run.assert_called_once_with("tools.v4_eval","--cohort","formal","--label","B2_9111",
+                                        "--seed",9111,"--scenario","flat","--extras")
+            run.reset_mock()
+            v4_formal.model("BASE",9111,"test","rough")
+            run.assert_called_once_with("tools.v4_eval","--cohort","formal","--label","BASE",
+                                        "--seed",9111,"--scenario","rough")
+            with self.assertRaises(ValueError):
+                v4_formal.model("B2_9111",9222,"test")
