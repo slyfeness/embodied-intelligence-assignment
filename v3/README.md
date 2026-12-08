@@ -32,6 +32,7 @@ python tools/rootcause_public_sample.py v3 --output /tmp/go1-v3-public-replay.js
 export GO1_PROJECT=/path/to/v3-replay-root
 export PYTHONPATH="$PWD:$PWD/vendor/mujoco_playground"
 python -m tools.rootcause_aggregate --v2-eval-dir "$PWD/v2/results/push"
+python -m tools.rootcause_compare_conditions --controlled v3/results/controlled_experiments --frozen-updates v3/results/update_diagnostics --output /tmp/go1-v3-config-check.json
 python -m tools.rootcause_recompute --weights "$GO1_PROJECT/weights"
 python -m tools.rootcause_plots
 python -m unittest discover -s tests -v
