@@ -120,6 +120,37 @@ def exposure(ledger_root, output):
         dump(output/"training_exposure.csv",rows)
 
 
+def summarize_motion_checkpoints(gate,spec,out):
+    from tools.v4_gates import evaluated
+    from tools.v3_stats import retreat
+    rows=[]
+    paths=[]
+    for seed in gate["eligible"]:
+        for group in spec["groups"]:
+            if group=="BASE":
+                continue
+            label=f"{group}_{seed}"
+            checks=[]
+            for step in spec["checkpoints"]:
+                summary,_=evaluated("base",label,seed,step,True)
+                row={"group":group,"seed":seed,"update":step,**summary}
+                checks.append(row)
+            paths.extend(checks)
+            finding=retreat(checks)
+            with (ROOT/"logs/diagnostic"/label/str(seed)/"ppo_updates.jsonl").open() as stream:
+                optimizer=[json.loads(line) for line in stream]
+            rows.append({"group":group,"seed":seed,"first_failed_gate_update":finding["first_failed_gate_update"],
+                         "first_sustained_failure_update":finding["first_sustained_failure_update"],
+                         "initial_pass":checks[0]["motion_pass"],"final_pass":checks[-1]["motion_pass"],
+                         "all_updates_finite":all(x["finite_update"] for x in optimizer),
+                         "adjacent_probe_kl_max":max((x["previous_to_current_kl_on_frozen_probe"] for x in optimizer
+                                                     if x["previous_to_current_kl_on_frozen_probe"] is not None),default=None),
+                         "final_cumulative_probe_kl":optimizer[-1]["base_to_current_kl_on_frozen_probe"],
+                         "final_executed_action_probe_change":optimizer[-1]["clipped_probe_action_from_base_mean"]})
+    dump(out/"formal_motion_checkpoints.csv",paths)
+    dump(out/"formal_long_run_motion.csv",rows)
+
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--evaluations",type=Path,default=ROOT/"results/v4/formal")
@@ -135,6 +166,7 @@ def main():
         rows,cells=model_rows(args.evaluations,args.manifest,load_json(args.gate),load_json(args.spec))
         summarize(rows,args.output)
         dump(args.output/"formal_cells.csv",cells)
+        summarize_motion_checkpoints(load_json(args.gate),load_json(args.spec),args.output)
         assert sum(r["episodes"] for r in cells)==len(rows)*440
         print("Formal models / episodes:",len(rows),len(rows)*440,flush=True)
     if not args.skip_exposure:

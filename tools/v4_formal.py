@@ -15,11 +15,19 @@ def call(module,*arguments):
     subprocess.run([sys.executable,"-m",module,*map(str,arguments)],check=True)
 
 
-def model(label,seed,action):
+def model(label,seed,action,scenario="flat"):
+    if label!="BASE" and not label.endswith(f"_{seed}"):
+        raise ValueError("A formal condition label must agree with the requested seed")
     if action=="base":
         call("go1study.training","--phase","base","--group","BASE","--seed",seed,"--v4")
         call("tools.v4_eval","--cohort","base","--label","BASE","--seed",seed)
+    elif action=="test":
+        if label!="BASE":
+            assert label in formal_plan()
+        call("tools.v4_eval","--cohort","formal","--label",label,"--seed",seed,"--scenario",scenario,
+             *(("--extras",) if scenario=="flat" else ()))
     else:
+        assert label in formal_plan() and formal_plan()[label]["seed"]==seed
         call("go1study.rootcause_updates","--v4-plan",PLAN,"--label",label)
         call("tools.v4_eval","--cohort","base","--label",label,"--seed",seed)
 
@@ -59,7 +67,7 @@ def main():
     a=p.parse_args()
     assert load_json(ROOT/"results/v4_stable.json")["passed"]
     if a.label:
-        model(a.label,a.seed,a.action)
+        model(a.label,a.seed,a.action,a.scenario)
         return
     if a.action=="base":
         sets=[("BASE",i) for i in formal_seed_lock()

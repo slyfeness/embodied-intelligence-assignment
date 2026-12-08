@@ -294,6 +294,16 @@ def formal(lines,gate):
         value=(f"{float(evidence['mean']):+.4f}" if metric in ("normal_rmse","strong_action_delta") else
                points(evidence["mean"])+" 个百分点")
         lines.append(f"| {question} | {a}−{b} | {title} | {value} |")
+    motion=load_csv(OUT/"formal_long_run_motion.csv")
+    lines.extend(["", "| 继续训练组 | 最终通过/训练种子 | 连续失败 | 某更新非有限 |",
+                  "|---|---:|---:|---:|"])
+    for group in ("C0","B0","B1","B2","B3"):
+        sample=[x for x in motion if x["group"]==group]
+        lines.append(f"| {group} | {sum(x['final_pass']=='True' for x in sample)}/{len(sample)} | "
+                     f"{sum(bool(x['first_sustained_failure_update']) for x in sample)} | "
+                     f"{sum(x['all_updates_finite']=='False' for x in sample)} |")
+    lines.append("[完整中间检查点与首次退化位置](../results/v4/summary/formal_motion_checkpoints.csv) · "
+                 "[相邻 KL、累计 KL、实际动作与长期稳定](../results/v4/summary/formal_long_run_motion.csv)")
     verification=load_json(ROOT/"results/v4_run_verification.json")
     actual_b2=[r for r in verification["runs"] if r["label"].startswith("B2_")]
     lines.extend(["",f"在 B2 的 {len(actual_b2)} 个实际运行中，"

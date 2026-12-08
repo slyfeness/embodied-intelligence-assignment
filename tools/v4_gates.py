@@ -17,6 +17,15 @@ def evaluated(cohort,label,seed,step,normal):
     target=ROOT/"results/v4"/cohort/label/str(seed)/f"{step:04d}_flat.csv"
     receipt=load_json(target.with_suffix(".json"))
     assert receipt["rows_sha256"]==digest(target)
+    if label=="BASE":
+        run=ROOT/"logs/base"/str(seed)
+        checkpoint=run/"final.pt"
+        expected=load_json(run/"receipt.json")["checkpoint_sha256"]
+    else:
+        run=ROOT/"logs/diagnostic"/label/str(seed)
+        checkpoint=run/f"update_{step:04d}.pt"
+        expected=load_json(run/"receipt.json")["checkpoint_hashes"][str(step)]
+    assert receipt["checkpoint_sha256"]==expected==digest(checkpoint)
     cells=evaluate_csv(target,manifest,digest(path))
     return calculate(cells,load_json(SPEC)["motion_gate"]),cells
 
@@ -119,12 +128,15 @@ def base_gate():
         source=ROOT/"logs/base"/str(seed)
         p=source/"final.pt"
         h=digest(p)
-        assert load_json(source/"receipt.json")["checkpoint_sha256"]==h
-        assert load_json(source/"effective_configuration.json")["budget"]["updates"]==plan["base_updates"]
+        training=load_json(source/"receipt.json")
+        budget=load_json(source/"effective_configuration.json")["budget"]
+        assert training["checkpoint_sha256"]==h
+        assert budget["updates"]==plan["base_updates"] and budget["environments"]==plan["environments"]
+        assert budget["steps_per_update"]==plan["steps_per_update"]
         hashes[str(seed)]=h
         if metrics["motion_pass"]:
             qualified.append(seed)
-        samples.append({"seed":seed,**metrics,"cells":cells})
+        samples.append({"seed":seed,"evaluated_checkpoint_sha256":h,**metrics,"cells":cells})
     receipt={"eligible":qualified,"checkpoint_sha256":hashes,"rows":samples,"all_seeds":seeds,
              "passed":len(qualified)>=plan["minimum_eligible_seeds"]}
     write_json(ROOT/"results/v4_base_gate.json",receipt)
