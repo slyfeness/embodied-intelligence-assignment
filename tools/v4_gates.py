@@ -1,7 +1,7 @@
 """Evaluate predeclared qualification gates from complete V4 evidence."""
 import argparse
 import json
-from statistics import median
+from statistics import mean,median
 
 from go1study.project import ROOT, digest, load_json, write_json
 from tools.v3_stats import calculate, evaluate_csv
@@ -50,9 +50,37 @@ def complete_dev(plan_name):
                          "verified_actual_force":receipt["actual_force"],"condition":item,"wall_seconds":receipt["wall_seconds"],
                          "steady_update_seconds_median":median(per_update),**result})
     assert len(outcomes)==4
+    dev_cohort=freeze_source("dev")
+    intended=load_json(dev_cohort)["flat"]["cases"]
+    unforced=[r for r in outcomes if not r["with_push"]]
+    calibration=[]
+    for seed in sorted({r["seed"] for r in unforced}):
+        record=next(r for r in unforced if r["seed"]==seed)
+        label=record["label"]
+        for amp in config["primary_amplitudes"]:
+            cells=[c for c in record["checks"][0]["cells"] if c["a"]==amp]
+            assert sum(c["episodes"] for c in cells)==60 and len(cells)==3
+            calibration.append({"seed":seed,"amplitude":amp,"planned":60,
+                "recovery_and_survival_by_speed":[c["recovery_and_survival"] for c in cells],
+                "mean_force_N":mean(c["peak_force_N"] for c in cells),
+                "mean_abs_impulse_Ns":mean(c["mean_abs_impulse_y_Ns"] for c in cells)})
+    first=unforced[0]
+    directory=ROOT/"results/v4/dev"/first["label"]/str(first["seed"])
+    from tools.v2_stats import load_csv
+    original=load_csv(directory/"0000_flat.csv")
+    rerun=directory/"repeated_b/0000_flat.csv"
+    sensitivity=None
+    if rerun.exists():
+        duplicate=load_csv(rerun)
+        assert len(original)==len(duplicate)==len(intended)
+        assert all(a["episode"]==b["episode"] for a,b in zip(original,duplicate))
+        sensitivity={"matched_cases":len(original),
+            "success_flag_disagreement":sum(a["success"]!=b["success"] for a,b in zip(original,duplicate)),
+            "survival_flag_disagreement":sum(a["survived"]!=b["survived"] for a,b in zip(original,duplicate)),
+            "repeat_source":str(rerun.relative_to(ROOT))}
     answer={"passed":all(x["passed"] for x in outcomes),"learning_rate":outcomes[0]["condition"]["learning_rate"],
             "epochs":outcomes[0]["condition"]["epochs"],"plan_sha256":digest(ROOT/"configs"/plan_name),
-            "runs":outcomes,"method":"All four paired long runs must qualify under the same optimizer and fixed thresholds."}
+            "runs":outcomes,"strong_calibration":calibration,"warp_same_conditions_repeat":sensitivity,"method":"All four paired long runs must qualify under the same optimizer and fixed thresholds."}
     write_json(ROOT/"results"/f"{plan_name.removesuffix('.json')}_gate.json",answer)
     if answer["passed"]:
         path=ROOT/"results/v4_stable.json"
