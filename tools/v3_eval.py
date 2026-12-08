@@ -14,7 +14,7 @@ from eval.simulation import EvaluationGo1, Simulator, make_cases
 from go1study.project import ROOT, config, digest, load_json, write_json
 from tools.v2_grid import run_grid
 
-V2 = ROOT.parent / "v2-20261207"
+V2 = Path(os.environ.get("V3_V2_SOURCE", ROOT.parent / "v2-20261207"))
 SPEC = ROOT / "configs/v3.json"
 VARIANT = "track2_base850_half_lr"
 

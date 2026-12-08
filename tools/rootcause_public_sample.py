@@ -50,10 +50,24 @@ def main():
         logp=(-.5*((x-mu)/std)**2-np.log(std)-.5*math.log(2*math.pi)).sum(-1)
         error=float(np.max(np.abs(logp-tensor["old_logp"].squeeze(-1))))
         assert error<2e-4
+    kl_rows = []
+    for seed in (404, 606, 808):
+        for variant in ("original", "lower_lr", "resume_adam", "adaptive_kl"):
+            folder = root / "update_diagnostics" / str(seed)
+            with np.load(folder / f"{variant}_probe.npz", allow_pickle=False) as tensor:
+                old_mu, old_std, new_mu, new_std = (tensor[name].astype(np.float64) for name in (
+                    "before_actor_mean", "before_actor_std", "after_actor_mean", "after_actor_std"))
+                terms = np.log(new_std/old_std) + .5*((old_std/new_std)**2 + ((old_mu-new_mu)/new_std)**2-1)
+                kl = float(terms.sum(-1).mean())
+            reference = json.loads((folder / f"{variant}.json").read_text())["fixed_observation_action_kl"]
+            assert math.isclose(kl, reference, rel_tol=1e-5, abs_tol=2e-6), (seed, variant, kl, reference)
+            kl_rows.append({"seed": seed, "variant": variant, "recomputed": kl, "reported": reference})
+
     a.output.write_text(json.dumps({"source":"downloaded public GitHub files","m1_recomputation":result,
                                    "matched_all_1500_case_outcomes":True,"raw_behavior_logp_samples":int(logp.size),
+                                   "fixed_observation_kl": kl_rows,
                                    "max_absolute_behavior_logp_error":error},indent=2)+"\n")
-    print("Public recomputation matched",sum(r["rows"] for r in result),"episodes and",logp.size,"raw behavior log probabilities")
+    print("Public recomputation matched",sum(r["rows"] for r in result),"episodes and",logp.size,"raw behavior log probabilities and", len(kl_rows), "PPO update KL checks")
 
 
 if __name__=="__main__":
