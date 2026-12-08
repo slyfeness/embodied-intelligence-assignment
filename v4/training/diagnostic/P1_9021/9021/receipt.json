@@ -1,0 +1,45 @@
+{
+  "condition": {
+    "seed": 9021,
+    "group": "B1",
+    "may_push": true,
+    "updates": 1000,
+    "learning_rate": 3e-05,
+    "epochs": 5
+  },
+  "checked": [
+    0,
+    1,
+    5,
+    10,
+    25,
+    50,
+    100,
+    250,
+    500,
+    750,
+    1000
+  ],
+  "completed_updates": 1000,
+  "checkpoint_hashes": {
+    "0": "ce40f5134520ba8a23ceb26cc009c164e7675d7071fc1a2a05f30619406aac94",
+    "1": "4c84654dfbbef22e1b69da49272d98df601861afb0c5d5d7d26324c086cf8a5a",
+    "5": "2a5f10fb7642a08a2e0df1b3fe8af93cd6c5a51b40e6351ce94420fb8aae5dc3",
+    "10": "3e22f4093e9922d479a7c67d4c90da0b190a25bdb522d8d74d154062f38b14d0",
+    "25": "3cbd1018d29eff01f106219f99cbe7e08f531cdacdcbffb848e4d003b347f7e1",
+    "50": "468ea7cfb04e2eadac1a73672493af0b7ca129758d8e5e850bc04f426014c61c",
+    "100": "ff66d5e384f7a88d4686582cb47202d76f4307d79da63dca7753f6b1313be5cf",
+    "250": "ac3f22088d66b793229881d67ced99fb1dabd7b0579361891124d9672583f7ab",
+    "500": "90fbde61ab8b3737ce5914f00bf5198b8a8c68b6ce853ce91355b9b685d5ebd0",
+    "750": "88609c4bdf4f26c97a049c7c96e3c966d0156fae5b2ab3eeb9b289bf45f63767",
+    "1000": "30358fa17046fdd716790fa33ac7fa3cf3846f40309085c7540ec6119b04189e"
+  },
+  "environment_steps": 98304000,
+  "wall_seconds": 776.270086267963,
+  "actual_learning_rate": 3e-05,
+  "checkpoint_seconds": 0.7935298681259155,
+  "actual_force": {
+    "active_samples": 430524,
+    "max_abs_force_N": 358.6646423339844
+  }
+}

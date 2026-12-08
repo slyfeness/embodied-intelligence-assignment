@@ -1,0 +1,194 @@
+{
+  "records": [
+    {
+      "label": "BASE",
+      "group": "BASE",
+      "seed": 9111,
+      "status": "completed",
+      "evaluable": true
+    },
+    {
+      "label": "BASE",
+      "group": "BASE",
+      "seed": 9222,
+      "status": "completed",
+      "evaluable": true
+    },
+    {
+      "label": "BASE",
+      "group": "BASE",
+      "seed": 9333,
+      "status": "completed",
+      "evaluable": true
+    },
+    {
+      "label": "BASE",
+      "group": "BASE",
+      "seed": 9555,
+      "status": "completed",
+      "evaluable": true
+    },
+    {
+      "label": "C0_9111",
+      "group": "C0",
+      "seed": 9111,
+      "status": "completed",
+      "evaluable": true,
+      "nonfinite_updates": []
+    },
+    {
+      "label": "B0_9111",
+      "group": "B0",
+      "seed": 9111,
+      "status": "completed",
+      "evaluable": true,
+      "nonfinite_updates": []
+    },
+    {
+      "label": "B1_9111",
+      "group": "B1",
+      "seed": 9111,
+      "status": "completed",
+      "evaluable": true,
+      "nonfinite_updates": []
+    },
+    {
+      "label": "B2_9111",
+      "group": "B2",
+      "seed": 9111,
+      "status": "completed",
+      "evaluable": true,
+      "nonfinite_updates": []
+    },
+    {
+      "label": "B3_9111",
+      "group": "B3",
+      "seed": 9111,
+      "status": "completed",
+      "evaluable": true,
+      "nonfinite_updates": []
+    },
+    {
+      "label": "C0_9222",
+      "group": "C0",
+      "seed": 9222,
+      "status": "completed",
+      "evaluable": true,
+      "nonfinite_updates": []
+    },
+    {
+      "label": "B0_9222",
+      "group": "B0",
+      "seed": 9222,
+      "status": "completed",
+      "evaluable": true,
+      "nonfinite_updates": []
+    },
+    {
+      "label": "B1_9222",
+      "group": "B1",
+      "seed": 9222,
+      "status": "completed",
+      "evaluable": true,
+      "nonfinite_updates": []
+    },
+    {
+      "label": "B2_9222",
+      "group": "B2",
+      "seed": 9222,
+      "status": "completed",
+      "evaluable": true,
+      "nonfinite_updates": []
+    },
+    {
+      "label": "B3_9222",
+      "group": "B3",
+      "seed": 9222,
+      "status": "completed",
+      "evaluable": true,
+      "nonfinite_updates": []
+    },
+    {
+      "label": "C0_9333",
+      "group": "C0",
+      "seed": 9333,
+      "status": "completed",
+      "evaluable": true,
+      "nonfinite_updates": []
+    },
+    {
+      "label": "B0_9333",
+      "group": "B0",
+      "seed": 9333,
+      "status": "completed",
+      "evaluable": true,
+      "nonfinite_updates": []
+    },
+    {
+      "label": "B1_9333",
+      "group": "B1",
+      "seed": 9333,
+      "status": "completed",
+      "evaluable": true,
+      "nonfinite_updates": []
+    },
+    {
+      "label": "B2_9333",
+      "group": "B2",
+      "seed": 9333,
+      "status": "completed",
+      "evaluable": true,
+      "nonfinite_updates": []
+    },
+    {
+      "label": "B3_9333",
+      "group": "B3",
+      "seed": 9333,
+      "status": "completed",
+      "evaluable": true,
+      "nonfinite_updates": []
+    },
+    {
+      "label": "C0_9555",
+      "group": "C0",
+      "seed": 9555,
+      "status": "completed",
+      "evaluable": true,
+      "nonfinite_updates": []
+    },
+    {
+      "label": "B0_9555",
+      "group": "B0",
+      "seed": 9555,
+      "status": "completed",
+      "evaluable": true,
+      "nonfinite_updates": []
+    },
+    {
+      "label": "B1_9555",
+      "group": "B1",
+      "seed": 9555,
+      "status": "completed",
+      "evaluable": true,
+      "nonfinite_updates": []
+    },
+    {
+      "label": "B2_9555",
+      "group": "B2",
+      "seed": 9555,
+      "status": "completed",
+      "evaluable": true,
+      "nonfinite_updates": []
+    },
+    {
+      "label": "B3_9555",
+      "group": "B3",
+      "seed": 9555,
+      "status": "completed",
+      "evaluable": true,
+      "nonfinite_updates": []
+    }
+  ],
+  "planned_models": 24,
+  "evaluable_models": 24
+}

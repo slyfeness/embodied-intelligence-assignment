@@ -1,0 +1,17 @@
+{
+  "used": [
+    9111,
+    9222,
+    9333,
+    9444,
+    9555
+  ],
+  "previous_output_files": {
+    "go1_push_curriculum": [],
+    "v2-20261207": [],
+    "v3-20261208": [],
+    "v3-rootcause-20261208": []
+  },
+  "spec_sha256": "4317ae2fcfa4a864d4dac3320b3da850b8fb4416218412df1a0a1f119ef256d2",
+  "selection_rule": "Frozen five planned seeds, no matching previous evaluated, trained or selected artifacts found in V1–V3 run trees."
+}

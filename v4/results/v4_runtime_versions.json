@@ -1,0 +1,24 @@
+{
+  "python": "3.11.16",
+  "packages": {
+    "rsl-rl-lib": "3.2.0",
+    "jax": "0.6.2",
+    "jaxlib": "0.6.2",
+    "mujoco": "3.6.0",
+    "mujoco-mjx": "3.6.0",
+    "brax": "0.14.2",
+    "torch": "2.10.0",
+    "warp-lang": "1.11.0",
+    "tensordict": "0.10.0",
+    "numpy": "2.2.6"
+  },
+  "rsl_runtime_source_sha256": {
+    "algorithms/ppo.py": "243e453ff240229f7b3ce1c485ea84b15b65296165082b526787370c5cd6bdb6",
+    "runners/on_policy_runner.py": "45b626a13a5d2225ee23a37366f235e29740a5716840a63de4282820195b187c",
+    "networks/normalization.py": "3028c732ca55a813dcf05405cdce7332f514840836a558be96de6a30f7b3dc6c",
+    "storage/rollout_storage.py": "f34f5e525fbcaa280450b9dc1827abef33bb2ac45c1c98990f7b60bf6561a87e"
+  },
+  "mujoco_playground_tag": "v0.2.0",
+  "verified_v3_parent": "a5eeef6cb7cf2ac0e3cda6a992b1d14e87446560",
+  "execution_environment": "same existing virtual environment as V3"
+}

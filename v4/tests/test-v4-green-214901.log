@@ -1,0 +1,9 @@
+test_auc_uses_fixed_positive_support (test_v4.TestV4.test_auc_uses_fixed_positive_support) ... ok
+test_development_gate_checks_motion_and_auc (test_v4.TestV4.test_development_gate_checks_motion_and_auc) ... ok
+test_lr_cannot_misstate_update (test_v4.TestV4.test_lr_cannot_misstate_update) ... ok
+test_no_push_asserts_physical_force (test_v4.TestV4.test_no_push_asserts_physical_force) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.000s
+
+OK

@@ -1,0 +1,2 @@
+Both weight SHA, architecture state and V2 configuration match. Formal seed search {'go1_push_curriculum': [], 'v2-20261207': [], 'v3-20261208': [], 'v3-rootcause-20261208': []}
+{'manifest_sha256': '806d5101eee2b5f59b4de310b6b41a0c28a05d706a2809b2e5e5927c7e1cefb8', 'case_count': 360, 'seed': 471903, 'pairs': 60} {'manifest_sha256': '2d29d3b058fa03d8977679a5ae403c2648197800b4a7a22502f4c4b38254095f', 'case_count': 360, 'seed': 473103, 'pairs': 60}

@@ -1,0 +1,14 @@
+2026-12-08T14:14:21Z measured first wave, next full-wave reservation budget 1771 seconds
+2026-12-08T14:14:21Z legal completed Stage2 models 8/20 after wave 1
+2026-12-08T14:14:21Z starting push wave 2 on existing allocation 207439
+2026-12-08T14:39:04Z legal completed Stage2 models 16/20 after wave 2
+2026-12-08T14:49:10Z user-authorized resident extension: job 214928 four GPUs TimeLimit=7-00:00:00; dependency afterany:207439 retained
+2026-12-08T14:55:04Z starting push wave 3 on existing allocation 214928
+2026-12-08T15:12:33Z legal completed Stage2 models 20/20 after wave 3
+2026-12-08T15:13:15Z CPU rough evaluation 215051 for 24 models
+2026-12-08T15:17:42Z CPU rough EGL import failed before simulation on 215051 array tasks 5–19; exact headless retry 215079 (task 5) and 215083 (tasks 6–19)
+2026-12-08T15:19:11Z CPU final report 215100; depends on rough 215051
+2026-12-08T15:19:15Z explicitly preserve MUJOCO_GL=disable across worker subprocess, final CPU rough retry 215101 (13 failed imports only)
+2026-12-08T15:19:33Z CPU final report 215113; depends on completed frozen rough outputs and subprocess test; package 215111
+2026-12-08T15:26:18Z CPU final report 215126; fixes a report-only variable name shadowing group and seed IDs
+2026-12-08T15:28:41Z separate CPU report validation 215129 includes the observed course equality and 9 figure checks

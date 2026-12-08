@@ -1,0 +1,42 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/file_storage01/home/weiyu/lanyi/projects/go1_push_curriculum/v4-20261208/tools/v4_eval.py", line 8, in <module>
+    from eval.evaluate import manifest_for
+  File "/file_storage01/home/weiyu/lanyi/projects/go1_push_curriculum/v4-20261208/eval/evaluate.py", line 11, in <module>
+    from eval.model import load_actor
+  File "/file_storage01/home/weiyu/lanyi/projects/go1_push_curriculum/v4-20261208/eval/model.py", line 6, in <module>
+    from learning.train_rsl_rl import get_rl_config
+  File "/file_storage01/home/weiyu/lanyi/projects/go1_push_curriculum/v4-20261208/vendor/mujoco_playground/learning/train_rsl_rl.py", line 28, in <module>
+    import mujoco
+  File "/file_storage01/home/weiyu/lanyi/projects/go1_push_curriculum/v4-20261208/env/lib/python3.11/site-packages/mujoco/__init__.py", line 68, in <module>
+    from mujoco.rendering.classic.renderer import Renderer  # pytype: disable=import-error
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/file_storage01/home/weiyu/lanyi/projects/go1_push_curriculum/v4-20261208/env/lib/python3.11/site-packages/mujoco/rendering/classic/renderer.py", line 20, in <module>
+    from mujoco.rendering.classic import gl_context
+  File "/file_storage01/home/weiyu/lanyi/projects/go1_push_curriculum/v4-20261208/env/lib/python3.11/site-packages/mujoco/rendering/classic/gl_context.py", line 41, in <module>
+    from mujoco.egl import GLContext as _GLContext
+  File "/file_storage01/home/weiyu/lanyi/projects/go1_push_curriculum/v4-20261208/env/lib/python3.11/site-packages/mujoco/egl/__init__.py", line 31, in <module>
+    from mujoco.egl import egl_ext as EGL
+  File "/file_storage01/home/weiyu/lanyi/projects/go1_push_curriculum/v4-20261208/env/lib/python3.11/site-packages/mujoco/egl/egl_ext.py", line 27, in <module>
+    from OpenGL import EGL
+  File "/file_storage01/home/weiyu/lanyi/projects/go1_push_curriculum/v4-20261208/env/lib/python3.11/site-packages/OpenGL/EGL/__init__.py", line 2, in <module>
+    from OpenGL.raw.EGL._types import *
+  File "/file_storage01/home/weiyu/lanyi/projects/go1_push_curriculum/v4-20261208/env/lib/python3.11/site-packages/OpenGL/raw/EGL/_types.py", line 87, in <module>
+    raw_eglQueryString = _p.PLATFORM.EGL.eglQueryString
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'eglQueryString'
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/file_storage01/home/weiyu/lanyi/projects/go1_push_curriculum/v4-20261208/tools/v4_formal.py", line 155, in <module>
+    main()
+  File "/file_storage01/home/weiyu/lanyi/projects/go1_push_curriculum/v4-20261208/tools/v4_formal.py", line 138, in main
+    model(label,seed,"test","rough")
+  File "/file_storage01/home/weiyu/lanyi/projects/go1_push_curriculum/v4-20261208/tools/v4_formal.py", line 30, in model
+    call("tools.v4_eval","--cohort","formal","--label",label,"--seed",seed,"--scenario",scenario,
+  File "/file_storage01/home/weiyu/lanyi/projects/go1_push_curriculum/v4-20261208/tools/v4_formal.py", line 17, in call
+    subprocess.run([sys.executable,"-m",module,*map(str,arguments)],check=True)
+  File "/persist_data/home/weiyu/.local/share/uv/python/cpython-3.11.16-linux-x86_64-gnu/lib/python3.11/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['/file_storage01/home/weiyu/lanyi/projects/go1_push_curriculum/v4-20261208/env/bin/python', '-m', 'tools.v4_eval', '--cohort', 'formal', '--label', 'B2_9111', '--seed', '9111', '--scenario', 'rough']' returned non-zero exit status 1.

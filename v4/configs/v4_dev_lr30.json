@@ -1,0 +1,10 @@
+{
+  "cohort": "development",
+  "checks": [0, 1, 5, 10, 25, 50, 100, 250, 500, 750, 1000],
+  "runs": {
+    "P0_9021": {"seed":9021,"group":"B1","may_push":false,"updates":1000,"learning_rate":0.00003,"epochs":5},
+    "P0_9022": {"seed":9022,"group":"B1","may_push":false,"updates":1000,"learning_rate":0.00003,"epochs":5},
+    "P1_9021": {"seed":9021,"group":"B1","may_push":true,"updates":1000,"learning_rate":0.00003,"epochs":5},
+    "P1_9022": {"seed":9022,"group":"B1","may_push":true,"updates":1000,"learning_rate":0.00003,"epochs":5}
+  }
+}

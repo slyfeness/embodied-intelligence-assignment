@@ -1,0 +1,77 @@
+{
+  "group": "BASE",
+  "seed": 9444,
+  "phase": "base",
+  "smoke": false,
+  "init": null,
+  "envs": 4096,
+  "updates": 850,
+  "rollout_steps": 24,
+  "environment_steps": 83558400,
+  "actor_obs": [
+    48
+  ],
+  "critic_obs": [
+    123
+  ],
+  "actions": 12,
+  "rendered_backend": "warp",
+  "completed_episodes": 248664,
+  "exposed_episodes": 0,
+  "perturbation_events": 0,
+  "first_step_seconds": 9.37472790107131,
+  "reset_seconds": [
+    9.017243487760425,
+    0.04016789048910141
+  ],
+  "steady_steps_per_second": 207071.27477677882,
+  "steady_training_seconds": 403.05009031295776,
+  "wall_seconds": 498.7785216458142,
+  "effective_steps_per_second": 167526.0589094399,
+  "checkpoint_write_seconds": 1.2702858969569206,
+  "checkpoint_sha256": "c586fd5eca11d506da146eaf1619a718e6d988d0cc9ebd065f6c6d8a3e200d8c",
+  "checkpoint": "/file_storage01/home/weiyu/lanyi/projects/go1_push_curriculum/v4-20261208/logs/base/9444/final.pt",
+  "normalization_state": [
+    "actor_obs_normalizer._mean",
+    "actor_obs_normalizer._var",
+    "actor_obs_normalizer._std",
+    "actor_obs_normalizer.count",
+    "critic_obs_normalizer._mean",
+    "critic_obs_normalizer._var",
+    "critic_obs_normalizer._std",
+    "critic_obs_normalizer.count"
+  ],
+  "final_caps": [
+    0.6000000238418579,
+    0.6000000238418579,
+    0.6000000238418579
+  ],
+  "joints": [
+    "FR_hip_joint",
+    "FR_thigh_joint",
+    "FR_calf_joint",
+    "FL_hip_joint",
+    "FL_thigh_joint",
+    "FL_calf_joint",
+    "RR_hip_joint",
+    "RR_thigh_joint",
+    "RR_calf_joint",
+    "RL_hip_joint",
+    "RL_thigh_joint",
+    "RL_calf_joint"
+  ],
+  "default_pose": [
+    0.10000000149011612,
+    0.8999999761581421,
+    -1.7999999523162842,
+    -0.10000000149011612,
+    0.8999999761581421,
+    -1.7999999523162842,
+    0.10000000149011612,
+    0.8999999761581421,
+    -1.7999999523162842,
+    -0.10000000149011612,
+    0.8999999761581421,
+    -1.7999999523162842
+  ]
+}

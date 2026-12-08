@@ -1,0 +1,10 @@
+figures/01_development_stability.png 1920 832
+figures/02_formal_base_acceptance.png 2000 800
+figures/03_model_performance.png 2240 816
+figures/04_recovery_by_speed_and_amplitude.png 2160 832
+figures/05_primary_paired_seeds.png 1600 800
+figures/06_course_bounds.png 1760 1120
+figures/07_real_training_exposure.png 2160 816
+figures/08_motion_robustness_tradeoff.png 1600 928
+figures/09_same_case_keyframes.png 1920 900
+All 9 measured figures and all 4 primary pairs verified

@@ -1,0 +1,230 @@
+{
+  "evaluation_note": "GPU observations include compile, utilization sampling and worker-tail idle. CPU evaluation job time is recorded separately.",
+  "gpu_phases": [
+    {
+      "queue": "V4-formal-base-initial",
+      "allocated_devices": 4,
+      "wall_seconds": 960.6142050344497,
+      "allocated_gpu_hours": 1.067349116704944,
+      "completed_tasks": 5,
+      "failed_tasks": 0,
+      "process_hours": 1.027856160003899,
+      "median_process_wall_seconds": 608.054879559204,
+      "measurements_by_card": {
+        "3": {
+          "samples": 192,
+          "mean_utilization_pct": 78.22916666666667,
+          "peak_memory_MiB": 3703
+        },
+        "4": {
+          "samples": 192,
+          "mean_utilization_pct": 25.59375,
+          "peak_memory_MiB": 1853
+        },
+        "5": {
+          "samples": 192,
+          "mean_utilization_pct": 26.734375,
+          "peak_memory_MiB": 1853
+        },
+        "6": {
+          "samples": 192,
+          "mean_utilization_pct": 26.630208333333332,
+          "peak_memory_MiB": 1853
+        }
+      }
+    },
+    {
+      "queue": "V4-formal-push-wave1",
+      "allocated_devices": 4,
+      "wall_seconds": 1500.3180191311985,
+      "allocated_gpu_hours": 1.6670200212568873,
+      "completed_tasks": 8,
+      "failed_tasks": 0,
+      "process_hours": 3.2546898784560874,
+      "median_process_wall_seconds": 1467.1149340281263,
+      "measurements_by_card": {
+        "3": {
+          "samples": 297,
+          "mean_utilization_pct": 68.67003367003367,
+          "peak_memory_MiB": 3749
+        },
+        "4": {
+          "samples": 297,
+          "mean_utilization_pct": 65.98316498316498,
+          "peak_memory_MiB": 3713
+        },
+        "5": {
+          "samples": 297,
+          "mean_utilization_pct": 66.85521885521885,
+          "peak_memory_MiB": 3747
+        },
+        "6": {
+          "samples": 297,
+          "mean_utilization_pct": 65.86195286195286,
+          "peak_memory_MiB": 3783
+        }
+      }
+    },
+    {
+      "queue": "V4-formal-push-wave2",
+      "allocated_devices": 4,
+      "wall_seconds": 1414.4022591896355,
+      "allocated_gpu_hours": 1.5715580657662618,
+      "completed_tasks": 8,
+      "failed_tasks": 0,
+      "process_hours": 3.1230249814585678,
+      "median_process_wall_seconds": 1407.1040048897266,
+      "measurements_by_card": {
+        "3": {
+          "samples": 283,
+          "mean_utilization_pct": 70.6148409893993,
+          "peak_memory_MiB": 3783
+        },
+        "4": {
+          "samples": 283,
+          "mean_utilization_pct": 72.03180212014134,
+          "peak_memory_MiB": 3783
+        },
+        "5": {
+          "samples": 283,
+          "mean_utilization_pct": 71.76678445229682,
+          "peak_memory_MiB": 3749
+        },
+        "6": {
+          "samples": 283,
+          "mean_utilization_pct": 72.87632508833923,
+          "peak_memory_MiB": 3713
+        }
+      }
+    },
+    {
+      "queue": "V4-formal-push-wave3",
+      "allocated_devices": 4,
+      "wall_seconds": 1017.0057474207133,
+      "allocated_gpu_hours": 1.1300063860230147,
+      "completed_tasks": 4,
+      "failed_tasks": 0,
+      "process_hours": 1.1272953493236046,
+      "median_process_wall_seconds": 1014.0673885457218,
+      "measurements_by_card": {
+        "1": {
+          "samples": 204,
+          "mean_utilization_pct": 31.024509803921568,
+          "peak_memory_MiB": 1857
+        },
+        "3": {
+          "samples": 204,
+          "mean_utilization_pct": 31.666666666666668,
+          "peak_memory_MiB": 1893
+        },
+        "4": {
+          "samples": 204,
+          "mean_utilization_pct": 32.40196078431372,
+          "peak_memory_MiB": 1893
+        },
+        "5": {
+          "samples": 204,
+          "mean_utilization_pct": 31.455882352941178,
+          "peak_memory_MiB": 1893
+        }
+      }
+    },
+    {
+      "queue": "V4-formal-test-all",
+      "allocated_devices": 4,
+      "wall_seconds": 338.3152183126658,
+      "allocated_gpu_hours": 0.37590579812518427,
+      "completed_tasks": 24,
+      "failed_tasks": 0,
+      "process_hours": 0.730331714894726,
+      "median_process_wall_seconds": 99.04642150644213,
+      "measurements_by_card": {
+        "1": {
+          "samples": 68,
+          "mean_utilization_pct": 12.955882352941176,
+          "peak_memory_MiB": 1483
+        },
+        "3": {
+          "samples": 68,
+          "mean_utilization_pct": 12.941176470588236,
+          "peak_memory_MiB": 1483
+        },
+        "4": {
+          "samples": 68,
+          "mean_utilization_pct": 12.882352941176471,
+          "peak_memory_MiB": 1483
+        },
+        "5": {
+          "samples": 68,
+          "mean_utilization_pct": 12.823529411764707,
+          "peak_memory_MiB": 1483
+        }
+      }
+    },
+    {
+      "queue": "V4-v4_dev_lr30-eval",
+      "allocated_devices": 4,
+      "wall_seconds": 450.2629835996777,
+      "allocated_gpu_hours": 0.5002922039996419,
+      "completed_tasks": 5,
+      "failed_tasks": 0,
+      "process_hours": 0.4544885486250536,
+      "median_process_wall_seconds": 394.04292538017035,
+      "measurements_by_card": {
+        "3": {
+          "samples": 90,
+          "mean_utilization_pct": 8.833333333333334,
+          "peak_memory_MiB": 751
+        },
+        "4": {
+          "samples": 90,
+          "mean_utilization_pct": 8.2,
+          "peak_memory_MiB": 751
+        },
+        "5": {
+          "samples": 90,
+          "mean_utilization_pct": 8.11111111111111,
+          "peak_memory_MiB": 751
+        },
+        "6": {
+          "samples": 90,
+          "mean_utilization_pct": 8.188888888888888,
+          "peak_memory_MiB": 751
+        }
+      }
+    },
+    {
+      "queue": "V4-v4_dev_lr30-train",
+      "allocated_devices": 4,
+      "wall_seconds": 811.0139890909195,
+      "allocated_gpu_hours": 0.9011266545454661,
+      "completed_tasks": 4,
+      "failed_tasks": 0,
+      "process_hours": 0.8806151390944919,
+      "median_process_wall_seconds": 790.0532010337338,
+      "measurements_by_card": {
+        "3": {
+          "samples": 160,
+          "mean_utilization_pct": 36.71875,
+          "peak_memory_MiB": 1871
+        },
+        "4": {
+          "samples": 160,
+          "mean_utilization_pct": 37.35,
+          "peak_memory_MiB": 1871
+        },
+        "5": {
+          "samples": 160,
+          "mean_utilization_pct": 37.325,
+          "peak_memory_MiB": 1905
+        },
+        "6": {
+          "samples": 160,
+          "mean_utilization_pct": 36.44375,
+          "peak_memory_MiB": 1905
+        }
+      }
+    }
+  ],
+  "total_allocated_gpu_hours": 7.2132582464213995
+}

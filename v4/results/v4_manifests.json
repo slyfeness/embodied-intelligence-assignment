@@ -1,0 +1,20 @@
+{
+  "base": {
+    "seed": 772341,
+    "sha256": "75ec21b49ba7215215ed1677c3279fcdb00e4d3b134917bfac9555cfd1ac8502",
+    "path": "v4_base_manifest.json",
+    "case_counts": {
+      "flat": 60
+    }
+  },
+  "formal": {
+    "seed": 893527,
+    "sha256": "806c75e93b0dc4ea3c23de169239df3ec3eb46572554e0ed0e9fcf9d51a966e6",
+    "path": "v4_formal_manifest.json",
+    "case_counts": {
+      "flat": 360,
+      "rough": 20,
+      "ood": 60
+    }
+  }
+}

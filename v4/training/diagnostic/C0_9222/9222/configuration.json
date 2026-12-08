@@ -1,0 +1,215 @@
+{
+  "seed": 9222,
+  "runtime_seed": 19222,
+  "rsl_rl": {
+    "algorithm": {
+      "class_name": "PPO",
+      "clip_param": 0.2,
+      "desired_kl": 0.01,
+      "entropy_coef": 0.001,
+      "gamma": 0.99,
+      "lam": 0.95,
+      "learning_rate": 0.0003,
+      "max_grad_norm": 1.0,
+      "num_learning_epochs": 5,
+      "num_mini_batches": 4,
+      "schedule": "fixed",
+      "use_clipped_value_loss": true,
+      "value_loss_coef": 1.0
+    },
+    "checkpoint": -1,
+    "empirical_normalization": true,
+    "experiment_name": "test",
+    "load_run": "-1",
+    "logger": "tensorboard",
+    "max_iterations": 1000,
+    "num_steps_per_env": 24,
+    "obs_groups": {
+      "critic": [
+        "privileged_state"
+      ],
+      "policy": [
+        "state"
+      ]
+    },
+    "policy": {
+      "activation": "elu",
+      "actor_hidden_dims": [
+        512,
+        256,
+        128
+      ],
+      "class_name": "ActorCritic",
+      "critic_hidden_dims": [
+        512,
+        256,
+        128
+      ],
+      "init_noise_std": 1.0
+    },
+    "resume": false,
+    "resume_path": null,
+    "run_name": "",
+    "runner_class_name": "OnPolicyRunner",
+    "save_interval": 1000000,
+    "seed": 19222
+  },
+  "cpu_and_sim_settings": {
+    "official_revision": "124a73fa3303f75a62f8fe04d329b829ed0ebdfb",
+    "task": "Go1JoystickFlatTerrain",
+    "rough_task": "Go1JoystickRoughTerrain",
+    "sim_impl": "warp",
+    "training": {
+      "envs": 4096,
+      "steps": 24,
+      "updates": 1000,
+      "backend": "cuda",
+      "seeds": [
+        101,
+        202,
+        303
+      ],
+      "development_seed": 9001,
+      "smoke_envs": 128,
+      "smoke_updates": 8,
+      "probe_updates": 20,
+      "checkpoint_interval": 50
+    },
+    "command": {
+      "bins": [
+        [
+          0.3,
+          0.6
+        ],
+        [
+          0.6,
+          1
+        ],
+        [
+          1,
+          1.5
+        ]
+      ],
+      "yaw_range": [
+        -0.35,
+        0.35
+      ],
+      "ramp_budget_fraction": 0.1,
+      "start_scale": 0.3
+    },
+    "course": {
+      "initial": 0.6,
+      "minimum": 0.3,
+      "maximum": 3,
+      "increment": 0.3,
+      "cadence": 25,
+      "min_episodes": 32,
+      "raise_threshold": 0.8,
+      "lower_threshold": 0.6,
+      "push_episode_probability": 0.0,
+      "success_length_fraction": 0.9,
+      "success_tracking_fraction": 0.8,
+      "force_epsilon": 1e-08,
+      "frontier_fraction": 0.8,
+      "push_time_s": [
+        3,
+        6
+      ]
+    },
+    "groups": {
+      "B0": {
+        "caps": "fixed",
+        "action_rate": -0.01
+      },
+      "B1": {
+        "caps": "global",
+        "action_rate": -0.01
+      },
+      "B2": {
+        "caps": "speed",
+        "action_rate": -0.01
+      },
+      "B3": {
+        "caps": "speed",
+        "action_rate": 0
+      }
+    },
+    "evaluation": {
+      "seed": 732731,
+      "episodes": 100,
+      "minimum_episodes": 20,
+      "smoke_episodes": 2,
+      "speeds": [
+        0.4,
+        0.8,
+        1.2
+      ],
+      "push_time_s": 5,
+      "push_amplitudes": [
+        0.4,
+        1,
+        1.5,
+        2,
+        2.5,
+        3,
+        4,
+        5,
+        6
+      ],
+      "push_duration_s": 0.16,
+      "rough_spawn_xy": [
+        [
+          0,
+          0
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          -2,
+          -2
+        ],
+        [
+          3,
+          -3
+        ],
+        [
+          -3,
+          3
+        ]
+      ],
+      "rough_speed": 0.4,
+      "calibration_episodes": 60,
+      "target_band": [
+        0.4,
+        0.7
+      ],
+      "stable_velocity_error": 0.2,
+      "stable_attitude_deg": 15,
+      "recovery_horizon_s": 2,
+      "stable_window_s": 0.5,
+      "post_failure_speed_error": 2.5,
+      "success_tracking_rough": 0.8,
+      "ood_friction": 0.2,
+      "ood_torso_added_mass": 3.0,
+      "render_width": 1280,
+      "render_height": 720,
+      "rough_height_scales": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "task_tracking_threshold": 0.8
+    }
+  },
+  "native_stage2_group": "B1",
+  "envs": 4096,
+  "may_push": false,
+  "config_sha256": "87b2c48acc42b3854a33fe54c4ccee8139364dc499c5de7c541b03975df281d2",
+  "slurm_job": "207439",
+  "slurm_step": "172",
+  "gpu": "NVIDIA A800-SXM4-80GB"
+}
