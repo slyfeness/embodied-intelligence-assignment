@@ -47,6 +47,21 @@ def history(lines):
         "B0/404 在第 751 次固定评估仍完全恢复，此后到最终权重才确认持续丧失。B2/808 曾有局部波动，最终仍恢复。",
         "[逐更新轨迹](../results/historical_analysis/per_update.csv) · [按 25 更新窗口](../results/historical_analysis/windows_25.csv) · [源文件哈希](../results/historical_analysis/runs_and_change_windows.json)",""])
 
+    lines.extend(["关键窗口的训练账本对照", "",
+       "| 组/更新窗口 | 跟踪 | 中位回合步数 | 推前失败 | Critic loss 中位数 | 动作标准差均值 | 策略熵均值 |",
+       "|---|---:|---:|---:|---:|---:|---:|"])
+    for group, seed, ends in (("B2",404,(25,75)), ("B2",606,(400,425,450)),
+                              ("B0",404,(900,925,950)), ("B2",808,(975,1000)),
+                              ("B1",404,(975,1000)), ("B1",808,(975,1000))):
+        for end in ends:
+            row=next(x for x in windows if x["group"]==group and int(x["seed"])==seed and int(x["end"])==end)
+            lines.append(f"| {group}/{seed} {row['start']}–{end} | {fmt(row['tracking'])} | "
+                         f"{fmt(row['median_episode_steps'])} | {pct(row['pre_push_failure'])} | "
+                         f"{fmt(row['median_value_loss'])} | {fmt(row['mean_action_std'])} | "
+                         f"{fmt(row['mean_policy_entropy'])} |")
+    lines.extend(["","B2/606 的运动恶化跨过了 Critic loss 中位数从升到降的窗口，B0/404 则在崩溃窗口看到 Critic loss 上升。"
+                  "没有共同的单调 Critic loss 或动作标准差阈值。课程上界取值与更新顺序另见历史窗口 CSV。",""])
+
 def base(lines):
     models=load_csv(S/"m1_recomputed.csv")
     paired=load_csv(S/"m1_paired_stage2_minus_base.csv")
@@ -127,7 +142,7 @@ def mechanisms(lines,controls):
        f"原更新的实际概率比超出剪裁区间占 {pct(d['ratio_clipped'])}。"
        "这些是概率约束越界，不等于所有样本均选了 PPO 裁剪分支。",
        f"只关推力的 404 对照在更新 0→1 的无推任务成功率由 {pct(d0['normal_success'])} 降至 {pct(d1['normal_success'])}。"
-       "在当前采样条件中，推力从第 150 个控制步才可能出现，首轮仅采 24 步。"
+       "在当前采样条件中，推力最早在 150 个控制步之后才可能出现，首轮仅采 24 步。"
        "原始已具备运动能力的策略可在一次过大的 PPO 更新内丧失功能。三个冻结批次均能以较低学习率显著缩小这次更新。",
        "[实际每 minibatch 的学习率、KL、裁剪](../results/update_diagnostics/) · [单变量复算汇总](../results/summaries/optimizer_comparison.csv)","",
        "### H4｜模型加载、探索、重置与超时","",
@@ -145,9 +160,24 @@ def mechanisms(lines,controls):
         lines.append(f"| {s} | {ns}/{d['completed_first_episodes']} | {ss}/{sample['completed_first_episodes']} | "
                      f"{'已核对 ' + str(timeout['timeout_rows'])+' 条' if timeout else '未捕获'} | {text} |")
     lines.extend(["","Actor/Critic 权重、归一化和确定性输出在载入及 Runner 首步检查一致。原始动作的旧概率可复算，"
-         "物理分支收到的是出位裁剪后的动作。终止后已返回新回合观测，计算回报仍使用旧转换和相应超时补偿。",
-         "训练的指令和初始分布与评估不同。该区别在源代码和无更新对照中显式核查。没有看到这些桥接环节存在能解释首轮退化的已确认实现错误。",
-         "[原生训练环境与 timeout 证据](../results/environment_checks/)",""])
+         "物理分支收到的是越界裁剪后的动作。终止后已返回新回合观测，计算回报仍使用旧转换和相应超时补偿。",
+         "训练的指令和初始分布与评估不同。上表最后一列来自两种单独初始化与编译的对照。其中任一字段的最大误差不能用来归因于计划推力。",
+         "", "| 种子 | 同初始状态：计划开/关最大物理位置差 | 同初始状态：重复计划最大位置差 | 开/关 Actor 观测最大绝对差 | 开/关奖励最大差 | 最大真实外力 |",
+         "|---:|---:|---:|---:|---:|---:|"])
+    state_checks=[]
+    for seed in (404,808):
+        paired=load_json(R/f"preforce_state/{seed}/receipt.json")
+        compare=paired["planned_vs_off"]
+        repeat=paired["planned_vs_repeat"]
+        lines.append(f"| {seed} | {fmt(compare['qpos']['max_abs'])} | {fmt(repeat['qpos']['max_abs'])} | "
+                     f"{fmt(compare['actor']['max_abs'])} | {fmt(compare['reward']['max_abs'])} | {fmt(paired['max_applied_force'])} |")
+        state_checks.append(paired)
+    if all(x["planned_vs_off"]["qpos"]["exact"] and x["planned_vs_off"]["reward"]["exact"] for x in state_checks):
+        lines.append("在相同初始状态和编译步函数中，两种情况的物理位置和奖励逐值一致。这个对照不能解释独立初始化进程的逐点差异。")
+    else:
+        lines.append("同状态对照仍有差异。须与开启计划的重复运行比较，现有记录不足以将差异单独归为尚未施加的外力。")
+    lines.extend(["","源代码和本次载入、裁剪、超时与重置实跑均没有定位到一个足以解释首轮退化的确定实现错误。",
+         "[独立环境运行](../results/environment_checks/) · [共享初始轨迹证据](../results/preforce_state/)",""])
     return scale
 
 def validation(lines,controls):
@@ -172,10 +202,43 @@ def validation(lines,controls):
     lower=[r for r in tested if r["group"].startswith("C1")]
     count=sum(r["motion_pass"] and r["auc_preserved_within_margin"] for r in lower)
     lines.extend(["",f"低学习率有 {count}/{len(lower)} 个已知失败种子在第 25 次更新同时通过全档运动门槛和预注册的 5 点恢复 AUC 描述性保持界限。"
-         "这些结果验证短期干预。它们没有覆盖 V2 后期退化所需的训练区间，也没有以未参与诊断的种子验证长期稳定性。"
-         "在当前证据下，仍不具备重启大规模分速度课程正式比较的条件。",
+         "这组结果验证阶段切换后的短期干预。早期对照没有跨过历史晚期窗口，也没有使用新的正式验证种子。",
          "[每个检查点的逐回合结果](../results/diagnostic/) · [配对汇总](../results/summaries/controls.csv) · [原始训练更新](../results/controlled_experiments/)",""])
     return tested
+
+def late_validation(lines,controls):
+    lines.extend(["## 从两个历史退化窗口开始的配对分叉", "",
+         "两组比较分别从 V2 的 B0/404 已完成 901 更新和 B2/606 已完成 401 更新处启动。"
+         "每个种子在同一卡上从相同权重、Adam、账本恢复的课程统计和新建仿真开始，固定调度，唯一处理变量仍为学习率。"
+         "各自新增 49 更新，抵达与原历史骤降对应的更新数。日志记录为新的轨迹，因为旧环境、在途回合和 RNG 没有随检查点保存。",
+         "", "| 组 | 完成更新起点 → 末点 | 无推成功率初始 → 最终 | 恢复 AUC 初始 → 最终 | 末点运动门槛 |",
+         "|---|---:|---:|---:|---:|"])
+    completed=[]
+    for seed in (404,606):
+        for treatment in ("L0","L1"):
+            label=f"{treatment}_{seed}"
+            a=phase(controls,label,seed,0)
+            b=phase(controls,label,seed,49)
+            start=load_json(ROOT/f"logs/diagnostic/{label}/{seed}/historical_start.json")
+            status=b["motion_pass"]=="True"
+            diff=float(b["recovery_auc"])-float(a["recovery_auc"])
+            name={404:"B0/404",606:"B2/606"}[seed]
+            completed.append({"group":label,"seed":seed,"historical":name,"motion_pass":status,"delta_auc":diff,
+                              "absolute_start":start["completed_updates"],"absolute_stop":start["historical_window_end"]})
+            lines.append(f"| {name} {treatment} | {start['completed_updates']} → {start['historical_window_end']} | "
+                         f"{pct(a['normal_success'])} → {pct(b['normal_success'])} | "
+                         f"{pct(a['recovery_auc'])} → {pct(b['recovery_auc'])} | {'是' if status else '否'} |")
+    for seed in (404,606):
+        original,low=(next(r for r in completed if r["seed"]==seed and r["group"].startswith(prefix))
+                      for prefix in ("L0","L1"))
+        lines.append(f"- {original['historical']}：原学习率的恢复 AUC 变化 {pp(original['delta_auc'])}，"
+                     f"低学习率 {pp(low['delta_auc'])}，两条新路径的变化差 {pp(low['delta_auc']-original['delta_auc'])}。")
+    lines.extend(["","历史窗口和新分叉的结束更新数相同。是否出现原退化看上表和轨迹，不能从旧日志推定。晚期现象仍可能依赖历史输入和环境状态。"
+                   "当前数据不足以重启大规模分速度课程试验。",
+       "[晚期条件及旧权重位置](../../configs/rootcause_late_controls.json) · "
+       "[分叉行为](../results/diagnostic/) · [分叉初始化账本与实测更新](../results/controlled_experiments/)",""])
+    return completed
+
 
 def main():
     controls=load_csv(S/"controls.csv")
@@ -188,6 +251,7 @@ def main():
     values=base(lines)
     scale=mechanisms(lines,controls)
     tested=validation(lines,controls)
+    late_tested=late_validation(lines,controls)
     lines.extend(["## 仍未确定","",
        "- Critic 特权通道已证实改变真实 Value 和 Advantage。尚未分离放大尺度与未经训练的输入权重，也未验证它在较稳定长程训练中的独立影响。",
        "- 降低学习率在相同原生 PPO 更新上的干预结果明确。已知两条失败轨迹的短期改善不识别其它晚期崩溃机制，也没有证明原阶段切换设计能学到超过基础策略的新能力。",
@@ -210,7 +274,7 @@ def main():
     path.write_text("\n".join(lines))
     write_json(R/"rootcause_final.json",{"report_sha256":digest(path),"historical_runs":6,"m1_cases":1500,
                "frozen_probe_models":3,"optimizer_controls":len(scale),"live_validation":tested,
-               "m1_group_means":values,"controlled_checkpoint_count":len(controls)})
+               "m1_group_means":values,"controlled_checkpoint_count":len(controls), "late_validation":late_tested})
 
 if __name__=="__main__":
     main()
