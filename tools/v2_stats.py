@@ -28,7 +28,8 @@ def count(rows,key):
 
 
 def angle(rows,key):
-    return mean(float(row[key]) for row in rows)
+    observed=[float(row[key]) for row in rows if row[key] not in ("",None)]
+    return mean(observed) if observed else None
 
 
 def metrics(rows,control=None):

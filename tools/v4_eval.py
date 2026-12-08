@@ -119,10 +119,10 @@ def run(args,*, namespace="v4", frozen_cases=None):
                 args.cohort=="formal" or namespace=="v5" and args.cohort=="dev" and update==budget["stage2_updates"])
             trace_idx=next((i for i,c in enumerate(data) if c["a"]==4.5 and c["speed_bin"]==2),0)
             metrics,states,timing=sim.simulate(model,trace=trace,trace_case=trace_idx)
-            rows,_=summarize(metrics,data,settings,SCENARIOS[scenario],sim.env.dt)
+            rows,_=summarize(metrics,data,settings,SCENARIOS[scenario],sim.env.dt,nonfinite_as_failure=namespace=="v5")
             for r,c in zip(rows,data):
                 r["planned_push_duration_s"]=c["duration"] if r["scheduled_push"] else 0
-            for row,stream in zip(rows,metrics.swapaxes(0,1)):
+            for row,stream,case in zip(rows,metrics.swapaxes(0,1),data,strict=True):
                 sampled=np.linalg.norm(stream[:row["steps"],9:12],axis=1)>settings["course"]["force_epsilon"]
                 row["actual_force_sample_count"]=int(sampled.sum())
                 row["actual_force_duration_s"]=sim.env.dt*int(sampled.sum())
@@ -134,7 +134,7 @@ def run(args,*, namespace="v4", frozen_cases=None):
                     if row["scheduled_push"]:
                         span=round(settings["evaluation"]["recovery_horizon_s"]/sim.env.dt)
                         actual=stream[end:min(end+span,row["steps"]),3:5] if row["steps"]>end else stream[0:0,3:5]
-                        target=next(c["command"][:2] for c in data if c["episode"]==row["episode"])
+                        target=case["command"][:2]
                         squared=np.square(actual-np.asarray(target)).sum()
                         missing=span-len(actual)
                         row["post_push_fixed_window_rmse"]=float(np.sqrt((squared+missing*row["failure_error_penalty"]**2)/span))
@@ -147,6 +147,7 @@ def run(args,*, namespace="v4", frozen_cases=None):
             write_json(receipt_path,{"rows":len(data),"checkpoint_sha256":sha,"manifest_sha256":sig,"rows_sha256":digest(dest),
                                     "native_backend":sim.env._config.impl,"dt":sim.env.dt,
                                     "trace_case":data[trace_idx] if states is not None else None,
+                                                                        "nonfinite_evaluation_episodes":sum(bool(r.get("numerical_failure_before_valid_end")) for r in rows),
                                     "rough_physics_sha256":digest(V4/"eval_physics.json") if scenario=="rough" else None,**timing})
             print(args.cohort,args.label,args.seed,update,scenario,len(data),round(timing["evaluation_seconds"],2),flush=True)
 

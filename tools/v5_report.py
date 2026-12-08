@@ -185,9 +185,17 @@ def report():
           "",f"V4 基础策略在 3.0、4.5、6.0 的恢复且存活率依次为 {100*v4['3.0']:.2f}%、{100*v4['4.5']:.2f}%、{100*v4['6.0']:.2f}%。",
           "", "## 无更新难度标定","",
           f"实际收集 {cal['total']:,} 个回合、{cal['n_cells']} 个条件单元。两种动作方式各有 600 个无扰回合、4,200 个正幅值回合及 4,200 个前沿回合。"
-          "所有方案使用同一组预冻随机化初始条件，含施力前失败。随机动作数据用于冻结，均值动作仅作辅助。全部策略和归一化参数核验逐项相同，优化器未执行。",
+          "同一工作进程在各剂量间精确恢复同一初态与随机流，含施力前失败。随机动作数据用于冻结，均值动作仅作辅助。全部策略和归一化参数核验逐项相同，优化器未执行。",
           "",
           "| 开发种子 | 速度档 | 固定幅值 80% 交点 | 课程前沿 80% 交点 |","|---:|---|---:|---:|"]
+    audit_path=ROOT/"results/v5_calibration_initial_state_audit.json"
+    if audit_path.exists():
+        observations=load_json(audit_path)["cross_worker_comparisons"]
+        actor_match=all(v["equal"] for c in observations.values() for k,v in c["comparisons"].items() if k!="critic_observation")
+        critic_margin=max(c["comparisons"]["critic_observation"]["max_abs_difference"] for c in observations.values())
+        note=f"跨进程 Actor 输入、保存的物理状态和域随机化字段{'均逐元素相同' if actor_match else '出现差异'}。"
+        note+=f"附带 Critic 观测最大差为 {critic_margin:.2e}，标定动作由 Actor 独立产生。"
+        text[10:10]=[note,"[初态逐数组核验](../results/v5_calibration_initial_state_audit.json)",""]
     label={"below_at_first_level":"最低测试幅值已低于阈值","always_at_or_above":"测试范围内未下穿"}
     for seed in spec["development_seeds"]:
         for i,band in enumerate(("低速","中速","高速")):
@@ -207,6 +215,7 @@ def report():
     if locked["passed"]:
         course=locked["frozen_course"]
         text.append(f"冻结共同起点 {course['initial']:.1f}，最大上界 {course['maximum']:.1f}，沿用升级 {100*course['raise_threshold']:.0f}% 与降级 {100*course['lower_threshold']:.0f}% 的阈值。")
+        text.append("5.5 是标定观测点。固定 0.3 调整步长从 3.0 附近会经过约 5.4 与 5.7，开发验收以实际课表和真实施力为准。")
     gate_path=ROOT/"results/v5_mechanism_gate.json"
     if gate_path.exists():
         dev=load_json(gate_path)
@@ -235,6 +244,7 @@ def report():
                      f"原始 {len(base['all_seeds'])} 个种子中 {len(base['eligible'])} 个通过资格门槛。合格种子为 {base['eligible']}。",
                      "所有种子与未通过原因均可见。[逐种子验收](../results/v5_base_gate.json)"])
     if (ROOT/"results/v5_formal_terminal.json").exists():
+        terminal=load_json(ROOT/"results/v5_formal_terminal.json")
         models,groups,contrasts=aggregate.run()
         formal_figures(models,contrasts)
         primary=next(r for r in contrasts if r["comparison"]=="B2-B1" and r["metric"]==aggregate.PRIMARY)
@@ -246,6 +256,17 @@ def report():
             if r["metric"] in (aggregate.PRIMARY,aggregate.WORST):
                 metric="强扰 AUC" if r["metric"]==aggregate.PRIMARY else "每策略最弱速度档 AUC"
                 text.append(f"| {r['comparison']} | {metric} | {points(r['mean'])} | [{points(r['ci_low'])}, {points(r['ci_high'])}] | {r['n_seeds']} |")
+        text.extend(["","### 正式训练覆盖与课程实效","",
+                     "| 组 | 计划 | 有最终评估 | 发生数值异常 | B2 至少 100 次档差更新 |",
+                     "|---|---:|---:|---:|---:|"])
+        records=load_json(ROOT/"results/v5_formal/course_comparison.json")
+        for group in GROUPS:
+            subset=[r for r in terminal["records"] if r["group"]==group]
+            split=[r["seed"] for r in records if group=="B2" and r["group"]==group and
+                   r["split_updates"]>=spec["mechanism_gate"]["min_split_updates"]]
+            text.append(f"| {group} | {len(subset)} | {sum(r['evaluable'] for r in subset)} | "
+                        f"{sum('numerical' in r['status'] for r in subset)} | {split if group=='B2' else '—'} |")
+        text.append("[全部模型终态](../results/v5_formal_terminal.json) · [逐种子课表分离与实际施力](../results/v5_formal/course_comparison.json)")
         low,high=primary["ci_low"],primary["ci_high"]
         if primary["n_seeds"]<spec["min_formal_seeds"]:
             remark="主比较的有效配对少于预定阈值，结果仅作描述。"

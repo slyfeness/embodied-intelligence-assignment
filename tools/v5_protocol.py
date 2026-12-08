@@ -26,3 +26,11 @@ def outcome(steps, horizon, failed, timeout, planned, recovered, start):
 
 def split_updates(caps, increment):
     return (np.ptp(caps,axis=1)>=increment-2e-6).tolist()
+
+
+def sampling_update(control_step, episode_steps, steps_per_update):
+    """The new episode starts before a course decision made at that control step."""
+    started=control_step-episode_steps
+    if started<0:
+        raise ValueError("Episode starts before the beginning of the rollout")
+    return max(0,(started-1)//steps_per_update)

@@ -26,3 +26,28 @@ class CalibrationProtocol(unittest.TestCase):
         self.assertEqual(indices_by_band([1,2,1,0,2,0,0,1,2],2).tolist(),[3,5,0,2,1,4])
         with self.assertRaises(ValueError):
             indices_by_band([0,1,1,2],2)
+
+
+    def test_episode_started_at_a_boundary_uses_pre_decision_course(self):
+        from tools.v5_protocol import sampling_update
+        self.assertEqual(sampling_update(1000,1000,24),0)
+        self.assertEqual(sampling_update(1024,1000,24),0)
+        self.assertEqual(sampling_update(1025,1000,24),1)
+        self.assertEqual(sampling_update(2210,1010,24),49)
+
+
+    def test_numerical_fault_stays_in_primary_episode_denominator(self):
+        from eval.metrics import summarize
+        from go1study.project import config
+        trace=np.zeros((40,1,13))
+        trace[0,0,0]=np.nan
+        cases=[{"episode":0,"pair_id":"forced numerical corner", "speed_bin":0,
+                "command":[.4,0],"a":6.0,"direction":[0,1,0],"start_step":12,"duration":.16}]
+        with self.assertRaises(RuntimeError):
+            summarize(trace,cases,config(),"S2",.02)
+        rows,_=summarize(trace,cases,config(),"S2",.02,nonfinite_as_failure=True)
+        self.assertEqual(len(rows),1)
+        self.assertTrue(rows[0]["scheduled_push"] and rows[0]["numerical_failure_before_valid_end"])
+        self.assertTrue(rows[0]["failed_before_push"])
+        self.assertFalse(rows[0]["recovered_and_survived"])
+        self.assertIsNone(rows[0]["roll_rms_deg"])

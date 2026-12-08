@@ -212,6 +212,9 @@ def main():
             for k, value in kwargs["loss_dict"].items():
                 item[k] = float(value)
                 if not np.isfinite(item[k]):
+                    if args.v5:
+                        write_json(folder/"numerical_anomaly.json",{"update":completed,"nonfinite_loss":k,
+                                   "stage":"formal_base"})
                     raise FloatingPointError(f"{k} failed at update {completed}")
             log.write(json.dumps(item) + "\n")
             status.append(item)

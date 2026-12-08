@@ -13,7 +13,7 @@ from tools.v3_stats import retreat
 from tools.v4_eval import SPEC as V4
 from tools.v4_gates import evaluated
 from tools.v5_eval import V5,case_path
-from tools.v5_protocol import split_updates
+from tools.v5_protocol import sampling_update,split_updates
 
 GROUPS=("BASE","C0","B0","B1","B2")
 LOCK=ROOT/"configs/v5_course_locked.json"
@@ -59,14 +59,14 @@ def get_course(arm,seed):
         return [json.loads(line) for line in f]
 
 
-def exposure(label,seed,frozen,public_path,paired=None,splits=None):
+def exposure(label,seed,frozen,public_path,actual_schedule,other_schedule=None,splits=None):
     path=ROOT/"logs/diagnostic"/label/str(seed)/"episodes.jsonl.gz"
     checkpoints=defaultdict(lambda:dict(episodes=0,planned=0,exposed=0,early_failures=0,
                                         recovered=0,success=0,actual_amplitude_sum=0.,
                                         peak_N_sum=0.,abs_impulse_Ns_sum=0.,strong_exposed=0))
     cross=[0,0,0]
     public_path.parent.mkdir(parents=True,exist_ok=True)
-    fields=("env","control_step","iteration","speed_bin","amplitude","planned_push","experienced_force",
+    fields=("env","control_step","iteration","steps","speed_bin","amplitude","planned_push","experienced_force",
             "failed_before_push","recovered","course_success","peak_abs_force_N","actual_impulse_Ns",
             "cap_at_episode_start","episode_version")
     with gzip.open(path,"rt") as stream, gzip.open(public_path,"wt",compresslevel=5,newline="") as public:
@@ -88,12 +88,12 @@ def exposure(label,seed,frozen,public_path,paired=None,splits=None):
                         ("success",row["course_success"]),("actual_amplitude_sum",amp if exposed else 0),
                         ("peak_N_sum",peak),("abs_impulse_Ns_sum",impulse),("strong_exposed",exposed and amp>=4.5)):
                 state[k]+=v
-            if paired is not None and exposed:
-                n=max(0,row["iteration"]-1)
-                current=float(paired[0][n]["caps"][band])
-                other=float(paired[1][n]["caps"][band])
-                if (splits[n] and abs(current-row["cap_at_episode_start"])<2e-6
-                        and amp>other+2e-6):
+            sample=sampling_update(row["control_step"],row["steps"],24)
+            sampled=actual_schedule[sample]
+            assert row["episode_version"]==sampled["version"],(label,band,row["control_step"],sample)
+            assert abs(sampled["caps"][band]-row["cap_at_episode_start"])<2e-6
+            if other_schedule is not None and exposed and splits[sample]:
+                if amp>float(other_schedule[sample]["caps"][band])+2e-6:
                     cross[band]+=1
     out=[{"label":label,"seed":seed,"band":band,"a_bin":index,"peak_N_bin_50":peak_bin,**row}
          for (band,index,peak_bin),row in sorted(checkpoints.items())]
@@ -140,7 +140,10 @@ def mechanics(cohort):
                 checks.append({"update":n,**cell})
             conditions.extend({"label":label,"seed":seed,**r} for r in checks)
             end=checks[-1]
-            gates.append({"label":label,"seed":seed,"final_pass":end["motion_pass"],"finite":finite,
+            eval_finite=all(load_json(ROOT/"results/v5/dev"/label/str(seed)/f"{n:04d}_flat.json"
+                                         ).get("nonfinite_evaluation_episodes",0)==0 for n in old["checkpoints"])
+            gates.append({"label":label,"seed":seed,"final_pass":end["motion_pass"],"finite":finite and eval_finite,
+                          "eval_finite":eval_finite,
                           "sustained_failure":retreat(checks)["first_sustained_failure_update"] is not None,"complete":True,
                           "initial_recovery_auc":checks[0]["recovery_auc"],"final_recovery_auc":end["recovery_auc"]})
         actual=get_course(group,seed)
@@ -156,13 +159,13 @@ def mechanics(cohort):
             ROOT/"logs/diagnostic"/key/str(seed)/"receipt.json").exists() else None
         split_b2=split if group=="B2" else (split_updates([r["caps"] for r in other],schedule["increment"]) if other else None)
         items,cross=exposure(label,seed,spec["mechanism_gate"],stage/"episode_exposure"/f"{label}.csv.gz",
-                             (actual,other) if other else None,split_b2)
+                             actual,other,split_b2)
         dose.extend(items)
         course_records.append({"label":label,"seed":seed,"group":group,
-                               "split_updates":sum(split[1:]),"split_fraction":sum(split[1:])/old["stage2_updates"],
+                               "split_updates":sum(split[:-1]),"split_fraction":sum(split[:-1])/old["stage2_updates"],
                                "maximum_spread":max(max(x["caps"])-min(x["caps"]) for x in actual),
                                "different_from_other_by_band":[sum(abs(x["caps"][i]-y["caps"][i])>=schedule["increment"]-2e-6
-                                    for x,y in zip(actual[1:],other[1:],strict=True)) for i in range(3)] if other else None,
+                                    for x,y in zip(actual[:-1],other[:-1],strict=True)) for i in range(3)] if other else None,
                                "actual_exposures_outside_pair_cap_by_band":cross,"finite":finite})
     if conditions:
         dump(stage/"motion_and_recovery.csv",conditions)
@@ -179,7 +182,7 @@ def mechanics(cohort):
         stable=all(r["complete"] and r["finite"] and r["final_pass"] and not r["sustained_failure"] for r in gates)
         result={"passed":stable and bool(activated),"stability_passed":stable,
                 "activation_seeds":activated,"runs":gates,"course_comparison":course_records,
-                "dose_requirement":"During B2 split updates, actually exposed episodes at doses above the other arm's same-band cap, and whose episode cap matches the recorded current cap."}
+                "dose_requirement":"At the sampled episode's native start step during a B2 split, a real exposed dose must exceed the paired arm's start-time same-band cap. Recorded episode versions and caps are verified against the pre-decision schedule."}
         write_json(ROOT/"results/v5_mechanism_gate.json",result)
         print("V5 mechanism gates",result["passed"],"stability",stable,"activated",activated,flush=True)
 
@@ -231,8 +234,12 @@ def base_gate():
     rows=[]
     hashes={}
     for seed in candidates:
-        values,cells=assessment("base","BASE",seed,n,True)
         directory=ROOT/"logs/base"/str(seed)
+        if not (directory/"final.pt").is_file() and (directory/"numerical_anomaly.json").is_file():
+            rows.append({"seed":seed,"motion_pass":False,"status":"numerical_training_failure",
+                         "evidence":str((directory/"numerical_anomaly.json").relative_to(ROOT))})
+            continue
+        values,cells=assessment("base","BASE",seed,n,True)
         h=digest(directory/"final.pt")
         assert load_json(directory/"receipt.json")["checkpoint_sha256"]==h
         budget=load_json(directory/"effective_configuration.json")["budget"]

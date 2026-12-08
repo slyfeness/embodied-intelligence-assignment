@@ -10,8 +10,14 @@ from tools.v2_grid import run_grid
 
 def model(label,seed,action):
     if action=="worker-base":
-        subprocess.run([sys.executable,"-m","go1study.training","--phase","base","--group","BASE","--seed",str(seed),
-                        "--v5"],check=True)
+        source=ROOT/"logs/base"/str(seed)
+        try:
+            subprocess.run([sys.executable,"-m","go1study.training","--phase","base","--group","BASE","--seed",str(seed),
+                            "--v5"],check=True)
+        except subprocess.CalledProcessError:
+            if not (source/"numerical_anomaly.json").is_file():
+                raise
+            return
         subprocess.run([sys.executable,"-m","tools.v5_eval","--cohort","base","--label","BASE",
                         "--seed",str(seed)],check=True)
         return

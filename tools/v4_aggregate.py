@@ -57,10 +57,9 @@ def model_rows(evaluations, final_manifest, gate, spec, terminal):
             row["worst_band_strong_recovered_survived_auc"]=min(band_areas)
             row["v2_v3_common_recovery_auc"]=amplitude_auc(spot,"recovery",(1.5,3.0,4.5))
             row["high_speed_strong_recovery_rate"]=mean(r["recovery"] for r in spot if r["band"]==2 and r["a"] in spec["primary_amplitudes"])
-            row["strong_action_delta"]=mean(r["action_delta"] for r in spot if r["a"] in spec["primary_amplitudes"])
-            row["strong_roll_rms"]=mean(r["roll_rms"] for r in spot if r["a"] in spec["primary_amplitudes"])
-            row["strong_pitch_rms"]=mean(r["pitch_rms"] for r in spot if r["a"] in spec["primary_amplitudes"])
-            row["strong_rmse"]=mean(r["rmse"] for r in spot if r["a"] in spec["primary_amplitudes"])
+            for name in ("action_delta","roll_rms","pitch_rms","rmse"):
+                values=[r[name] for r in spot if r["a"] in spec["primary_amplitudes"] and r[name] is not None]
+                row[f"strong_{name}"]=mean(values) if values else None
             row["flat_rows_sha256"]=proof["rows_sha256"]
             cells.extend(key|{"scene":"flat"}|r for r in spot)
             for scene in ("rough","ood"):
