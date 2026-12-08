@@ -49,7 +49,12 @@ def model_rows(evaluations, final_manifest, gate, spec, terminal):
             assert proof["native_backend"]=="warp"
             spot=evaluate_csv(flat,cohort["flat"]["cases"],sig)
             row=key|{"training_status":status["status"]}|calculate(spot,spec["motion_gate"])
-            row["strong_recovered_survived_auc"]=amplitude_auc(spot,"recovery_and_survival",spec["primary_amplitudes"])
+            for band,key in enumerate(("low","mid","high")):
+                rates={r["a"]:r["recovery_and_survival"] for r in spot if r["band"]==band}
+                row[f"{key}_strong_recovered_survived_auc"]=auc(rates,spec["primary_amplitudes"])
+            band_areas=[row[f"{key}_strong_recovered_survived_auc"] for key in ("low","mid","high")]
+            row["strong_recovered_survived_auc"]=mean(band_areas)
+            row["worst_band_strong_recovered_survived_auc"]=min(band_areas)
             row["v2_v3_common_recovery_auc"]=amplitude_auc(spot,"recovery",(1.5,3.0,4.5))
             row["high_speed_strong_recovery_rate"]=mean(r["recovery"] for r in spot if r["band"]==2 and r["a"] in spec["primary_amplitudes"])
             row["strong_action_delta"]=mean(r["action_delta"] for r in spot if r["a"] in spec["primary_amplitudes"])
@@ -77,7 +82,9 @@ def summarize(rows,output,spec):
     models={(r["group"],r["seed"]):r for r in rows}
     seeds=sorted({r["seed"] for r in rows})
     groups=spec["groups"]
-    fields=("strong_recovered_survived_auc","recovery_auc","normal_success","normal_rmse",
+    fields=("strong_recovered_survived_auc","low_strong_recovered_survived_auc","mid_strong_recovered_survived_auc",
+            "high_strong_recovered_survived_auc","worst_band_strong_recovered_survived_auc",
+            "recovery_auc","normal_success","normal_rmse",
             "worst_band_recovery","high_speed_strong_recovery_rate","strong_action_delta",
             "strong_roll_rms","strong_pitch_rms","strong_rmse","pre_push_failure","rough_task_success","ood_task_success")
     group_summary=[]

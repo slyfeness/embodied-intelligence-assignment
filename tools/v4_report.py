@@ -291,23 +291,35 @@ def formal(lines,gate):
         "[主指标可复算数据](../results/v4/summary/formal_models.csv) · [配对区间](../results/v4/summary/formal_paired_contrasts.csv)"])
     lines.extend(["","### RQ1–RQ6 的直接比较","",
                   "区间按同种子训练条件配对。以下同时保留常规运动与主指标，即使方向相反也分别报告。",
-                  "", "| 问题 | 比较 | 对应指标 | 平均变化 |",
-                  "|---|---|---|---:|"])
+                  "", "| 问题 | 比较 | 对应指标 | 平均变化 | 95% 配对区间 | 种子数 |",
+                  "|---|---|---|---:|---:|---:|"])
     for question,a,b,metric,title in (
         ("RQ1 长期微调","C0","BASE","normal_success","无扰成功率"),
         ("RQ1 运动质量","C0","BASE","normal_rmse","无扰 RMSE（m/s）"),
         ("RQ2 相对基础","B0","BASE","strong_recovered_survived_auc","强扰恢复且存活 AUC"),
         ("RQ2 相对等预算无扰","B0","C0","strong_recovered_survived_auc","强扰恢复且存活 AUC"),
         ("RQ3 自适应课程","B1","B0","strong_recovered_survived_auc","强扰恢复且存活 AUC"),
+        ("RQ3 最弱速度档","B1","B0","worst_band_strong_recovered_survived_auc","每种子最弱档的强扰 AUC"),
         ("RQ4 分速度","B2","B1","strong_recovered_survived_auc","强扰恢复且存活 AUC"),
-        ("RQ4 高速","B2","B1","high_speed_strong_recovery_rate","高速强扰恢复率"),
+        ("RQ4 低速","B2","B1","low_strong_recovered_survived_auc","0.4 m/s 强扰 AUC"),
+        ("RQ4 中速","B2","B1","mid_strong_recovered_survived_auc","0.8 m/s 强扰 AUC"),
+        ("RQ4 高速","B2","B1","high_strong_recovered_survived_auc","1.2 m/s 强扰 AUC"),
         ("RQ5 平滑惩罚","B2","B3","strong_action_delta","强扰动作变化量"),
+        ("RQ5 恢复","B2","B3","strong_recovered_survived_auc","强扰恢复且存活 AUC"),
+        ("RQ5 跟踪","B2","B3","strong_rmse","强扰 RMSE（m/s）"),
+        ("RQ5 姿态","B2","B3","strong_roll_rms","强扰横滚 RMS（度）"),
+        ("RQ5 姿态","B2","B3","strong_pitch_rms","强扰俯仰 RMS（度）"),
         ("RQ6 最终能力","B2","BASE","strong_recovered_survived_auc","强扰恢复且存活 AUC"),
     ):
         evidence=next(r for r in rows if r["comparison"]==f"{a}-{b}" and r["metric"]==metric)
-        value=(f"{float(evidence['mean']):+.4f}" if evidence["mean"] not in (None,"") and metric in ("normal_rmse","strong_action_delta") else
-               points(evidence["mean"])+" 个百分点")
-        lines.append(f"| {question} | {a}−{b} | {title} | {value} |")
+        raw=metric in {"normal_rmse","strong_action_delta","strong_rmse","strong_roll_rms","strong_pitch_rms"}
+        def fmt(v):
+            if v in (None,""):
+                return "—"
+            return f"{float(v):+.4f}" if raw else points(v)
+        units="" if raw else " 个百分点"
+        lines.append(f"| {question} | {a}−{b} | {title} | {fmt(evidence['mean'])}{units} | "
+                     f"[{fmt(evidence['ci_low'])}, {fmt(evidence['ci_high'])}]{units} | {evidence['n_seeds']} |")
     motion=load_csv(OUT/"formal_long_run_motion.csv")
     lines.extend(["", "| 继续训练组 | 最终通过/训练种子 | 连续失败 | 某更新非有限 |",
                   "|---|---:|---:|---:|"])
@@ -323,6 +335,27 @@ def formal(lines,gate):
     lines.extend(["",f"在 B2 的 {len(actual_b2)} 个实际运行中，"
                   f"{sum(r['beyond_common_cap'] for r in actual_b2)} 个形成过不同档的扰动上界。"
                   "结论结合实际暴露分布和每速度档恢复曲线，不能从上界差单独推导。"])
+    lines.extend(["","### 实际训练暴露及计算量","",
+                  "暴露来自训练账本中的完成回合。以下档内均值用各合格训练种子等权，未接受到外力的回合不进冲量均值。",
+                  "", "| 组 | 指令速度（m/s） | 实际受扰回合 | 绝对冲量（N·s/受扰回合） | 种子 |",
+                  "|---|---:|---:|---:|---:|"])
+    exposed=[r for r in load_csv(OUT/"training_exposure.csv") if int(r["amplitude_bucket"])>=0]
+    for group in ("B1","B2"):
+        for band,speed in enumerate(cfg["speed_bins"]):
+            counts=[]
+            impulses=[]
+            for seed in gate["eligible"]:
+                sampled=[r for r in exposed if r["label"]==f"{group}_{seed}" and int(r["band"])==band]
+                total=sum(int(r["exposed"]) for r in sampled)
+                if total:
+                    counts.append(total)
+                    impulses.append(sum(float(r["abs_impulse_Ns"]) for r in sampled)/total)
+            if counts:
+                lines.append(f"| {group} | {speed} | {sum(counts):,} | {mean(impulses):.3f} | {len(counts)} |")
+    cost=load_json(ROOT/"results/v4_cost_receipt.json")
+    lines.extend(["",f"记录的训练与 GPU 评价阶段共 {cost['total_allocated_gpu_hours']:.2f} GPU 小时。",
+                  "[逐阶段实测用时、利用率与峰值显存](../results/v4_cost_receipt.json) · "
+                  "[逐种子逐档实际暴露](../results/v4/summary/training_exposure.csv) · [对应恢复曲线](../figures/04_recovery_by_speed_and_amplitude.png)"])
     group_figure(models,groups)
     response_figure(cells,groups,cfg)
     paired_figure(models,summary)
