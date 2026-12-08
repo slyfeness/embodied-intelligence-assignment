@@ -56,7 +56,9 @@ def complete_runs():
                 assert change in (0,1)
                 if change:
                     assert i%25==0 and min(row["decision"]["seen"])>=32
-        results.append({"label":label,"seed":int(seed),"command_min":float(command.min()),"command_max":float(command.max()),
+        with (directory/"ppo_updates.jsonl").open() as f:
+            finite=[r["update"] for r in map(json.loads,f) if not r["finite_update"]]
+        results.append({"label":label,"nonfinite_updates":finite,"seed":int(seed),"command_min":float(command.min()),"command_max":float(command.max()),
                         "source_sha256":c["source_model_sha256"],"effective_lr":lr,"epochs":epochs,"checkpoints":len(r["checked"]),
                         "actual_force":force,"decisions":course[-1]["version"],
                         "beyond_common_cap":any(len(set(row["caps"]))>1 for row in course)})

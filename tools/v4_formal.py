@@ -1,5 +1,7 @@
 """Run only qualified V4 formal stages, using the original Slurm GPU worker."""
 import argparse
+import json
+import os
 import subprocess
 import sys
 
@@ -22,15 +24,29 @@ def model(label,seed,action,scenario="flat"):
         call("go1study.training","--phase","base","--group","BASE","--seed",seed,"--v4")
         call("tools.v4_eval","--cohort","base","--label","BASE","--seed",seed)
     elif action=="test":
+        assert (label,seed) in approved_test_set()
         if label!="BASE":
             assert label in formal_plan()
         call("tools.v4_eval","--cohort","formal","--label",label,"--seed",seed,"--scenario",scenario,
              *(("--extras",) if scenario=="flat" else ()))
     else:
-        assert label in formal_plan() and formal_plan()[label]["seed"]==seed
-        call("go1study.rootcause_updates","--v4-plan",PLAN,"--label",label)
-        call("tools.v4_eval","--cohort","base","--label",label,"--seed",seed)
-
+        item=formal_plan()[label]
+        assert item["seed"]==seed
+        root=ROOT/"logs/diagnostic"/label/str(seed)
+        root.mkdir(parents=True,exist_ok=True)
+        status=root/"formal_worker_status.json"
+        try:
+            call("go1study.rootcause_updates","--v4-plan",PLAN,"--label",label)
+        except subprocess.CalledProcessError as error:
+            disposition="numerical_training_failure" if (root/"numerical_anomaly.json").is_file() else "training_error"
+            write_json(status,{"label":label,"seed":seed,"status":disposition,"return_code":error.returncode})
+            raise
+        try:
+            call("tools.v4_eval","--cohort","base","--label",label,"--seed",seed)
+        except subprocess.CalledProcessError as error:
+            write_json(status,{"label":label,"seed":seed,"status":"diagnostic_evaluation_error","return_code":error.returncode})
+            raise
+        write_json(status,{"label":label,"seed":seed,"status":"completed"})
 
 def formal_plan():
     gate=load_json(ROOT/"results/v4_base_gate.json")
@@ -55,9 +71,42 @@ def formal_plan():
     return runs
 
 
+def terminal_ledger():
+    plan=formal_plan()
+    gate=load_json(ROOT/"results/v4_base_gate.json")
+    records=[{"label":"BASE","group":"BASE","seed":i,"status":"completed","evaluable":True}
+             for i in gate["eligible"]]
+    for label,item in plan.items():
+        seed=item["seed"]
+        folder=ROOT/"logs/diagnostic"/label/str(seed)
+        path=folder/"formal_worker_status.json"
+        worker=load_json(path) if path.exists() else {"status":"pending_or_interrupted"}
+        training=(folder/"receipt.json").is_file()
+        checkpoint=ROOT/"results/v4/base"/label/str(seed)/"1000_flat.json"
+        if training and checkpoint.exists():
+            with (folder/"ppo_updates.jsonl").open() as f:
+                errors=[r["update"] for r in map(json.loads,f) if not r["finite_update"]]
+            records.append({"label":label,"group":label.split("_")[0],"seed":seed,
+                            "status":"completed_with_nonfinite_update" if errors else "completed",
+                            "evaluable":True,"nonfinite_updates":errors})
+        elif worker["status"]=="numerical_training_failure":
+            records.append({"label":label,"group":label.split("_")[0],"seed":seed,"status":worker["status"],
+                            "evaluable":False,"evidence":str((folder/"numerical_anomaly.json").relative_to(ROOT))})
+        else:
+            raise RuntimeError(f"Untallied formal branch {label}: {worker['status']}. Resolve it before starting M4.")
+    write_json(ROOT/"results/v4_formal_terminal.json",{"records":records,"planned_models":len(records),
+               "evaluable_models":sum(r["evaluable"] for r in records)})
+    return records
+
+
+def approved_test_set():
+    gate=load_json(ROOT/"results/v4_formal_terminal.json")
+    return [(r["label"],r["seed"]) for r in gate["records"] if r["evaluable"]]
+
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument("action",choices=("base","push","test"))
+    p.add_argument("action",choices=("base","push","ledger","test"))
     p.add_argument("--label")
     p.add_argument("--seed",type=int)
     p.add_argument("--scenario",choices=("flat","rough"),default="flat")
@@ -69,23 +118,24 @@ def main():
     if a.label:
         model(a.label,a.seed,a.action,a.scenario)
         return
+    if a.action=="ledger":
+        terminal_ledger()
+        return
     if a.action=="base":
         sets=[("BASE",i) for i in formal_seed_lock()
               if not (ROOT/"results/v4/base/BASE"/str(i)/"0850_flat.json").exists()]
     elif a.action=="push":
         sets=[(name,row["seed"]) for name,row in formal_plan().items()
-              if not (ROOT/"results/v4/base"/name/str(row["seed"])/"1000_flat.json").is_file()]
+              if not (ROOT/"results/v4/base"/name/str(row["seed"])/"1000_flat.json").is_file()
+              and not ((ROOT/"logs/diagnostic"/name/str(row["seed"])/"numerical_anomaly.json").is_file() and
+                       (ROOT/"logs/diagnostic"/name/str(row["seed"])/"formal_worker_status.json").is_file() and
+                       load_json(ROOT/"logs/diagnostic"/name/str(row["seed"])/"formal_worker_status.json")["status"]=="numerical_training_failure")]
     else:
-        gate=load_json(ROOT/"results/v4_base_gate.json")
-        assert gate["passed"]
-        eligible=gate["eligible"]
-        for label,opt in formal_plan().items():
-            assert (ROOT/"results/v4/base"/label/str(opt["seed"])/"1000_flat.json").is_file()
-        sets=[(g if g=="BASE" else f"{g}_{i}",i) for i in eligible for g in load_json(SPEC)["groups"]]
+        sets=approved_test_set()
         if a.scenario=="rough":
-            index=int(__import__("os").environ["SLURM_ARRAY_TASK_ID"])
+            index=int(os.environ["SLURM_ARRAY_TASK_ID"])
             label,seed=sets[index]
-            call("tools.v4_eval","--cohort","formal","--label",label,"--seed",seed,"--scenario","rough")
+            model(label,seed,"test","rough")
             return
     if a.limit:
         sets=sets[:a.limit]
