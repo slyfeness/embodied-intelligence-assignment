@@ -332,9 +332,18 @@ def formal(lines,gate):
                  "[相邻 KL、累计 KL、实际动作与长期稳定](../results/v4/summary/formal_long_run_motion.csv)")
     verification=load_json(ROOT/"results/v4_run_verification.json")
     actual_b2=[r for r in verification["runs"] if r["label"].startswith("B2_")]
-    lines.extend(["",f"在 B2 的 {len(actual_b2)} 个实际运行中，"
+    lines.extend(["","### B2 各档上界与同种子表现","",f"在 B2 的 {len(actual_b2)} 个完成运行中，"
                   f"{sum(r['beyond_common_cap'] for r in actual_b2)} 个形成过不同档的扰动上界。"
-                  "结论结合实际暴露分布和每速度档恢复曲线，不能从上界差单独推导。"])
+                  "上界为训练调度记录，差值为独立正式测试结果。观察两者能否随种子同向变化。样本量有限，关联仅供描述。",
+                  "", "| 种子 | B1 最终上界 | B2 最终低/中/高上界 | B2 上界不同的更新数 | B2−B1 强扰 AUC 差（百分点） |",
+                  "|---:|---:|---|---:|---:|"])
+    b1={r["seed"]:r for r in verification["runs"] if r["label"].startswith("B1_")}
+    differences=dict(zip(summary["seeds"],summary["seed_scores"]))
+    for r in actual_b2:
+        seed=r["seed"]
+        caps=" / ".join(f"{v:.1f}" for v in r["final_caps"])
+        comparator=f"{b1[seed]['final_caps'][0]:.1f}" if seed in b1 else "—"
+        lines.append(f"| {seed} | {comparator} | {caps} | {r['split_cap_updates']} / {cfg['stage2_updates']} | {points(differences.get(seed))} |")
     lines.extend(["","### 实际训练暴露及计算量","",
                   "暴露来自训练账本中的完成回合。以下档内均值用各合格训练种子等权，未接受到外力的回合不进冲量均值。",
                   "", "| 组 | 指令速度（m/s） | 实际受扰回合 | 绝对冲量（N·s/受扰回合） | 种子 |",

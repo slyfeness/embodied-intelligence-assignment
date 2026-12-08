@@ -58,10 +58,11 @@ def complete_runs():
                     assert i%25==0 and min(row["decision"]["seen"])>=32
         with (directory/"ppo_updates.jsonl").open() as f:
             finite=[r["update"] for r in map(json.loads,f) if not r["finite_update"]]
+        split_updates=sum(len(set(row["caps"]))>1 for row in course[1:])
         results.append({"label":label,"nonfinite_updates":finite,"seed":int(seed),"command_min":float(command.min()),"command_max":float(command.max()),
                         "source_sha256":c["source_model_sha256"],"effective_lr":lr,"epochs":epochs,"checkpoints":len(r["checked"]),
                         "actual_force":force,"decisions":course[-1]["version"],
-                        "beyond_common_cap":any(len(set(row["caps"]))>1 for row in course)})
+                        "final_caps":course[-1]["caps"],"split_cap_updates":split_updates,"beyond_common_cap":bool(split_updates)})
     equality=[]
     for source,arms in by_source.items():
         first,ref,probe=arms[0]
