@@ -49,9 +49,9 @@ def model_rows(evaluations, final_manifest, gate, spec, terminal):
             assert proof["native_backend"]=="warp"
             spot=evaluate_csv(flat,cohort["flat"]["cases"],sig)
             row=key|{"training_status":status["status"]}|calculate(spot,spec["motion_gate"])
-            for band,key in enumerate(("low","mid","high")):
+            for band,band_name in enumerate(("low","mid","high")):
                 rates={r["a"]:r["recovery_and_survival"] for r in spot if r["band"]==band}
-                row[f"{key}_strong_recovered_survived_auc"]=auc(rates,spec["primary_amplitudes"])
+                row[f"{band_name}_strong_recovered_survived_auc"]=auc(rates,spec["primary_amplitudes"])
             band_areas=[row[f"{key}_strong_recovered_survived_auc"] for key in ("low","mid","high")]
             row["strong_recovered_survived_auc"]=mean(band_areas)
             row["worst_band_strong_recovered_survived_auc"]=min(band_areas)

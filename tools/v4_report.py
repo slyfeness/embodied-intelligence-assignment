@@ -344,6 +344,33 @@ def formal(lines,gate):
         caps=" / ".join(f"{v:.1f}" for v in r["final_caps"])
         comparator=f"{b1[seed]['final_caps'][0]:.1f}" if seed in b1 else "—"
         lines.append(f"| {seed} | {comparator} | {caps} | {r['split_cap_updates']} / {cfg['stage2_updates']} | {points(differences.get(seed))} |")
+    course_settings=load_json(ROOT/"configs/study.json")["course"]
+    same_schedules=[]
+    usable_feedback=[]
+    reached_cap=[]
+    for seed in summary["seeds"]:
+        histories=[]
+        for name in ("B1","B2"):
+            path=ROOT/"logs/diagnostic"/f"{name}_{seed}"/str(seed)/"course_updates.jsonl"
+            histories.append([json.loads(row) for row in path.read_text().splitlines()])
+        global_history,separate_history=histories
+        same_schedules.append(all(x["caps"]==y["caps"] for x,y in zip(global_history,separate_history)))
+        reached_cap.extend(r["iteration"] for r in separate_history if min(r["caps"])>=course_settings["maximum"])
+        decisions=[r.get("decision") for r in separate_history]
+        usable_feedback.extend(min(d["rates"]) for d in decisions if d and
+                               min(d["seen"])>=course_settings["min_episodes"])
+    if same_schedules and all(same_schedules):
+        lines.extend(["",f"全部 {len(same_schedules)} 个配对种子的 B1、B2 在每次更新记录的上界完全相同。",
+                      "本轮对比测到了两套调度规则在这一训练分布下的实际效果，尚未观测到上界分开后的效果。"])
+    if usable_feedback:
+        threshold=course_settings["raise_threshold"]
+        raise_votes=sum(x>=threshold for x in usable_feedback)
+        lines.append(f"B2 达到各档反馈样本下限的 {len(usable_feedback)} 次检查中，"
+                     f"{raise_votes} 次的最低档成功率也达到 {percent(threshold)} 的调高阈值。"
+                     f"这些有足量样本的检查最低档成功率为 {percent(min(usable_feedback))}。")
+    if reached_cap:
+        lines.append(f"B2 最早在第 {min(reached_cap)} 次更新记录到三档均等于精确上限 {course_settings['maximum']:.1f}。")
+    lines.append("[B1/B2 每次更新的课程记录](../training/diagnostic/) · [课程实现](../../go1study/scheduler.py)")
     lines.extend(["","### 实际训练暴露及计算量","",
                   "暴露来自训练账本中的完成回合。以下档内均值用各合格训练种子等权，未接受到外力的回合不进冲量均值。",
                   "", "| 组 | 指令速度（m/s） | 实际受扰回合 | 绝对冲量（N·s/受扰回合） | 种子 |",
