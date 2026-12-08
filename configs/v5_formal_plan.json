@@ -1,0 +1,213 @@
+{
+  "study_version": "v5",
+  "cohort": "formal",
+  "checks": [
+    0,
+    1,
+    5,
+    10,
+    25,
+    50,
+    100,
+    250,
+    500,
+    750,
+    1000
+  ],
+  "course_sha256": "8960f06ed76a057cd287d62051d0d78dd006c04979a3dc33c41f9f9c5082d49f",
+  "v4_stable_sha256": "7d271366ca0c58b9e6684eeaaea36cf25ed1de173f69110cc68ec6e3a39b8cba",
+  "runs": {
+    "C0_9666": {
+      "seed": 9666,
+      "group": "B1",
+      "may_push": false,
+      "updates": 1000,
+      "learning_rate": 3e-05,
+      "epochs": 5
+    },
+    "B0_9666": {
+      "seed": 9666,
+      "group": "B0",
+      "may_push": true,
+      "updates": 1000,
+      "learning_rate": 3e-05,
+      "epochs": 5
+    },
+    "B1_9666": {
+      "seed": 9666,
+      "group": "B1",
+      "may_push": true,
+      "updates": 1000,
+      "learning_rate": 3e-05,
+      "epochs": 5
+    },
+    "B2_9666": {
+      "seed": 9666,
+      "group": "B2",
+      "may_push": true,
+      "updates": 1000,
+      "learning_rate": 3e-05,
+      "epochs": 5
+    },
+    "C0_9777": {
+      "seed": 9777,
+      "group": "B1",
+      "may_push": false,
+      "updates": 1000,
+      "learning_rate": 3e-05,
+      "epochs": 5
+    },
+    "B0_9777": {
+      "seed": 9777,
+      "group": "B0",
+      "may_push": true,
+      "updates": 1000,
+      "learning_rate": 3e-05,
+      "epochs": 5
+    },
+    "B1_9777": {
+      "seed": 9777,
+      "group": "B1",
+      "may_push": true,
+      "updates": 1000,
+      "learning_rate": 3e-05,
+      "epochs": 5
+    },
+    "B2_9777": {
+      "seed": 9777,
+      "group": "B2",
+      "may_push": true,
+      "updates": 1000,
+      "learning_rate": 3e-05,
+      "epochs": 5
+    },
+    "C0_9888": {
+      "seed": 9888,
+      "group": "B1",
+      "may_push": false,
+      "updates": 1000,
+      "learning_rate": 3e-05,
+      "epochs": 5
+    },
+    "B0_9888": {
+      "seed": 9888,
+      "group": "B0",
+      "may_push": true,
+      "updates": 1000,
+      "learning_rate": 3e-05,
+      "epochs": 5
+    },
+    "B1_9888": {
+      "seed": 9888,
+      "group": "B1",
+      "may_push": true,
+      "updates": 1000,
+      "learning_rate": 3e-05,
+      "epochs": 5
+    },
+    "B2_9888": {
+      "seed": 9888,
+      "group": "B2",
+      "may_push": true,
+      "updates": 1000,
+      "learning_rate": 3e-05,
+      "epochs": 5
+    },
+    "C0_9999": {
+      "seed": 9999,
+      "group": "B1",
+      "may_push": false,
+      "updates": 1000,
+      "learning_rate": 3e-05,
+      "epochs": 5
+    },
+    "B0_9999": {
+      "seed": 9999,
+      "group": "B0",
+      "may_push": true,
+      "updates": 1000,
+      "learning_rate": 3e-05,
+      "epochs": 5
+    },
+    "B1_9999": {
+      "seed": 9999,
+      "group": "B1",
+      "may_push": true,
+      "updates": 1000,
+      "learning_rate": 3e-05,
+      "epochs": 5
+    },
+    "B2_9999": {
+      "seed": 9999,
+      "group": "B2",
+      "may_push": true,
+      "updates": 1000,
+      "learning_rate": 3e-05,
+      "epochs": 5
+    },
+    "C0_10001": {
+      "seed": 10001,
+      "group": "B1",
+      "may_push": false,
+      "updates": 1000,
+      "learning_rate": 3e-05,
+      "epochs": 5
+    },
+    "B0_10001": {
+      "seed": 10001,
+      "group": "B0",
+      "may_push": true,
+      "updates": 1000,
+      "learning_rate": 3e-05,
+      "epochs": 5
+    },
+    "B1_10001": {
+      "seed": 10001,
+      "group": "B1",
+      "may_push": true,
+      "updates": 1000,
+      "learning_rate": 3e-05,
+      "epochs": 5
+    },
+    "B2_10001": {
+      "seed": 10001,
+      "group": "B2",
+      "may_push": true,
+      "updates": 1000,
+      "learning_rate": 3e-05,
+      "epochs": 5
+    },
+    "C0_10002": {
+      "seed": 10002,
+      "group": "B1",
+      "may_push": false,
+      "updates": 1000,
+      "learning_rate": 3e-05,
+      "epochs": 5
+    },
+    "B0_10002": {
+      "seed": 10002,
+      "group": "B0",
+      "may_push": true,
+      "updates": 1000,
+      "learning_rate": 3e-05,
+      "epochs": 5
+    },
+    "B1_10002": {
+      "seed": 10002,
+      "group": "B1",
+      "may_push": true,
+      "updates": 1000,
+      "learning_rate": 3e-05,
+      "epochs": 5
+    },
+    "B2_10002": {
+      "seed": 10002,
+      "group": "B2",
+      "may_push": true,
+      "updates": 1000,
+      "learning_rate": 3e-05,
+      "epochs": 5
+    }
+  }
+}
