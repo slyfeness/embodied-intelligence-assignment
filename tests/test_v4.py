@@ -68,7 +68,7 @@ class TestV4CourseRegression(unittest.TestCase):
 
 class TestV4FormalRouting(unittest.TestCase):
     def test_single_model_formal_test_never_enters_training(self):
-        from unittest.mock import patch
+        from unittest.mock import ANY, patch
         from tools import v4_formal
         with (patch.object(v4_formal,"approved_test_set",return_value=[("B2_9111",9111),("BASE",9111)]),
               patch.object(v4_formal,"formal_plan",return_value={"B2_9111":{"seed":9111}}),
@@ -79,6 +79,7 @@ class TestV4FormalRouting(unittest.TestCase):
             run.reset_mock()
             v4_formal.model("BASE",9111,"test","rough")
             run.assert_called_once_with("tools.v4_eval","--cohort","formal","--label","BASE",
-                                        "--seed",9111,"--scenario","rough")
+                                        "--seed",9111,"--scenario","rough",env=ANY)
+            self.assertEqual(run.call_args.kwargs["env"]["MUJOCO_GL"],"disable")
             with self.assertRaises(ValueError):
                 v4_formal.model("B2_9111",9222,"test")

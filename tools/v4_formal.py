@@ -13,8 +13,8 @@ from tools.v4_gates import formal_seed_lock
 PLAN="v4_formal_plan.json"
 
 
-def call(module,*arguments):
-    subprocess.run([sys.executable,"-m",module,*map(str,arguments)],check=True)
+def call(module,*arguments,env=None):
+    subprocess.run([sys.executable,"-m",module,*map(str,arguments)],check=True,env=env)
 
 
 def model(label,seed,action,scenario="flat"):
@@ -27,8 +27,13 @@ def model(label,seed,action,scenario="flat"):
         assert (label,seed) in approved_test_set()
         if label!="BASE":
             assert label in formal_plan()
-        call("tools.v4_eval","--cohort","formal","--label",label,"--seed",seed,"--scenario",scenario,
-             *(("--extras",) if scenario=="flat" else ()))
+        if scenario=="rough":
+            # The imported upstream training module sets EGL in this process.
+            # Pin the renderer choice again before importing MuJoCo in the child.
+            call("tools.v4_eval","--cohort","formal","--label",label,"--seed",seed,"--scenario","rough",
+                 env=dict(os.environ,MUJOCO_GL="disable"))
+        else:
+            call("tools.v4_eval","--cohort","formal","--label",label,"--seed",seed,"--scenario",scenario,"--extras")
     else:
         item=formal_plan()[label]
         assert item["seed"]==seed
