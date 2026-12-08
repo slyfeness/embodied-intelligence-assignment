@@ -25,7 +25,7 @@ NUM_PACKET=len(PACKET_COLUMNS)
 class CalibrationCourse(MeasuredCourse):
     def reset(self, rng):
         state=super().reset(rng)
-        state.info["v5_step"]=jnp.zeros(2,jnp.float32)
+        state.info["v5_step"]=jnp.zeros(2,jnp.bool_)
         return state
 
     def step(self,state,action):

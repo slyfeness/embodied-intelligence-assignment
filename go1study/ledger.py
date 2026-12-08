@@ -9,7 +9,7 @@ from go1study.environment import PACKET_COLUMNS
 
 
 class EpisodeLedger:
-    def __init__(self,folder,scheduler,episode_length,dt):
+    def __init__(self,folder,scheduler,episode_length,dt,detailed=False):
         self.course=scheduler
         self.length=episode_length
         self.dt=dt
@@ -19,6 +19,8 @@ class EpisodeLedger:
         self.active_forces=set()
         self.total_episodes=self.exposed_episodes=self.event_total=0
         self.steps=0
+        self.detailed=detailed
+        self.expired_frontier=[0,0,0]
         self.updates.write(json.dumps({"iteration":0,"caps":scheduler.caps.tolist(),"version":scheduler.version})+"\n")
 
     def consume(self,rollout,iteration):
@@ -52,6 +54,8 @@ class EpisodeLedger:
                 band=int(row[col["bin"]])
                 course_success=bool(recovered and survived)
                 task_success=bool(survived and track>=.8)
+                if self.detailed and planned and version!=self.course.version and amp>=self.course.params["frontier_fraction"]*cap:
+                    self.expired_frontier[band]+=1
                 included=self.course.register(band,course_success,planned=planned,version=version,
                                                amplitude=amp,episode_cap=cap)
                 force=self.events.pop(int(env),[])
@@ -76,6 +80,19 @@ class EpisodeLedger:
              "finished_episodes":self.total_episodes,"exposed_episodes":self.exposed_episodes,
              "events":self.event_total,"episode_counts_by_speed":counters,
              "decision":asdict(decision) if decision else None}
+        if self.detailed and decision is not None:
+            row["expired_frontier_since_last_check"]=self.expired_frontier
+            self.expired_frontier=[0,0,0]
+            if min(decision.seen)<self.course.params["min_episodes"]:
+                reason="insufficient_feedback"
+            elif self.course.mode not in ("global","speed"):
+                reason=f"{self.course.mode}_schedule"
+            elif decision.previous==decision.current:
+                reason="all_caps_held_by_threshold_or_bound"
+            else:
+                reason="at_least_one_cap_changed"
+            row["decision_reason"]=reason
+            row["global_average_success"]=sum(decision.rates)/3 if all(r is not None for r in decision.rates) else None
         self.updates.write(json.dumps(row,separators=(",",":"))+"\n")
         return row
 

@@ -9,12 +9,12 @@ from tools.v4_eval import freeze_source,SPEC
 from tools.v4_protocol import dev_verdict
 
 
-def evaluated(cohort,label,seed,step,normal):
-    path=freeze_source(cohort)
+def evaluated(cohort,label,seed,step,normal,*, namespace="v4", frozen_cases=None):
+    path=freeze_source(cohort) if frozen_cases is None else frozen_cases
     manifest=load_json(path)["flat"]["cases"]
     if normal:
         manifest=[x for x in manifest if x["a"]==0]
-    target=ROOT/"results/v4"/cohort/label/str(seed)/f"{step:04d}_flat.csv"
+    target=ROOT/"results"/namespace/cohort/label/str(seed)/f"{step:04d}_flat.csv"
     receipt=load_json(target.with_suffix(".json"))
     assert receipt["rows_sha256"]==digest(target)
     if label=="BASE":

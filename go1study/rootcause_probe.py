@@ -49,11 +49,13 @@ def stacks(series):
     return {k:numpy(torch.stack(v)) for k,v in series.items()}
 
 
-def construct(seed,group,folder,may_push=True,envs=4096,source=None,course_start=None):
+def construct(seed,group,folder,may_push=True,envs=4096,source=None,course_start=None,course_overrides=None):
     frozen=load_json(V2/"configs/v2_training_frozen.json")
     core=load_json(ROOT/"configs/v2.json")
     settings=config()
     settings["course"].update(core["course"])
+    if course_overrides is not None:
+        settings["course"].update(course_overrides)
     if not may_push:
         settings["course"]["push_episode_probability"]=0.0
     runtime_seed=seed+core["stage2_rng_offset"]

@@ -149,15 +149,17 @@ def tradeoff_figure(models,groups):
     save(fig,"08_motion_robustness_tradeoff.png")
 
 
-def frames(seeds):
+def frames(seeds,*, namespace="v4", cohort="formal", filename="09_same_case_keyframes.png"):
     from PIL import Image,ImageDraw
     from tools.render_traces import draw
-    first=next((s for s in seeds if all((ROOT/"results/v4/formal"/f"{g}_{s}"/str(s)/"1000_flat.npz").exists()
+    root=ROOT/"results"/namespace
+    trace_dir=root/cohort
+    first=next((s for s in seeds if all((trace_dir/f"{g}_{s}"/str(s)/"1000_flat.npz").exists()
                                         for g in ("B1","B2"))),None)
     if first is None:
-        write_json(OUT/"frame_provenance.json",{"status":"No paired final state traces were available"})
+        write_json(root/"summary/frame_provenance.json",{"status":"No paired final state traces were available"})
         return
-    files=[ROOT/"results/v4/formal"/f"{name}_{first}"/str(first)/"1000_flat.npz" for name in ("B1","B2")]
+    files=[trace_dir/f"{name}_{first}"/str(first)/"1000_flat.npz" for name in ("B1","B2")]
     case,other=[load_json(f.with_suffix(".json"))["trace_case"] for f in files]
     assert case==other
     lengths=[len(np.load(f)["qpos"]) for f in files]
@@ -180,8 +182,8 @@ def frames(seeds):
             else:
                 pen.text((x+25,y+155),f"{label} | episode already ended",fill="white",font_size=21)
             pen.text((x+15,y+365),f"t={(point+1)*.02:.2f} s",fill="white",font_size=21)
-    canvas.save(ROOT/"figures/09_same_case_keyframes.png")
-    write_json(OUT/"frame_provenance.json",{"case":case,"ticks":points,"trace_sha256":{str(f.relative_to(ROOT)):digest(f) for f in files}})
+    canvas.save(ROOT/"figures"/filename)
+    write_json(root/"summary/frame_provenance.json",{"case":case,"ticks":points,"trace_sha256":{str(f.relative_to(ROOT)):digest(f) for f in files}})
 
 
 def report():

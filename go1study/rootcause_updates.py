@@ -57,9 +57,19 @@ def run(label, late=False, v4_plan=None):
     begin=time.perf_counter()
     source=None
     course_start=None
+    study_version=plan.get("study_version","v4")
+    course_overrides=None
+    if study_version=="v5":
+        locked=ROOT/"configs/v5_course_locked.json"
+        assert digest(locked)==plan["course_sha256"]
+        selection=load_json(locked)
+        assert selection["passed"]
+        course_overrides=selection["frozen_course"]
+        if plan["cohort"]=="formal":
+            assert load_json(ROOT/"results/v5_mechanism_gate.json")["passed"]
     if v4_plan and plan["cohort"]=="formal":
-        gate=load_json(ROOT/"results/v4_base_gate.json")
-        stable=load_json(ROOT/"results/v4_stable.json")
+        gate=load_json(ROOT/"results"/f"{study_version}_base_gate.json")
+        stable=load_json(ROOT/("results/v4_stable.json" if study_version=="v4" else "source/v4/results/v4_stable.json"))
         assert stable["passed"] and seed in gate["eligible"]
         assert (item["learning_rate"],item["epochs"])==(stable["learning_rate"],stable["epochs"])
         source=ROOT/"logs/base"/str(seed)/"final.pt"
@@ -73,7 +83,7 @@ def run(label, late=False, v4_plan=None):
         course_start=exact_ledger_state(origin,index+1,cadence)
         write_json(folder/"historical_start.json",course_start|{"original_checkpoint":str(source),"checkpoint_sha256":digest(source)})
     runner,env,fixed,initial_checkpoint=construct(seed,item["group"],folder,may_push=item.get("may_push",True),
-                                                  source=source,course_start=course_start)
+                                                  source=source,course_start=course_start,course_overrides=course_overrides)
     if late:
         assert initial_checkpoint["iter"] == item["v2_checkpoint_index"]
         assert initial_checkpoint["optimizer_state_dict"]["state"]
@@ -121,7 +131,7 @@ def run(label, late=False, v4_plan=None):
         scheduler.counts[:]=course_start["counts"]
         scheduler.successes[:]=course_start["successes"]
     start_index=course_start["completed_updates"] if course_start else 0
-    ledger=EpisodeLedger(folder,scheduler,env._config.episode_length,env.dt)
+    ledger=EpisodeLedger(folder,scheduler,env._config.episode_length,env.dt,detailed=study_version=="v5")
     original_update=alg.update
     checks=plan["checks"] if v4_plan else [0,*sorted(set([n for n in (1,5,10,25,50,100) if n<=updates]+[updates]))]
     total_force={"active_samples":0,"max_abs_force_N":0.0}

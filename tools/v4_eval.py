@@ -73,16 +73,16 @@ def destinations(cohort, label, seed, budget):
     return [(n,folder/f"update_{n:04d}.pt",receipt["checkpoint_hashes"][str(n)]) for n in updates]
 
 
-def run(args):
-    if args.cohort=="formal":
+def run(args,*, namespace="v4", frozen_cases=None):
+    if args.cohort=="formal" and namespace=="v4":
         assert args.seed in load_json(ROOT/"results/v4_base_gate.json")["eligible"]
         assert load_json(ROOT/"results/v4_stable.json")["passed"]
     warp.config.kernel_cache_dir=os.environ["WARP_CACHE_PATH"]
     budget=load_json(SPEC)
-    cases_path=freeze_source(args.cohort)
+    cases_path=freeze_source(args.cohort) if frozen_cases is None else frozen_cases
     cases_doc=load_json(cases_path)
     settings=config()
-    out=ROOT/"results/v4"/args.cohort/args.label/str(args.seed)
+    out=ROOT/"results"/namespace/args.cohort/args.label/str(args.seed)
     if args.repeat:
         out=out/f"repeated_{args.repeat}"
     out.mkdir(parents=True,exist_ok=True)
@@ -115,7 +115,8 @@ def run(args):
             sim,initial=sims[normal_only]
             sim.state=initial
             model=load_actor(ck,device="cpu" if scenario=="rough" else "cuda:0")
-            trace=args.trace and scenario=="flat" and args.cohort=="formal"
+            trace=args.trace and scenario=="flat" and (
+                args.cohort=="formal" or namespace=="v5" and args.cohort=="dev" and update==budget["stage2_updates"])
             trace_idx=next((i for i,c in enumerate(data) if c["a"]==4.5 and c["speed_bin"]==2),0)
             metrics,states,timing=sim.simulate(model,trace=trace,trace_case=trace_idx)
             rows,_=summarize(metrics,data,settings,SCENARIOS[scenario],sim.env.dt)
@@ -125,6 +126,18 @@ def run(args):
                 sampled=np.linalg.norm(stream[:row["steps"],9:12],axis=1)>settings["course"]["force_epsilon"]
                 row["actual_force_sample_count"]=int(sampled.sum())
                 row["actual_force_duration_s"]=sim.env.dt*int(sampled.sum())
+                if namespace=="v5":
+                    end=row["push_end_tick"]
+                    tick=row["recovered_tick"]
+                    row["recovery_time_s"]=None if not row["scheduled_push"] or tick is None else sim.env.dt*(tick-end)
+                    row["post_push_fixed_window_rmse"]=None
+                    if row["scheduled_push"]:
+                        span=round(settings["evaluation"]["recovery_horizon_s"]/sim.env.dt)
+                        actual=stream[end:min(end+span,row["steps"]),3:5] if row["steps"]>end else stream[0:0,3:5]
+                        target=next(c["command"][:2] for c in data if c["episode"]==row["episode"])
+                        squared=np.square(actual-np.asarray(target)).sum()
+                        missing=span-len(actual)
+                        row["post_push_fixed_window_rmse"]=float(np.sqrt((squared+missing*row["failure_error_penalty"]**2)/span))
             if states is not None:
                 for field in ("qpos","qvel","ctrl","xfrc_applied","mocap_pos","mocap_quat"):
                     states[field]=states[field][:rows[trace_idx]["steps"]]
