@@ -136,6 +136,18 @@ def run(label, late=False, v4_plan=None):
         files[str(n)]=digest(name)
     def update():
         n=monitor.updates+1
+        if v4_plan:
+            with torch.no_grad():
+                raw=alg.storage.actions.flatten(0,1)
+                executed_actions=raw.clamp(-1,1)
+                stats=[]
+                for sample in (raw,executed_actions):
+                    scale,center=torch.std_mean(sample,dim=0,unbiased=False)
+                    stats.append({"mean_by_joint":center.tolist(),"std_by_joint":scale.tolist()})
+                proof["actual_action_distribution"]={"raw":stats[0],"executed_after_native_clip":stats[1]}
+                proof["behavior_gaussian"]={
+                    "mean_by_joint":alg.storage.mu.mean(dim=(0,1)).tolist(),
+                    "mean_std_by_joint":alg.storage.sigma.mean(dim=(0,1)).tolist()}
         if n in checks and n!=0:
             save_sample(folder/f"rollout_{n:04d}_sample.npz",alg.storage,alg.policy)
         return monitor.audit_update(original_update)
@@ -170,6 +182,9 @@ def run(label, late=False, v4_plan=None):
                 total_force["max_abs_force_N"]=max(total_force["max_abs_force_N"],actual["max_abs_force_N"])
                 actual["cumulative_abs_impulse_Ns"]=float(np.abs(force).sum()*env.dt)
                 row["actual_force"]=actual
+                row["rollout_action_distribution"]=proof["actual_action_distribution"]
+                row["behavior_gaussian"]=proof["behavior_gaussian"]
+                row["fixed_probe_actor_mean_by_joint"]=mu.mean(dim=0).tolist()
                 reference=baseline_mean if previous_mean is None else previous_mean
                 row["clipped_probe_action_delta_mean"]=(mu.clamp(-1,1)-reference.clamp(-1,1)).abs().mean().item()
                 row["clipped_probe_action_from_base_mean"]=(mu.clamp(-1,1)-baseline_mean.clamp(-1,1)).abs().mean().item()
