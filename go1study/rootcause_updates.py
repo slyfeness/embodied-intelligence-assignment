@@ -11,7 +11,7 @@ import torch
 
 from go1study.environment import PACKET_COLUMNS
 from go1study.ledger import EpisodeLedger
-from go1study.project import ROOT,digest,load_json,write_json
+from go1study.project import ROOT,config,digest,load_json,write_json
 from go1study.rootcause_probe import CHANNELS,construct,norms
 from go1study.scheduler import CapScheduler
 from go1study.v3_ppo_audit import PPOAudit,policy_on
@@ -61,7 +61,7 @@ def run(label, late=False):
         origin=V2/"logs/push"/item["group"]/str(seed)
         index=item["v2_checkpoint_index"]
         source=origin/f"model_{index}.pt"
-        cadence=load_json(ROOT/"configs/v2.json")["course"]["cadence"]
+        cadence=(config()["course"] | load_json(ROOT/"configs/v2.json")["course"])["cadence"]
         course_start=exact_ledger_state(origin,index+1,cadence)
         write_json(folder/"historical_start.json",course_start|{"original_checkpoint":str(source),"checkpoint_sha256":digest(source)})
     runner,env,fixed,initial_checkpoint=construct(seed,item["group"],folder,may_push=item.get("may_push",True),
