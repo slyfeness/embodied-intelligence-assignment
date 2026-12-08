@@ -11729,6 +11729,11 @@
       "sha256": "b89e5a4047ecd13f571b0911bf5fd2d63af8dea055cbe14dbfcedc0c8a61d608",
       "size": 1944,
       "location": "go1-v5-dev-source.tar.gz"
+    },
+    "v5/PUBLIC_RECOMPUTE.json": {
+      "location": "git",
+      "sha256": "2958fecdbf5032559c0b940079f4c837bf5ce9f77bbe266f824567c8aecdfee3",
+      "size": 14913
     }
   },
   "releases": [
@@ -11971,5 +11976,11 @@
   "secret_scan": {
     "files": 2346,
     "potential_matches": 0
+  },
+  "independent_public_reproduction": {
+    "verified_input_commit": "23f2f47a6a865959c16a8bac2535e396c8128da5",
+    "calibration_rows": 18000,
+    "formal_flat_rows": 10800,
+    "all_formal_rows_verified": 13200
   }
 }

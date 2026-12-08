@@ -1,0 +1,698 @@
+{
+  "calibration": {
+    "episode_rows": 18000,
+    "rates_checked": 180
+  },
+  "courses": {
+    "dev": {
+      "checked_course_histories": 6,
+      "checked_exposure_episode_rows": 594423,
+      "verified": [
+        {
+          "label": "B0_9021",
+          "split_updates": 0,
+          "exposed": 68850,
+          "outside_paired_cap_by_band": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "B1_9021",
+          "split_updates": 0,
+          "exposed": 68567,
+          "outside_paired_cap_by_band": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "B2_9021",
+          "split_updates": 0,
+          "exposed": 68566,
+          "outside_paired_cap_by_band": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "B0_9022",
+          "split_updates": 0,
+          "exposed": 70517,
+          "outside_paired_cap_by_band": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "B1_9022",
+          "split_updates": 0,
+          "exposed": 69304,
+          "outside_paired_cap_by_band": [
+            156,
+            24,
+            82
+          ]
+        },
+        {
+          "label": "B2_9022",
+          "split_updates": 125,
+          "exposed": 69276,
+          "outside_paired_cap_by_band": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "formal": {
+      "checked_course_histories": 24,
+      "checked_exposure_episode_rows": 2375801,
+      "verified": [
+        {
+          "label": "C0_9666",
+          "split_updates": 0,
+          "exposed": 0,
+          "outside_paired_cap_by_band": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "B0_9666",
+          "split_updates": 0,
+          "exposed": 70283,
+          "outside_paired_cap_by_band": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "B1_9666",
+          "split_updates": 0,
+          "exposed": 68968,
+          "outside_paired_cap_by_band": [
+            0,
+            0,
+            847
+          ]
+        },
+        {
+          "label": "B2_9666",
+          "split_updates": 450,
+          "exposed": 68901,
+          "outside_paired_cap_by_band": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "C0_9777",
+          "split_updates": 0,
+          "exposed": 0,
+          "outside_paired_cap_by_band": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "B0_9777",
+          "split_updates": 0,
+          "exposed": 70601,
+          "outside_paired_cap_by_band": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "B1_9777",
+          "split_updates": 0,
+          "exposed": 69062,
+          "outside_paired_cap_by_band": [
+            0,
+            0,
+            67
+          ]
+        },
+        {
+          "label": "B2_9777",
+          "split_updates": 50,
+          "exposed": 69158,
+          "outside_paired_cap_by_band": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "C0_9888",
+          "split_updates": 0,
+          "exposed": 0,
+          "outside_paired_cap_by_band": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "B0_9888",
+          "split_updates": 0,
+          "exposed": 68707,
+          "outside_paired_cap_by_band": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "B1_9888",
+          "split_updates": 0,
+          "exposed": 68629,
+          "outside_paired_cap_by_band": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "B2_9888",
+          "split_updates": 0,
+          "exposed": 68641,
+          "outside_paired_cap_by_band": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "C0_9999",
+          "split_updates": 0,
+          "exposed": 0,
+          "outside_paired_cap_by_band": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "B0_9999",
+          "split_updates": 0,
+          "exposed": 68488,
+          "outside_paired_cap_by_band": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "B1_9999",
+          "split_updates": 0,
+          "exposed": 68339,
+          "outside_paired_cap_by_band": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "B2_9999",
+          "split_updates": 0,
+          "exposed": 68411,
+          "outside_paired_cap_by_band": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "C0_10001",
+          "split_updates": 0,
+          "exposed": 0,
+          "outside_paired_cap_by_band": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "B0_10001",
+          "split_updates": 0,
+          "exposed": 70279,
+          "outside_paired_cap_by_band": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "B1_10001",
+          "split_updates": 0,
+          "exposed": 69183,
+          "outside_paired_cap_by_band": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "B2_10001",
+          "split_updates": 0,
+          "exposed": 69187,
+          "outside_paired_cap_by_band": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "C0_10002",
+          "split_updates": 0,
+          "exposed": 0,
+          "outside_paired_cap_by_band": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "B0_10002",
+          "split_updates": 0,
+          "exposed": 70347,
+          "outside_paired_cap_by_band": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "B1_10002",
+          "split_updates": 0,
+          "exposed": 68435,
+          "outside_paired_cap_by_band": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "B2_10002",
+          "split_updates": 0,
+          "exposed": 68659,
+          "outside_paired_cap_by_band": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  },
+  "formal": {
+    "flat_episode_rows": 10800,
+    "verified_matches": [
+      {
+        "comparison": "B0-BASE",
+        "metric": "strong_recovered_survived_auc",
+        "seeds": [
+          9666,
+          9777,
+          9888,
+          9999,
+          10001,
+          10002
+        ],
+        "deltas": [
+          0.054166666666666696,
+          0.04583333333333339,
+          -0.02083333333333337,
+          -0.004166666666666763,
+          0.016666666666666607,
+          0.02083333333333326
+        ]
+      },
+      {
+        "comparison": "B0-BASE",
+        "metric": "worst_band_strong_recovered_survived_auc",
+        "seeds": [
+          9666,
+          9777,
+          9888,
+          9999,
+          10001,
+          10002
+        ],
+        "deltas": [
+          0.04999999999999993,
+          0.03750000000000009,
+          -0.050000000000000044,
+          0.0,
+          0.04999999999999993,
+          0.0
+        ]
+      },
+      {
+        "comparison": "B0-C0",
+        "metric": "strong_recovered_survived_auc",
+        "seeds": [
+          9666,
+          9777,
+          9888,
+          9999,
+          10001,
+          10002
+        ],
+        "deltas": [
+          0.03750000000000009,
+          0.09583333333333333,
+          0.0,
+          -0.02083333333333337,
+          0.054166666666666585,
+          0.016666666666666607
+        ]
+      },
+      {
+        "comparison": "B0-C0",
+        "metric": "worst_band_strong_recovered_survived_auc",
+        "seeds": [
+          9666,
+          9777,
+          9888,
+          9999,
+          10001,
+          10002
+        ],
+        "deltas": [
+          0.03750000000000009,
+          0.15000000000000002,
+          0.012499999999999956,
+          -0.02499999999999991,
+          0.06249999999999989,
+          0.0
+        ]
+      },
+      {
+        "comparison": "B1-BASE",
+        "metric": "strong_recovered_survived_auc",
+        "seeds": [
+          9666,
+          9777,
+          9888,
+          9999,
+          10001,
+          10002
+        ],
+        "deltas": [
+          0.06666666666666665,
+          0.04583333333333339,
+          -0.01666666666666672,
+          0.016666666666666607,
+          0.05833333333333335,
+          0.033333333333333326
+        ]
+      },
+      {
+        "comparison": "B1-BASE",
+        "metric": "worst_band_strong_recovered_survived_auc",
+        "seeds": [
+          9666,
+          9777,
+          9888,
+          9999,
+          10001,
+          10002
+        ],
+        "deltas": [
+          0.03749999999999987,
+          0.0,
+          -0.025000000000000022,
+          0.02499999999999991,
+          0.050000000000000044,
+          0.012500000000000067
+        ]
+      },
+      {
+        "comparison": "B1-C0",
+        "metric": "strong_recovered_survived_auc",
+        "seeds": [
+          9666,
+          9777,
+          9888,
+          9999,
+          10001,
+          10002
+        ],
+        "deltas": [
+          0.050000000000000044,
+          0.09583333333333333,
+          0.004166666666666652,
+          0.0,
+          0.09583333333333333,
+          0.029166666666666674
+        ]
+      },
+      {
+        "comparison": "B1-C0",
+        "metric": "worst_band_strong_recovered_survived_auc",
+        "seeds": [
+          9666,
+          9777,
+          9888,
+          9999,
+          10001,
+          10002
+        ],
+        "deltas": [
+          0.025000000000000022,
+          0.11249999999999993,
+          0.03749999999999998,
+          0.0,
+          0.0625,
+          0.012500000000000067
+        ]
+      },
+      {
+        "comparison": "B1-B0",
+        "metric": "strong_recovered_survived_auc",
+        "seeds": [
+          9666,
+          9777,
+          9888,
+          9999,
+          10001,
+          10002
+        ],
+        "deltas": [
+          0.012499999999999956,
+          0.0,
+          0.004166666666666652,
+          0.02083333333333337,
+          0.04166666666666674,
+          0.012500000000000067
+        ]
+      },
+      {
+        "comparison": "B1-B0",
+        "metric": "worst_band_strong_recovered_survived_auc",
+        "seeds": [
+          9666,
+          9777,
+          9888,
+          9999,
+          10001,
+          10002
+        ],
+        "deltas": [
+          -0.012500000000000067,
+          -0.03750000000000009,
+          0.025000000000000022,
+          0.02499999999999991,
+          1.1102230246251565e-16,
+          0.012500000000000067
+        ]
+      },
+      {
+        "comparison": "B2-BASE",
+        "metric": "strong_recovered_survived_auc",
+        "seeds": [
+          9666,
+          9777,
+          9888,
+          9999,
+          10001,
+          10002
+        ],
+        "deltas": [
+          0.02083333333333337,
+          0.04166666666666674,
+          -0.029166666666666674,
+          0.008333333333333304,
+          0.004166666666666652,
+          0.025000000000000022
+        ]
+      },
+      {
+        "comparison": "B2-BASE",
+        "metric": "worst_band_strong_recovered_survived_auc",
+        "seeds": [
+          9666,
+          9777,
+          9888,
+          9999,
+          10001,
+          10002
+        ],
+        "deltas": [
+          0.02499999999999991,
+          0.012500000000000067,
+          -0.0625,
+          0.0,
+          -0.012499999999999956,
+          0.012500000000000067
+        ]
+      },
+      {
+        "comparison": "B2-C0",
+        "metric": "strong_recovered_survived_auc",
+        "seeds": [
+          9666,
+          9777,
+          9888,
+          9999,
+          10001,
+          10002
+        ],
+        "deltas": [
+          0.004166666666666763,
+          0.09166666666666667,
+          -0.008333333333333304,
+          -0.008333333333333304,
+          0.04166666666666663,
+          0.02083333333333337
+        ]
+      },
+      {
+        "comparison": "B2-C0",
+        "metric": "worst_band_strong_recovered_survived_auc",
+        "seeds": [
+          9666,
+          9777,
+          9888,
+          9999,
+          10001,
+          10002
+        ],
+        "deltas": [
+          0.012500000000000067,
+          0.125,
+          0.0,
+          -0.02499999999999991,
+          0.0,
+          0.012500000000000067
+        ]
+      },
+      {
+        "comparison": "B2-B1",
+        "metric": "strong_recovered_survived_auc",
+        "seeds": [
+          9666,
+          9777,
+          9888,
+          9999,
+          10001,
+          10002
+        ],
+        "deltas": [
+          -0.04583333333333328,
+          -0.004166666666666652,
+          -0.012499999999999956,
+          -0.008333333333333304,
+          -0.054166666666666696,
+          -0.008333333333333304
+        ]
+      },
+      {
+        "comparison": "B2-B1",
+        "metric": "worst_band_strong_recovered_survived_auc",
+        "seeds": [
+          9666,
+          9777,
+          9888,
+          9999,
+          10001,
+          10002
+        ],
+        "deltas": [
+          -0.012499999999999956,
+          0.012500000000000067,
+          -0.03749999999999998,
+          -0.02499999999999991,
+          -0.0625,
+          0.0
+        ]
+      },
+      {
+        "comparison": "C0-BASE",
+        "metric": "strong_recovered_survived_auc",
+        "seeds": [
+          9666,
+          9777,
+          9888,
+          9999,
+          10001,
+          10002
+        ],
+        "deltas": [
+          0.016666666666666607,
+          -0.04999999999999993,
+          -0.02083333333333337,
+          0.016666666666666607,
+          -0.03749999999999998,
+          0.004166666666666652
+        ]
+      },
+      {
+        "comparison": "C0-BASE",
+        "metric": "worst_band_strong_recovered_survived_auc",
+        "seeds": [
+          9666,
+          9777,
+          9888,
+          9999,
+          10001,
+          10002
+        ],
+        "deltas": [
+          0.012499999999999845,
+          -0.11249999999999993,
+          -0.0625,
+          0.02499999999999991,
+          -0.012499999999999956,
+          0.0
+        ]
+      }
+    ]
+  },
+  "public_input_commit": "23f2f47a6a865959c16a8bac2535e396c8128da5",
+  "public_download": {
+    "public_input_commit": "23f2f47a6a865959c16a8bac2535e396c8128da5",
+    "method": "GitHub contents raw API",
+    "downloaded_files": 170,
+    "downloaded_bytes": 86844365,
+    "anonymous_file_count": 54,
+    "formal_episode_counts": {
+      "flat": 10800,
+      "rough": 600,
+      "ood": 1800
+    }
+  }
+}
