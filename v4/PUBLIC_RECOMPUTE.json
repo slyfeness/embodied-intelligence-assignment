@@ -1,0 +1,56 @@
+{
+  "endpoint": "formal strong recovery and survival AUC",
+  "checked_episode_rows": 2880,
+  "source_files": [
+    "results/v4/formal/B1_9111/9111/1000_flat.csv",
+    "results/v4/formal/B2_9111/9111/1000_flat.csv",
+    "results/v4/formal/B1_9222/9222/1000_flat.csv",
+    "results/v4/formal/B2_9222/9222/1000_flat.csv",
+    "results/v4/formal/B1_9333/9333/1000_flat.csv",
+    "results/v4/formal/B2_9333/9333/1000_flat.csv",
+    "results/v4/formal/B1_9555/9555/1000_flat.csv",
+    "results/v4/formal/B2_9555/9555/1000_flat.csv"
+  ],
+  "verified": [
+    {
+      "seed": 9111,
+      "B1": 0.7875,
+      "B2": 0.7875,
+      "B2_minus_B1": 0.0
+    },
+    {
+      "seed": 9222,
+      "B1": 0.8,
+      "B2": 0.7583333333333333,
+      "B2_minus_B1": -0.04166666666666674
+    },
+    {
+      "seed": 9333,
+      "B1": 0.5958333333333333,
+      "B2": 0.6375000000000001,
+      "B2_minus_B1": 0.04166666666666674
+    },
+    {
+      "seed": 9555,
+      "B1": 0.6333333333333333,
+      "B2": 0.6416666666666666,
+      "B2_minus_B1": 0.008333333333333304
+    }
+  ],
+  "public_input_commit": "ed6a30868c022041403d92db764a5221f15f631e",
+  "public_files_sha256": {
+    "v4/MANIFEST.json": "9f3971c1448452be6020a5bce75b79e30df6e61ba1bbdf09543009773f2b5379",
+    "v4/configs/v4_formal_manifest.json": "806c75e93b0dc4ea3c23de169239df3ec3eb46572554e0ed0e9fcf9d51a966e6",
+    "v4/configs/v4.json": "4317ae2fcfa4a864d4dac3320b3da850b8fb4416218412df1a0a1f119ef256d2",
+    "v4/results/v4/formal/B1_9555/9555/1000_flat.csv": "bfbb2ce8e3c2c5a4a3973410e8f6b70ddd2323507365bf40fad28a8d5f9004eb",
+    "v4/results/v4/formal/B1_9222/9222/1000_flat.csv": "af04f6f45ac1f584da0f6e8abdb70685c700f957924817d611fbe35497770d6a",
+    "v4/results/v4/formal/B2_9222/9222/1000_flat.csv": "e35473827cea31bde5d24321c50cdd1139790acd1acbfe637ff6d0c4153d2423",
+    "v4/results/v4/formal/B2_9111/9111/1000_flat.csv": "08915bab47b8c0fb9da0f255f28b8f9ad59a179f9135615e23118ce9b25703c9",
+    "v4/results/v4/formal/B1_9111/9111/1000_flat.csv": "fa4ecd7d7f10091fbbc22cb4e44497fba905149a0d507507d5acde008a1092bc",
+    "v4/results/v4/formal/B2_9333/9333/1000_flat.csv": "1459d1771f40cc0dfba80b4852dc3302dc6b06a2b9d239aafb057ba13645873d",
+    "v4/results/v4/formal/B1_9333/9333/1000_flat.csv": "48f59986b14665c0d937aa7815c2cc0d39dcc50bd98fe828e9e8861574792772",
+    "v4/results/v4/formal/B2_9555/9555/1000_flat.csv": "aab4f5a31b26ec31bc87ecf855d7b062af22e82065ff73bd15e272b2d07d243a",
+    "v4/results/v4/summary/primary_comparison.json": "d3cb935c85341925cda5faf8db84c4e5f8badcf8d4edc7dc1cec4d7e520f6cf1",
+    "tools/v4_public_recompute.py": "c2e2bfc3ffc6e5404fb37e356d4c32ade27d8b7c7fd640b5810ca12f7c897c0f"
+  }
+}
