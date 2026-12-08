@@ -1,0 +1,263 @@
+"""Render the V4 report and result figures exclusively from experiment receipts."""
+import argparse
+import json
+from statistics import mean, stdev
+
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+import numpy as np
+
+from go1study.project import ROOT, digest, load_json, write_json
+from tools.v2_stats import load_csv
+from tools.v4_eval import SPEC
+
+OUT=ROOT/"results/v4/summary"
+COLORS={"BASE":"#324d6a","C0":"#6a99b4","B0":"#8b795d","B1":"#357a62","B2":"#bc6136","B3":"#78538d"}
+
+
+def percent(number):
+    return f"{100*float(number):.1f}%"
+
+
+def points(number):
+    return f"{100*float(number):+.1f}"
+
+
+def save(fig,name):
+    fig.savefig(ROOT/"figures"/name,dpi=160)
+    plt.close(fig)
+
+
+def dev_figure(dev):
+    fig,axes=plt.subplots(1,2,figsize=(12,5.2),layout="constrained")
+    for run in dev:
+        changes=run["checks"]
+        axes[0].plot([x["update"] for x in changes],[x["normal_success"] for x in changes],marker=".",label=run["label"])
+        perturbed=[x for x in changes if "recovery_auc" in x]
+        axes[1].plot([x["update"] for x in perturbed],[x["recovery_auc"] for x in perturbed],marker="o",label=run["label"])
+    for ax,label in zip(axes,("No-push task success","All positive-amplitude recovery AUC")):
+        ax.set(xlabel="Completed PPO updates",ylabel=label,ylim=(0,1.04))
+        ax.legend(ncol=2,fontsize=8)
+        ax.grid(alpha=.2)
+    save(fig,"01_development_stability.png")
+
+
+def base_figure(gate):
+    fig,axes=plt.subplots(1,3,figsize=(12.5,5),layout="constrained",sharey=True)
+    for ax,band in zip(axes,range(3)):
+        for row in gate["rows"]:
+            cell=row["cells"][band]
+            ax.scatter(row["seed"],cell["tracking_score"],color="#34725f" if row["motion_pass"] else "#a44938")
+        ax.axhline(.8,linestyle=":",color=".4")
+        ax.set(title=f"Speed band {band+1}",ylabel="Fixed-horizon tracking score",xlabel="Training seed",ylim=(0,1.03))
+        ax.tick_params(axis="x",rotation=35)
+    save(fig,"02_formal_base_acceptance.png")
+
+
+def group_figure(data,groups):
+    fig,axes=plt.subplots(1,3,figsize=(14,5.1),layout="constrained",sharey=True)
+    for ax,key,title in zip(axes,("strong_recovered_survived_auc","rough_task_success","ood_task_success"),
+                           ("Strong recovery and survival AUC","Rough task success","Low friction and added mass task success")):
+        for i,group in enumerate(groups):
+            scores=[float(r[key]) for r in data if r["group"]==group]
+            ax.scatter(i+np.linspace(-.12,.12,len(scores)),scores,color=COLORS[group])
+            ax.errorbar(i,mean(scores),yerr=stdev(scores),fmt="_",capsize=4,color="#263644")
+        ax.set(xticks=range(len(groups)),xticklabels=groups,title=title,ylim=(-.03,1.05))
+        ax.grid(axis="y",alpha=.2)
+    save(fig,"03_model_performance.png")
+
+
+def response_figure(cells,groups,spec):
+    fig,axes=plt.subplots(1,3,figsize=(13.5,5.2),layout="constrained",sharey=True)
+    for band,ax in enumerate(axes):
+        for group in groups:
+            support=[a for a in spec["amplitudes"] if a]
+            values=[mean(float(r["recovery_and_survival"]) for r in cells if r["scene"]=="flat"
+                         and int(r["band"])==band and r["group"]==group and float(r["a"])==a) for a in support]
+            ax.plot(support,values,marker="o",color=COLORS[group],label=group)
+        ax.set(title=f"{spec['speed_bins'][band]} m/s",xlabel="Disturbance amplitude a",ylim=(0,1.03))
+        ax.grid(alpha=.2)
+    axes[0].set_ylabel("Recovery and survival rate")
+    axes[-1].legend()
+    save(fig,"04_recovery_by_speed_and_amplitude.png")
+
+
+def paired_figure(models,summary):
+    fig,ax=plt.subplots(figsize=(10,5),layout="constrained")
+    for start,stop,seed in zip((r for r in models if r["group"]=="B1"),
+                               (r for r in models if r["group"]=="B2"),summary["seeds"]):
+        assert int(start["seed"])==seed==int(stop["seed"])
+        y=[float(r["strong_recovered_survived_auc"]) for r in (start,stop)]
+        ax.plot((0,1),y,marker="o",label=str(seed))
+    ax.set(xticks=[0,1],xticklabels=["B1","B2"],ylabel="Strong recovery and survival AUC",ylim=(0,1.025))
+    ax.legend(title="Seed")
+    ax.grid(axis="y",alpha=.2)
+    save(fig,"05_primary_paired_seeds.png")
+
+
+def course_figure(seeds):
+    fig,axes=plt.subplots(2,1,figsize=(11,7),layout="constrained",sharex=True,sharey=True)
+    for ax,group in zip(axes,("B1","B2")):
+        for seed in seeds:
+            file=ROOT/"logs/diagnostic"/f"{group}_{seed}"/str(seed)/"course_updates.jsonl"
+            rows=[json.loads(line) for line in file.read_text().splitlines()]
+            for band,c in zip((0,1,2),("#325c83","#bb603b","#418367")):
+                if group=="B1" and band:
+                    continue
+                ax.plot([r["iteration"] for r in rows],[r["caps"][band] for r in rows],alpha=.65,color=c)
+        ax.set(title=f"{group} | seeds overlaid",ylabel="Amplitude cap",ylim=(0,3.15))
+        ax.grid(alpha=.17)
+    axes[1].set_xlabel("Completed PPO updates | B2 blue low, orange middle, green high")
+    save(fig,"06_course_bounds.png")
+
+
+def exposure_figure(seeds):
+    raw=load_csv(OUT/"training_exposure.csv")
+    fig,axes=plt.subplots(1,3,figsize=(13.5,5.1),layout="constrained",sharey=True)
+    for band,ax in enumerate(axes):
+        for group in ("B0","B1","B2","B3"):
+            entries=[r for r in raw if r["label"].startswith(group+"_")
+                     and int(r["seed"]) in seeds and int(r["band"])==band and int(r["amplitude_bucket"])>=0]
+            total=sum(int(r["exposed"]) for r in entries)
+            keys=sorted({int(r["amplitude_bucket"]) for r in entries})
+            values=[sum(int(r["exposed"]) for r in entries if int(r["amplitude_bucket"])==k)/total
+                    if total else 0 for k in keys]
+            ax.plot([k*.3 for k in keys],values,marker=".",label=group,color=COLORS[group])
+        ax.set(title=f"Speed band {band+1}",xlabel="Amplitude bucket lower bound")
+        ax.grid(alpha=.2)
+    axes[0].set_ylabel("Share of exposed completed episodes")
+    axes[-1].legend()
+    save(fig,"07_real_training_exposure.png")
+
+
+def tradeoff_figure(models,groups):
+    fig,ax=plt.subplots(figsize=(10,5.8),layout="constrained")
+    for group in groups:
+        rows=[r for r in models if r["group"]==group]
+        ax.scatter([float(r["normal_rmse"]) for r in rows],[float(r["strong_recovered_survived_auc"]) for r in rows],
+                   label=group,color=COLORS[group])
+    ax.set(xlabel="No-push fixed-horizon RMSE (m/s)",ylabel="Strong recovery and survival AUC")
+    ax.grid(alpha=.25)
+    ax.legend(ncol=2)
+    save(fig,"08_motion_robustness_tradeoff.png")
+
+
+def frames(seeds):
+    from PIL import Image,ImageDraw
+    from tools.render_traces import draw
+    first=seeds[0]
+    files=[ROOT/"results/v4/formal"/f"{name}_{first}"/str(first)/"1000_flat.npz" for name in ("B1","B2")]
+    case,other=[load_json(f.with_suffix(".json"))["trace_case"] for f in files]
+    assert case==other
+    lengths=[len(np.load(f)["qpos"]) for f in files]
+    tick=case["start_step"]
+    points=[tick-16,tick+3,tick+24,tick+80] if max(lengths)>tick+24 else np.linspace(0,max(lengths)-1,4).astype(int).tolist()
+    canvas=Image.new("RGB",(1920,900),"#172430")
+    pen=ImageDraw.Draw(canvas)
+    pen.text((30,20),f"Go1 paired trajectories | seed {first} | vx {case['command'][0]} m/s | a={case['a']}",
+             fill="white",font_size=28)
+    for j,(label,path,length) in enumerate(zip(("B1","B2"),files,lengths)):
+        valid=[p for p in points if p<length]
+        observed=draw(path,valid,scene="S2",title=label,labels=case["pair_id"])[0] if valid else []
+        mapping=dict(zip(valid,observed))
+        for i,point in enumerate(points):
+            x,y=i*480,65+j*410
+            if point in mapping:
+                pic=mapping[point]
+                pic.thumbnail((465,365))
+                canvas.paste(pic,(x+(480-pic.width)//2,y))
+            else:
+                pen.text((x+25,y+155),f"{label} | episode already ended",fill="white",font_size=21)
+            pen.text((x+15,y+365),f"t={(point+1)*.02:.2f} s",fill="white",font_size=21)
+    canvas.save(ROOT/"figures/09_same_case_keyframes.png")
+    write_json(OUT/"frame_provenance.json",{"case":case,"ticks":points,"trace_sha256":{str(f.relative_to(ROOT)):digest(f) for f in files}})
+
+
+def report():
+    receipts=sorted((ROOT/"results").glob("v4_dev_*_gate.json"))
+    known=[load_json(receipt) for receipt in receipts]
+    assert known
+    stable=ROOT/"results/v4_stable.json"
+    accepted=load_json(stable) if stable.is_file() else None
+    runs=[run for stage in known for run in stage["runs"]]
+    dev_figure(runs)
+    lines=["# Go1 V4｜长期强化学习微调与分速度扰动课程",
+           "",
+           "[冻结协议](../EXPERIMENT_PLAN.md) · [证据索引](../EVIDENCE_INDEX.md) · [生效配置与评估清单](../configs/)",
+           "", "## 开发长期验收", "",
+           "| 条件 | 有推力 | 运动门槛 | 连续失败 | 初始→最终恢复 AUC | 验收 |",
+           "|---|---|---|---|---:|---|"]
+    for row in runs:
+        initial,final=row["checks"][0],row["checks"][-1]
+        lines.append(f"| {row['label']} | {row['with_push']} | {row['final_motion_pass']} | {row['sustained_failure']} | "
+                     f"{percent(initial['recovery_auc'])} → {percent(final['recovery_auc'])} | {row['passed']} |")
+    lines.extend(["","开发门槛按各速度档检查，每点使用固定清单。记录学习率后核对实际 Adam，所有策略变化和失败行均保留。"])
+    gate_file=ROOT/"results/v4_base_gate.json"
+    if not accepted:
+        lines.extend(["","开发配置未通过长期验收。正式对照未启动，因此 RQ2–RQ6 暂无来自 V4 的正式证据。"])
+    elif not gate_file.exists():
+        lines.extend(["","开发长期稳定性通过。新种子正式基础模型尚无完整验收结果。"])
+    else:
+        gate=load_json(gate_file)
+        base_figure(gate)
+        lines.extend(["",f"正式基础模型通过 {len(gate['eligible'])}/{len(gate['all_seeds'])}。所有训练种子记录均公开。",
+                      "", "| 种子 | 无扰成功率 | 固定时域 RMSE | 合格 |","|---|---:|---:|---|"])
+        for row in gate["rows"]:
+            lines.append(f"| {row['seed']} | {percent(row['normal_success'])} | {row['normal_rmse']:.3f} | {row['motion_pass']} |")
+        if not gate["passed"]:
+            lines.extend(["","独立基础模型数量未达到预定最低要求，正式课程比较停止。"])
+        else:
+            formal(lines,gate)
+    lines.extend(["","## 可重复性与适用边界","",
+                  "重复仿真使用同一冻结条件。Warp 结果可能有浮点和数值差异，评价回合用于估计各训练种子自身的性能。"
+                  "区间和组间对比按独立训练种子计算。"
+                  "跨版本需限定为共同正幅值 1.5、3.0、4.5 后重算恢复 AUC。",
+                  "", "[图表](../figures/) · [逐回合、成本和训练诊断](../results/)"])
+    (ROOT/"report/REPORT_V4.md").write_text("\n".join(lines)+"\n")
+
+
+def formal(lines,gate):
+    cfg=load_json(SPEC)
+    models=load_csv(OUT/"formal_models.csv")
+    cells=load_csv(OUT/"formal_cells.csv")
+    summary=load_json(OUT/"primary_comparison.json")
+    groups=cfg["groups"]
+    rows=load_csv(OUT/"formal_paired_contrasts.csv")
+    lines.extend(["","## 正式评价","",
+        f"共 {len(models)} 个模型和 {len(models)*440:,} 个正式回合。主指标为 3.0、4.5、6.0 幅值范围的恢复且存活 AUC。",
+        "", "| 比较 | 强扰动 AUC 差（百分点） | 95% 配对区间（百分点） | 独立种子 |",
+        "|---|---:|---:|---:|"])
+    for row in rows:
+        if row["metric"]=="strong_recovered_survived_auc":
+            lines.append(f"| {row['comparison']} | {points(row['mean'])} | [{points(row['ci_low'])}, {points(row['ci_high'])}] | {row['n_seeds']} |")
+    lines.append("")
+    if summary["ci_low"]>0:
+        lines.append("主比较的配对区间完全高于零，当前协议下 B2 的强扰动恢复且存活优于 B1。")
+    elif summary["ci_high"]<0:
+        lines.append("主比较的配对区间完全低于零，当前协议下 B2 的强扰动表现低于 B1。")
+    else:
+        lines.append("主比较的配对区间包含零，当前实验没有支持分速度课程的稳定优势。")
+    lines.extend(["","正式范围同时报告无扰、粗糙地形和质量与摩擦分布外指标。"
+        "共同强度上限允许的实际暴露仍可能不同，课程上限和幅值统计用于解释配对差而不能单独充当机制证据。",
+        "[主指标可复算数据](../results/v4/summary/formal_models.csv) · [配对区间](../results/v4/summary/formal_paired_contrasts.csv)"])
+    group_figure(models,groups)
+    response_figure(cells,groups,cfg)
+    paired_figure(models,summary)
+    course_figure(gate["eligible"])
+    exposure_figure(gate["eligible"])
+    tradeoff_figure(models,groups)
+
+
+def main():
+    p=argparse.ArgumentParser()
+    p.add_argument("--frames",action="store_true")
+    args=p.parse_args()
+    if args.frames:
+        frames(load_json(ROOT/"results/v4_base_gate.json")["eligible"])
+    else:
+        report()
+
+
+if __name__=="__main__":
+    main()
