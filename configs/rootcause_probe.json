@@ -1,0 +1,15 @@
+{
+  "v2_commit": "52f751905ad1791fea35bd4753bca547cd9964f5",
+  "frozen_rollout_seeds": [404, 606, 808],
+  "evaluation_models": [404, 505, 606, 707, 808],
+  "history_cases": [["B2",404], ["B2",606], ["B0",404], ["B2",808], ["B1",404], ["B1",808]],
+  "native_group": "B2",
+  "envs": 4096,
+  "rollout_steps": 24,
+  "frozen_rollouts": 16,
+  "trace_planned_indices": 32,
+  "trace_unplanned_indices": 16,
+  "critic_channels": [119, 120, 121, 122],
+  "initial_checkpoint_updates": [0, 1, 5, 10],
+  "frozen_training_mode": "update running normalizers without any optimizer steps"
+}

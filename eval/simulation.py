@@ -178,19 +178,42 @@ class Simulator:
         jax.block_until_ready(self.state.obs)
         self.reset_seconds = time.perf_counter() - tick
 
-    def simulate(self, actor, trace=False, horizon=None, trace_case=0):
+    def simulate(self, actor, trace=False, horizon=None, trace_case=0, *, action_seed=None, audit_actions=False):
         env = self.env
         length = env._config.episode_length if horizon is None else horizon
         samples, history = [], []
         first = None
+        audit = []
+        active = generator = None
+        if action_seed is not None or audit_actions:
+            device = next(actor.parameters()).device
+            active = torch.ones(len(self.items), dtype=torch.bool, device=device)
+            if action_seed is not None:
+                generator = torch.Generator(device=device).manual_seed(action_seed)
         start = time.perf_counter()
         with torch.no_grad():
             for step in range(length):
                 tick = time.perf_counter()
                 obs = _jax_to_torch(self.state.obs["state"])
-                action = actor.act_inference(policy_input(obs)).clamp(-1.,1.)
+                actor_obs = policy_input(obs)
+                if generator is None:
+                    raw = actor.act_inference(actor_obs)
+                else:
+                    actor._update_distribution(actor.actor_obs_normalizer(actor.get_actor_obs(actor_obs)))
+                    noise = torch.randn(actor.action_mean.shape, generator=generator, device=obs.device)
+                    raw = actor.action_mean + actor.action_std * noise
+                action = raw.clamp(-1.,1.)
                 self.state, packet = self.advance(self.models, self.state, _torch_to_jax(action))
-                samples.append(_jax_to_torch(packet))
+                tensor = _jax_to_torch(packet)
+                samples.append(tensor)
+                if active is not None:
+                    mask = active.unsqueeze(-1)
+                    ticks = torch.stack((active.sum() * action.shape[-1], ((action != raw) & mask).sum(),
+                                         (raw * mask).sum(), (raw.square() * mask).sum(),
+                                         (action * mask).sum(), (action.square() * mask).sum(),
+                                         ((action - raw).abs() * mask).sum()))
+                    audit.append(ticks)
+                    active = active & ~tensor[:,METRIC_FIELDS.index("fall")].bool()
                 if step == 0:
                     jax.block_until_ready(packet)
                     first = time.perf_counter() - tick
@@ -204,6 +227,13 @@ class Simulator:
                 physical[name] = np.array(getattr(self.models, name)[trace_case])
             physical["hfield_size"] = env.mj_model.hfield_size.copy()
             physical["hfield_data"] = env.mj_model.hfield_data.copy()
-        return metrics, physical, {"first_step_seconds": first, "reset_seconds": self.reset_seconds,
-                                   "evaluation_seconds": time.perf_counter()-start}
+        timing = {"first_step_seconds": first, "reset_seconds": self.reset_seconds,
+                  "evaluation_seconds": time.perf_counter()-start}
+        if audit:
+            n, clipped, raw, raw2, executed, executed2, delta = torch.stack(audit).sum(0, dtype=torch.float64).cpu().tolist()
+            timing["action_audit"] = {"count": int(n), "clipped_fraction": clipped/n, "raw_mean": raw/n,
+                                      "raw_sd": max(0., raw2/n-(raw/n)**2)**.5, "executed_mean": executed/n,
+                                      "executed_sd": max(0., executed2/n-(executed/n)**2)**.5,
+                                      "mean_abs_clip_delta": delta/n, "action_seed": action_seed}
+        return metrics, physical, timing
 

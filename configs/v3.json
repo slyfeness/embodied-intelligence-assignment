@@ -1,0 +1,22 @@
+{
+  "parent_commit": "52f751905ad1791fea35bd4753bca547cd9964f5",
+  "v2_manifest_sha256": "20cff04b83c4130b54e1f60e79b12a4ccfe8a58127d4a6b193287f3574c4bd86",
+  "development_seeds": [9021, 9022],
+  "holdout_training_seeds": [9111, 9222],
+  "retrospective_seeds": [404, 505, 606, 707, 808],
+  "evaluation_seeds": {"diagnostic": 419802, "selection": 471903, "holdout": 473103},
+  "action_evaluation_seed_offset": 517107,
+  "conditions": {
+    "D0": {"learning_rate": 0.0003, "cap": 0.0},
+    "D1": {"learning_rate": 0.00003, "cap": 0.0},
+    "D2": {"learning_rate": 0.0003, "cap": 0.6},
+    "D3": {"learning_rate": 0.00003, "cap": 0.6}
+  },
+  "updates": [0, 1, 5, 10, 25, 50, 100, 150, 250, 350, 500, 750, 1000],
+  "cases_per_cell": 20,
+  "amplitudes": [0, 0.6, 1.5, 3.0],
+  "qualification_amplitudes": [0, 0.6, 1.5, 3.0, 4.5, 6.0],
+  "motion_gate": {"survival_min": 0.95, "tracking_min": 0.8, "rmse_max": 0.25},
+  "sustained_rule": {"consecutive_failed_checkpoints": 2},
+  "learning_rule": {"min_recovery_auc_gain": 0.02, "min_recovery_and_survival_gain": 0.0}
+}
