@@ -16,6 +16,8 @@ def main():
         target="tools.v4_eval"
         jobs=[(label,target,["--cohort","dev","--label",label,"--seed",str(row["seed"])])
               for label,row in plan["runs"].items()]
+        label,row=next(iter(plan["runs"].items()))
+        jobs.append((label+"-repeat",target,["--cohort","dev","--label",label,"--seed",str(row["seed"]),"--repeat","b"]))
     else:
         inputs=load_json(ROOT/"results/input_qualification.json")
         assert set(inputs["dev_inputs"])=={"9021","9022"}
