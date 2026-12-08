@@ -1,9 +1,62 @@
 {
   "code_version": "8dc5a381966a28f812a0eeb4f292141c5411eee3",
-  "decision_based_on": ["results/recomputed/404_critic.json", "results/recomputed/606_critic.json", "results/recomputed/808_critic.json", "results/recomputed/404_probability.json"],
+  "decision_based_on": [
+    "results/recomputed/404_critic.json",
+    "results/recomputed/606_critic.json",
+    "results/recomputed/808_critic.json",
+    "results/recomputed/404_probability.json"
+  ],
   "runs": {
-    "A0": {"seed": 404, "group": "B2", "updates": 10},
-    "A1": {"seed": 404, "group": "B2", "updates": 10, "masked_critic_channels": [119, 120, 121, 122]},
-    "D1": {"seed": 404, "group": "B2", "updates": 10, "may_push": false}
-  }
+    "A0": {
+      "seed": 404,
+      "group": "B2",
+      "updates": 10
+    },
+    "A1": {
+      "seed": 404,
+      "group": "B2",
+      "updates": 10,
+      "masked_critic_channels": [
+        119,
+        120,
+        121,
+        122
+      ]
+    },
+    "D1": {
+      "seed": 404,
+      "group": "B2",
+      "updates": 10,
+      "may_push": false
+    },
+    "C0_404": {
+      "seed": 404,
+      "group": "B2",
+      "updates": 25,
+      "learning_rate": 0.0003,
+      "code_version": "0933b3d7bb44004e7ce25284976ba9bf241f326a"
+    },
+    "C1_404": {
+      "seed": 404,
+      "group": "B2",
+      "updates": 25,
+      "learning_rate": 3e-05,
+      "code_version": "0933b3d7bb44004e7ce25284976ba9bf241f326a"
+    },
+    "C0_606": {
+      "seed": 606,
+      "group": "B2",
+      "updates": 25,
+      "learning_rate": 0.0003,
+      "code_version": "0933b3d7bb44004e7ce25284976ba9bf241f326a"
+    },
+    "C1_606": {
+      "seed": 606,
+      "group": "B2",
+      "updates": 25,
+      "learning_rate": 3e-05,
+      "code_version": "0933b3d7bb44004e7ce25284976ba9bf241f326a"
+    }
+  },
+  "revision_for_extended_controls": "0933b3d7bb44004e7ce25284976ba9bf241f326a"
 }
