@@ -1,0 +1,8 @@
+{
+  "held_comparison_completed_updates": 25,
+  "paired_live_seeds": [404, 606],
+  "known_historical_status": "both are historical failures; neither is a new holdout",
+  "motion_thresholds": {"survival": 0.95, "full_horizon_tracking": 0.8, "fixed_horizon_rmse": 0.25},
+  "descriptive_recovery_preservation_max_absolute_drop": 0.05,
+  "comparison": "Report exact delta even when within the descriptive 5-point margin. Not a noninferiority or long-horizon test."
+}

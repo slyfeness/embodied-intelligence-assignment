@@ -1,6 +1,7 @@
 """Run short, native-path PPO controls after an evidence-triggered decision."""
 import argparse
 import json
+import subprocess
 from pathlib import Path
 import time
 
@@ -54,8 +55,10 @@ def run(label):
     runner,env,fixed,initial_checkpoint=construct(seed,item["group"],folder,may_push=item.get("may_push",True))
     alg,bridge=runner.alg,runner.env
     control_file=folder/"control.json"
+    code=subprocess.check_output(["git","-C",str(Path(__file__).resolve().parents[1]),"rev-parse","HEAD"],text=True).strip()
     write_json(control_file,{"experiment":label, "condition":item,"plan_sha256":digest(PLAN),
-                             "code_version":plan["code_version"],"initial_checkpoint":load_json(folder/"initialization.json")["baseline_sha256"]})
+                             "code_version":code,"source_sha256":digest(Path(__file__)),
+                             "initial_checkpoint":load_json(folder/"initialization.json")["baseline_sha256"]})
     if "learning_rate" in item:
         alg.learning_rate=item["learning_rate"]
         for group in alg.optimizer.param_groups:
