@@ -15,7 +15,7 @@ COLORS=("#2b5d8a","#ba6a36","#3a8571",".45","#6e5491","#9b4452")
 
 
 def save(fig,name):
-    fig.savefig(F/name,dpi=145)
+    fig.savefig(F/name,dpi=180)
     plt.close(fig)
 
 
@@ -89,6 +89,7 @@ def replay():
 
 def controlled():
     rows=load_csv(ROOT/"results/summaries/controls.csv")
+    rows=[r for r in rows if not r["group"].startswith(("L0_", "L1_"))]
     cases=list(dict.fromkeys((r["group"],r["seed"]) for r in rows))
     fig,axes=plt.subplots(1,2,figsize=(12.5,4.7),layout="constrained")
     for (g,s),color in zip(cases,COLORS*3):
@@ -103,6 +104,25 @@ def controlled():
     save(fig,"05_live_controlled_rollouts.png")
 
 
+def historical_branches():
+    rows=load_csv(ROOT/"results/summaries/controls.csv")
+    fig,axes=plt.subplots(2,2,figsize=(11,7),layout="constrained",sharex=True,sharey=True)
+    for row, (seed, start, group) in enumerate(((404,901,"B0"),(606,401,"B2"))):
+        for treatment, name, color in (("L0","Original LR",COLORS[0]),("L1","Lower LR",COLORS[1])):
+            matches=sorted((item for item in rows if item["group"]==f"{treatment}_{seed}"),
+                           key=lambda item:int(item["update"]))
+            updates=[int(item["update"]) for item in matches]
+            for col,(field,title) in enumerate((("normal_success","No-push task success"),
+                                               ("recovery_auc","Recovery AUC"))):
+                axes[row,col].plot(updates,[float(item[field]) for item in matches],
+                                   color=color, marker="o",label=name)
+                axes[row,col].set(title=f"{group}/{seed}, historical start {start} | {title}",
+                                  xlabel="New updates after checkpoint",ylim=(0,1.025))
+                axes[row,col].grid(alpha=.2)
+    axes[0,0].legend(fontsize=8)
+    save(fig,"06_historical_checkpoint_branches.png")
+
+
 def main():
     F.mkdir(parents=True,exist_ok=True)
     history()
@@ -110,6 +130,7 @@ def main():
     probabilities()
     replay()
     controlled()
+    historical_branches()
 
 
 if __name__=="__main__":

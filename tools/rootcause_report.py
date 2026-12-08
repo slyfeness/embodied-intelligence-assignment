@@ -132,15 +132,31 @@ def mechanisms(lines,controls):
             v=q[k]
             scale.append({"seed":s,"variant":k,"probe_kl":v["fixed_observation_action_kl"],"ratio_clipped":v["ppo_clip_fraction"],
                           "first_minibatch_kl":v["minibatches_behavior_kl"][0],"after_one_adam_kl":v["minibatches_behavior_kl"][1],
-                          "actual_lr_min":min(v["lr_by_minibatch"]),"actual_lr_max":max(v["lr_by_minibatch"])})
+                          "actual_lr_min":min(v["lr_by_minibatch"]),"actual_lr_max":max(v["lr_by_minibatch"]),
+                          "parameter_relative_l2":v["parameters_relative_l2_delta"],
+                          "actor_mlp_grad_mean":v["actor_mlp_grad_preclip_mean"],
+                          "critic_mlp_grad_mean":v["critic_mlp_grad_preclip_mean"],
+                          "gradient_clip_fraction":v["gradient_clip_fraction"],
+                          "active_ratio_clip_fraction":v["ppo_active_clip_fraction"],
+                          "probe_mean_action_abs_delta":v["frozen_probe_actor_mean_delta_mean"],
+                          "value_loss":v["loss"]["value"]})
     dump(S/"optimizer_comparison.csv",scale)
+    static=load_json(R/"historical_analysis/base_checkpoint_statistics.json")
+    if isinstance(static,dict):
+        static=list(static.values())
+    ranges=[f"{item['seed']}：{min(item['action_std']):.3f}–{max(item['action_std']):.3f}" for item in static]
+    lines.extend(["",f"保存的五个基础 Gaussian 的逐维标准差范围为 {'；'.join(ranges)}。"
+                  "动作分布较窄，均值偏移相对标准差越大，同一固定观测上的 KL 越高。"])
     d=next(r for r in scale if r["seed"]==404 and r["variant"]=="original")
     d1=phase(controls,"D1",404,1)
     d0=phase(controls,"D1",404,0)
     lines.extend(["",f"404 原批次在首个 Adam step 前的平均行为 KL 为 {fmt(d['first_minibatch_kl'])}，"
        f"完成一个 minibatch 的 Adam step 后升至 {fmt(d['after_one_adam_kl'])}。"
        f"原更新的实际概率比超出剪裁区间占 {pct(d['ratio_clipped'])}。"
-       "这些是概率约束越界，不等于所有样本均选了 PPO 裁剪分支。",
+       f"实际选中 PPO 裁剪分支为 {pct(d['active_ratio_clip_fraction'])}。"
+       f"参数相对 L2 变化为 {pct(d['parameter_relative_l2'])}，固定观察的动作均值平均绝对变化 {fmt(d['probe_mean_action_abs_delta'])}。",
+       f"梯度裁剪前 Actor、Critic MLP 梯度范数均值分别为 {fmt(d['actor_mlp_grad_mean'])} 和 {fmt(d['critic_mlp_grad_mean'])}，"
+       f"整网触发梯度裁剪的 Adam step 占 {pct(d['gradient_clip_fraction'])}。这说明梯度裁剪仍允许明显改变实际策略分布。",
        f"只关推力的 404 对照在更新 0→1 的无推任务成功率由 {pct(d0['normal_success'])} 降至 {pct(d1['normal_success'])}。"
        "在当前采样条件中，推力最早在 150 个控制步之后才可能出现，首轮仅采 24 步。"
        "原始已具备运动能力的策略可在一次过大的 PPO 更新内丧失功能。三个冻结批次均能以较低学习率显著缩小这次更新。",
