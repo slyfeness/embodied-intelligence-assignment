@@ -27,7 +27,7 @@ def fmt(v):
 
 def history(lines):
     lines.extend(["## 历史退化的时间位置","",
-        "使用 V2 原始账本、实际训练配置、TensorBoard、权重及固定检查点回放。前 42 次更新尚不足以完成一个完整的 1,000 步回合，这段范围内已完结回合偏向早停。图中保留该段并另外展示正式检查点。",
+        "使用 V2 原始账本、实际训练配置、TensorBoard、权重及固定检查点回放。前 41 次更新尚不足以完成一个完整的 1,000 步回合，这段范围内已完结回合偏向早停。图中保留该段并另外展示正式检查点。",
         "", "| 组/种子 | 第 251 更新 | 第 501 更新 | 第 751 更新 | 第 1,000 更新 |",
         "|---|---:|---:|---:|---:|"])
     conf=load_json(ROOT/"configs/rootcause_probe.json")
@@ -78,6 +78,9 @@ def base(lines):
         values[g]=vals
         line=[("—" if vals[k] is None else fmt(vals[k]) if k=="normal_rmse" else pct(vals[k])) for k in fields]
         lines.append(f"| {g} | "+" | ".join(line)+" |")
+    stage2=[r for r in models if r["group"]!="BASE"]
+    stage2_pass=sum(r["motion_pass"]=="True" for r in stage2)
+    lines.append(f"\nV2 最终权重中，{stage2_pass}/{len(stage2)} 通过无推运动门槛。")
     lines.extend(["","基线条件恢复仅在施推前进入稳定窗口的回合计算，分母见逐种子数据。配对窗口损失使用同初始条件的无推虚拟恢复窗口减去真实受推恢复。"])
     for row in paired:
         if row["metric"]=="recovery_auc":
@@ -192,7 +195,9 @@ def mechanisms(lines,controls):
         lines.append("在相同初始状态和编译步函数中，两种情况的物理位置和奖励逐值一致。这个对照不能解释独立初始化进程的逐点差异。")
     else:
         lines.append("同状态对照仍有差异。须与开启计划的重复运行比较，现有记录不足以将差异单独归为尚未施加的外力。")
-    lines.extend(["","源代码和本次载入、裁剪、超时与重置实跑均没有定位到一个足以解释首轮退化的确定实现错误。",
+    lines.extend(["","两次计划开启的重复仿真也从第一步出现差异，且三条路径的实际外力均为零。保留这一实测噪声，"
+                   "并以各条件自己的第 0 检查点计算变化，避免将 0 时已有差异混为训练效应。",
+                   "源代码和本次载入、裁剪、超时与重置实跑均没有定位到一个足以解释首轮退化的确定实现错误。",
          "[独立环境运行](../results/environment_checks/) · [共享初始轨迹证据](../results/preforce_state/)",""])
     return scale
 
