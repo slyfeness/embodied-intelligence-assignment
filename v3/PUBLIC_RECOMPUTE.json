@@ -1,0 +1,154 @@
+{
+  "source": "downloaded public GitHub files",
+  "m1_recomputation": [
+    {
+      "seed": 404,
+      "rows": 300,
+      "normal_success": 1.0,
+      "recovery": 0.9666666666666667,
+      "auc": 0.9628048780487806
+    },
+    {
+      "seed": 505,
+      "rows": 300,
+      "normal_success": 1.0,
+      "recovery": 0.9333333333333333,
+      "auc": 0.9489837398373985
+    },
+    {
+      "seed": 606,
+      "rows": 300,
+      "normal_success": 1.0,
+      "recovery": 0.7916666666666666,
+      "auc": 0.7995934959349594
+    },
+    {
+      "seed": 707,
+      "rows": 300,
+      "normal_success": 1.0,
+      "recovery": 0.6958333333333333,
+      "auc": 0.7028455284552845
+    },
+    {
+      "seed": 808,
+      "rows": 300,
+      "normal_success": 1.0,
+      "recovery": 0.7958333333333333,
+      "auc": 0.7953252032520326
+    }
+  ],
+  "baseline_episode_rows_used": 1500,
+  "all_public_baseline_aggregates_matched": true,
+  "raw_behavior_logp_samples": 1152,
+  "fixed_observation_kl": [
+    {
+      "seed": 404,
+      "variant": "original",
+      "recomputed": 3130.5204880560686,
+      "reported": 3130.5205078125
+    },
+    {
+      "seed": 404,
+      "variant": "lower_lr",
+      "recomputed": 0.032889721317031946,
+      "reported": 0.03288978338241577
+    },
+    {
+      "seed": 404,
+      "variant": "resume_adam",
+      "recomputed": 193.9889239888701,
+      "reported": 193.98892211914062
+    },
+    {
+      "seed": 404,
+      "variant": "adaptive_kl",
+      "recomputed": 1213.8941603028425,
+      "reported": 1213.8941650390625
+    },
+    {
+      "seed": 606,
+      "variant": "original",
+      "recomputed": 1531.8434055328303,
+      "reported": 1531.843505859375
+    },
+    {
+      "seed": 606,
+      "variant": "lower_lr",
+      "recomputed": 0.03574292357132776,
+      "reported": 0.03574267029762268
+    },
+    {
+      "seed": 606,
+      "variant": "resume_adam",
+      "recomputed": 618.2630774003387,
+      "reported": 618.2631225585938
+    },
+    {
+      "seed": 606,
+      "variant": "adaptive_kl",
+      "recomputed": 722.0505561212077,
+      "reported": 722.050537109375
+    },
+    {
+      "seed": 808,
+      "variant": "original",
+      "recomputed": 972.6313257662075,
+      "reported": 972.63134765625
+    },
+    {
+      "seed": 808,
+      "variant": "lower_lr",
+      "recomputed": 0.019000420963291985,
+      "reported": 0.01900053769350052
+    },
+    {
+      "seed": 808,
+      "variant": "resume_adam",
+      "recomputed": 500.3038179642832,
+      "reported": 500.3038330078125
+    },
+    {
+      "seed": 808,
+      "variant": "adaptive_kl",
+      "recomputed": 573.9646446976196,
+      "reported": 573.9646606445312
+    }
+  ],
+  "max_absolute_behavior_logp_error": 1.8546882039061074e-06,
+  "public_input_commit": "3ff6365b9a9ac1f63b4b04b883d2bcd2c55b6244",
+  "public_input_sha256": {
+    "tools/rootcause_public_sample.py": "8902e2de657c81eb3380553b597680a72740366b1a22b4f385c076f7dffc563f",
+    "v3/MANIFEST.json": "f00c877600793c8944b51911a12adad8ad4e877634dba7f00ace0719cbe1dc90",
+    "v3/results/frozen_rollout/404/first_rollout_sample.npz": "1b9d58b7106276cfab2332740ffa32a50715e523b2b2713bc272b593ac49a708",
+    "v3/results/m1/BASE_404_flat.csv": "cd0d9575d9ff6c6a7dae28bc89dd94cfe8fa37c6d1a563de53b5306b83206b1c",
+    "v3/results/m1/BASE_505_flat.csv": "79db5e4e3c70c31d703b46f49d17e94d5d1ec6ce317bc63283fe53987a094676",
+    "v3/results/m1/BASE_606_flat.csv": "3f8c7c35e933b136f1f390bef486627c48e4be928c2599aba47ae66cee6f940d",
+    "v3/results/m1/BASE_707_flat.csv": "236ff08028f613f460fa3cfa259409f491cee9dbc766fea6cfbb5e586b75243d",
+    "v3/results/m1/BASE_808_flat.csv": "efb9cf5dee0ae8b4736b644020bf0ef4459fdc1c73267b8b7c1dc510b19655fe",
+    "v3/results/summaries/m1_recomputed.csv": "c0671a79dd4bb31b8ef53c558a9e791fb4c0dec136b4c11819840aa0c733cd82",
+    "v3/results/update_diagnostics/404/adaptive_kl.json": "800804e9ceb9621475546a3f649c3f14451a1851f80873bdb90f99f596d813aa",
+    "v3/results/update_diagnostics/404/adaptive_kl_probe.npz": "9b7189c59efba9199c676dcec16f03ed7d87020e141007a7dfe1632a63830b39",
+    "v3/results/update_diagnostics/404/lower_lr.json": "14d3016cd68d948f1c5856510578701875d9c8f29d0e7f39aaca027a77259ce4",
+    "v3/results/update_diagnostics/404/lower_lr_probe.npz": "2fc11ca5edea2f004815831da0a06c28a68a882053d58fd113a67cd645485994",
+    "v3/results/update_diagnostics/404/original.json": "2e90535fa28a51f0792b3b8d10bac88c2fff61f696c13425972986da8956ad2f",
+    "v3/results/update_diagnostics/404/original_probe.npz": "d900941e2b8e6f116bb04f097cfc790b6dbf379c6a09c23808cab7ec42a9fbc2",
+    "v3/results/update_diagnostics/404/resume_adam.json": "a22c045d7b20a08d239519147521838fa77f57e24adbd01800290dde4d2ab127",
+    "v3/results/update_diagnostics/404/resume_adam_probe.npz": "5ef7c7679e3c61e8e5ecbcb25b155b3a564acf2b55c885812988bc6013c72ea2",
+    "v3/results/update_diagnostics/606/adaptive_kl.json": "d71c14a653c60f3fd10bf1e2f1da182242f4d2648243b11c40c5e032ddef659c",
+    "v3/results/update_diagnostics/606/adaptive_kl_probe.npz": "56fe5c983cdb0a33029444eed5e2527252fc43835423942611b99bd2a354341d",
+    "v3/results/update_diagnostics/606/lower_lr.json": "b5959bfb211117c084e97e9cd77356a2f421bf51074de8d329f4eda7cbbec53a",
+    "v3/results/update_diagnostics/606/lower_lr_probe.npz": "8bc2b30b23500a46d81a4e573f6b339ec6353f562f54ee30760f1bc42c2ba6e8",
+    "v3/results/update_diagnostics/606/original.json": "971b1cfdf4eef2b5a29567f7817113f8022adf9f32725b8d2f63d3f872f25025",
+    "v3/results/update_diagnostics/606/original_probe.npz": "92ea38978bef08b049652afe2d5eec2b77d52fb7d3969208746fae9cbfd22b0e",
+    "v3/results/update_diagnostics/606/resume_adam.json": "1a28e18b12332054dd9ee41683c2daf16323971b7e39e23c0380eec456d8b5bf",
+    "v3/results/update_diagnostics/606/resume_adam_probe.npz": "d13e7228cbc3e20b88875c41b7879b388c3976f1264afcd63f778b793853fdbc",
+    "v3/results/update_diagnostics/808/adaptive_kl.json": "6a265b03a73b87f74b6764d9154193152730600abf05b4475ed0a055a937c5d5",
+    "v3/results/update_diagnostics/808/adaptive_kl_probe.npz": "9d4bd24d43408aae386e47a53353860889fff4669f65f1075437f5c580416886",
+    "v3/results/update_diagnostics/808/lower_lr.json": "28f70fb48d8215f04217f9cd99d4b68deba660355b408545468e7f63aea4a916",
+    "v3/results/update_diagnostics/808/lower_lr_probe.npz": "3853b6520e4664084599677a8d86ca6ea39c3a6668047b3777461d823177c43d",
+    "v3/results/update_diagnostics/808/original.json": "33d4fc574aeb79a57cf694f87dc4d7c9889668257732ed640e64b82f29811ad9",
+    "v3/results/update_diagnostics/808/original_probe.npz": "dff7c2de55dd147806a1ed5ee8d5da36d62c54ba07c8ce4a18670e594214a389",
+    "v3/results/update_diagnostics/808/resume_adam.json": "dd609283bcee8d4c1ae71e7af9e97d42d87ed0ebc2dcab19c8d1669c89121512",
+    "v3/results/update_diagnostics/808/resume_adam_probe.npz": "9b8fcd24da9cec4be66aeb37bd408e6cd842882b75977f9facef27f95fc0b935"
+  }
+}

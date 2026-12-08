@@ -4109,6 +4109,11 @@
       "sha256": "9fe6877abdeb35539e8f724a99257143c310671c9b26747c767ef6f1c26a69c4",
       "size": 1919,
       "location": "go1-v3-base-inputs.tar.gz"
+    },
+    "v3/PUBLIC_RECOMPUTE.json": {
+      "size": 6837,
+      "sha256": "7e6dfa34e6d1b31763dd3320ec06c1759cfd2d9b5c7e24f673d6f5559aaea2e3",
+      "location": "git"
     }
   },
   "releases": [
@@ -4231,5 +4236,9 @@
   "secret_scan": {
     "files": 822,
     "potential_matches": 0
+  },
+  "public_recomputation": {
+    "verified_input_commit": "3ff6365b9a9ac1f63b4b04b883d2bcd2c55b6244",
+    "downloaded_files": 33
   }
 }
