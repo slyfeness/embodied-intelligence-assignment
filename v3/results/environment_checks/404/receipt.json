@@ -1,0 +1,193 @@
+{
+  "deterministic": {
+    "completed_first_episodes": 512,
+    "act_clip_fraction": 0.5332041679788588,
+    "bands": [
+      {
+        "band": 0,
+        "completed": 153,
+        "survived": 152,
+        "task_success": 152,
+        "episode_length": 994.973876953125,
+        "average_forward_speed": 0.4539114832878113,
+        "full_horizon_tracking": 0.9668375849723816,
+        "fixed_horizon_rmse": 0.1017833799123764,
+        "roll_rms_deg": 2.5596845149993896,
+        "pitch_rms_deg": 3.1526095867156982,
+        "action_delta": 0.6811954975128174,
+        "planned": 0,
+        "pre_push_failure": 0,
+        "exposed": 0,
+        "recovered": 0,
+        "recovered_and_survived": 0
+      },
+      {
+        "band": 1,
+        "completed": 163,
+        "survived": 163,
+        "task_success": 163,
+        "episode_length": 1000.0,
+        "average_forward_speed": 0.7645022869110107,
+        "full_horizon_tracking": 0.9625400304794312,
+        "fixed_horizon_rmse": 0.11433197557926178,
+        "roll_rms_deg": 2.371494770050049,
+        "pitch_rms_deg": 2.7086844444274902,
+        "action_delta": 0.8103813529014587,
+        "planned": 0,
+        "pre_push_failure": 0,
+        "exposed": 0,
+        "recovered": 0,
+        "recovered_and_survived": 0
+      },
+      {
+        "band": 2,
+        "completed": 196,
+        "survived": 196,
+        "task_success": 196,
+        "episode_length": 1000.0,
+        "average_forward_speed": 1.204271912574768,
+        "full_horizon_tracking": 0.9439659714698792,
+        "fixed_horizon_rmse": 0.17015551030635834,
+        "roll_rms_deg": 2.1184241771698,
+        "pitch_rms_deg": 2.4422848224639893,
+        "action_delta": 1.0463545322418213,
+        "planned": 0,
+        "pre_push_failure": 0,
+        "exposed": 0,
+        "recovered": 0,
+        "recovered_and_survived": 0
+      }
+    ],
+    "boundary_example": {}
+  },
+  "planned_vs_off_before_force": {
+    "control_steps": 150,
+    "environments": 512,
+    "comparison": {
+      "actor_observation": {
+        "exact": false,
+        "max_abs": 55.83586883544922
+      },
+      "critic_observation": {
+        "exact": false,
+        "max_abs": 65.44194793701172
+      },
+      "reward": {
+        "exact": false,
+        "max_abs": 0.04635455086827278
+      },
+      "done": {
+        "exact": false,
+        "max_abs": 1.0
+      }
+    }
+  },
+  "sampled": {
+    "completed_first_episodes": 512,
+    "act_clip_fraction": 0.53306640625,
+    "bands": [
+      {
+        "band": 0,
+        "completed": 153,
+        "survived": 153,
+        "task_success": 153,
+        "episode_length": 1000.0,
+        "average_forward_speed": 0.451447069644928,
+        "full_horizon_tracking": 0.970430850982666,
+        "fixed_horizon_rmse": 0.09019911289215088,
+        "roll_rms_deg": 2.5341265201568604,
+        "pitch_rms_deg": 3.01615309715271,
+        "action_delta": 0.7482841610908508,
+        "planned": 0,
+        "pre_push_failure": 0,
+        "exposed": 0,
+        "recovered": 0,
+        "recovered_and_survived": 0
+      },
+      {
+        "band": 1,
+        "completed": 163,
+        "survived": 163,
+        "task_success": 163,
+        "episode_length": 1000.0,
+        "average_forward_speed": 0.7627719044685364,
+        "full_horizon_tracking": 0.9601112008094788,
+        "fixed_horizon_rmse": 0.11713320761919022,
+        "roll_rms_deg": 2.4303667545318604,
+        "pitch_rms_deg": 2.6968865394592285,
+        "action_delta": 0.8941749334335327,
+        "planned": 0,
+        "pre_push_failure": 0,
+        "exposed": 0,
+        "recovered": 0,
+        "recovered_and_survived": 0
+      },
+      {
+        "band": 2,
+        "completed": 196,
+        "survived": 196,
+        "task_success": 196,
+        "episode_length": 1000.0,
+        "average_forward_speed": 1.2021046876907349,
+        "full_horizon_tracking": 0.9405729174613953,
+        "fixed_horizon_rmse": 0.17259719967842102,
+        "roll_rms_deg": 2.2171130180358887,
+        "pitch_rms_deg": 2.509772777557373,
+        "action_delta": 1.1504971981048584,
+        "planned": 0,
+        "pre_push_failure": 0,
+        "exposed": 0,
+        "recovered": 0,
+        "recovered_and_survived": 0
+      }
+    ],
+    "boundary_example": {
+      "example": {
+        "step": 1000,
+        "env": 0,
+        "next_obs_command": [
+          0.6681075096130371,
+          0.0,
+          0.06165120005607605
+        ],
+        "last_action_in_next_obs": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "termination_packet_uses_previous_command": 1.1908947229385376,
+        "timeout": true
+      }
+    },
+    "gaussian_and_timeout": {
+      "first": {
+        "stored_raw_actions": true,
+        "observations_match": true,
+        "executed_matches_clip": true,
+        "gaussian_log_prob_max_abs_error": 1.9073486328125e-06,
+        "reward_adjustment_max_abs_error": 0.0,
+        "gae_max_abs_error": 0.0,
+        "normalized_advantage_max_abs_error": 0.0
+      },
+      "timeout": {
+        "rollout_update": 42,
+        "rollout_step": 16,
+        "timeout_rows": 512,
+        "timeouts_mark_done": true,
+        "reward_bootstrap_max_abs_error": 0.0,
+        "bootstrap": "gamma * rollout-time V(s_t) following installed upstream PPO",
+        "gae_max_abs_error": 0.0,
+        "normalized_advantage_max_abs_error": 0.0
+      }
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "experiment": "L0_606",
+  "condition": {
+    "group": "B2",
+    "seed": 606,
+    "v2_checkpoint_index": 400,
+    "updates": 49,
+    "resume_adam": true,
+    "learning_rate": 0.0003
+  },
+  "plan_sha256": "d9858d3b696195462d1c10cb6b19992a6d5628d5db2851c685c9a9114f179cc9",
+  "code_version": "2fc17cd1db9028f794636f205cc0e9546aa0dadf",
+  "source_sha256": "952db1fcbe8a745c4507e6c0fddb7f5291a09d3927f81157e312f9a3efde66de",
+  "initial_checkpoint": "792328c53155004978d757cbc834f66449e26e8d294c317cb16d55a07854a93a"
+}

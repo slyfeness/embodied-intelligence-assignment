@@ -1,0 +1,18 @@
+{'base_evaluation_models': 5, 'base_evaluation_episodes': 1500, 'm1_rows': 25, 'control_checkpoint_evaluations': 22, 'control_evaluation_episodes': 5280, 'm1_manifest_sha256': '20cff04b83c4130b54e1f60e79b12a4ccfe8a58127d4a6b193287f3574c4bd86', 'diagnostic_manifest_sha256': '1f19bf906b34f8868a1c0de22a45a4e868bb4563a520e0520d67f9e639bdb5ce'}
+Public recomputation matched 1500 episodes and 1152 raw behavior log probabilities and 12 PPO update KL checks
+test_early_failure_counted_unplanned_and_easy_ignored (test_v2.CourseFeedback.test_early_failure_counted_unplanned_and_easy_ignored) ... ok
+test_outdated_episode_does_not_contaminate_new_batch (test_v2.CourseFeedback.test_outdated_episode_does_not_contaminate_new_batch) ... ok
+test_same_three_band_gate_and_divergence (test_v2.CourseFeedback.test_same_three_band_gate_and_divergence) ... ok
+test_recovery_can_precede_later_fall (test_v2.EvaluationMetrics.test_recovery_can_precede_later_fall) ... ok
+test_scheduled_fall_before_push_counts_as_recovery_failure (test_v2.EvaluationMetrics.test_scheduled_fall_before_push_counts_as_recovery_failure) ... ok
+test_standing_survives_but_fails_tracking (test_v2.EvaluationMetrics.test_standing_survives_but_fails_tracking) ... ok
+test_zero_is_virtual_only (test_v2.EvaluationMetrics.test_zero_is_virtual_only) ... ok
+test_gae_separates_episodes_and_uses_timeout_reward (test_v3.TestPPOAudit.test_gae_separates_episodes_and_uses_timeout_reward) ... ok
+test_gaussian_raw_log_prob (test_v3.TestPPOAudit.test_gaussian_raw_log_prob) ... ok
+test_kl_matches_torch_and_zero_at_identity (test_v3.TestPPOAudit.test_kl_matches_torch_and_zero_at_identity) ... ok
+test_motion_only_counts_completed_rows_and_penalizes_early_failure (test_v3.TestPPOAudit.test_motion_only_counts_completed_rows_and_penalizes_early_failure) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.007s
+
+OK

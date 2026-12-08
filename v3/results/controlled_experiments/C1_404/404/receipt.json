@@ -1,0 +1,28 @@
+{
+  "condition": {
+    "seed": 404,
+    "group": "B2",
+    "updates": 25,
+    "learning_rate": 3e-05,
+    "code_version": "0933b3d7bb44004e7ce25284976ba9bf241f326a"
+  },
+  "checked": [
+    0,
+    1,
+    5,
+    10,
+    25
+  ],
+  "completed_updates": 25,
+  "checkpoint_hashes": {
+    "0": "38a520e100629e79522c2939bd02ed7cf1359c04099c6ec69d6c45657d4540ce",
+    "1": "b78eff48bcecda1be75688640a206cc96e22b7e1fd64ebc94f30c9acdc3991cf",
+    "5": "398778168d86b06d3318303b8b3ff490fbce482e053a66d96b548e8839f4d68a",
+    "10": "24a6ed37f0f8d5c56fc1b0cb2cb382a5d957a9964e2a9f34cd917605c88ce337",
+    "25": "307037077f450aa9cfb26bf577e51a6dc03426959caab38eaa2e9e3463ac4551"
+  },
+  "environment_steps": 2457600,
+  "wall_seconds": 29.52735627628863,
+  "actual_learning_rate": 3e-05,
+  "checkpoint_seconds": 0.5012899823486805
+}

@@ -1,0 +1,42 @@
+{
+  "python": "3.11.16",
+  "packages": {
+    "rsl-rl-lib": "3.2.0",
+    "jax": "0.6.2",
+    "jaxlib": "0.6.2",
+    "mujoco": "3.6.0",
+    "mujoco-mjx": "3.6.0",
+    "brax": "0.14.2",
+    "torch": "2.10.0",
+    "warp-lang": "1.11.0",
+    "tensordict": "0.10.0",
+    "numpy": "2.2.6",
+    "tensorboard": "2.20.0",
+    "matplotlib": "3.10.8"
+  },
+  "frozen_mujoco_playground": "v0.2.0",
+  "framework_source": "See v3/diagnostics/upstream and v3/results/reused/old_frozen_inputs.json",
+  "config_sha256": {
+    "rootcause_short_acceptance.json": "bd4430d40e91c34fee8b3ebfa9e693f2f0798ab519bfa401937bec8bbd9a4d74",
+    "rootcause_probe.json": "87b2c48acc42b3854a33fe54c4ccee8139364dc499c5de7c541b03975df281d2",
+    "rootcause_controls.json": "5c8cbdb2973f1bd4d7fca36dfb5f273963b52aef53699f1e9c1a0df504473517",
+    "rootcause_late_controls.json": "d9858d3b696195462d1c10cb6b19992a6d5628d5db2851c685c9a9114f179cc9",
+    "v2_training_frozen_track2_not_qualified.json": "2b54e624bff67800d024adbf3f37e516b0e8ce053c10fe64846f67f611f46333",
+    "v3.json": "7c31a5a33ae7cd430f40a08fb0f1e5ece44b7406236d65184f9c4d4613466fec",
+    "v2_training_frozen_track2_pose025_not_qualified.json": "f200e1f6dcd84c1833512220047035ae6dddbcc71eb378569a32faf2f6d6b9a6",
+    "v2_training_frozen_original_not_qualified.json": "e500d34d221ab8158e9a92c026b529d9fd107b76f4d1c0331c52de683b875bc8",
+    "eval_manifest_v2.json": "20cff04b83c4130b54e1f60e79b12a4ccfe8a58127d4a6b193287f3574c4bd86",
+    "eval_manifest_v3_selection.json": "806d5101eee2b5f59b4de310b6b41a0c28a05d706a2809b2e5e5927c7e1cefb8",
+    "v2_training_frozen_track2_base750_half_lr_not_qualified.json": "1e0183a21c8fd5ced596d35be8d96db5de27903ae8e31654bd10c68a8ed54d55",
+    "eval_manifest_v3_holdout.json": "2d29d3b058fa03d8977679a5ae403c2648197800b4a7a22502f4c4b38254095f",
+    "rootcause_first_update.json": "8f81cfea2d972dc3d1a0ce1414f6781073b508c23aa06b9ab13383ff13b090d8",
+    "eval_manifest_v3_diagnostic.json": "1f19bf906b34f8868a1c0de22a45a4e868bb4563a520e0520d67f9e639bdb5ce",
+    "v2_training_frozen.json": "99c28f296c9cbe95410bf3dfd9806aa8554caf9300e5cb977e264f00fb0e8529"
+  },
+  "gpu_runtime_reported_by_warp": {
+    "CUDA Toolkit": "12.9",
+    "Driver": "13.0",
+    "device": "NVIDIA A800-SXM4-80GB"
+  },
+  "run_source_note": "M2 capacity probe snapshot first committed while the runtime was already in progress. Its configuration and input/output receipts are authoritative; this probe did not record git HEAD and must not be attributed to a clean checkout with a known SHA. Live controls record code version and source SHA in control.json."
+}

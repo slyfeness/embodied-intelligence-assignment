@@ -1,0 +1,56 @@
+{
+  "parent_commit": "52f751905ad1791fea35bd4753bca547cd9964f5",
+  "v2_release": "https://github.com/slyfeness/embodied-intelligence-assignment/releases/tag/go1-v2-20261207",
+  "v1_commit": "95b8e8d2bbc97c33b2089d39d87a0593c740ae9a",
+  "config_sha256": "7c31a5a33ae7cd430f40a08fb0f1e5ece44b7406236d65184f9c4d4613466fec",
+  "manifests": {
+    "v2": "20cff04b83c4130b54e1f60e79b12a4ccfe8a58127d4a6b193287f3574c4bd86",
+    "diagnostic": "1f19bf906b34f8868a1c0de22a45a4e868bb4563a520e0520d67f9e639bdb5ce",
+    "selection": "806d5101eee2b5f59b4de310b6b41a0c28a05d706a2809b2e5e5927c7e1cefb8",
+    "holdout": "2d29d3b058fa03d8977679a5ae403c2648197800b4a7a22502f4c4b38254095f"
+  },
+  "baseline_weights": {
+    "404": {
+      "path": "/file_storage01/home/weiyu/lanyi/projects/go1_push_curriculum/v2-20261207/logs/base/404/final.pt",
+      "sha256": "a0153754d7ab0f46a7736dd50fc65f3c47f60030c3d2703be3d0083c14b1b270"
+    },
+    "505": {
+      "path": "/file_storage01/home/weiyu/lanyi/projects/go1_push_curriculum/v2-20261207/logs/base/505/final.pt",
+      "sha256": "94d47dc97e206e76c31c34ab77185a26215e28dfa6fed027ae8f954dda006217"
+    },
+    "606": {
+      "path": "/file_storage01/home/weiyu/lanyi/projects/go1_push_curriculum/v2-20261207/logs/base/606/final.pt",
+      "sha256": "659d926407b745b11f19367cf2eb337d32d6ca156397ae8be45f77e9f72284f5"
+    },
+    "707": {
+      "path": "/file_storage01/home/weiyu/lanyi/projects/go1_push_curriculum/v2-20261207/logs/base/707/final.pt",
+      "sha256": "c0a405a991ec5f8466dc122111528a1e249d802769c449757888547bd3c6d069"
+    },
+    "808": {
+      "path": "/file_storage01/home/weiyu/lanyi/projects/go1_push_curriculum/v2-20261207/logs/base/808/final.pt",
+      "sha256": "26d12ffe906b0309d7e047a20514dbddd8d194b2f01a74a60ede2b55e5df9a17"
+    },
+    "9021": {
+      "path": "/file_storage01/home/weiyu/lanyi/projects/go1_push_curriculum/v2-20261207/logs/dev/track2_base850_half_lr/9021/final.pt",
+      "sha256": "657527bfaa3bd37ff686dc50e54d3ebf497810d27d87e32e8a2b1f57fd452d69"
+    },
+    "9022": {
+      "path": "/file_storage01/home/weiyu/lanyi/projects/go1_push_curriculum/v2-20261207/logs/dev/track2_base850_half_lr/9022/final.pt",
+      "sha256": "b7e31f649dba438953dde41a0322a50e22bc8f45f50b47415c967a4c7f304124"
+    }
+  },
+  "installed_rsl_source_sha256": {
+    "algorithms/ppo.py": "243e453ff240229f7b3ce1c485ea84b15b65296165082b526787370c5cd6bdb6",
+    "runners/on_policy_runner.py": "45b626a13a5d2225ee23a37366f235e29740a5716840a63de4282820195b187c",
+    "storage/rollout_storage.py": "f34f5e525fbcaa280450b9dc1827abef33bb2ac45c1c98990f7b60bf6561a87e",
+    "modules/actor_critic.py": "d4831e34a10da9840db78c0c4a91ab3548b88dd1f0435c8d52c043f22ddc0a8e",
+    "networks/normalization.py": "3028c732ca55a813dcf05405cdce7332f514840836a558be96de6a30f7b3dc6c"
+  },
+  "versions": {
+    "rsl-rl-lib": "3.2.0",
+    "jax": "0.6.2",
+    "mujoco": "3.6.0",
+    "torch": "2.10.0",
+    "warp-lang": "1.11.0"
+  }
+}

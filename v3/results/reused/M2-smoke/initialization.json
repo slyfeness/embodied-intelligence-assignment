@@ -1,0 +1,15 @@
+{
+  "baseline_sha256": "657527bfaa3bd37ff686dc50e54d3ebf497810d27d87e32e8a2b1f57fd452d69",
+  "probe_sha256": "435f34b53f8c27940d00bb2dc1d5231082e0db414b31374f0f5b43779bb65737",
+  "exact": {
+    "actor_mean": true,
+    "actor_std": true,
+    "critic": true,
+    "normalizers": true,
+    "deterministic_action": true
+  },
+  "optimizer_initial_entries": 0,
+  "optimizer_used": "new Adam",
+  "actual_optimizer_entries": 0,
+  "learning_rate": 0.0003
+}

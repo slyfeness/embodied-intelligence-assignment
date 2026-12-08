@@ -1,0 +1,39 @@
+{
+  "condition": {
+    "learning_rate": 0.0003,
+    "cap": 0.0
+  },
+  "seed": 9021,
+  "group": "D0",
+  "completed_updates": 5,
+  "environment_steps": 15360,
+  "init": {
+    "baseline_sha256": "657527bfaa3bd37ff686dc50e54d3ebf497810d27d87e32e8a2b1f57fd452d69",
+    "probe_sha256": "435f34b53f8c27940d00bb2dc1d5231082e0db414b31374f0f5b43779bb65737",
+    "exact": {
+      "actor_mean": true,
+      "actor_std": true,
+      "critic": true,
+      "normalizers": true,
+      "deterministic_action": true
+    },
+    "optimizer_initial_entries": 0,
+    "optimizer_used": "new Adam",
+    "actual_optimizer_entries": 0,
+    "learning_rate": 0.0003
+  },
+  "checkpoint_sha256": "9e8b745e2c1e2f0a144ddeec0b81a4c35670f4e0553195f8b04e48344e6af5a5",
+  "checkpoint_hashes": {
+    "0": "98dd082a3ae45fcf310d2447c0aef77bb0579c8b672c02230e9bec90bf64dea5",
+    "1": "506ff9a8430b14ad89d0333524925de6bf5da88f67395c4d21de9574bb4eda3e",
+    "5": "9e8b745e2c1e2f0a144ddeec0b81a4c35670f4e0553195f8b04e48344e6af5a5"
+  },
+  "wall_seconds": 52.03287586569786,
+  "time_first_step": 12.940376471728086,
+  "reset_seconds": [
+    12.36031812056899,
+    0.01740633137524128,
+    0.03394152224063873
+  ],
+  "checkpoint_seconds": 0.3508313950151205
+}

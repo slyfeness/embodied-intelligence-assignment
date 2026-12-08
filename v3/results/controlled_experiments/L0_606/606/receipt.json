@@ -1,0 +1,31 @@
+{
+  "condition": {
+    "group": "B2",
+    "seed": 606,
+    "v2_checkpoint_index": 400,
+    "updates": 49,
+    "resume_adam": true,
+    "learning_rate": 0.0003
+  },
+  "checked": [
+    0,
+    1,
+    5,
+    10,
+    25,
+    49
+  ],
+  "completed_updates": 49,
+  "checkpoint_hashes": {
+    "0": "cc837b8de43b25598e28bd1e79d8a6e27cd7c7f07e555b5feb959e82b9fc233a",
+    "1": "b513e6051d29554498ac53545b2f349a39450771c8826805617f821bf39b4ccc",
+    "5": "6bf3496ebc43215da2acb8cd7a9cf681e34d5e980f77355d05e714fb29cee5f5",
+    "10": "eaac5f17030056df55d570b278db141fcc143cbaad2d75cd7c776229db4cf63a",
+    "25": "a163efaeeb607a2829d8245676c5285f86b5bd68eb348becec2d28026f231cfa",
+    "49": "dacd60ce523ed48156af55ccc611b17dd925d0503f44d70a6574147002b03d49"
+  },
+  "environment_steps": 4816896,
+  "wall_seconds": 51.81595819629729,
+  "actual_learning_rate": 0.0003,
+  "checkpoint_seconds": 0.3562439102679491
+}

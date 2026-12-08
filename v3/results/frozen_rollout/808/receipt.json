@@ -1,0 +1,136 @@
+{
+  "seed": 808,
+  "model_sha256": "26d12ffe906b0309d7e047a20514dbddd8d194b2f01a74a60ede2b55e5df9a17",
+  "spec_sha256": "87b2c48acc42b3854a33fe54c4ccee8139364dc499c5de7c541b03975df281d2",
+  "params_unchanged": true,
+  "optimizer_steps": 0,
+  "trace_fields": [
+    "bin",
+    "episode_step",
+    "tracking_sum",
+    "failed",
+    "planned",
+    "vx",
+    "start",
+    "duration_steps",
+    "amplitude",
+    "episode_cap",
+    "episode_version",
+    "recovered",
+    "exposed",
+    "event_start",
+    "duration_seconds",
+    "direction_x",
+    "direction_y",
+    "signed_force_n"
+  ],
+  "first_rollout_full_sha256": "005bb9cde0d61a9ea679e6a1202a90fdb14890f59bdd368a1e90f89000277d74",
+  "windows": [
+    {
+      "rollout": 1,
+      "raw_trace": "results/frozen_rollout/808/raw/window_01.npz",
+      "sha256": "9dbf32d4921859d09e4545d611108afb1b4ebdc4fa0f4921d10f5cd50f7e5c33",
+      "force_nonzero": 0
+    },
+    {
+      "rollout": 2,
+      "raw_trace": "results/frozen_rollout/808/raw/window_02.npz",
+      "sha256": "d38563b6c1572d74665beb2e7b41c4c7fa5fdf2b5fa52b5269146aa7b2a205fb",
+      "force_nonzero": 0
+    },
+    {
+      "rollout": 3,
+      "raw_trace": "results/frozen_rollout/808/raw/window_03.npz",
+      "sha256": "c9699aef9734893aaeee08f217098509a934412f020b250e0d4ab53d9fe06054",
+      "force_nonzero": 0
+    },
+    {
+      "rollout": 4,
+      "raw_trace": "results/frozen_rollout/808/raw/window_04.npz",
+      "sha256": "6b81fd25d3f474a454fde6c66cb45d7732f560e57daa617992a928d839e800f9",
+      "force_nonzero": 0
+    },
+    {
+      "rollout": 5,
+      "raw_trace": "results/frozen_rollout/808/raw/window_05.npz",
+      "sha256": "b9acfc29f7ae76ca97a1c46a33e208a7051c68abbe49f8ecd9f28bdbd3305bca",
+      "force_nonzero": 0
+    },
+    {
+      "rollout": 6,
+      "raw_trace": "results/frozen_rollout/808/raw/window_06.npz",
+      "sha256": "7fc906b7f691e85424fdda005e286271a0d64cb35ba50bf4244751a21075eb0c",
+      "force_nonzero": 0
+    },
+    {
+      "rollout": 7,
+      "raw_trace": "results/frozen_rollout/808/raw/window_07.npz",
+      "sha256": "9dce59f3c251fa194f6084c7b47f19122cd3d6e03b4700c3ad93602973e0b282",
+      "force_nonzero": 10
+    },
+    {
+      "rollout": 8,
+      "raw_trace": "results/frozen_rollout/808/raw/window_08.npz",
+      "sha256": "22ba2c309adcf5f51326c74e121753ad8f8c23ecd5a206dcbb303fe3fe88c892",
+      "force_nonzero": 45
+    },
+    {
+      "rollout": 9,
+      "raw_trace": "results/frozen_rollout/808/raw/window_09.npz",
+      "sha256": "96997b2fc7c82a2ee6d32b93cb4be01f5f2c33f65e3676f20e6e5223595a97cb",
+      "force_nonzero": 21
+    },
+    {
+      "rollout": 10,
+      "raw_trace": "results/frozen_rollout/808/raw/window_10.npz",
+      "sha256": "aefa21d26b29895e8f606c365585c1c8c8eb8bd9804bd9369d654884abfacc5a",
+      "force_nonzero": 14
+    },
+    {
+      "rollout": 11,
+      "raw_trace": "results/frozen_rollout/808/raw/window_11.npz",
+      "sha256": "7c0a0c0fa36ea3f08fffa7ceecdced8ddcf689546a87e32965bafd49812b4686",
+      "force_nonzero": 32
+    },
+    {
+      "rollout": 12,
+      "raw_trace": "results/frozen_rollout/808/raw/window_12.npz",
+      "sha256": "be0aedb7e1a3de0a1268665b71d767cf3771ecfef0f5296b0e105136636b9eb4",
+      "force_nonzero": 21
+    },
+    {
+      "rollout": 13,
+      "raw_trace": "results/frozen_rollout/808/raw/window_13.npz",
+      "sha256": "68f3fa485913beec3a58380a49103b94eb1840ba5137470b41d1bdb8ffa5d81c",
+      "force_nonzero": 44
+    },
+    {
+      "rollout": 14,
+      "raw_trace": "results/frozen_rollout/808/raw/window_14.npz",
+      "sha256": "e1446c665a42f766f6240cd35b2db70bdd0930cd9233bd40c20f454119ee940c",
+      "force_nonzero": 0
+    },
+    {
+      "rollout": 15,
+      "raw_trace": "results/frozen_rollout/808/raw/window_15.npz",
+      "sha256": "059d2cabb7028c9af3eb0729e7e7a41d2e95ceb9df0446ec86cc2bd236150bde",
+      "force_nonzero": 0
+    },
+    {
+      "rollout": 16,
+      "raw_trace": "results/frozen_rollout/808/raw/window_16.npz",
+      "sha256": "d4875b3f7f0b15aaf5cc7b79db416451d173e6ab23dfb2575867c4908ca2110a",
+      "force_nonzero": 0
+    }
+  ],
+  "actual_bridge_proof": {
+    "stored_raw_actions": true,
+    "observations_match": true,
+    "executed_matches_clip": true,
+    "gaussian_log_prob_max_abs_error": 1.9073486328125e-06,
+    "reward_adjustment_max_abs_error": 0.0,
+    "gae_max_abs_error": 0.0,
+    "normalized_advantage_max_abs_error": 0.0
+  },
+  "actual_timeout_proof": null
+}

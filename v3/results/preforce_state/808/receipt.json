@@ -1,0 +1,82 @@
+{
+  "seed": 808,
+  "initial_planned": 194,
+  "num_envs": 256,
+  "steps": 150,
+  "initial_states_share_data_and_observations": true,
+  "max_applied_force": 0,
+  "planned_vs_off": {
+    "actor": {
+      "exact": false,
+      "max_abs": 48.32330131530762,
+      "first_different_step": 1
+    },
+    "critic": {
+      "exact": false,
+      "max_abs": 48.32330131530762,
+      "first_different_step": 1
+    },
+    "qpos": {
+      "exact": false,
+      "max_abs": 0.9289344549179077,
+      "first_different_step": 1
+    },
+    "actual_action": {
+      "exact": false,
+      "max_abs": 2.0,
+      "first_different_step": 2
+    },
+    "reward": {
+      "exact": false,
+      "max_abs": 0.04486007243394852,
+      "first_different_step": 1
+    },
+    "done": {
+      "exact": true,
+      "max_abs": 0.0,
+      "first_different_step": null
+    },
+    "force": {
+      "exact": true,
+      "max_abs": 0.0,
+      "first_different_step": null
+    }
+  },
+  "planned_vs_repeat": {
+    "actor": {
+      "exact": false,
+      "max_abs": 50.12406349182129,
+      "first_different_step": 1
+    },
+    "critic": {
+      "exact": false,
+      "max_abs": 54.03779089450836,
+      "first_different_step": 1
+    },
+    "qpos": {
+      "exact": false,
+      "max_abs": 1.1410722732543945,
+      "first_different_step": 1
+    },
+    "actual_action": {
+      "exact": false,
+      "max_abs": 2.0,
+      "first_different_step": 2
+    },
+    "reward": {
+      "exact": false,
+      "max_abs": 0.044789381325244904,
+      "first_different_step": 1
+    },
+    "done": {
+      "exact": true,
+      "max_abs": 0.0,
+      "first_different_step": null
+    },
+    "force": {
+      "exact": true,
+      "max_abs": 0.0,
+      "first_different_step": null
+    }
+  }
+}

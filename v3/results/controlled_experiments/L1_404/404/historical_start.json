@@ -1,0 +1,24 @@
+{
+  "completed_updates": 901,
+  "caps": [
+    3.0,
+    3.0,
+    3.0
+  ],
+  "version": 0,
+  "counts": [
+    4205,
+    4137,
+    4103
+  ],
+  "successes": [
+    3910,
+    3948,
+    3517
+  ],
+  "historical_window_end": 950,
+  "course_ledger_sha256": "4cc3c5cf8b50a64695a6356c476e027eb2fb41247d7ae164877af2b27b05fc90",
+  "episode_ledger_sha256": "86eb16da1400cce5a44a8ba76df74cefdbee878d66762b863f5d6cd9f3752c46",
+  "original_checkpoint": "/file_storage01/home/weiyu/lanyi/projects/go1_push_curriculum/v2-20261207/logs/push/B0/404/model_900.pt",
+  "checkpoint_sha256": "7875afb9cbbe0d5314854ada87c25d05d9879352987680b704e8ca4fadeacaa5"
+}

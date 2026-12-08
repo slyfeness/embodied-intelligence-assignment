@@ -1,0 +1,9 @@
+{
+  "base_evaluation_models": 5,
+  "base_evaluation_episodes": 1500,
+  "m1_rows": 25,
+  "control_checkpoint_evaluations": 56,
+  "control_evaluation_episodes": 13440,
+  "m1_manifest_sha256": "20cff04b83c4130b54e1f60e79b12a4ccfe8a58127d4a6b193287f3574c4bd86",
+  "diagnostic_manifest_sha256": "1f19bf906b34f8868a1c0de22a45a4e868bb4563a520e0520d67f9e639bdb5ce"
+}

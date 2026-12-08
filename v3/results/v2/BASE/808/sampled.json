@@ -1,0 +1,37 @@
+{
+  "checkpoint": "/file_storage01/home/weiyu/lanyi/projects/go1_push_curriculum/v2-20261207/logs/base/808/final.pt",
+  "checkpoint_sha256": "26d12ffe906b0309d7e047a20514dbddd8d194b2f01a74a60ede2b55e5df9a17",
+  "manifest_sha256": "20cff04b83c4130b54e1f60e79b12a4ccfe8a58127d4a6b193287f3574c4bd86",
+  "group": "BASE",
+  "seed": 808,
+  "evaluation": "sampled",
+  "rows": 60,
+  "std": [
+    0.05274718254804611,
+    0.053937505930662155,
+    0.08066456019878387,
+    0.06272043287754059,
+    0.0506879948079586,
+    0.09035108983516693,
+    0.12630504369735718,
+    0.060123130679130554,
+    0.11373681575059891,
+    0.3712970018386841,
+    0.0609581433236599,
+    0.058772120624780655
+  ],
+  "trace_episode": null,
+  "first_step_seconds": 0.026161884889006615,
+  "reset_seconds": 13.95899091847241,
+  "evaluation_seconds": 29.830455979332328,
+  "action_audit": {
+    "count": 720000,
+    "clipped_fraction": 0.5365736111111111,
+    "raw_mean": 0.7436847890324063,
+    "raw_sd": 1.3326968231077778,
+    "executed_mean": 0.42610367308126557,
+    "executed_sd": 0.6904099461647624,
+    "mean_abs_clip_delta": 0.512089428393046,
+    "action_seed": 517915
+  }
+}

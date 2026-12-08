@@ -1,0 +1,125 @@
+{
+  "live_pairs": [
+    {
+      "prefix": "C",
+      "seed": 404,
+      "initial_checkpoint_sha256": "a0153754d7ab0f46a7736dd50fc65f3c47f60030c3d2703be3d0083c14b1b270",
+      "algorithm_source_sha256": "91cf11509dec68e01f6fb6fecb2a5184601d070a2cd4cbe7c3731bf015189615",
+      "recorded_git_versions": [
+        "293ea53f7b1279c2ed52622466e1b11319a1478a",
+        "293ea53f7b1279c2ed52622466e1b11319a1478a"
+      ],
+      "only_active_learning_rate_differs": true
+    },
+    {
+      "prefix": "C",
+      "seed": 606,
+      "initial_checkpoint_sha256": "659d926407b745b11f19367cf2eb337d32d6ca156397ae8be45f77e9f72284f5",
+      "algorithm_source_sha256": "91cf11509dec68e01f6fb6fecb2a5184601d070a2cd4cbe7c3731bf015189615",
+      "recorded_git_versions": [
+        "293ea53f7b1279c2ed52622466e1b11319a1478a",
+        "293ea53f7b1279c2ed52622466e1b11319a1478a"
+      ],
+      "only_active_learning_rate_differs": true
+    },
+    {
+      "prefix": "L",
+      "seed": 404,
+      "initial_checkpoint_sha256": "7875afb9cbbe0d5314854ada87c25d05d9879352987680b704e8ca4fadeacaa5",
+      "algorithm_source_sha256": "952db1fcbe8a745c4507e6c0fddb7f5291a09d3927f81157e312f9a3efde66de",
+      "recorded_git_versions": [
+        "2fc17cd1db9028f794636f205cc0e9546aa0dadf",
+        "09f0ba381f1fd41ed479816a5ff0bfaf1f89847e"
+      ],
+      "only_active_learning_rate_differs": true
+    },
+    {
+      "prefix": "L",
+      "seed": 606,
+      "initial_checkpoint_sha256": "792328c53155004978d757cbc834f66449e26e8d294c317cb16d55a07854a93a",
+      "algorithm_source_sha256": "952db1fcbe8a745c4507e6c0fddb7f5291a09d3927f81157e312f9a3efde66de",
+      "recorded_git_versions": [
+        "2fc17cd1db9028f794636f205cc0e9546aa0dadf",
+        "09f0ba381f1fd41ed479816a5ff0bfaf1f89847e"
+      ],
+      "only_active_learning_rate_differs": true
+    }
+  ],
+  "frozen_comparisons": [
+    {
+      "seed": 404,
+      "variant": "lower_lr",
+      "effective_parameter_differences": [
+        "learning_rate"
+      ],
+      "optimizer_loaded": false,
+      "rollout_sha256": "7eba91e1fc3556969257bafae86e2084cebfd26953060d23926050b9bdd931e8"
+    },
+    {
+      "seed": 404,
+      "variant": "resume_adam",
+      "effective_parameter_differences": [],
+      "optimizer_loaded": true,
+      "rollout_sha256": "7eba91e1fc3556969257bafae86e2084cebfd26953060d23926050b9bdd931e8"
+    },
+    {
+      "seed": 404,
+      "variant": "adaptive_kl",
+      "effective_parameter_differences": [
+        "schedule"
+      ],
+      "optimizer_loaded": false,
+      "rollout_sha256": "7eba91e1fc3556969257bafae86e2084cebfd26953060d23926050b9bdd931e8"
+    },
+    {
+      "seed": 606,
+      "variant": "lower_lr",
+      "effective_parameter_differences": [
+        "learning_rate"
+      ],
+      "optimizer_loaded": false,
+      "rollout_sha256": "11d80cb6346739b6dd6146d3c655e9d8fbbf233ee578e943a651086b1b6ed8d8"
+    },
+    {
+      "seed": 606,
+      "variant": "resume_adam",
+      "effective_parameter_differences": [],
+      "optimizer_loaded": true,
+      "rollout_sha256": "11d80cb6346739b6dd6146d3c655e9d8fbbf233ee578e943a651086b1b6ed8d8"
+    },
+    {
+      "seed": 606,
+      "variant": "adaptive_kl",
+      "effective_parameter_differences": [
+        "schedule"
+      ],
+      "optimizer_loaded": false,
+      "rollout_sha256": "11d80cb6346739b6dd6146d3c655e9d8fbbf233ee578e943a651086b1b6ed8d8"
+    },
+    {
+      "seed": 808,
+      "variant": "lower_lr",
+      "effective_parameter_differences": [
+        "learning_rate"
+      ],
+      "optimizer_loaded": false,
+      "rollout_sha256": "005bb9cde0d61a9ea679e6a1202a90fdb14890f59bdd368a1e90f89000277d74"
+    },
+    {
+      "seed": 808,
+      "variant": "resume_adam",
+      "effective_parameter_differences": [],
+      "optimizer_loaded": true,
+      "rollout_sha256": "005bb9cde0d61a9ea679e6a1202a90fdb14890f59bdd368a1e90f89000277d74"
+    },
+    {
+      "seed": 808,
+      "variant": "adaptive_kl",
+      "effective_parameter_differences": [
+        "schedule"
+      ],
+      "optimizer_loaded": false,
+      "rollout_sha256": "005bb9cde0d61a9ea679e6a1202a90fdb14890f59bdd368a1e90f89000277d74"
+    }
+  ]
+}

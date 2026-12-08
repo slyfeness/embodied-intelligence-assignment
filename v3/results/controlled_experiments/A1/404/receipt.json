@@ -1,0 +1,30 @@
+{
+  "condition": {
+    "seed": 404,
+    "group": "B2",
+    "updates": 10,
+    "masked_critic_channels": [
+      119,
+      120,
+      121,
+      122
+    ]
+  },
+  "checked": [
+    0,
+    1,
+    5,
+    10
+  ],
+  "completed_updates": 10,
+  "checkpoint_hashes": {
+    "0": "9135b420c4373c0a23ff51ca47827df0ca5182667b05dd744a4feefbca54e8f0",
+    "1": "c3013ff4d0b4573262269f71c338fa5db68e3963e4d0c07121b179f352157f72",
+    "5": "b009bf2e5114a0d3ac00a0eb7dfee5e40c4ed51a04b8d9948b731928bb19beec",
+    "10": "2a02610b61b6b8316a0118e403bfa404c5367dbd6abea413aba9c7ecdf286a08"
+  },
+  "environment_steps": 983040,
+  "wall_seconds": 25.452879671007395,
+  "actual_learning_rate": 0.0003,
+  "checkpoint_seconds": 1.0327642504125834
+}

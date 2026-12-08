@@ -1,0 +1,24 @@
+{
+  "condition": {
+    "seed": 404,
+    "group": "B2",
+    "updates": 10
+  },
+  "checked": [
+    0,
+    1,
+    5,
+    10
+  ],
+  "completed_updates": 10,
+  "checkpoint_hashes": {
+    "0": "9918df04669d5ca547a49c60134e4f05274bc73744f385845f6b6078126cc81a",
+    "1": "87b0a4e6e329664a8ac23634a20c484efcfa1ff7795b1381beafbcffb55898d0",
+    "5": "5e22147d7e30edbdcf8ea11128d676fb6e5ef0dbab3d804cd1412300b142dc86",
+    "10": "84465be6c787c165178577c24038d5d3044b121e6f67c605ab566bf386ab6652"
+  },
+  "environment_steps": 983040,
+  "wall_seconds": 25.66629685461521,
+  "actual_learning_rate": 0.0003,
+  "checkpoint_seconds": 1.4241284187883139
+}

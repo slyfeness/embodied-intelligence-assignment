@@ -1,0 +1,24 @@
+{
+  "completed_updates": 401,
+  "caps": [
+    1.7999999523162842,
+    1.5,
+    1.2000000476837158
+  ],
+  "version": 9,
+  "counts": [
+    0,
+    0,
+    0
+  ],
+  "successes": [
+    0,
+    0,
+    0
+  ],
+  "historical_window_end": 450,
+  "course_ledger_sha256": "3e47222784115e47f160478de45e4cca1bb9485dd3c455ee0e6df6cf7d78ed5a",
+  "episode_ledger_sha256": "46373115e7a931e848d053bb086be1e0c053e996d84d145cb7fd046f14202ba5",
+  "checkpoint_sha256": "792328c53155004978d757cbc834f66449e26e8d294c317cb16d55a07854a93a",
+  "optimizer_entries": 17
+}

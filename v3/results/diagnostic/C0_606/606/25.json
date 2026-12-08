@@ -1,0 +1,27 @@
+{
+  "checkpoint": "/file_storage01/home/weiyu/lanyi/projects/go1_push_curriculum/v3-rootcause-20261208/logs/diagnostic/C0_606/606/update_0025.pt",
+  "checkpoint_sha256": "a45c6698d47ca07e6aa79311d15fb86cd1227ed9a55687d36a14284139119954",
+  "manifest_sha256": "1f19bf906b34f8868a1c0de22a45a4e868bb4563a520e0520d67f9e639bdb5ce",
+  "group": "C0_606",
+  "seed": 606,
+  "evaluation": "25",
+  "rows": 240,
+  "std": [
+    0.06989095360040665,
+    0.07161011546850204,
+    0.11968716233968735,
+    0.06945256888866425,
+    0.07547839730978012,
+    0.09818954020738602,
+    0.3947460949420929,
+    0.38553372025489807,
+    0.3680764436721802,
+    0.06531862169504166,
+    0.07374835759401321,
+    0.08808741718530655
+  ],
+  "trace_episode": null,
+  "first_step_seconds": 0.02852737531065941,
+  "reset_seconds": 13.77797749824822,
+  "evaluation_seconds": 28.481491832062602
+}

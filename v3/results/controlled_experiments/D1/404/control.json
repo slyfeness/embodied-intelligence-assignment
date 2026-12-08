@@ -1,0 +1,12 @@
+{
+  "experiment": "D1",
+  "condition": {
+    "seed": 404,
+    "group": "B2",
+    "updates": 10,
+    "may_push": false
+  },
+  "plan_sha256": "8ebbc6519e9cac8e745cfb4cd07249afb524cbc761eced4cb90b7523de58aa0c",
+  "code_version": "8dc5a381966a28f812a0eeb4f292141c5411eee3",
+  "initial_checkpoint": "a0153754d7ab0f46a7736dd50fc65f3c47f60030c3d2703be3d0083c14b1b270"
+}

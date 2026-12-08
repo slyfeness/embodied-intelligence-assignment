@@ -1,0 +1,14 @@
+{
+  "experiment": "C0_606",
+  "condition": {
+    "seed": 606,
+    "group": "B2",
+    "updates": 25,
+    "learning_rate": 0.0003,
+    "code_version": "0933b3d7bb44004e7ce25284976ba9bf241f326a"
+  },
+  "plan_sha256": "5c8cbdb2973f1bd4d7fca36dfb5f273963b52aef53699f1e9c1a0df504473517",
+  "code_version": "293ea53f7b1279c2ed52622466e1b11319a1478a",
+  "source_sha256": "91cf11509dec68e01f6fb6fecb2a5184601d070a2cd4cbe7c3731bf015189615",
+  "initial_checkpoint": "659d926407b745b11f19367cf2eb337d32d6ca156397ae8be45f77e9f72284f5"
+}
