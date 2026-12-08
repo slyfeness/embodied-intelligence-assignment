@@ -1,0 +1,8 @@
+{
+  "source": "v4/results/v4/summary/formal_cells.csv",
+  "baseline_strong_amplitude_rates": {
+    "3.0": 0.975,
+    "4.5": 0.7208333333333333,
+    "6.0": 0.3666666666666667
+  }
+}

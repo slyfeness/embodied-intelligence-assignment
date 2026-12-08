@@ -1,0 +1,12 @@
+{"event": "failed", "task": "9021-stochastic", "returncode": 1, "elapsed_seconds": 152.00986791029572, "log": "logs/queues/V5-calibration-smoke/9021-stochastic.1.1796749454369570026.log"}
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/file_storage01/home/weiyu/lanyi/projects/go1_push_curriculum/v5-20261208/tools/v5_jobs.py", line 24, in <module>
+    main()
+  File "/file_storage01/home/weiyu/lanyi/projects/go1_push_curriculum/v5-20261208/tools/v5_jobs.py", line 19, in main
+    run_grid("V5-calibration-smoke",[(name,module,args+["--smoke"])],slots=1)
+  File "/file_storage01/home/weiyu/lanyi/projects/go1_push_curriculum/v5-20261208/tools/v2_grid.py", line 67, in run_grid
+    raise RuntimeError(f"{len(failure)} tasks failed in {label}")
+RuntimeError: 1 tasks failed in V5-calibration-smoke
+srun: error: gpu10: task 0: Exited with exit code 1

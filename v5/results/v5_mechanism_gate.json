@@ -1,0 +1,232 @@
+{
+  "passed": true,
+  "stability_passed": true,
+  "activation_seeds": [
+    9022
+  ],
+  "runs": [
+    {
+      "label": "B0_9021",
+      "seed": 9021,
+      "final_pass": true,
+      "finite": true,
+      "eval_finite": true,
+      "sustained_failure": false,
+      "complete": true,
+      "initial_recovery_auc": 0.9425925925925925,
+      "final_recovery_auc": 0.9467592592592591
+    },
+    {
+      "label": "B1_9021",
+      "seed": 9021,
+      "final_pass": true,
+      "finite": true,
+      "eval_finite": true,
+      "sustained_failure": false,
+      "complete": true,
+      "initial_recovery_auc": 0.9273148148148147,
+      "final_recovery_auc": 0.9143518518518519
+    },
+    {
+      "label": "B2_9021",
+      "seed": 9021,
+      "final_pass": true,
+      "finite": true,
+      "eval_finite": true,
+      "sustained_failure": false,
+      "complete": true,
+      "initial_recovery_auc": 0.9407407407407407,
+      "final_recovery_auc": 0.9259259259259258
+    },
+    {
+      "label": "B0_9022",
+      "seed": 9022,
+      "final_pass": true,
+      "finite": true,
+      "eval_finite": true,
+      "sustained_failure": false,
+      "complete": true,
+      "initial_recovery_auc": 0.8171296296296295,
+      "final_recovery_auc": 0.8564814814814814
+    },
+    {
+      "label": "B1_9022",
+      "seed": 9022,
+      "final_pass": true,
+      "finite": true,
+      "eval_finite": true,
+      "sustained_failure": false,
+      "complete": true,
+      "initial_recovery_auc": 0.8310185185185185,
+      "final_recovery_auc": 0.8564814814814814
+    },
+    {
+      "label": "B2_9022",
+      "seed": 9022,
+      "final_pass": true,
+      "finite": true,
+      "eval_finite": true,
+      "sustained_failure": false,
+      "complete": true,
+      "initial_recovery_auc": 0.824074074074074,
+      "final_recovery_auc": 0.8402777777777777
+    }
+  ],
+  "course_comparison": [
+    {
+      "label": "B0_9021",
+      "seed": 9021,
+      "group": "B0",
+      "split_updates": 0,
+      "split_fraction": 0.0,
+      "maximum_spread": 0.0,
+      "different_from_other_by_band": null,
+      "actual_exposures_outside_pair_cap_by_band": [
+        0,
+        0,
+        0
+      ],
+      "frontier_checks": {
+        "qualified": 39,
+        "all_bands_ge_raise": 38,
+        "straddled_raise": 1,
+        "any_band_lt_drop": 0,
+        "min_band_rate": 0.7644628099173554,
+        "max_sampled_previous_cap": 6.0
+      },
+      "finite": true
+    },
+    {
+      "label": "B1_9021",
+      "seed": 9021,
+      "group": "B1",
+      "split_updates": 0,
+      "split_fraction": 0.0,
+      "maximum_spread": 0.0,
+      "different_from_other_by_band": [
+        0,
+        0,
+        0
+      ],
+      "actual_exposures_outside_pair_cap_by_band": [
+        0,
+        0,
+        0
+      ],
+      "frontier_checks": {
+        "qualified": 13,
+        "all_bands_ge_raise": 12,
+        "straddled_raise": 0,
+        "any_band_lt_drop": 1,
+        "min_band_rate": 0.41935483870967744,
+        "max_sampled_previous_cap": 6.0
+      },
+      "finite": true
+    },
+    {
+      "label": "B2_9021",
+      "seed": 9021,
+      "group": "B2",
+      "split_updates": 0,
+      "split_fraction": 0.0,
+      "maximum_spread": 0.0,
+      "different_from_other_by_band": [
+        0,
+        0,
+        0
+      ],
+      "actual_exposures_outside_pair_cap_by_band": [
+        0,
+        0,
+        0
+      ],
+      "frontier_checks": {
+        "qualified": 13,
+        "all_bands_ge_raise": 12,
+        "straddled_raise": 0,
+        "any_band_lt_drop": 1,
+        "min_band_rate": 0.37777777777777777,
+        "max_sampled_previous_cap": 6.0
+      },
+      "finite": true
+    },
+    {
+      "label": "B0_9022",
+      "seed": 9022,
+      "group": "B0",
+      "split_updates": 0,
+      "split_fraction": 0.0,
+      "maximum_spread": 0.0,
+      "different_from_other_by_band": null,
+      "actual_exposures_outside_pair_cap_by_band": [
+        0,
+        0,
+        0
+      ],
+      "frontier_checks": {
+        "qualified": 40,
+        "all_bands_ge_raise": 0,
+        "straddled_raise": 0,
+        "any_band_lt_drop": 2,
+        "min_band_rate": 0.0,
+        "max_sampled_previous_cap": 6.0
+      },
+      "finite": true
+    },
+    {
+      "label": "B1_9022",
+      "seed": 9022,
+      "group": "B1",
+      "split_updates": 0,
+      "split_fraction": 0.0,
+      "maximum_spread": 0.0,
+      "different_from_other_by_band": [
+        375,
+        325,
+        350
+      ],
+      "actual_exposures_outside_pair_cap_by_band": [
+        156,
+        24,
+        82
+      ],
+      "frontier_checks": {
+        "qualified": 14,
+        "all_bands_ge_raise": 9,
+        "straddled_raise": 2,
+        "any_band_lt_drop": 3,
+        "min_band_rate": 0.3148148148148148,
+        "max_sampled_previous_cap": 5.40000057220459
+      },
+      "finite": true
+    },
+    {
+      "label": "B2_9022",
+      "seed": 9022,
+      "group": "B2",
+      "split_updates": 125,
+      "split_fraction": 0.125,
+      "maximum_spread": 0.3000001907348633,
+      "different_from_other_by_band": [
+        375,
+        325,
+        350
+      ],
+      "actual_exposures_outside_pair_cap_by_band": [
+        0,
+        0,
+        0
+      ],
+      "frontier_checks": {
+        "qualified": 14,
+        "all_bands_ge_raise": 8,
+        "straddled_raise": 2,
+        "any_band_lt_drop": 4,
+        "min_band_rate": 0.25,
+        "max_sampled_previous_cap": 5.100000381469727
+      },
+      "finite": true
+    }
+  ],
+  "dose_requirement": "At the sampled episode's native start step during a B2 split, a real exposed dose must exceed the paired arm's start-time same-band cap. Recorded episode versions and caps are verified against the pre-decision schedule."
+}

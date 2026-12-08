@@ -1,0 +1,75 @@
+{
+  "policy_sha256": "b7e31f649dba438953dde41a0322a50e22bc8f45f50b47415c967a4c7f304124",
+  "normalizers_and_full_state_unchanged": true,
+  "optimizer_steps": 0,
+  "spec_sha256": "ca054ec501ea31c55de9eb06bb8f4c38ff2093db7f4bc43bfb31ece4e2b39863",
+  "pair_cases_sha256": "29aa709c152142e761d66307445cd4aa544bf77ef979b2ee7186939a26aa0b77",
+  "csv_sha256": "be0643b176b64fbe73b729fed7a2f41ccf10b229a565a786e36b5d047b8bf174",
+  "rows": 4500,
+  "condition_order": [
+    [
+      "fixed",
+      5.5
+    ],
+    [
+      "frontier",
+      6
+    ],
+    [
+      "fixed",
+      4
+    ],
+    [
+      "frontier",
+      4
+    ],
+    [
+      "frontier",
+      4.5
+    ],
+    [
+      "fixed",
+      3.5
+    ],
+    [
+      "fixed",
+      0
+    ],
+    [
+      "frontier",
+      3.5
+    ],
+    [
+      "fixed",
+      5
+    ],
+    [
+      "frontier",
+      3
+    ],
+    [
+      "fixed",
+      4.5
+    ],
+    [
+      "frontier",
+      5
+    ],
+    [
+      "frontier",
+      5.5
+    ],
+    [
+      "fixed",
+      6
+    ],
+    [
+      "fixed",
+      3
+    ]
+  ],
+  "actual_backend": "warp",
+  "warnings": "Native solver stderr is kept in the worker log. Warp does not export warning bits per episode.",
+  "nonfinite_episodes": 0,
+  "wall_seconds": 89.05596450343728
+}

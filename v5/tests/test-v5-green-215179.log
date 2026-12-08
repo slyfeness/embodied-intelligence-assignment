@@ -1,0 +1,9 @@
+test_fixed_and_frontier_preserve_paired_uniform_draw (test_v5.CalibrationProtocol.test_fixed_and_frontier_preserve_paired_uniform_draw) ... ok
+test_planned_failure_and_early_recovery_never_inflate_success (test_v5.CalibrationProtocol.test_planned_failure_and_early_recovery_never_inflate_success) ... ok
+test_stratification_keeps_frozen_native_order (test_v5.CalibrationProtocol.test_stratification_keeps_frozen_native_order) ... ok
+test_tiny_float_split_never_counts_as_one_course_step (test_v5.CalibrationProtocol.test_tiny_float_split_never_counts_as_one_course_step) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.088s
+
+OK

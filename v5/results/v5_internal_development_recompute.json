@@ -1,0 +1,74 @@
+{
+  "calibration": {
+    "episode_rows": 18000,
+    "rates_checked": 180
+  },
+  "courses": {
+    "dev": {
+      "checked_course_histories": 6,
+      "checked_exposure_episode_rows": 594423,
+      "verified": [
+        {
+          "label": "B0_9021",
+          "split_updates": 0,
+          "exposed": 68850,
+          "outside_paired_cap_by_band": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "B1_9021",
+          "split_updates": 0,
+          "exposed": 68567,
+          "outside_paired_cap_by_band": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "B2_9021",
+          "split_updates": 0,
+          "exposed": 68566,
+          "outside_paired_cap_by_band": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "B0_9022",
+          "split_updates": 0,
+          "exposed": 70517,
+          "outside_paired_cap_by_band": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "label": "B1_9022",
+          "split_updates": 0,
+          "exposed": 69304,
+          "outside_paired_cap_by_band": [
+            156,
+            24,
+            82
+          ]
+        },
+        {
+          "label": "B2_9022",
+          "split_updates": 125,
+          "exposed": 69276,
+          "outside_paired_cap_by_band": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  }
+}

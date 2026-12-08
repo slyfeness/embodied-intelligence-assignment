@@ -1,0 +1,5 @@
+{"event": "completed", "task": "9021-stochastic", "returncode": 0, "elapsed_seconds": 64.00412849709392, "log": "logs/queues/V5-calibration-smoke/9021-stochastic.1.1796749639532439719.log"}
+{"event": "completed", "task": "9021-stochastic", "returncode": 0, "elapsed_seconds": 178.03348328359425, "log": "logs/queues/V5-calibration/9021-stochastic.1.1796749703743938031.log"}
+{"event": "completed", "task": "9022-mean", "returncode": 0, "elapsed_seconds": 216.01508251205087, "log": "logs/queues/V5-calibration/9022-mean.1.1796749703765164634.log"}
+{"event": "completed", "task": "9021-mean", "returncode": 0, "elapsed_seconds": 220.03203222714365, "log": "logs/queues/V5-calibration/9021-mean.1.1796749703750003549.log"}
+{"event": "completed", "task": "9022-stochastic", "returncode": 0, "elapsed_seconds": 222.02347865514457, "log": "logs/queues/V5-calibration/9022-stochastic.1.1796749703756867111.log"}

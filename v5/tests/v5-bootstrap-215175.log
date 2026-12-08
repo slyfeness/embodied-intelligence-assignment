@@ -1,0 +1,7 @@
+Switched to a new branch 'go1-v5-disturbance-course-20261208'
+9021 657527bfaa3bd37ff686dc50e54d3ebf497810d27d87e32e8a2b1f57fd452d69
+9022 b7e31f649dba438953dde41a0322a50e22bc8f45f50b47415c967a4c7f304124
+98a9b3e18fe71bdb26e89db609f6f4343e8ce26dbe2b4b84991aa5f81973da70  source/v4/report/REPORT_V4.md
+4317ae2fcfa4a864d4dac3320b3da850b8fb4416218412df1a0a1f119ef256d2  source/configs/v4.json
+5c300a6fc0d009972cb0ccfb42db88d92284dff20de689f5f0ef5907dab91954  source/v4/results/v4/summary/formal_cells.csv
+3a26b77f2ec9a1c510d74176b036d0e24f72d875a47c2673d35d0ebd9cd227f3  source/v4/results/v4/summary/training_exposure.csv

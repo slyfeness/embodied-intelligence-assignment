@@ -1,0 +1,430 @@
+{
+  "reference": "results/calibration/9021/mean/initial_state.npz",
+  "same_snapshot_within_worker_all_conditions": true,
+  "cross_worker_comparisons": {
+    "results/calibration/9021/mean/initial_state.npz": {
+      "sha256": "2da36c994dad453bd21796c8484cc756f5820d0349bfa9e5cdd7f0a94e48a8a0",
+      "comparisons": {
+        "body_ipos": {
+          "shape": [
+            300,
+            14,
+            3
+          ],
+          "equal": true,
+          "different_entries": 0,
+          "max_abs_difference": 0.0
+        },
+        "body_mass": {
+          "shape": [
+            300,
+            14
+          ],
+          "equal": true,
+          "different_entries": 0,
+          "max_abs_difference": 0.0
+        },
+        "critic_observation": {
+          "shape": [
+            300,
+            123
+          ],
+          "equal": true,
+          "different_entries": 0,
+          "max_abs_difference": 0.0
+        },
+        "dof_armature": {
+          "shape": [
+            300,
+            18
+          ],
+          "equal": true,
+          "different_entries": 0,
+          "max_abs_difference": 0.0
+        },
+        "dof_frictionloss": {
+          "shape": [
+            300,
+            18
+          ],
+          "equal": true,
+          "different_entries": 0,
+          "max_abs_difference": 0.0
+        },
+        "geom_friction": {
+          "shape": [
+            300,
+            51,
+            3
+          ],
+          "equal": true,
+          "different_entries": 0,
+          "max_abs_difference": 0.0
+        },
+        "native_reset_keys": {
+          "shape": [
+            300,
+            2
+          ],
+          "equal": true,
+          "different_entries": 0,
+          "max_abs_difference": 0.0
+        },
+        "qpos": {
+          "shape": [
+            300,
+            19
+          ],
+          "equal": true,
+          "different_entries": 0,
+          "max_abs_difference": 0.0
+        },
+        "qpos0": {
+          "shape": [
+            300,
+            19
+          ],
+          "equal": true,
+          "different_entries": 0,
+          "max_abs_difference": 0.0
+        },
+        "qvel": {
+          "shape": [
+            300,
+            18
+          ],
+          "equal": true,
+          "different_entries": 0,
+          "max_abs_difference": 0.0
+        },
+        "state_observation": {
+          "shape": [
+            300,
+            48
+          ],
+          "equal": true,
+          "different_entries": 0,
+          "max_abs_difference": 0.0
+        }
+      }
+    },
+    "results/calibration/9021/stochastic/initial_state.npz": {
+      "sha256": "dc6c2541f20729a131200fee23aa49a2b002a034aa6229087b887f14d67dee68",
+      "comparisons": {
+        "body_ipos": {
+          "shape": [
+            300,
+            14,
+            3
+          ],
+          "equal": true,
+          "different_entries": 0,
+          "max_abs_difference": 0.0
+        },
+        "body_mass": {
+          "shape": [
+            300,
+            14
+          ],
+          "equal": true,
+          "different_entries": 0,
+          "max_abs_difference": 0.0
+        },
+        "critic_observation": {
+          "shape": [
+            300,
+            123
+          ],
+          "equal": false,
+          "different_entries": 5,
+          "max_abs_difference": 3.814697265625e-06
+        },
+        "dof_armature": {
+          "shape": [
+            300,
+            18
+          ],
+          "equal": true,
+          "different_entries": 0,
+          "max_abs_difference": 0.0
+        },
+        "dof_frictionloss": {
+          "shape": [
+            300,
+            18
+          ],
+          "equal": true,
+          "different_entries": 0,
+          "max_abs_difference": 0.0
+        },
+        "geom_friction": {
+          "shape": [
+            300,
+            51,
+            3
+          ],
+          "equal": true,
+          "different_entries": 0,
+          "max_abs_difference": 0.0
+        },
+        "native_reset_keys": {
+          "shape": [
+            300,
+            2
+          ],
+          "equal": true,
+          "different_entries": 0,
+          "max_abs_difference": 0.0
+        },
+        "qpos": {
+          "shape": [
+            300,
+            19
+          ],
+          "equal": true,
+          "different_entries": 0,
+          "max_abs_difference": 0.0
+        },
+        "qpos0": {
+          "shape": [
+            300,
+            19
+          ],
+          "equal": true,
+          "different_entries": 0,
+          "max_abs_difference": 0.0
+        },
+        "qvel": {
+          "shape": [
+            300,
+            18
+          ],
+          "equal": true,
+          "different_entries": 0,
+          "max_abs_difference": 0.0
+        },
+        "state_observation": {
+          "shape": [
+            300,
+            48
+          ],
+          "equal": true,
+          "different_entries": 0,
+          "max_abs_difference": 0.0
+        }
+      }
+    },
+    "results/calibration/9022/mean/initial_state.npz": {
+      "sha256": "e1c97a88184d0751008a80ce10813526aeae6bb3785062730eb24e17beaa4977",
+      "comparisons": {
+        "body_ipos": {
+          "shape": [
+            300,
+            14,
+            3
+          ],
+          "equal": true,
+          "different_entries": 0,
+          "max_abs_difference": 0.0
+        },
+        "body_mass": {
+          "shape": [
+            300,
+            14
+          ],
+          "equal": true,
+          "different_entries": 0,
+          "max_abs_difference": 0.0
+        },
+        "critic_observation": {
+          "shape": [
+            300,
+            123
+          ],
+          "equal": false,
+          "different_entries": 5,
+          "max_abs_difference": 3.814697265625e-06
+        },
+        "dof_armature": {
+          "shape": [
+            300,
+            18
+          ],
+          "equal": true,
+          "different_entries": 0,
+          "max_abs_difference": 0.0
+        },
+        "dof_frictionloss": {
+          "shape": [
+            300,
+            18
+          ],
+          "equal": true,
+          "different_entries": 0,
+          "max_abs_difference": 0.0
+        },
+        "geom_friction": {
+          "shape": [
+            300,
+            51,
+            3
+          ],
+          "equal": true,
+          "different_entries": 0,
+          "max_abs_difference": 0.0
+        },
+        "native_reset_keys": {
+          "shape": [
+            300,
+            2
+          ],
+          "equal": true,
+          "different_entries": 0,
+          "max_abs_difference": 0.0
+        },
+        "qpos": {
+          "shape": [
+            300,
+            19
+          ],
+          "equal": true,
+          "different_entries": 0,
+          "max_abs_difference": 0.0
+        },
+        "qpos0": {
+          "shape": [
+            300,
+            19
+          ],
+          "equal": true,
+          "different_entries": 0,
+          "max_abs_difference": 0.0
+        },
+        "qvel": {
+          "shape": [
+            300,
+            18
+          ],
+          "equal": true,
+          "different_entries": 0,
+          "max_abs_difference": 0.0
+        },
+        "state_observation": {
+          "shape": [
+            300,
+            48
+          ],
+          "equal": true,
+          "different_entries": 0,
+          "max_abs_difference": 0.0
+        }
+      }
+    },
+    "results/calibration/9022/stochastic/initial_state.npz": {
+      "sha256": "2da36c994dad453bd21796c8484cc756f5820d0349bfa9e5cdd7f0a94e48a8a0",
+      "comparisons": {
+        "body_ipos": {
+          "shape": [
+            300,
+            14,
+            3
+          ],
+          "equal": true,
+          "different_entries": 0,
+          "max_abs_difference": 0.0
+        },
+        "body_mass": {
+          "shape": [
+            300,
+            14
+          ],
+          "equal": true,
+          "different_entries": 0,
+          "max_abs_difference": 0.0
+        },
+        "critic_observation": {
+          "shape": [
+            300,
+            123
+          ],
+          "equal": true,
+          "different_entries": 0,
+          "max_abs_difference": 0.0
+        },
+        "dof_armature": {
+          "shape": [
+            300,
+            18
+          ],
+          "equal": true,
+          "different_entries": 0,
+          "max_abs_difference": 0.0
+        },
+        "dof_frictionloss": {
+          "shape": [
+            300,
+            18
+          ],
+          "equal": true,
+          "different_entries": 0,
+          "max_abs_difference": 0.0
+        },
+        "geom_friction": {
+          "shape": [
+            300,
+            51,
+            3
+          ],
+          "equal": true,
+          "different_entries": 0,
+          "max_abs_difference": 0.0
+        },
+        "native_reset_keys": {
+          "shape": [
+            300,
+            2
+          ],
+          "equal": true,
+          "different_entries": 0,
+          "max_abs_difference": 0.0
+        },
+        "qpos": {
+          "shape": [
+            300,
+            19
+          ],
+          "equal": true,
+          "different_entries": 0,
+          "max_abs_difference": 0.0
+        },
+        "qpos0": {
+          "shape": [
+            300,
+            19
+          ],
+          "equal": true,
+          "different_entries": 0,
+          "max_abs_difference": 0.0
+        },
+        "qvel": {
+          "shape": [
+            300,
+            18
+          ],
+          "equal": true,
+          "different_entries": 0,
+          "max_abs_difference": 0.0
+        },
+        "state_observation": {
+          "shape": [
+            300,
+            48
+          ],
+          "equal": true,
+          "different_entries": 0,
+          "max_abs_difference": 0.0
+        }
+      }
+    }
+  }
+}

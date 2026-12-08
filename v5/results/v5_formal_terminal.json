@@ -1,0 +1,216 @@
+{
+  "records": [
+    {
+      "label": "BASE",
+      "seed": 9666,
+      "group": "BASE",
+      "status": "completed",
+      "evaluable": true
+    },
+    {
+      "label": "BASE",
+      "seed": 9777,
+      "group": "BASE",
+      "status": "completed",
+      "evaluable": true
+    },
+    {
+      "label": "BASE",
+      "seed": 9888,
+      "group": "BASE",
+      "status": "completed",
+      "evaluable": true
+    },
+    {
+      "label": "BASE",
+      "seed": 9999,
+      "group": "BASE",
+      "status": "completed",
+      "evaluable": true
+    },
+    {
+      "label": "BASE",
+      "seed": 10001,
+      "group": "BASE",
+      "status": "completed",
+      "evaluable": true
+    },
+    {
+      "label": "BASE",
+      "seed": 10002,
+      "group": "BASE",
+      "status": "completed",
+      "evaluable": true
+    },
+    {
+      "label": "C0_9666",
+      "seed": 9666,
+      "group": "C0",
+      "evaluable": true,
+      "status": "completed"
+    },
+    {
+      "label": "B0_9666",
+      "seed": 9666,
+      "group": "B0",
+      "evaluable": true,
+      "status": "completed"
+    },
+    {
+      "label": "B1_9666",
+      "seed": 9666,
+      "group": "B1",
+      "evaluable": true,
+      "status": "completed"
+    },
+    {
+      "label": "B2_9666",
+      "seed": 9666,
+      "group": "B2",
+      "evaluable": true,
+      "status": "completed"
+    },
+    {
+      "label": "C0_9777",
+      "seed": 9777,
+      "group": "C0",
+      "evaluable": true,
+      "status": "completed"
+    },
+    {
+      "label": "B0_9777",
+      "seed": 9777,
+      "group": "B0",
+      "evaluable": true,
+      "status": "completed"
+    },
+    {
+      "label": "B1_9777",
+      "seed": 9777,
+      "group": "B1",
+      "evaluable": true,
+      "status": "completed"
+    },
+    {
+      "label": "B2_9777",
+      "seed": 9777,
+      "group": "B2",
+      "evaluable": true,
+      "status": "completed"
+    },
+    {
+      "label": "C0_9888",
+      "seed": 9888,
+      "group": "C0",
+      "evaluable": true,
+      "status": "completed"
+    },
+    {
+      "label": "B0_9888",
+      "seed": 9888,
+      "group": "B0",
+      "evaluable": true,
+      "status": "completed"
+    },
+    {
+      "label": "B1_9888",
+      "seed": 9888,
+      "group": "B1",
+      "evaluable": true,
+      "status": "completed"
+    },
+    {
+      "label": "B2_9888",
+      "seed": 9888,
+      "group": "B2",
+      "evaluable": true,
+      "status": "completed"
+    },
+    {
+      "label": "C0_9999",
+      "seed": 9999,
+      "group": "C0",
+      "evaluable": true,
+      "status": "completed"
+    },
+    {
+      "label": "B0_9999",
+      "seed": 9999,
+      "group": "B0",
+      "evaluable": true,
+      "status": "completed"
+    },
+    {
+      "label": "B1_9999",
+      "seed": 9999,
+      "group": "B1",
+      "evaluable": true,
+      "status": "completed"
+    },
+    {
+      "label": "B2_9999",
+      "seed": 9999,
+      "group": "B2",
+      "evaluable": true,
+      "status": "completed"
+    },
+    {
+      "label": "C0_10001",
+      "seed": 10001,
+      "group": "C0",
+      "evaluable": true,
+      "status": "completed"
+    },
+    {
+      "label": "B0_10001",
+      "seed": 10001,
+      "group": "B0",
+      "evaluable": true,
+      "status": "completed"
+    },
+    {
+      "label": "B1_10001",
+      "seed": 10001,
+      "group": "B1",
+      "evaluable": true,
+      "status": "completed"
+    },
+    {
+      "label": "B2_10001",
+      "seed": 10001,
+      "group": "B2",
+      "evaluable": true,
+      "status": "completed"
+    },
+    {
+      "label": "C0_10002",
+      "seed": 10002,
+      "group": "C0",
+      "evaluable": true,
+      "status": "completed"
+    },
+    {
+      "label": "B0_10002",
+      "seed": 10002,
+      "group": "B0",
+      "evaluable": true,
+      "status": "completed"
+    },
+    {
+      "label": "B1_10002",
+      "seed": 10002,
+      "group": "B1",
+      "evaluable": true,
+      "status": "completed"
+    },
+    {
+      "label": "B2_10002",
+      "seed": 10002,
+      "group": "B2",
+      "evaluable": true,
+      "status": "completed"
+    }
+  ],
+  "planned_models": 30,
+  "evaluable_models": 30
+}

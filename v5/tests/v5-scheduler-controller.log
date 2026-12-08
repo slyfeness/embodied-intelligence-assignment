@@ -1,0 +1,81 @@
+2026-12-08T17:12:12Z All four calibration workers completed. M2 freezes the course from development evidence.
+Submitted batch job 215184
+2026-12-08T17:12:54Z M2 passed. Starting the six M3 development branches.
+{"event": "completed", "task": "B0_9022-9022", "returncode": 0, "elapsed_seconds": 1036.0702877100557, "log": "logs/queues/V5-dev-all/B0_9022-9022.1.1796749974510870850.log"}
+{"event": "completed", "task": "B2_9021-9021", "returncode": 0, "elapsed_seconds": 1046.0772925745696, "log": "logs/queues/V5-dev-all/B2_9021-9021.1.1796749974504892002.log"}
+{"event": "completed", "task": "B0_9021-9021", "returncode": 0, "elapsed_seconds": 1388.1068746373057, "log": "logs/queues/V5-dev-all/B0_9021-9021.1.1796749974493097414.log"}
+{"event": "completed", "task": "B1_9021-9021", "returncode": 0, "elapsed_seconds": 1400.1015180498362, "log": "logs/queues/V5-dev-all/B1_9021-9021.1.1796749974498364616.log"}
+{"event": "completed", "task": "B1_9022-9022", "returncode": 0, "elapsed_seconds": 1450.087267966941, "log": "logs/queues/V5-dev-all/B1_9022-9022.1.1796749974517151105.log"}
+{"event": "completed", "task": "B2_9022-9022", "returncode": 0, "elapsed_seconds": 1450.0823254548013, "log": "logs/queues/V5-dev-all/B2_9022-9022.1.1796749974522179564.log"}
+Submitted batch job 215202
+2026-12-08T17:38:18Z M3 passed. Starting six independent formal bases.
+Submitted batch job 215203
+{"event": "completed", "task": "BASE-9888", "returncode": 0, "elapsed_seconds": 576.0464798994362, "log": "logs/queues/V5-base-all/BASE-9888.1.1796751541289531947.log"}
+{"event": "completed", "task": "BASE-9999", "returncode": 0, "elapsed_seconds": 578.0415654554963, "log": "logs/queues/V5-base-all/BASE-9999.1.1796751541295459576.log"}
+{"event": "completed", "task": "BASE-10001", "returncode": 0, "elapsed_seconds": 922.0574000980705, "log": "logs/queues/V5-base-all/BASE-10001.1.1796751541301200787.log"}
+{"event": "completed", "task": "BASE-9666", "returncode": 0, "elapsed_seconds": 924.0796882100403, "log": "logs/queues/V5-base-all/BASE-9666.1.1796751541279961969.log"}
+{"event": "completed", "task": "BASE-9777", "returncode": 0, "elapsed_seconds": 924.0739015247673, "log": "logs/queues/V5-base-all/BASE-9777.1.1796751541283893965.log"}
+{"event": "completed", "task": "BASE-10002", "returncode": 0, "elapsed_seconds": 924.0526624545455, "log": "logs/queues/V5-base-all/BASE-10002.1.1796751541305310240.log"}
+Submitted batch job 215209
+Submitted batch job 215210
+2026-12-08T17:55:49Z Starting formal continuation wave 1.
+{"event": "completed", "task": "B1_9666-9666", "returncode": 0, "elapsed_seconds": 1052.0858934726566, "log": "logs/queues/V5-formal-wave1/B1_9666-9666.1.1796752550071653465.log"}
+{"event": "completed", "task": "B2_9666-9666", "returncode": 0, "elapsed_seconds": 1056.083672080189, "log": "logs/queues/V5-formal-wave1/B2_9666-9666.1.1796752550075525828.log"}
+{"event": "completed", "task": "C0_9666-9666", "returncode": 0, "elapsed_seconds": 1060.0948595348746, "log": "logs/queues/V5-formal-wave1/C0_9666-9666.1.1796752550065677728.log"}
+{"event": "completed", "task": "C0_9777-9777", "returncode": 0, "elapsed_seconds": 1060.0812304317951, "log": "logs/queues/V5-formal-wave1/C0_9777-9777.1.1796752550078659382.log"}
+{"event": "completed", "task": "B0_9666-9666", "returncode": 0, "elapsed_seconds": 1074.0924252420664, "log": "logs/queues/V5-formal-wave1/B0_9666-9666.1.1796752550068256721.log"}
+{"event": "completed", "task": "B0_9777-9777", "returncode": 0, "elapsed_seconds": 1074.0784074142575, "log": "logs/queues/V5-formal-wave1/B0_9777-9777.1.1796752550082159955.log"}
+{"event": "completed", "task": "B1_9777-9777", "returncode": 0, "elapsed_seconds": 1084.0743120294064, "log": "logs/queues/V5-formal-wave1/B1_9777-9777.1.1796752550087260352.log"}
+{"event": "completed", "task": "B2_9777-9777", "returncode": 0, "elapsed_seconds": 1092.0690262634307, "log": "logs/queues/V5-formal-wave1/B2_9777-9777.1.1796752550093192365.log"}
+2026-12-08T18:14:03Z Starting formal continuation wave 2.
+{"event": "completed", "task": "C0_9888-9888", "returncode": 0, "elapsed_seconds": 1048.1097357328981, "log": "logs/queues/V5-formal-wave2/C0_9888-9888.1.1796753643590653246.log"}
+{"event": "completed", "task": "C0_9999-9999", "returncode": 0, "elapsed_seconds": 1054.0865981634706, "log": "logs/queues/V5-formal-wave2/C0_9999-9999.1.1796753643612915060.log"}
+{"event": "completed", "task": "B0_9888-9888", "returncode": 0, "elapsed_seconds": 1058.1058006826788, "log": "logs/queues/V5-formal-wave2/B0_9888-9888.1.1796753643594623595.log"}
+{"event": "completed", "task": "B0_9999-9999", "returncode": 0, "elapsed_seconds": 1058.0821687746793, "log": "logs/queues/V5-formal-wave2/B0_9999-9999.1.1796753643619400820.log"}
+{"event": "completed", "task": "B1_9888-9888", "returncode": 0, "elapsed_seconds": 1070.1020021941513, "log": "logs/queues/V5-formal-wave2/B1_9888-9888.1.1796753643600867190.log"}
+{"event": "completed", "task": "B2_9888-9888", "returncode": 0, "elapsed_seconds": 1074.095462223515, "log": "logs/queues/V5-formal-wave2/B2_9888-9888.1.1796753643605556352.log"}
+{"event": "completed", "task": "B1_9999-9999", "returncode": 0, "elapsed_seconds": 1076.0789711028337, "log": "logs/queues/V5-formal-wave2/B1_9999-9999.1.1796753643624587786.log"}
+{"event": "completed", "task": "B2_9999-9999", "returncode": 0, "elapsed_seconds": 1078.0752110555768, "log": "logs/queues/V5-formal-wave2/B2_9999-9999.1.1796753643629670998.log"}
+2026-12-08T18:32:02Z Starting formal continuation wave 3.
+{"event": "completed", "task": "C0_10002-10002", "returncode": 0, "elapsed_seconds": 1042.0894541088492, "log": "logs/queues/V5-formal-wave3/C0_10002-10002.1.1796754722389234752.log"}
+{"event": "completed", "task": "C0_10001-10001", "returncode": 0, "elapsed_seconds": 1046.1163593214005, "log": "logs/queues/V5-formal-wave3/C0_10001-10001.1.1796754722365294288.log"}
+{"event": "completed", "task": "B0_10001-10001", "returncode": 0, "elapsed_seconds": 1050.1104525420815, "log": "logs/queues/V5-formal-wave3/B0_10001-10001.1.1796754722370834633.log"}
+{"event": "completed", "task": "B0_10002-10002", "returncode": 0, "elapsed_seconds": 1058.0866379383951, "log": "logs/queues/V5-formal-wave3/B0_10002-10002.1.1796754722396303858.log"}
+{"event": "completed", "task": "B1_10002-10002", "returncode": 0, "elapsed_seconds": 1060.080469334498, "log": "logs/queues/V5-formal-wave3/B1_10002-10002.1.1796754722401887266.log"}
+{"event": "completed", "task": "B1_10001-10001", "returncode": 0, "elapsed_seconds": 1064.1056175287813, "log": "logs/queues/V5-formal-wave3/B1_10001-10001.1.1796754722377188073.log"}
+{"event": "completed", "task": "B2_10001-10001", "returncode": 0, "elapsed_seconds": 1068.1011121477932, "log": "logs/queues/V5-formal-wave3/B2_10001-10001.1.1796754722383588679.log"}
+{"event": "completed", "task": "B2_10002-10002", "returncode": 0, "elapsed_seconds": 1068.075715571642, "log": "logs/queues/V5-formal-wave3/B2_10002-10002.1.1796754722408302263.log"}
+Submitted batch job 215225
+2026-12-08T18:50:32Z Started CPU rough evaluations 215226 for 30 models.
+{"event": "completed", "task": "B0_9666-9666", "returncode": 0, "elapsed_seconds": 108.00800126791, "log": "logs/queues/V5-test-all/B0_9666-9666.1.1796755833327373280.log"}
+{"event": "completed", "task": "BASE-9777", "returncode": 0, "elapsed_seconds": 110.09912417456508, "log": "logs/queues/V5-test-all/BASE-9777.1.1796755833245488934.log"}
+{"event": "completed", "task": "BASE-9888", "returncode": 0, "elapsed_seconds": 110.09402392618358, "log": "logs/queues/V5-test-all/BASE-9888.1.1796755833251333039.log"}
+{"event": "completed", "task": "BASE-9999", "returncode": 0, "elapsed_seconds": 110.08736934512854, "log": "logs/queues/V5-test-all/BASE-9999.1.1796755833256768153.log"}
+{"event": "completed", "task": "BASE-10001", "returncode": 0, "elapsed_seconds": 110.03433610498905, "log": "logs/queues/V5-test-all/BASE-10001.1.1796755833263942727.log"}
+{"event": "completed", "task": "BASE-10002", "returncode": 0, "elapsed_seconds": 110.02947061136365, "log": "logs/queues/V5-test-all/BASE-10002.1.1796755833316984136.log"}
+{"event": "completed", "task": "C0_9666-9666", "returncode": 0, "elapsed_seconds": 110.02405801974237, "log": "logs/queues/V5-test-all/C0_9666-9666.1.1796755833322021010.log"}
+{"event": "completed", "task": "BASE-9666", "returncode": 0, "elapsed_seconds": 114.14571924880147, "log": "logs/queues/V5-test-all/BASE-9666.1.1796755833239161375.log"}
+{"event": "completed", "task": "C0_9888-9888", "returncode": 0, "elapsed_seconds": 94.01832347922027, "log": "logs/queues/V5-test-all/C0_9888-9888.1.1796755943384013465.log"}
+{"event": "completed", "task": "C0_9777-9777", "returncode": 0, "elapsed_seconds": 96.05714372731745, "log": "logs/queues/V5-test-all/C0_9777-9777.1.1796755943357211688.log"}
+{"event": "completed", "task": "B0_9777-9777", "returncode": 0, "elapsed_seconds": 96.05141347274184, "log": "logs/queues/V5-test-all/B0_9777-9777.1.1796755943364305810.log"}
+{"event": "completed", "task": "B1_9777-9777", "returncode": 0, "elapsed_seconds": 96.04398984089494, "log": "logs/queues/V5-test-all/B1_9777-9777.1.1796755943370251270.log"}
+{"event": "completed", "task": "B2_9777-9777", "returncode": 0, "elapsed_seconds": 96.03795773722231, "log": "logs/queues/V5-test-all/B2_9777-9777.1.1796755943377837672.log"}
+{"event": "completed", "task": "B0_9888-9888", "returncode": 0, "elapsed_seconds": 92.02428204752505, "log": "logs/queues/V5-test-all/B0_9888-9888.1.1796755947391522577.log"}
+{"event": "completed", "task": "B1_9666-9666", "returncode": 0, "elapsed_seconds": 102.10744300112128, "log": "logs/queues/V5-test-all/B1_9666-9666.1.1796755941343056359.log"}
+{"event": "completed", "task": "B2_9666-9666", "returncode": 0, "elapsed_seconds": 100.10108663886786, "log": "logs/queues/V5-test-all/B2_9666-9666.1.1796755943351678575.log"}
+{"event": "completed", "task": "B1_9888-9888", "returncode": 0, "elapsed_seconds": 96.05919569171965, "log": "logs/queues/V5-test-all/B1_9888-9888.1.1796756037410520669.log"}
+{"event": "completed", "task": "B2_9888-9888", "returncode": 0, "elapsed_seconds": 94.05037125758827, "log": "logs/queues/V5-test-all/B2_9888-9888.1.1796756039422351478.log"}
+{"event": "completed", "task": "C0_9999-9999", "returncode": 0, "elapsed_seconds": 94.04410509951413, "log": "logs/queues/V5-test-all/C0_9999-9999.1.1796756039430583095.log"}
+{"event": "completed", "task": "B0_9999-9999", "returncode": 0, "elapsed_seconds": 94.03748597763479, "log": "logs/queues/V5-test-all/B0_9999-9999.1.1796756039436971666.log"}
+{"event": "completed", "task": "B1_9999-9999", "returncode": 0, "elapsed_seconds": 94.03115006349981, "log": "logs/queues/V5-test-all/B1_9999-9999.1.1796756039443549921.log"}
+{"event": "completed", "task": "B0_10001-10001", "returncode": 0, "elapsed_seconds": 90.0080944262445, "log": "logs/queues/V5-test-all/B0_10001-10001.1.1796756043465961720.log"}
+{"event": "completed", "task": "B2_9999-9999", "returncode": 0, "elapsed_seconds": 96.07538858801126, "log": "logs/queues/V5-test-all/B2_9999-9999.1.1796756039450125050.log"}
+{"event": "completed", "task": "C0_10001-10001", "returncode": 0, "elapsed_seconds": 92.06707938015461, "log": "logs/queues/V5-test-all/C0_10001-10001.1.1796756043458014029.log"}
+{"event": "completed", "task": "B1_10001-10001", "returncode": 0, "elapsed_seconds": 94.04528725892305, "log": "logs/queues/V5-test-all/B1_10001-10001.1.1796756133482693148.log"}
+{"event": "completed", "task": "B2_10001-10001", "returncode": 0, "elapsed_seconds": 94.03749610669911, "log": "logs/queues/V5-test-all/B2_10001-10001.1.1796756133493524104.log"}
+{"event": "completed", "task": "C0_10002-10002", "returncode": 0, "elapsed_seconds": 94.02889256738126, "log": "logs/queues/V5-test-all/C0_10002-10002.1.1796756133501466752.log"}
+{"event": "completed", "task": "B0_10002-10002", "returncode": 0, "elapsed_seconds": 94.02211885899305, "log": "logs/queues/V5-test-all/B0_10002-10002.1.1796756133510379478.log"}
+{"event": "completed", "task": "B1_10002-10002", "returncode": 0, "elapsed_seconds": 94.01436797529459, "log": "logs/queues/V5-test-all/B1_10002-10002.1.1796756133517302015.log"}
+{"event": "completed", "task": "B2_10002-10002", "returncode": 0, "elapsed_seconds": 94.00674001686275, "log": "logs/queues/V5-test-all/B2_10002-10002.1.1796756133524633129.log"}
+Submitted batch job 215255
+2026-12-08T18:58:54Z Final report job 215261 after rough 215226.

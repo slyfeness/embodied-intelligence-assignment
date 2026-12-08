@@ -1,0 +1,41 @@
+test_fixed_and_frontier_preserve_paired_uniform_draw (test_v5.CalibrationProtocol.test_fixed_and_frontier_preserve_paired_uniform_draw) ... ERROR
+test_planned_failure_and_early_recovery_never_inflate_success (test_v5.CalibrationProtocol.test_planned_failure_and_early_recovery_never_inflate_success) ... ERROR
+test_stratification_keeps_frozen_native_order (test_v5.CalibrationProtocol.test_stratification_keeps_frozen_native_order) ... ERROR
+test_tiny_float_split_never_counts_as_one_course_step (test_v5.CalibrationProtocol.test_tiny_float_split_never_counts_as_one_course_step) ... ERROR
+
+======================================================================
+ERROR: test_fixed_and_frontier_preserve_paired_uniform_draw (test_v5.CalibrationProtocol.test_fixed_and_frontier_preserve_paired_uniform_draw)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/file_storage01/home/weiyu/lanyi/projects/go1_push_curriculum/v5-20261208/tests/test_v5.py", line 8, in test_fixed_and_frontier_preserve_paired_uniform_draw
+    from tools.v5_protocol import amplitudes
+ModuleNotFoundError: No module named 'tools.v5_protocol'
+
+======================================================================
+ERROR: test_planned_failure_and_early_recovery_never_inflate_success (test_v5.CalibrationProtocol.test_planned_failure_and_early_recovery_never_inflate_success)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/file_storage01/home/weiyu/lanyi/projects/go1_push_curriculum/v5-20261208/tests/test_v5.py", line 19, in test_planned_failure_and_early_recovery_never_inflate_success
+    from tools.v5_protocol import outcome
+ModuleNotFoundError: No module named 'tools.v5_protocol'
+
+======================================================================
+ERROR: test_stratification_keeps_frozen_native_order (test_v5.CalibrationProtocol.test_stratification_keeps_frozen_native_order)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/file_storage01/home/weiyu/lanyi/projects/go1_push_curriculum/v5-20261208/tests/test_v5.py", line 25, in test_stratification_keeps_frozen_native_order
+    from tools.v5_protocol import indices_by_band
+ModuleNotFoundError: No module named 'tools.v5_protocol'
+
+======================================================================
+ERROR: test_tiny_float_split_never_counts_as_one_course_step (test_v5.CalibrationProtocol.test_tiny_float_split_never_counts_as_one_course_step)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/file_storage01/home/weiyu/lanyi/projects/go1_push_curriculum/v5-20261208/tests/test_v5.py", line 14, in test_tiny_float_split_never_counts_as_one_course_step
+    from tools.v5_protocol import split_updates
+ModuleNotFoundError: No module named 'tools.v5_protocol'
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.009s
+
+FAILED (errors=4)

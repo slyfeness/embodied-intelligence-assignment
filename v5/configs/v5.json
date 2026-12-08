@@ -1,0 +1,20 @@
+{
+  "parent_commit": "70c87581b6ee1d1be12e47a5bae054405ce9b41c",
+  "development_seeds": [9021, 9022],
+  "candidate_formal_seeds": [9666, 9777, 9888, 9999, 10001, 10002],
+  "min_formal_seeds": 4,
+  "calibration": {
+    "population_seed": 529137,
+    "action_seed": 615179,
+    "dose_seed": 167071,
+    "ordering_seed": 964781,
+    "pool_size": 384,
+    "per_band": 100,
+    "fixed": [0, 3, 3.5, 4, 4.5, 5, 5.5, 6],
+    "frontier": [3, 3.5, 4, 4.5, 5, 5.5, 6],
+    "minimum_threshold_spread": 0.06
+  },
+  "candidate_course": {"initial": 3.0, "maximum": 6.0},
+  "mechanism_gate": {"min_split_updates": 100, "dose_bin_width": 0.3},
+  "eval_seeds": {"development": 529883, "base": 273817, "formal": 845497}
+}

@@ -1,0 +1,21 @@
+{
+  "first_rollout": {
+    "stored_raw_actions": true,
+    "observations_match": true,
+    "executed_matches_clip": true,
+    "gaussian_log_prob_max_abs_error": 1.9073486328125e-06,
+    "reward_adjustment_max_abs_error": 0.0,
+    "gae_max_abs_error": 0.0,
+    "normalized_advantage_max_abs_error": 0.0
+  },
+  "actual_timeout": {
+    "rollout_update": 42,
+    "rollout_step": 16,
+    "timeout_rows": 3888,
+    "timeouts_mark_done": true,
+    "reward_bootstrap_max_abs_error": 0.0,
+    "bootstrap": "gamma * rollout-time V(s_t) following installed upstream PPO",
+    "gae_max_abs_error": 0.0,
+    "normalized_advantage_max_abs_error": 0.0
+  }
+}

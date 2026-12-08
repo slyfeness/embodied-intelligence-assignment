@@ -1,0 +1,25 @@
+{
+  "dev": {
+    "path": "v5_dev_manifest.json",
+    "sha256": "4081a34456f0e3f708989c3484d096a26adf21c666ba08e72b395bfa0ed6ef5e",
+    "counts": {
+      "flat": 360
+    }
+  },
+  "base": {
+    "path": "v5_base_manifest.json",
+    "sha256": "e39f2f3c94421f16ae99f7000731f63c52643ae7810c81434263d6dba90b3eeb",
+    "counts": {
+      "flat": 60
+    }
+  },
+  "formal": {
+    "path": "v5_formal_manifest.json",
+    "sha256": "1cb6adca6850fb1efd1dfa4237f986dbe5f846369d8fbbc2a12ed0c991ef522b",
+    "counts": {
+      "flat": 360,
+      "rough": 20,
+      "ood": 60
+    }
+  }
+}

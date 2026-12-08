@@ -1,0 +1,30 @@
+test_early_failure_counted_unplanned_and_easy_ignored (test_v2.CourseFeedback.test_early_failure_counted_unplanned_and_easy_ignored) ... ok
+test_outdated_episode_does_not_contaminate_new_batch (test_v2.CourseFeedback.test_outdated_episode_does_not_contaminate_new_batch) ... ok
+test_same_three_band_gate_and_divergence (test_v2.CourseFeedback.test_same_three_band_gate_and_divergence) ... ok
+test_recovery_can_precede_later_fall (test_v2.EvaluationMetrics.test_recovery_can_precede_later_fall) ... ok
+test_scheduled_fall_before_push_counts_as_recovery_failure (test_v2.EvaluationMetrics.test_scheduled_fall_before_push_counts_as_recovery_failure) ... ok
+test_standing_survives_but_fails_tracking (test_v2.EvaluationMetrics.test_standing_survives_but_fails_tracking) ... ok
+test_zero_is_virtual_only (test_v2.EvaluationMetrics.test_zero_is_virtual_only) ... ok
+test_gae_separates_episodes_and_uses_timeout_reward (test_v3.TestPPOAudit.test_gae_separates_episodes_and_uses_timeout_reward) ... ok
+test_gaussian_raw_log_prob (test_v3.TestPPOAudit.test_gaussian_raw_log_prob) ... ok
+test_kl_matches_torch_and_zero_at_identity (test_v3.TestPPOAudit.test_kl_matches_torch_and_zero_at_identity) ... ok
+test_motion_only_counts_completed_rows_and_penalizes_early_failure (test_v3.TestPPOAudit.test_motion_only_counts_completed_rows_and_penalizes_early_failure) ... ok
+test_auc_uses_fixed_positive_support (test_v4.TestV4.test_auc_uses_fixed_positive_support) ... ok
+test_development_gate_checks_motion_and_auc (test_v4.TestV4.test_development_gate_checks_motion_and_auc) ... ok
+test_lr_cannot_misstate_update (test_v4.TestV4.test_lr_cannot_misstate_update) ... ok
+test_no_push_asserts_physical_force (test_v4.TestV4.test_no_push_asserts_physical_force) ... ok
+test_B0_B1_B2_distinction_and_version (test_v4.TestV4CourseRegression.test_B0_B1_B2_distinction_and_version) ... ok
+test_early_failure_stays_in_primary_denominator (test_v4.TestV4CourseRegression.test_early_failure_stays_in_primary_denominator) ... ok
+test_single_model_formal_test_never_enters_training (test_v4.TestV4FormalRouting.test_single_model_formal_test_never_enters_training) ... ok
+test_episode_started_at_a_boundary_uses_pre_decision_course (test_v5.CalibrationProtocol.test_episode_started_at_a_boundary_uses_pre_decision_course) ... ok
+test_fixed_and_frontier_preserve_paired_uniform_draw (test_v5.CalibrationProtocol.test_fixed_and_frontier_preserve_paired_uniform_draw) ... ok
+test_numerical_fault_stays_in_primary_episode_denominator (test_v5.CalibrationProtocol.test_numerical_fault_stays_in_primary_episode_denominator) ... ok
+test_planned_failure_and_early_recovery_never_inflate_success (test_v5.CalibrationProtocol.test_planned_failure_and_early_recovery_never_inflate_success) ... ok
+test_stratification_keeps_frozen_native_order (test_v5.CalibrationProtocol.test_stratification_keeps_frozen_native_order) ... ok
+test_tiny_float_split_never_counts_as_one_course_step (test_v5.CalibrationProtocol.test_tiny_float_split_never_counts_as_one_course_step) ... ok
+
+----------------------------------------------------------------------
+Ran 24 tests in 0.261s
+
+OK
+V5 calibration signed-config rebuild and independent method: {'episode_rows': 18000, 'rates_checked': 180}
