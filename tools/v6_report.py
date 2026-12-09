@@ -220,6 +220,22 @@ def sampling_distribution(roster, stage):
         dump(cal/f"{stage}_initial_probe.csv",numeric_rows)
 
 
+def motion_and_finiteness(models, numerical):
+    d2=[r for r in models if r["group"]=="D2"]
+    b1=[r for r in models if r["group"]=="B1"]
+    passed=lambda rows: sum(str(r["motion_pass"])=="True" for r in rows)
+    return (f"按各速度档的原门槛，D2 有 {passed(d2)}/{len(d2)} 个最终策略通过，B1 为 {passed(b1)}/{len(b1)}。"
+            f"正式评价记录 {numerical} 个数值异常回合。全部预定回合仍在分母中。")
+
+
+def measured_cost(cost):
+    d2=[r for r in cost if r["group"]=="D2"]
+    if not d2:
+        return ""
+    probe=sum(float(r["probe_seconds"]) for r in d2)
+    total=sum(float(r["wall_seconds"]) for r in d2)
+    return f"D2 的测评平均耗时 {probe/60/len(d2):.2f} 分钟，占完整训练墙钟时间的 {100*probe/total:.1f}%。"
+
 def report():
     audit=RESULT/"feedback_audit"
     m0=load_json(audit/"audit_gate.json")
@@ -315,7 +331,7 @@ def report():
         for comparison,question in (("D2-D0","相对均匀挑战采样"),("D2-D1","周期更新相对只用初始评分"),
                                     ("D2-B1","相对传统全局课程")):
             by_question=next(r for r in pairs if r["comparison"]==comparison and r["metric"]==agg.PRIMARY)
-            lines.append(f"\\n{question}的强扰 AUC 差为 {estimate(by_question)}。")
+            lines.extend(["",f"{question}的强扰 AUC 差为 {estimate(by_question)}。"])
         exposed=RESULT/"v6_formal_sampling_behavior.json"
         if exposed.exists():
             e=load_json(exposed)
@@ -326,8 +342,11 @@ def report():
                 lines.append(f"| {row['seed']} | {row['threshold_rounds']} | {row['exposure_linked_rounds']} |")
             lines.extend(["","[正式采样核对](../results/v6_formal_sampling_behavior.json)"])
         normal=next(r for r in pairs if r["comparison"]=="D2-B1" and r["metric"]=="normal_rmse")
+        numeric=sum(load_json(f)["nonfinite_evaluation_episodes"] for f in
+                    (RESULT/"v6/formal").glob("*/*/*_*.json"))
         if normal["n_seeds"]:
             lines.extend(["",f"D2−B1 平地无扰速度 RMSE 平均差为 {normal['mean']:+.4f} m/s。",
+                          motion_and_finiteness(models,numeric),
                           "三个训练课程的采样幅值和实际施力分布均可逐回合复核。D2、D1、D0 控制允许范围和预计挑战比例，所接触的实际扰动分布仍随采样策略而变。",
                           "[逐模型和配对表](../results/summary/) · [正式逐回合评价](../results/formal/) · [正式训练终态](../results/v6_formal_terminal.json)"])
     tables=schedules(roster)
@@ -341,6 +360,7 @@ def report():
                           f"有测评的分支实际均值为 {mean(r['probe_steps'] for r in active):,.0f} 个额外环境步，"
                           f"占 PPO 步数的 {100*mean(r['probe_steps']/r['ppo_steps'] for r in active):.2f}%。"
                           "账本分列完整预定回合、占位环境和自动重置后的未用步，并记录编译、实测墙钟和整卡显存。",
+                          measured_cost(active),
                           "[成本表](../results/summary/compute_cost.csv) · [实际训练曝光分布](../results/training_exposure/)"])
     lines.extend(["","本结论适用于本轮仿真、速度范围和冻结扰动幅值。可学习性评分反映当前难度，潜在的边际训练收益由正式组间对照估计。"])
     (ROOT/"report/REPORT_V6.md").write_text("\n".join(lines)+"\n")
