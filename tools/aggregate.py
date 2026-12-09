@@ -171,6 +171,24 @@ def run(root=Path(".")):
     for name,values in (("per_seed",trial),("group_metrics",groups),("paired_differences",contrasts),
                         ("training_commands",grid),("push_pairs",pair),("cost",costs),("fixed_command_strata",strata)):
         write_csv(table_dir/f"{name}.csv",values)
+    lines=["# 平地主结果","",
+           "每组为三个正式训练种子的均值 ± 样本标准差。配对差对应同一种子。","",
+           "| 配置 | 联合成功率 | 有效区域覆盖率 | 线速度 RMSE（m/s） | 偏航 RMSE（rad/s） |",
+           "|---|---:|---:|---:|---:|"]
+    lookup={(g["scene"],g["metric"],g["arm"]):g for g in groups}
+    for arm in ARMS:
+        cells=[]
+        for field,scale,unit in (("success",100,"%"),("coverage",100,"%"),("rmse_v",1,""),("rmse_yaw",1,"")):
+            row=lookup["main",field,arm]
+            cells.append(f'{row["mean"]*scale:.3f} ± {row["sd"]*scale:.3f}{unit}')
+        lines.append("| "+arm+" | "+" | ".join(cells)+" |")
+    lines.extend(("", "| 配对 | 成功率差（百分点） | 95% 配对区间 |",
+                  "|---|---:|---:|"))
+    for row in contrasts:
+        if row["scene"]=="main" and row["metric"]=="success":
+            lines.append(f'| {row["comparison"]} | {row["diff"]*100:+.2f} | [{row["ci95_lo"]*100:+.2f}, {row["ci95_hi"]*100:+.2f}] |')
+    lines.extend(("", "[逐种子结果](per_seed.csv) · [分场景指标](group_metrics.csv) · [全量配对差](paired_differences.csv) · [训练成本](cost.csv)"))
+    (table_dir/"MAIN_RESULTS.md").write_text("\n".join(lines)+"\n",encoding="utf-8")
     with (table_dir/"training.jsonl").open("w") as f:
         for row in training:
             f.write(json.dumps(row,separators=(",",":"))+"\n")
