@@ -50,6 +50,19 @@ def criterion(pairs):
     return "在本配置和三个训练种子下，两个主指标未同时支持 G 相对 F 和 B 的稳定优势，量化提升目标尚未完全验收。"
 
 
+def directional_support(pairs):
+    result=[]
+    for comparison_name in ("B - F","G - F","G - B","G-R - G"):
+        row, = [x for x in pairs if x["scene"]=="main" and x["metric"]=="success"
+                and x["comparison"]==comparison_name]
+        seq=[float(row["seed_"+seed]) for seed in ("101","202","303")]
+        increased=sum(x>0 for x in seq)
+        equal=sum(x==0 for x in seq)
+        decreased=sum(x<0 for x in seq)
+        result.append(f"{comparison_name}：升 {increased}、相同 {equal}、降 {decreased}")
+    return "联合成功率的配对方向（各三个种子）为 "+"；".join(result)+"。"
+
+
 def pages():
     summary = Path("results/summary")
     groups = read_csv(summary/"group_metrics.csv")
@@ -183,7 +196,9 @@ G 维护二维的 0/1 开关，已开放格均匀取样。只有完成回合且�
 渲染条带采自同一正式检查点的冻结案例。回放以评估保存的 qpos、qvel、ctrl 为输入，平地和坡面分别四帧。它只说明所展示回合的动作和地形条件，正式指标由全体测试回合计算。所有图的取数文件、受推配对和回放路径由 FIGURE_INDEX 列明。""", ("06_action_penalty_ablation.png",)))
     out.append(Page("十二、结论与局限", f"""{criterion(pairs)}
 
-F、B、G 的对比检验同一 PPO 系统内的课程推进和取样规则，G-R 只用于分析动作变化惩罚。最终政策的整体成功率和有效区域决定量化判断。支持区大小、局部 RMSE、跌倒和耗时解释可能的训练轨迹差异，不替代主指标。训练只使用平地；坡面、外推力和加大噪声的测试给出指定模拟条件下的边界。
+F、B、G 的对比检验同一 PPO 系统内的课程推进和取样规则，G-R 只用于分析动作变化惩罚。最终政策的整体成功率和有效区域决定量化判断。支持区大小、局部 RMSE、跌倒和耗时解释可能的训练轨迹差异，不替代主指标。{directional_support(pairs)}
+
+训练只使用平地；坡面、外推力和加大噪声的测试给出指定模拟条件下的边界。
 
 每组只有三个独立训练种子，配对区间对单一种子波动敏感。固定指令训练代表机制在本程序中的实现，地形角度、命令范围和扰动条件均限制外推。项目只验证仿真。扩展到其他种子、地形和真实机器需要额外验证。
 
