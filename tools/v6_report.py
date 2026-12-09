@@ -268,6 +268,26 @@ def report():
             lines.extend(["未满足开发门槛，按冻结协议停止正式比较。可学习性分数衡量困难任务的当前表现区间，开发数据能检验采样响应与运动稳定性。D2 对 D0、D1、B1 的正式抗扰收益本轮未测。",""])
     else:
         lines.append("开发验收尚未完成。正式实验未生成可汇报结论。")
+    base_path=RESULT/"v6_base_gate.json"
+    if base_path.exists():
+        base=load_json(base_path)
+        lines.extend(["", "## 正式基础策略资格","",
+                      f"共训练 {len(base['all_seeds'])} 个预先锁定的 BASE，{len(base['eligible'])} 个通过资格；"
+                      f"合格种子为 {base['eligible']}。全部失败权重和逐回合结果保留。",""])
+        for row in base["rows"]:
+            if row["motion_pass"] or "motion" not in row:
+                continue
+            seed=row["seed"]
+            path=RESULT/"v6/base/BASE"/str(seed)/"0850_flat.csv"
+            raw=load_csv(path)
+            for b in row["motion"]["failed_bands"]:
+                band=[r for r in raw if int(r["speed_bin"])==b]
+                rmse=mean(float(r["fixed_horizon_rmse"]) for r in band)
+                survival=mean(r["survived"]=="True" for r in band)
+                track=mean(float(r["tracking_reward_full_horizon"]) for r in band)
+                lines.append(f"- 种子 {seed}，{'低中高'[b]}速档。RMSE {rmse:.3f} m/s，存活率 {survival:.1%}，"
+                             f"跟踪得分 {track:.3f}。")
+        lines.extend(["","[资格账本](../results/v6_base_gate.json) · [独立基础评价](../results/base/)"])
     terminal=RESULT/"v6_formal_terminal.json"
     if terminal.exists():
         official=load_json(terminal)
