@@ -84,7 +84,7 @@ def eval_job(arm,seed,n,scope,scenes,trace=False,smoke=False):
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument("phase",choices=("smoke","smoke-eval","development","development-eval","formal","formal-eval"))
+    p.add_argument("phase",choices=("smoke","smoke-eval","development","development-eval","formal","formal-eval","verify"))
     a=p.parse_args()
     plan=json.loads(Path("configs/development.json").read_text())
     seed=plan["development_seed"]
@@ -107,6 +107,18 @@ def main():
             schedule.extend([(arm,seed) for arm in batch])
         dump("results/formal_schedule.json",schedule)
         dispatch(a.phase,[train_job(arm,seed,"formal") for arm,seed in schedule])
+    elif a.phase=="verify":
+        frozen=json.loads(Path("configs/frozen.json").read_text())
+        updates=frozen["training"]["updates"]
+        rows=list(csv.DictReader((Path("results/formal/G_101")/f"{updates:04d}"/"straight.csv").open()))
+        ranked=sorted(rows,key=lambda row:(row["success"]!="True",row["stop"]!="HORIZON",
+                                            float(row["rmse_v"]),int(row["episode"])))
+        case=ranked[0]["episode"]
+        dispatch(a.phase,[("G_101","eval.verify_minimal",
+            [f"logs/formal/G_101/update_{updates:04d}.pt","--case",case,"--out","results/replay_g101"])])
+        row=list(csv.DictReader(Path("results/replay_g101/straight.csv").open()))[0]
+        assert row["seed"]==ranked[0]["seed"],case
+        dump("results/replay_g101/check.json",dict(case=int(case),original=ranked[0],replay=row))
     else:
         frozen=json.loads(Path("configs/frozen.json").read_text())
         updates=frozen["training"]["updates"]

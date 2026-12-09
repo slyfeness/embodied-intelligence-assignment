@@ -206,7 +206,14 @@ def evaluate(checkpoint,scenes,manifest,config,out,trace=False,smoke=False):
             writer.writerows(rows)
         record=dict(episodes=len(trials),checkpoint_sha256=trained_sha,csv_sha256=sha(dest),
                     seconds=time.perf_counter()-started,simulator=sim.mjx_model.impl.value,
-                    numerical=sum(r["stop"]=="NUMERICAL" for r in rows))
+                    numerical=sum(r["stop"]=="NUMERICAL" for r in rows),control_dt=sim.dt,
+                    physics_dt=float(sim.mj_model.opt.timestep),n_substeps=sim.n_substeps)
+        if scenario=="slope":
+            floor=sim.mj_model.geom("floor").id
+            record["floor_quaternion"]=sim.mj_model.geom_quat[floor].tolist()
+            record["floor_slope_deg"]=float(np.rad2deg(2*np.arccos(record["floor_quaternion"][0])))
+            assert np.isclose(record["floor_slope_deg"],options["slope_deg"]),record
+
         if snapshots:
             selected=next((i for i,r in enumerate(rows) if r["steps"]>299),None)
             wanted=(0,49,149,299)
