@@ -129,8 +129,10 @@ def training(root):
     result={}
     for source in sorted((root/"results/training_exposure").glob("*/*.csv.gz")):
         label=source.name.removesuffix(".csv.gz")
-        seed=label.split("_")[-1]
-        timeline=root/"training/diagnostic"/label/seed/"sampling_timeline.jsonl"
+        matches=list((root/"training/diagnostic"/label).glob("*/sampling_timeline.jsonl"))
+        if len(matches)!=1:
+            raise ValueError(f"Expected exactly one archived timeline for {label}: {matches}")
+        timeline=matches[0]
         initialized=[json.loads(line) for line in timeline.read_text().splitlines()]
         expected=rows(source.with_name(label+"_bins.csv"))
         counts=defaultdict(lambda:dict.fromkeys(("starts","completed","used_control_steps","exposed",
