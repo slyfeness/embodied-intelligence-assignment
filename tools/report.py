@@ -111,7 +111,7 @@ F 根据消耗的训练预算推进，达到 25% 时开放中心 4×4，达到 5
 G 维护二维的 0/1 开关，已开放格均匀取样。只有完成回合且当前命令的线速度、偏航速度两个归一化跟踪分量均 ≥0.8 时，开放所在格的上下左右相邻格。越界邻居忽略；打开状态不回退。批量回合同时到期时取所有合法更新的并集。G-R 使用同一更新规则，奖励改动仅发生于动作变化项。
 
 这些规则分别影响早期探索、样本分配和组合指令难度。覆盖的测试指标按公共固定集计算。开放的训练格数同时记录，用于分辨有没有因为低支持区域而出现追踪成绩偏高。""", ("01_curriculum_mechanisms.png",)))
-    out.append(Page("五、域随机化、开发和正式冻结", f"""训练逐并行环境采样原生物理随机化。地面摩擦 U(0.4,1.0)；连杆质量乘 U(0.9,1.1)，机身另加 U(−1,1) kg；质心每轴增加 U(−0.05,0.05) m；关节静态摩擦乘 U(0.9,1.1)，armature 乘 U(1,1.05)，参考关节姿态增加 U(−0.05,0.05) rad。rubrics 使用原生数组而非只查声明，每次运行的 randomization.json 给出分布到环境后的实际极值。
+    out.append(Page("五、域随机化、开发和正式冻结", f"""训练逐并行环境采样原生物理随机化。地面摩擦 U(0.4,1.0)；连杆质量乘 U(0.9,1.1)，机身另加 U(−1,1) kg；质心每轴增加 U(−0.05,0.05) m；关节静态摩擦乘 U(0.9,1.1)，armature 乘 U(1,1.05)，参考关节姿态增加 U(−0.05,0.05) rad。运行核验直接读取原生物理数组，每次运行的 randomization.json 给出分布到环境后的实际极值。
 
 开发种子为 9001。先在一组 128 并行环境上跑通四种课程的原生 PPO 更新，检查观察、动作、loss 有限值及从空优化器到训练后状态。固定课程完成一次开发训练，并用开发清单看 250、500、1000 更新的表现。报告冻结的正式种子为 101、202、303；正式测试清单种子为 {protocol['evaluation']['seed']}。开发模型未参与正式比较。
 
@@ -235,6 +235,7 @@ def build(details, font_path):
     for idx, part in enumerate(details, 1):
         md.extend(["## "+part.title, "", part.text, ""])
         md.extend(f"![{item}](../figures/{item})" for item in part.figures)
+        md.append("")
         page = document.new_page(width=width,height=height)
         writer = pdf.TextWriter(page.rect)
         page.draw_line((margin,63),(width-margin,63),color=bright,width=.8)
