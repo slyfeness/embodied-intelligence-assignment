@@ -32,6 +32,8 @@ def main():
         jobs=[(f"native_{seed}_{n}","stage1.diagnose",
                [base/"native"/profile/str(seed)/f"update_{n:04d}.pt",base/"native_eval"/profile/f"{seed}_{n}",
                 "--suite",request]) for seed in seeds for n in updates]
+    if a.phase=="formal-eval":
+        jobs.append(("stock_playcheck_9001","stage1.native_playcheck",[]))
     dispatch("stage1-"+a.phase,jobs)
 
 
