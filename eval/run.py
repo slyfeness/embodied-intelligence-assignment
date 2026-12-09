@@ -139,6 +139,8 @@ def render_frames(env,frames,case,scenario,path):
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
     import numpy as np
+    env.mj_model.vis.global_.offwidth=1280
+    env.mj_model.vis.global_.offheight=720
     with mujoco.Renderer(env.mj_model,height=720,width=1280) as renderer:
         plt_fig,axes=plt.subplots(2,2,figsize=(13,8))
         for axis,(tick,qpos,qvel,ctrl) in zip(axes.flat,frames,strict=True):

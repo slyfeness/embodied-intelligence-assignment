@@ -86,14 +86,15 @@ def run(args):
     cfg.max_iterations=spec["updates"]
     cfg.num_steps_per_env=spec["rollout_steps"]
     runner=OnPolicyRunner(bridge,cfg.to_dict(),str(output),device="cuda:0")
-    assert (bridge.num_obs,bridge.num_privileged_obs,bridge.num_actions)==(48,123,12)
+    actor_dim,critic_dim=bridge.num_obs[0],bridge.num_privileged_obs[0]
+    assert (actor_dim,critic_dim,bridge.num_actions)==(48,123,12)
     assert not runner.alg.optimizer.state
     assert bridge.runtime_config.reward_config.scales.action_rate==(0. if args.arm=="G-R" else -.01)
     dump(output/"randomization.json",randomization_audit(bridge))
     initial=init_sha(runner.alg.policy.state_dict())
     dump(output/"effective_config.json",dict(method=args.arm,seed=args.seed,scope=args.kind,settings=spec,
         config_sha256=sha(args.config),rsl_rl=cfg.to_dict(),go1=bridge.runtime_config.to_dict(),init_model_sha256=initial,
-        actor_dim=bridge.num_obs,critic_dim=bridge.num_privileged_obs,action_dim=bridge.num_actions,
+        actor_dim=actor_dim,critic_dim=critic_dim,action_dim=bridge.num_actions,
         gpu=torch.cuda.get_device_name(0),slurm_job=os.getenv("SLURM_JOB_ID"),slurm_step=os.getenv("SLURM_STEP_ID")))
     checkpoints={0,spec["updates"]}
     if not args.smoke:
