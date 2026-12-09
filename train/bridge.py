@@ -55,6 +55,7 @@ class CourseBridge(RSLRLBraxWrapper):
                          randomization_fn=domain_randomize,device_rank=0)
         self.native=env
         self.runtime_config=cfg
+        self.cfg=cfg.to_dict()  # RSL-RL 3.2 logger's environment metadata contract.
         self.clock=0
         self.mask=method.initial()
         self.packets=[]

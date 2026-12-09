@@ -18,3 +18,5 @@ MuJoCo Playground v0.2.0 锁定在 `124a73fa3303f75a62f8fe04d329b829ed0ebdfb`（
 - 评估使用相同官方 Go1 物理任务，公共分层平地网格覆盖全部 36 格。复杂地形是一块已知倾角的斜坡。扰动只用于测试，匹配有推和无推的初始条件、噪声种子和指定时刻；固定时域误差保留失败惩罚。静态评估不调用课程更新。
 
 [官方 Go1 环境和奖励](https://github.com/google-deepmind/mujoco_playground/blob/124a73fa3303f75a62f8fe04d329b829ed0ebdfb/mujoco_playground/_src/locomotion/go1/joystick.py) · [官方域随机化](https://github.com/google-deepmind/mujoco_playground/blob/124a73fa3303f75a62f8fe04d329b829ed0ebdfb/mujoco_playground/_src/locomotion/go1/randomize.py) · [官方 RSL-RL 入口](https://github.com/google-deepmind/mujoco_playground/blob/124a73fa3303f75a62f8fe04d329b829ed0ebdfb/learning/train_rsl_rl.py)
+
+RSL-RL 3.2.0 的 runner 要求 VecEnv 提供 cfg 供日志记录，Playground v0.2.0 的桥接类没有暴露这一属性。本工程适配层提供实际原生配置的字典。冒烟失败日志保留。该修改不介入物理、动作、奖励和 PPO 更新。
