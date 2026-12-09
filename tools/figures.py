@@ -50,7 +50,8 @@ def mechanism():
 
 
 def curves(trial,training):
-    fig,(a,b)=plt.subplots(1,2,figsize=(12,5.3))
+    train_fig,a=plt.subplots(figsize=(10.8,5.3))
+    test_fig,b=plt.subplots(figsize=(10.8,5.3))
     for arm in ARMS:
         sequences=[]
         for seed in SEEDS:
@@ -78,7 +79,8 @@ def curves(trial,training):
     a.set(xlabel="PPO update",ylabel="Native return per completed episode",title="Training · seed mean ± SD")
     b.set(xlabel="PPO update",ylabel="Joint success rate",title="Fixed held-out grid · three training seeds")
     a.legend();b.legend()
-    save(fig,"02_reward_and_fixed_evaluation.png")
+    save(train_fig,"02_training_reward.png")
+    save(test_fig,"09_fixed_grid_learning.png")
 
 
 def support(grid):
@@ -117,19 +119,25 @@ def final_grid(updates):
 
 
 def bars(trial,updates):
-    curves=(("main","success","Joint grid success"),("main","coverage","Eligible grid coverage"),
-            ("slope","success","Slope tracking"),("push","recovered","Push recovery and survival"),
-            ("noise0","success","Noise test (0×)"),("noise1","success","Noise test (1×)"),("noise2","success","Noise test (2×)"))
-    fig,axes=plt.subplots(2,4,figsize=(15.2,8.2))
-    for ax,(sc,metric,title) in zip(axes.flat,curves):
-        for i,arm in enumerate(ARMS):
-            values=[float(x[metric]) for x in trial if x["arm"]==arm and int(x["update"])==updates and x["scene"]==sc]
-            assert len(values)==3
-            ax.bar(i,mean(values),yerr=stdev(values),color=PALETTE[arm],width=.7,alpha=.75,capsize=3)
-            ax.scatter([i-.07,i,i+.07],values,c="#282b30",s=20,zorder=5)
-        ax.set(title=title,ylim=(0,1.12),xticks=range(4),xticklabels=ARMS,ylabel="Fraction")
-    axes.flat[-1].axis("off")
-    save(fig,"05_success_coverage_and_scenarios.png")
+    primary=(("main","success","Joint grid success"),("main","coverage","Eligible grid coverage"))
+    general=(("straight","success","Straight tracking"),("slope","success","Slope tracking"),
+             ("push","recovered","Push recovery and survival"),("noise0","success","Noise test (0×)"),
+             ("noise1","success","Noise test (1×)"),("noise2","success","Noise test (2×)"))
+
+    for dimensions,size,spec,filename in (
+        ((1,2),(11.3,5.3),primary,"05_success_and_coverage.png"),
+        ((2,3),(13.5,8.0),general,"10_generalization_scenarios.png"),
+    ):
+        fig,axes=plt.subplots(*dimensions,figsize=size)
+        for ax,(sc,metric,title) in zip(axes.flat,spec,strict=True):
+            for i,arm in enumerate(ARMS):
+                values=[float(x[metric]) for x in trial if x["arm"]==arm and int(x["update"])==updates and x["scene"]==sc]
+                assert len(values)==3
+                ax.bar(i,mean(values),yerr=stdev(values),color=PALETTE[arm],width=.7,alpha=.75,capsize=3)
+                ax.scatter([i-.07,i,i+.07],values,c="#282b30",s=20,zorder=5)
+            ax.set(title=title,ylim=(0,1.12),xticks=range(4),xticklabels=ARMS,ylabel="Fraction")
+        save(fig,filename)
+
     f,axes=plt.subplots(1,2,figsize=(10.8,5.2))
     for ax,field,label in zip(axes,("action_change","success"),("Episode action variation","Joint success rate"),strict=True):
         for seed in SEEDS:
@@ -155,13 +163,15 @@ def main():
         copy2(png,FIG/f"{index}_{scene}_keyframes.png")
     index=(
         ("01_curriculum_mechanisms.png","课程规则示意","curriculum/method.py"),
-        ("02_reward_and_fixed_evaluation.png","训练曲线、固定测评","results/summary/training.jsonl、results/summary/per_seed.csv"),
+        ("02_training_reward.png","训练奖励曲线","results/summary/training.jsonl"),
         ("03_actual_box_grid_progress.png","B/G 的开放步序","results/summary/training_commands.csv"),
         ("04_final_tracking_error_heatmaps.png","各格固定时域误差","results/formal 各模型最后一轮 main.csv"),
-        ("05_success_coverage_and_scenarios.png","覆盖、复杂地形、扰动和噪声","results/summary/per_seed.csv"),
+        ("05_success_and_coverage.png","联合成功率与有效区域覆盖率","results/summary/per_seed.csv"),
         ("06_action_penalty_ablation.png","G 与 G-R 配对","results/summary/per_seed.csv"),
         ("07_straight_keyframes.png","平地真实回放",str(source/"straight_frames.npz")),
         ("08_slope_keyframes.png","斜坡真实回放",str(source/"slope_frames.npz")),
+        ("09_fixed_grid_learning.png","固定测试集的学习曲线","results/summary/per_seed.csv"),
+        ("10_generalization_scenarios.png","直行、复杂地形、扰动和噪声","results/summary/per_seed.csv"),
     )
     text=["# 图片和数据来源","","| 图 | 内容 | 底层数据或实现 |","|---|---|---|"]
     text.extend(f"| [{name}]({name}) | {label} | {raw} |" for name,label,raw in index)

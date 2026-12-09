@@ -77,7 +77,7 @@ Rapid Locomotion 第 III-D 节描述两种基于表现的扩展。矩形课程�
 
 本项目使用 MuJoCo Playground 的 Go1 任务[3]与原生 RSL-RL PPO。研究对象是课程规则在 Go1 仿真中的效果。在相同策略网络和交互预算下，B−F 对照时钟扩展和成绩扩展，G−B 对照联动和独立扩展，G−F 比较整体效果，G-R−G 检查动作平滑权重的影响。
 
-本文自主实现课程状态维护、共同任务边界、逐步回执、固定评估和统计，保留官方 Go1 物理、原生 PPO 和策略网络。实验限于平地训练及指定仿真测试；真机和跨平台复现不在实验范围。"""))
+本文自主实现课程状态维护、共同任务边界、逐步回执、固定评估和统计。指令与步态的关系也见文献[4]。本项目保留官方 Go1 物理、原生 PPO 和策略网络。实验限于平地训练及指定仿真测试；真机和跨平台复现不在实验范围。"""))
     out.append(Page("二、控制任务与感知", """MDP 的仿真状态包含机身位置和姿态、关节位置和速度、接触、上个动作和当前目标。每回合命令 c=(vx,0,ωz) 固定。控制周期 0.02 s，由 5 个 0.004 s 物理步组成。动作是 12 个关节的目标偏移，a 裁剪到 [−1,1] 再乘 0.5，加上 Go1 home 关节角。控制采取官方位置执行器。机身向上轴的世界 z 分量小于零判跌倒，正常回合至 1000 步。
 
 Actor 使用 48 维带噪观测。依次为机体系线速度 (3)、陀螺角速度 (3)、投影重力 (3)、关节位置相对 home (12)、关节速度 (12)、前次动作 (12) 和指令 (3)。每维加性均匀噪声 ε∼U(−s,s)。前五类的 s 分别为 0.1、0.2、0.05、0.03、1.5。动作和指令不加噪。评估对原默认强度使用 0、1、2 倍，配用同一组噪声种子。
@@ -124,10 +124,10 @@ G 维护二维的 0/1 开关，已开放格均匀取样。只有完成回合且�
 
 直行使用 0.4、0.8、1.2 m/s 三档。斜坡 {e['slope_deg']:.0f}°，用 0.4 m/s 加 0 或 0.5 rad/s。推力在统一 0.8 m/s 指令下，第 5 s 开始，正负横向交替，持续 {e['push_ticks']*0.02:.2f} s，半正弦参数 {e['push_peak_n']:.0f} N，另有同 seed 无外力对照。记录离散峰值和冲量，恢复要求推力结束后 2 s 内连续 0.5 s 满足平移跟踪误差小于 0.2 m/s、横滚和俯仰绝对值均小于 15°，且最终存活；受推前失败留在分母。推力只用于评估。
 
-每个模型先按各场景求均值，随后以训练种子为单位给出均值、标准差和三个配对差。95% 区间用自由度 2 的 Student t，适合说明不确定性；本项目没有把同一策略的测试回合用作额外训练种子。"""))
+每个模型先按各场景求均值，随后以训练种子为单位给出均值、标准差和三个配对差。95% 区间用自由度 2 的 Student t，用于报告小样本不确定性[5]。统计按训练种子进行。"""))
     out.append(Page("七、训练过程与样本效率", f"""从有效训练时域统计两个课程反馈，失败回合也保留。不同课程看过的指令分布不同，因此把训练奖励用于描述同一组内的学习过程，并用五次相同测试清单的成功率比较样本效率。检查点按固定预算时间取，最终结果使用最后一次。课程输出分开记录完成的任务和结束时仍活跃的任务。原始运行配置、模型和逐回合作用反馈可以用发布资产复算。
 
-每个模型的总体环境交互率（环境步/秒，包含初始化和保存）范围为 {min(float(r['steps_per_s']) for r in costs):.0f} 至 {max(float(r['steps_per_s']) for r in costs):.0f}，端到端时间为 {min(float(r['elapsed_seconds']) for r in costs):.1f} 至 {max(float(r['elapsed_seconds']) for r in costs):.1f} s。训练过程分开记录收集和 PPO 更新耗时，并由四卡设备监控日志补充测量。不同种子的真实执行耗时保存在 cost.csv，没有根据时间差另给任何方法增加更新次数。""", ("02_reward_and_fixed_evaluation.png",)))
+每个模型的总体环境交互率（环境步/秒，包含初始化和保存）范围为 {min(float(r['steps_per_s']) for r in costs):.0f} 至 {max(float(r['steps_per_s']) for r in costs):.0f}，端到端时间为 {min(float(r['elapsed_seconds']) for r in costs):.1f} 至 {max(float(r['elapsed_seconds']) for r in costs):.1f} s。训练过程分开记录收集和 PPO 更新耗时，并由四卡设备监控日志补充测量。不同种子的真实执行耗时保存在 cost.csv，没有根据时间差另给任何方法增加更新次数。""", ("02_training_reward.png","09_fixed_grid_learning.png")))
     out.append(Page("八、平地联合跟踪与配对结果", f"""主指标均值±标准差，括号依序为种子 101、202、303。联合成功率（%）：
 {series(groups,"main","success")}
 有效区域覆盖率（%）：
@@ -149,7 +149,7 @@ G 维护二维的 0/1 开关，已开放格均匀取样。只有完成回合且�
 {comparison(pairs,"G - F","coverage")}
 {comparison(pairs,"G - B","coverage")}
 
-固定协议下，最终主网格合计 {validation['main_episodes']} 回合，所有正式评估共 {validation['evaluated_rows']} 回合，其中数值异常 {validation['evaluated_numerical_episodes']} 回合。比较一并展示覆盖和失败惩罚，以免靠减少测试的高难指令获得优势。"""))
+固定协议下，最终主网格合计 {validation['main_episodes']} 回合，所有正式评估共 {validation['evaluated_rows']} 回合，其中数值异常 {validation['evaluated_numerical_episodes']} 回合。比较一并展示覆盖和失败惩罚，以免靠减少测试的高难指令获得优势。""", ("05_success_and_coverage.png",)))
     progress = []
     for arm in ARMS:
         rows = [r for r in costs if r["arm"] == arm]
@@ -171,7 +171,7 @@ G 维护二维的 0/1 开关，已开放格均匀取样。只有完成回合且�
 {series(groups,"noise1","success")}
 {series(groups,"noise2","success")}
 
-同命令、同初态、同噪声种子对照，使推力测试的路径差异可由 push_pairs.csv 追溯。坡面使用名义机器人参数，和训练的域随机化设置分开。分速度的直行与坡面分层结果可见 fixed_command_strata.csv。""", ("05_success_coverage_and_scenarios.png",)))
+同命令、同初态、同噪声种子对照，使推力测试的路径差异可由 push_pairs.csv 追溯。坡面使用名义机器人参数，和训练的域随机化设置分开。分速度的直行与坡面分层结果可见 fixed_command_strata.csv。""", ("10_generalization_scenarios.png",)))
     out.append(Page("十一、消融、姿态与真实回放", f"""动作变化量按每回合 Σ_tΣ_j (a_t,j−a_(t−1),j)² 累加，区间为该回合实际控制步，单位为动作平方；提前跌倒的累计量可能偏小，需和跌倒率及有效步一起阅读。G-R 只移除动作变化惩罚。平地主网格的动作变化量：
 {series(groups,"main","action_change",2)}
 {comparison(pairs,"G-R - G","action_change")}

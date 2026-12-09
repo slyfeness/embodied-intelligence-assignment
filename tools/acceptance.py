@@ -25,7 +25,7 @@ def flow():
             pic.load()
             assert pic.width >= 1280 and pic.height >= 720, image
             figures.append(dict(file=str(image),dims=list(pic.size),sha256=sha(image)))
-    assert len(figures) == 8 and len({f["sha256"] for f in figures}) == 8
+    assert len(figures) == 10 and len({f["sha256"] for f in figures}) == 10
     frames = []
     for scene in ("straight", "slope"):
         path = root/"formal"/"G_101"/f"{epochs:04d}"/f"{scene}_frames.npz"
@@ -78,7 +78,7 @@ def flow():
             page.get_pixmap(matrix=pdf.Matrix(.9,.9)).save(preview/f"page-{i:02d}.jpg",jpg_quality=65)
         pages.append(dict(page=i,text_chars=len(extracts),image_count=len(page.get_images())))
     assert 12 <= len(pages)-2 <= 20
-    assert sum(p["image_count"] for p in pages) >= 8
+    assert sum(p["image_count"] for p in pages) >= 10
     replay=json.loads((root/"replay_g101/check.json").read_text())
     assert replay["original"]["seed"]==replay["replay"]["seed"]
     assert replay["original"]["vx"]==replay["replay"]["vx"]
