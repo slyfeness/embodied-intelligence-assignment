@@ -1,0 +1,32 @@
+{
+  "experiment": "D0_11033",
+  "condition": {
+    "seed": 11033,
+    "group": "D0",
+    "may_push": true,
+    "updates": 250,
+    "epochs": 5,
+    "learning_rate": 3e-05,
+    "environments": 4096,
+    "smoke": false,
+    "source": "/file_storage01/home/weiyu/lanyi/projects/go1_push_curriculum/v6-20261209/logs/base/11033/final.pt",
+    "source_sha256": "846672efe148cb9622b49725484832f5e73214d3eddfc28dbf775979566d1186",
+    "shared_probe": "results/shared_initial_probes/11033/frozen.json",
+    "shared_probe_sha256": "66d6169fba3828cb5884c25d21a847a31546828f0badab7f35c679e7ff156a4b",
+    "speed_probabilities": [
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333
+    ],
+    "conditional_no_force": [
+      0.3,
+      0.3,
+      0.3
+    ],
+    "set_probs": false
+  },
+  "plan_sha256": "7a7a4be71f8694c39a9fa088999b33c0bc53b18106978d94c2ba4949eb12fa2c",
+  "code_version": "39d66941918e6592faa5deb1de4544bdf5833588",
+  "source_sha256": "af439e062a7cdc5f4730453471059b10ebbf8023ff07d0947887b8a5a3f61d80",
+  "initial_checkpoint": "846672efe148cb9622b49725484832f5e73214d3eddfc28dbf775979566d1186"
+}

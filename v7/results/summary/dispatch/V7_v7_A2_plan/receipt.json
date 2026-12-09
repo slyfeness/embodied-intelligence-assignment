@@ -1,0 +1,20 @@
+{
+  "done": [
+    {
+      "event": "completed",
+      "task": "A2_11011",
+      "returncode": 0,
+      "elapsed_seconds": 314.02344116196036,
+      "log": "logs/queues/V7_v7_A2_plan/A2_11011.1.1796821915668860476.log"
+    },
+    {
+      "event": "completed",
+      "task": "A2_11033",
+      "returncode": 0,
+      "elapsed_seconds": 314.01771942712367,
+      "log": "logs/queues/V7_v7_A2_plan/A2_11033.1.1796821915673738227.log"
+    }
+  ],
+  "failures": [],
+  "wall_seconds": 314.24189503118396
+}

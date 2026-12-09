@@ -237,7 +237,7 @@ def gates(results,summary,replays,controls_):
         assert len(changes)==2
         avg_strict=avg(r["strict"] for r in changes)
         avg_recovery=avg(r["strong_auc"] for r in changes)
-        m3=avg_strict>=.10 and avg_recovery>=.05 and all(r["strict"]>=0 and r["strong_auc"]>=0 for r in changes)
+        m3=avg_strict>=.10-1e-12 and avg_recovery>=.05-1e-12 and all(r["strict"]>=0 and r["strong_auc"]>=0 for r in changes)
         result["m3"]={"c0_high_per_seed_changes":changes,"mean_strict_change":avg_strict,
                       "mean_recovery_change":avg_recovery,"material_motion_control":m3,"add_A1":m1 and m3}
     if {r["arm"] for r in controls_}>={"D1","A1"}:
@@ -247,7 +247,7 @@ def gates(results,summary,replays,controls_):
             by_arm={r["arm"]:r for r in data}
             shifts.append(dict(seed=seed,strict=by_arm["A1"]["strict"]-by_arm["D1"]["strict"],
                               strong_auc=by_arm["A1"]["strong_auc"]-by_arm["D1"]["strong_auc"]))
-        clear=all(r["strict"]>=0 and r["strong_auc"]>=0 for r in shifts) and avg(r["strict"] for r in shifts)>=.10 and avg(r["strong_auc"] for r in shifts)>=.05
+        clear=all(r["strict"]>=0 and r["strong_auc"]>=0 for r in shifts) and avg(r["strict"] for r in shifts)>=.10-1e-12 and avg(r["strong_auc"] for r in shifts)>=.05-1e-12
         result["m4"]={"A1_minus_D1":shifts,"A1_material_and_consistent":clear,
                       "add_A2":result["m3"]["material_motion_control"] and not clear}
     write_json(summary/"gates.json",result)

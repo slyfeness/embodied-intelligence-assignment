@@ -1,0 +1,16 @@
+{"event": "start", "task": "C0_11011", "device": "1", "log": "logs/queues/V7_v7_train_plan/C0_11011.1.1796820802527328284.log"}
+{"event": "start", "task": "B1_11011", "device": "3", "log": "logs/queues/V7_v7_train_plan/B1_11011.1.1796820802532317221.log"}
+{"event": "start", "task": "D0_11011", "device": "4", "log": "logs/queues/V7_v7_train_plan/D0_11011.1.1796820802538843441.log"}
+{"event": "start", "task": "D1_11011", "device": "5", "log": "logs/queues/V7_v7_train_plan/D1_11011.1.1796820802544785576.log"}
+{"event": "completed", "task": "C0_11011", "returncode": 0, "elapsed_seconds": 328.0370650719851, "log": "logs/queues/V7_v7_train_plan/C0_11011.1.1796820802527328284.log"}
+{"event": "completed", "task": "B1_11011", "returncode": 0, "elapsed_seconds": 328.03091799095273, "log": "logs/queues/V7_v7_train_plan/B1_11011.1.1796820802532317221.log"}
+{"event": "start", "task": "C0_11033", "device": "1", "log": "logs/queues/V7_v7_train_plan/C0_11033.1.1796821130569946227.log"}
+{"event": "start", "task": "B1_11033", "device": "3", "log": "logs/queues/V7_v7_train_plan/B1_11033.1.1796821130576815867.log"}
+{"event": "completed", "task": "D0_11011", "returncode": 0, "elapsed_seconds": 330.0381482373923, "log": "logs/queues/V7_v7_train_plan/D0_11011.1.1796820802538843441.log"}
+{"event": "completed", "task": "D1_11011", "returncode": 0, "elapsed_seconds": 330.03228583931923, "log": "logs/queues/V7_v7_train_plan/D1_11011.1.1796820802544785576.log"}
+{"event": "start", "task": "D0_11033", "device": "4", "log": "logs/queues/V7_v7_train_plan/D0_11033.1.1796821132583015396.log"}
+{"event": "start", "task": "D1_11033", "device": "5", "log": "logs/queues/V7_v7_train_plan/D1_11033.1.1796821132588154343.log"}
+{"event": "completed", "task": "C0_11033", "returncode": 0, "elapsed_seconds": 324.0361499283463, "log": "logs/queues/V7_v7_train_plan/C0_11033.1.1796821130569946227.log"}
+{"event": "completed", "task": "D0_11033", "returncode": 0, "elapsed_seconds": 322.0257427468896, "log": "logs/queues/V7_v7_train_plan/D0_11033.1.1796821132583015396.log"}
+{"event": "completed", "task": "D1_11033", "returncode": 0, "elapsed_seconds": 322.01953408680856, "log": "logs/queues/V7_v7_train_plan/D1_11033.1.1796821132588154343.log"}
+{"event": "completed", "task": "B1_11033", "returncode": 0, "elapsed_seconds": 326.0316583830863, "log": "logs/queues/V7_v7_train_plan/B1_11033.1.1796821130576815867.log"}

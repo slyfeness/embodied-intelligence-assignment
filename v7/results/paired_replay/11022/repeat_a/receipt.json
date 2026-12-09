@@ -1,0 +1,15 @@
+{
+  "checkpoint_sha256": "040e8ee942ad25a99b8c2f0434f74de83d9e7982bea190cb5f29b805e24d651e",
+  "checkpoint": "/file_storage01/home/weiyu/lanyi/projects/go1_push_curriculum/v6-20261209/logs/base/11022/final.pt",
+  "episodes": 8,
+  "dt": 0.02,
+  "backend": "warp",
+  "smoke": false,
+  "optimizer_updates": 0,
+  "sha256": {
+    "episodes.csv": "9c17629476d250d2ef27ad0f23b1ab0beb8b9e5bbefed9a8ed5760450391598c",
+    "diagnostics.csv": "6db836ca33aaba484c3c6b1b5dac473c6c39feda6b0dffaf37ec15a7115af45f",
+    "cases.json": "610c6b7a45941604b44d3147d085b2d082176d632be25a7f77e4748270aa2055",
+    "control_steps.npz": "17c006604194d3cab7a785e93dd456a825785365b16367210783828e408e046e"
+  }
+}

@@ -63,6 +63,16 @@ def main():
     for p in (ROOT/"logs").glob("tests-*.log"):
         if "OK\n" in p.read_text():
             shutil.copy2(p,PUBLIC/"tests"/"unit_tests.log")
+    timings=PUBLIC/"results/summary/dispatch"
+    for queue in sorted((ROOT/"logs/queues").glob("V7_*")):
+        if not queue.is_dir():
+            continue
+        target=timings/queue.name
+        target.mkdir(parents=True,exist_ok=True)
+        for name in ("events.jsonl","receipt.json","gpu.csv"):
+            source=queue/name
+            if source.is_file():
+                shutil.copy2(source,target/name)
     RELEASE.mkdir(exist_ok=True)
     releases=[]
     for folder in sorted((RESULTS/"controlled_training").iterdir()):

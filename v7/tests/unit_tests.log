@@ -1,0 +1,11 @@
+test_all_matched_cells (__main__.V7Tests.test_all_matched_cells) ... ok
+test_case_matching_rejects_seed_and_duplicate_corruption (__main__.V7Tests.test_case_matching_rejects_seed_and_duplicate_corruption) ... ok
+test_rng_and_frozen_budget (__main__.V7Tests.test_rng_and_frozen_budget) ... ok
+test_shared_t0_and_capability_controls (__main__.V7Tests.test_shared_t0_and_capability_controls) ... ok
+test_split_and_saturation (__main__.V7Tests.test_split_and_saturation) ... ok
+test_virtual_actual_window_and_all_failures_preserved (__main__.V7Tests.test_virtual_actual_window_and_all_failures_preserved) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.043s
+
+OK

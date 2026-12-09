@@ -1,0 +1,52 @@
+{
+  "condition": {
+    "seed": 11011,
+    "group": "C0",
+    "may_push": false,
+    "updates": 250,
+    "epochs": 5,
+    "learning_rate": 3e-05,
+    "environments": 4096,
+    "smoke": false,
+    "source": "/file_storage01/home/weiyu/lanyi/projects/go1_push_curriculum/v6-20261209/logs/base/11011/final.pt",
+    "source_sha256": "4b43ed6b30f2f774e56ebdccb72041d55877f5aee866e218d306ad706d830cc7",
+    "shared_probe": "results/shared_initial_probes/11011/frozen.json",
+    "shared_probe_sha256": "211114cd8c1d7c92f4869321a8ad343a827adbd87bc7fa15768d4bf5a0530abd",
+    "speed_probabilities": [
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333
+    ],
+    "conditional_no_force": [
+      0.3,
+      0.3,
+      0.3
+    ],
+    "set_probs": false
+  },
+  "checked": [
+    0,
+    100,
+    250
+  ],
+  "completed_updates": 250,
+  "checkpoint_hashes": {
+    "0": "8c96084d9e4414a689d3bad2663b25bd018c57a194be6481b8f8e8ef89688782",
+    "100": "f9a161f6895252a6e291f9e268bd1ac592deb5e96b0397b09d8af3df9d134d04",
+    "250": "0799d97e4a817c005da8fab91b57c24d09d221ca7207adda96fb3bf802e96555"
+  },
+  "environment_steps": 24576000,
+  "wall_seconds": 183.28387716040015,
+  "actual_learning_rate": 3e-05,
+  "checkpoint_seconds": 0.14141076430678368,
+  "probe_rounds": 0,
+  "probe_numerical_episodes": 0,
+  "probe_environment_steps": 0,
+  "probe_wall_seconds": 0.0,
+  "referenced_shared_probe_environment_steps": 768000,
+  "referenced_shared_probe_wall_seconds": 34.75403988547623,
+  "actual_force": {
+    "active_samples": 0,
+    "max_abs_force_N": 0.0
+  }
+}

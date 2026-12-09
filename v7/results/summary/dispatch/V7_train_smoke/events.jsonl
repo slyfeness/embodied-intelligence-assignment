@@ -1,0 +1,10 @@
+{"event": "start", "task": "smoke_C0_11066", "device": "1", "log": "logs/queues/V7_train_smoke/smoke_C0_11066.1.1796820434770500724.log"}
+{"event": "start", "task": "smoke_D1_11066", "device": "3", "log": "logs/queues/V7_train_smoke/smoke_D1_11066.1.1796820434777166223.log"}
+{"event": "start", "task": "smoke_D2_11066", "device": "4", "log": "logs/queues/V7_train_smoke/smoke_D2_11066.1.1796820434786556342.log"}
+{"event": "start", "task": "smoke_A1_11066", "device": "5", "log": "logs/queues/V7_train_smoke/smoke_A1_11066.1.1796820434793081893.log"}
+{"event": "completed", "task": "smoke_C0_11066", "returncode": 0, "elapsed_seconds": 80.02872684970498, "log": "logs/queues/V7_train_smoke/smoke_C0_11066.1.1796820434770500724.log"}
+{"event": "completed", "task": "smoke_D1_11066", "returncode": 0, "elapsed_seconds": 80.02019392512739, "log": "logs/queues/V7_train_smoke/smoke_D1_11066.1.1796820434777166223.log"}
+{"event": "completed", "task": "smoke_A1_11066", "returncode": 0, "elapsed_seconds": 80.00673824734986, "log": "logs/queues/V7_train_smoke/smoke_A1_11066.1.1796820434793081893.log"}
+{"event": "start", "task": "smoke_A2_11066", "device": "1", "log": "logs/queues/V7_train_smoke/smoke_A2_11066.1.1796820514806786188.log"}
+{"event": "completed", "task": "smoke_D2_11066", "returncode": 0, "elapsed_seconds": 124.02431277185678, "log": "logs/queues/V7_train_smoke/smoke_D2_11066.1.1796820434786556342.log"}
+{"event": "completed", "task": "smoke_A2_11066", "returncode": 0, "elapsed_seconds": 100.00639215111732, "log": "logs/queues/V7_train_smoke/smoke_A2_11066.1.1796820514806786188.log"}

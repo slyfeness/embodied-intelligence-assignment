@@ -1,0 +1,55 @@
+{
+  "done": [
+    {
+      "event": "completed",
+      "task": "9021",
+      "returncode": 0,
+      "elapsed_seconds": 62.02235843427479,
+      "log": "logs/queues/V7_qualification/9021.1.1796820254558757718.log"
+    },
+    {
+      "event": "completed",
+      "task": "9022",
+      "returncode": 0,
+      "elapsed_seconds": 62.01746357232332,
+      "log": "logs/queues/V7_qualification/9022.1.1796820254563944748.log"
+    },
+    {
+      "event": "completed",
+      "task": "11011",
+      "returncode": 0,
+      "elapsed_seconds": 62.011278968304396,
+      "log": "logs/queues/V7_qualification/11011.1.1796820254569616550.log"
+    },
+    {
+      "event": "completed",
+      "task": "11022",
+      "returncode": 0,
+      "elapsed_seconds": 62.00535277836025,
+      "log": "logs/queues/V7_qualification/11022.1.1796820254575973727.log"
+    },
+    {
+      "event": "completed",
+      "task": "11033",
+      "returncode": 0,
+      "elapsed_seconds": 50.01521844789386,
+      "log": "logs/queues/V7_qualification/11033.1.1796820316588132124.log"
+    },
+    {
+      "event": "completed",
+      "task": "11055",
+      "returncode": 0,
+      "elapsed_seconds": 50.00368611514568,
+      "log": "logs/queues/V7_qualification/11055.1.1796820316603242386.log"
+    },
+    {
+      "event": "completed",
+      "task": "11044",
+      "returncode": 0,
+      "elapsed_seconds": 52.0097426250577,
+      "log": "logs/queues/V7_qualification/11044.1.1796820316597012815.log"
+    }
+  ],
+  "failures": [],
+  "wall_seconds": 114.23230342566967
+}

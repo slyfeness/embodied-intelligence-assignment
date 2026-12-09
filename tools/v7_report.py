@@ -26,6 +26,7 @@ def main():
     replay=read_rows(summary/"replay_window_failures.csv")
     checks=read_rows(summary/"repeatability.csv")
     controls=read_rows(summary/"controlled_metrics.csv")
+    n_runs=len({(r["arm"],r["seed"]) for r in controls})
     exposure=read_rows(summary/"controlled_exposure.csv")
     sensitivity=read_rows(RESULTS/"learnability_analysis/sampling_saturation_analysis.csv")
     behavior=load_json(ROOT/"repo/v6/results/v6_formal_sampling_behavior.json")["records"]
@@ -39,6 +40,7 @@ def main():
     reps=sum(r["within_repeat_flip"]=="True" for r in checks)
     max_delta=max(float(r["exact_shape_rmse_diff"]) for r in checks)
     c0=gates["m3"]
+    qualification=load_json(ROOT/"configs/v7_controls.json")
     d2=gates["d2"]
     if d2["add"]:
         assert any(r["arm"]=="D2" for r in controls)
@@ -117,10 +119,17 @@ def main():
         "",
         "## 4. 共享初始测评后的短程控制实验",
         "",
+        "按预定规则，先查看原开发检查点的高速严稳缺口。"
+        + "、".join(f"{r['seed']} {pp(r['gap'])}" for r in qualification["all_qualification"] if r["seed"] in (9021,9022))
+        + "。缺口不足 20 个百分点时，按既定种子顺序转用符合条件的历史 BASE。"
+        "被选中的旧 BASE 在 V7 只具有开发身份。",
+        "",
         f"开发源为 {', '.join(str(r['seed']) for r in c0['c0_high_per_seed_changes'])}。"
         "每个开发源只有一份正式初始挑战探测。继承 Actor、Critic 与归一化后新建 Adam。4096 并行环境，24 步，"
         "固定学习率 3e-5，clip 0.2，5 epoch，4 minibatch。每模型 250 更新并在 0、100、250 次评价。"
-        "使用统一开发测评清单。下表为 250 更新减 0 更新，速度档 1.2 m/s，每格先按同源计算。",
+        f"共 {n_runs} 个开发分支。第 0 次完整评价也按源共享，核对对应分支的权重和归一化一致后直接引用。"
+        f"两个起点与各分支后续合计 {(2+2*n_runs)*360:,} 个实际评价回合。"
+        "下表为 250 更新减 0 更新，速度档 1.2 m/s，每格先按同源计算。",
         "",
         "| 组 | 种子 | 无扰严格窗 | 强扰 AUC | 外力额外净损失 | 无扰 RMSE 变化 m/s | 强扰实际暴露回合 | 训练秒 |",
         "|---|---:|---:|---:|---:|---:|---:|---:|"])
@@ -163,6 +172,40 @@ def main():
             lines.append("A1 未达到开发门槛，按预定规则补 A2。A2 在总无扰概率 .3 固定的条件下优先给弱档无扰机会。")
         else:
             lines.append("按预定开发门槛止于 A1。")
+        lines.append("")
+        lines.append("| 开发组 | 速度档 | 实际任务启动份额 | 该档计划无扰份额 | 相比 D1 严格窗 | 相比 D1 强扰 AUC | 相比 D1 外力净损失 |")
+        lines.append("|---|---:|---:|---:|---:|---:|---:|")
+        last=[r for r in controls if r["update"]=="250"]
+        for arm in ("D1","A1","A2"):
+            if not any(r["arm"]==arm for r in last):
+                continue
+            for band in ("0","1","2"):
+                r=[x for x in last if x["arm"]==arm and x["band"]==band]
+                d=[x for x in last if x["arm"]=="D1" and x["band"]==band]
+                exp=[x for x in exposure if x["arm"]==arm and x["band"]==band]
+                delta=lambda k:avg(float(x[k]) for x in r)-avg(float(x[k]) for x in d)
+                share=avg(float(x["start_share"]) for x in exp)
+                no_force=avg(1-int(x["planned"])/int(x["starts"]) for x in exp)
+                lines.append(f"| {arm} | {(.4,.8,1.2)[int(band)]} m/s | {pct(share)} | {pct(no_force)} | {pp(delta('strict'))} | {pp(delta('strong_auc'))} | {pp(delta('strong_net_loss'))} |")
+        lines.append("")
+        if gates["m4"]["A1_material_and_consistent"]:
+            lines.append("A1 可作为下一轮独立正式实验的候选。当前两种开发起点的结果仍须用新训练种子复验。")
+        else:
+            a2_high=[x for x in last if x["arm"] in ("A1","A2") and x["band"]=="2"]
+            comparisons=[]
+            for (seed,), points in sorted(groups(a2_high,("seed",)).items()):
+                item={x["arm"]:x for x in points}
+                if set(item)=={"A1","A2"}:
+                    d={k:float(item["A2"][k])-float(item["A1"][k]) for k in ("strict","strong_auc")}
+                    comparisons.append(d)
+                    lines.append(f"- {seed}，A2 相对 A1 的高速严格窗 {pp(d['strict'])}，强扰 AUC {pp(d['strong_auc'])}。")
+            consistent=(len(comparisons)==2 and all(d["strict"]>=0 and d["strong_auc"]>=0 for d in comparisons)
+                        and avg(d["strict"] for d in comparisons)>=.10-1e-12
+                        and avg(d["strong_auc"] for d in comparisons)>=.05-1e-12)
+            if consistent:
+                lines.append("A2 的定向无扰机会可作为下一轮正式实验的候选，仍需独立种子与更长预算核验。")
+            else:
+                lines.append("本轮能力感知重分配暂不作为下一轮正式方法。低、中速结果、额外扰动损失和代价继续保留。")
         lines.append("[各速度档实际训练份额与性能](../figures/08_capability_sampling.png)")
     lines.extend(["","## 6. 结论范围","",
         "V6 固定条件的数据支持高中低速度档的严格稳定差异、小幅和强幅条件的配对结果分布，以及接近饱和时采样概率的敏感性。"

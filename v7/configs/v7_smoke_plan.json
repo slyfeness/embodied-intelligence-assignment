@@ -1,0 +1,139 @@
+{
+  "study_version": "v7",
+  "cohort": "dev",
+  "checks": [
+    0,
+    1,
+    2
+  ],
+  "updates": 2,
+  "course_sha256": "8960f06ed76a057cd287d62051d0d78dd006c04979a3dc33c41f9f9c5082d49f",
+  "development_manifest_sha256": "c39ff301af5c2f7934eff391b714f86f8b0f37751f19e23fb455dd9922fe3433",
+  "runs": {
+    "smoke_C0_11066": {
+      "seed": 11066,
+      "group": "C0",
+      "may_push": false,
+      "updates": 2,
+      "epochs": 5,
+      "learning_rate": 3e-05,
+      "environments": 128,
+      "smoke": true,
+      "source": "/file_storage01/home/weiyu/lanyi/projects/go1_push_curriculum/v6-20261209/logs/base/11066/final.pt",
+      "source_sha256": "90e7ea35cfd2fbf1b94c1ab658f39359971e7f528addec009afc3a6b6f22d9bc",
+      "shared_probe": "results/shared_initial_probe_smoke/11066/frozen.json",
+      "shared_probe_sha256": "6dd8610041dd5ac2e680d0a830b50423768701ce166052ecdd9ac2f8fb7846ff",
+      "speed_probabilities": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+      ],
+      "conditional_no_force": [
+        0.3,
+        0.3,
+        0.3
+      ],
+      "set_probs": false
+    },
+    "smoke_D1_11066": {
+      "seed": 11066,
+      "group": "D1",
+      "may_push": true,
+      "updates": 2,
+      "epochs": 5,
+      "learning_rate": 3e-05,
+      "environments": 128,
+      "smoke": true,
+      "source": "/file_storage01/home/weiyu/lanyi/projects/go1_push_curriculum/v6-20261209/logs/base/11066/final.pt",
+      "source_sha256": "90e7ea35cfd2fbf1b94c1ab658f39359971e7f528addec009afc3a6b6f22d9bc",
+      "shared_probe": "results/shared_initial_probe_smoke/11066/frozen.json",
+      "shared_probe_sha256": "6dd8610041dd5ac2e680d0a830b50423768701ce166052ecdd9ac2f8fb7846ff",
+      "speed_probabilities": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+      ],
+      "conditional_no_force": [
+        0.3,
+        0.3,
+        0.3
+      ],
+      "set_probs": false
+    },
+    "smoke_D2_11066": {
+      "seed": 11066,
+      "group": "D2",
+      "may_push": true,
+      "updates": 2,
+      "epochs": 5,
+      "learning_rate": 3e-05,
+      "environments": 128,
+      "smoke": true,
+      "source": "/file_storage01/home/weiyu/lanyi/projects/go1_push_curriculum/v6-20261209/logs/base/11066/final.pt",
+      "source_sha256": "90e7ea35cfd2fbf1b94c1ab658f39359971e7f528addec009afc3a6b6f22d9bc",
+      "shared_probe": "results/shared_initial_probe_smoke/11066/frozen.json",
+      "shared_probe_sha256": "6dd8610041dd5ac2e680d0a830b50423768701ce166052ecdd9ac2f8fb7846ff",
+      "speed_probabilities": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+      ],
+      "conditional_no_force": [
+        0.3,
+        0.3,
+        0.3
+      ],
+      "set_probs": false
+    },
+    "smoke_A1_11066": {
+      "seed": 11066,
+      "group": "A1",
+      "may_push": true,
+      "updates": 2,
+      "epochs": 5,
+      "learning_rate": 3e-05,
+      "environments": 128,
+      "smoke": true,
+      "source": "/file_storage01/home/weiyu/lanyi/projects/go1_push_curriculum/v6-20261209/logs/base/11066/final.pt",
+      "source_sha256": "90e7ea35cfd2fbf1b94c1ab658f39359971e7f528addec009afc3a6b6f22d9bc",
+      "shared_probe": "results/shared_initial_probe_smoke/11066/frozen.json",
+      "shared_probe_sha256": "6dd8610041dd5ac2e680d0a830b50423768701ce166052ecdd9ac2f8fb7846ff",
+      "speed_probabilities": [
+        0.16666666666666666,
+        0.23809523809523808,
+        0.5952380952380952
+      ],
+      "conditional_no_force": [
+        0.3,
+        0.3,
+        0.3
+      ],
+      "set_probs": true
+    },
+    "smoke_A2_11066": {
+      "seed": 11066,
+      "group": "A2",
+      "may_push": true,
+      "updates": 2,
+      "epochs": 5,
+      "learning_rate": 3e-05,
+      "environments": 128,
+      "smoke": true,
+      "source": "/file_storage01/home/weiyu/lanyi/projects/go1_push_curriculum/v6-20261209/logs/base/11066/final.pt",
+      "source_sha256": "90e7ea35cfd2fbf1b94c1ab658f39359971e7f528addec009afc3a6b6f22d9bc",
+      "shared_probe": "results/shared_initial_probe_smoke/11066/frozen.json",
+      "shared_probe_sha256": "6dd8610041dd5ac2e680d0a830b50423768701ce166052ecdd9ac2f8fb7846ff",
+      "speed_probabilities": [
+        0.16666666666666666,
+        0.23809523809523808,
+        0.5952380952380952
+      ],
+      "conditional_no_force": [
+        0.15294117647058822,
+        0.15294117647058822,
+        0.4
+      ],
+      "set_probs": true
+    }
+  }
+}

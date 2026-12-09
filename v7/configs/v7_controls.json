@@ -1,0 +1,138 @@
+{
+  "seeds": [
+    11011,
+    11033
+  ],
+  "selected": [
+    {
+      "seed": 11011,
+      "checkpoint": "/file_storage01/home/weiyu/lanyi/projects/go1_push_curriculum/v6-20261209/logs/base/11011/final.pt",
+      "checkpoint_sha256": "4b43ed6b30f2f774e56ebdccb72041d55877f5aee866e218d306ad706d830cc7",
+      "evaluation_sha256": "c39ff301af5c2f7934eff391b714f86f8b0f37751f19e23fb455dd9922fe3433",
+      "episode_sha256": "bfc4562974ff57e911eb11081e38a408b6aa2b2633023a69fc985525bf6243f5",
+      "strict": [
+        1.0,
+        1.0,
+        0.2
+      ],
+      "gap": 0.8,
+      "selected_for_bottleneck": true
+    },
+    {
+      "seed": 11033,
+      "checkpoint": "/file_storage01/home/weiyu/lanyi/projects/go1_push_curriculum/v6-20261209/logs/base/11033/final.pt",
+      "checkpoint_sha256": "846672efe148cb9622b49725484832f5e73214d3eddfc28dbf775979566d1186",
+      "evaluation_sha256": "c39ff301af5c2f7934eff391b714f86f8b0f37751f19e23fb455dd9922fe3433",
+      "episode_sha256": "34903e1ec9460f476c465ec52aa2edff42420ddd3353460e38388d38a9f9f252",
+      "strict": [
+        1.0,
+        0.8,
+        0.15
+      ],
+      "gap": 0.75,
+      "selected_for_bottleneck": true
+    }
+  ],
+  "all_qualification": [
+    {
+      "seed": 9021,
+      "checkpoint": "/file_storage01/home/weiyu/lanyi/projects/go1_push_curriculum/v2-20261207/logs/dev/track2_base850_half_lr/9021/final.pt",
+      "checkpoint_sha256": "657527bfaa3bd37ff686dc50e54d3ebf497810d27d87e32e8a2b1f57fd452d69",
+      "evaluation_sha256": "c39ff301af5c2f7934eff391b714f86f8b0f37751f19e23fb455dd9922fe3433",
+      "episode_sha256": "68186f4306a4b8aa32c704c4981bbc6ca5d9568b977697594e75f24c23fc2b0a",
+      "strict": [
+        1.0,
+        1.0,
+        0.95
+      ],
+      "gap": 0.050000000000000044,
+      "selected_for_bottleneck": false
+    },
+    {
+      "seed": 9022,
+      "checkpoint": "/file_storage01/home/weiyu/lanyi/projects/go1_push_curriculum/v2-20261207/logs/dev/track2_base850_half_lr/9022/final.pt",
+      "checkpoint_sha256": "b7e31f649dba438953dde41a0322a50e22bc8f45f50b47415c967a4c7f304124",
+      "evaluation_sha256": "c39ff301af5c2f7934eff391b714f86f8b0f37751f19e23fb455dd9922fe3433",
+      "episode_sha256": "d10f7805ce89e2636fe059d618e2701596f507f167d449c3cbbe1b3a9440202b",
+      "strict": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "gap": 0.0,
+      "selected_for_bottleneck": false
+    },
+    {
+      "seed": 11011,
+      "checkpoint": "/file_storage01/home/weiyu/lanyi/projects/go1_push_curriculum/v6-20261209/logs/base/11011/final.pt",
+      "checkpoint_sha256": "4b43ed6b30f2f774e56ebdccb72041d55877f5aee866e218d306ad706d830cc7",
+      "evaluation_sha256": "c39ff301af5c2f7934eff391b714f86f8b0f37751f19e23fb455dd9922fe3433",
+      "episode_sha256": "bfc4562974ff57e911eb11081e38a408b6aa2b2633023a69fc985525bf6243f5",
+      "strict": [
+        1.0,
+        1.0,
+        0.2
+      ],
+      "gap": 0.8,
+      "selected_for_bottleneck": true
+    },
+    {
+      "seed": 11022,
+      "checkpoint": "/file_storage01/home/weiyu/lanyi/projects/go1_push_curriculum/v6-20261209/logs/base/11022/final.pt",
+      "checkpoint_sha256": "040e8ee942ad25a99b8c2f0434f74de83d9e7982bea190cb5f29b805e24d651e",
+      "evaluation_sha256": "c39ff301af5c2f7934eff391b714f86f8b0f37751f19e23fb455dd9922fe3433",
+      "episode_sha256": "df8bbe8151ca6f966742c8b811446cb893afaf64fad5a7cf38dff5b7a18af436",
+      "strict": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "gap": 0.0,
+      "selected_for_bottleneck": false
+    },
+    {
+      "seed": 11033,
+      "checkpoint": "/file_storage01/home/weiyu/lanyi/projects/go1_push_curriculum/v6-20261209/logs/base/11033/final.pt",
+      "checkpoint_sha256": "846672efe148cb9622b49725484832f5e73214d3eddfc28dbf775979566d1186",
+      "evaluation_sha256": "c39ff301af5c2f7934eff391b714f86f8b0f37751f19e23fb455dd9922fe3433",
+      "episode_sha256": "34903e1ec9460f476c465ec52aa2edff42420ddd3353460e38388d38a9f9f252",
+      "strict": [
+        1.0,
+        0.8,
+        0.15
+      ],
+      "gap": 0.75,
+      "selected_for_bottleneck": true
+    },
+    {
+      "seed": 11044,
+      "checkpoint": "/file_storage01/home/weiyu/lanyi/projects/go1_push_curriculum/v6-20261209/logs/base/11044/final.pt",
+      "checkpoint_sha256": "274b3bb65fd2f8dd0b9cdc8f2eb2df7f092bf60329f111e07269ba0da476c40f",
+      "evaluation_sha256": "c39ff301af5c2f7934eff391b714f86f8b0f37751f19e23fb455dd9922fe3433",
+      "episode_sha256": "f0eb977486af5dd81d50375c1354d514f637c4179f56c6ebd441eabb83b9c584",
+      "strict": [
+        1.0,
+        0.8,
+        0.45
+      ],
+      "gap": 0.45,
+      "selected_for_bottleneck": true
+    },
+    {
+      "seed": 11055,
+      "checkpoint": "/file_storage01/home/weiyu/lanyi/projects/go1_push_curriculum/v6-20261209/logs/base/11055/final.pt",
+      "checkpoint_sha256": "ca0c20714d6f9652cd3c14a52d09aeb02bde147b0b4da7c9a8bf221407ec6ad0",
+      "evaluation_sha256": "c39ff301af5c2f7934eff391b714f86f8b0f37751f19e23fb455dd9922fe3433",
+      "episode_sha256": "0306f90662431f0499145229b5b78cbbe5f86ce03b529dc6c07e3ca554afd770",
+      "strict": [
+        1.0,
+        0.8,
+        0.1
+      ],
+      "gap": 0.8,
+      "selected_for_bottleneck": true
+    }
+  ],
+  "selection_rule": "DEV then V6 BASE by locked seed order at gap ≥ .20",
+  "development_manifest_sha256": "c39ff301af5c2f7934eff391b714f86f8b0f37751f19e23fb455dd9922fe3433"
+}

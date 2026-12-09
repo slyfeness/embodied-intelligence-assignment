@@ -1,0 +1,28 @@
+{
+  "python": "3.11.16",
+  "installed_versions": {
+    "jax": "0.6.2",
+    "jaxlib": "0.6.2",
+    "mujoco": "3.6.0",
+    "mujoco-mjx": "3.6.0",
+    "torch": "2.10.0",
+    "warp-lang": "1.11.0",
+    "rsl-rl-lib": "3.2.0",
+    "numpy": "2.2.6",
+    "scipy": "1.16.3",
+    "matplotlib": "3.10.8",
+    "tensordict": "0.10.0"
+  },
+  "vendor_source_tree": "/file_storage01/home/weiyu/lanyi/projects/go1_push_curriculum/v5-20261208/source/vendor/mujoco_playground",
+  "vendor_commit": "cc8c8c4e989e764e279a4c45db8d009775bd1d2b",
+  "vendor_source_sha256": {
+    "locomotion/go1/joystick.py": "573d88885e40db3d03d9af30f85b960a730f8fe71782cc91a9c92013684e0bca",
+    "locomotion/go1/randomize.py": "9aa450fdeee54efa8d98f4881c22d63737ab61746078b35322ffc000de84cc5f",
+    "wrapper_torch.py": "c7b0773a0afea6426c50316589b011b7837b86e5d7718a63cd170cdfdc302f17",
+    "mjx_env.py": "0f51d368c77e9a7d1e63674f091fb8c983ccd7a0bd82f9e5603d3b126ad37f1b"
+  },
+  "gpu_allocation": 214928,
+  "accelerator": "NVIDIA A800-SXM4-80GB",
+  "evaluation_backend": "warp",
+  "go1_physics_and_ppo": "inherited V6 runtime"
+}

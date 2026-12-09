@@ -1,0 +1,13 @@
+{
+  "done": [
+    {
+      "event": "completed",
+      "task": "smoke",
+      "returncode": 0,
+      "elapsed_seconds": 142.00681828707457,
+      "log": "logs/queues/V7_replay_smoke/smoke.1.1796819767041895294.log"
+    }
+  ],
+  "failures": [],
+  "wall_seconds": 142.2859230209142
+}
