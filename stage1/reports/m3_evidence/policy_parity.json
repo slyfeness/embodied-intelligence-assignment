@@ -1,0 +1,317 @@
+[
+  {
+    "model": "B_101",
+    "checkpoint_sha256": "6167a8d336a9a290d85b365321a7f98e3b12c53223d589676222f2bc853f2466",
+    "full_observations": 400,
+    "actor_fields": 48,
+    "critic_fields": 123,
+    "command_offset": 45,
+    "max_command_in_obs": 0.0,
+    "normalization_max_abs": 0.0,
+    "norm_buffers": {
+      "actor_obs_normalizer._mean": 0.0,
+      "actor_obs_normalizer._var": 0.0,
+      "actor_obs_normalizer._std": 0.0,
+      "actor_obs_normalizer.count": 0.0,
+      "critic_obs_normalizer._mean": 0.0,
+      "critic_obs_normalizer._var": 0.0,
+      "critic_obs_normalizer._std": 0.0,
+      "critic_obs_normalizer.count": 0.0
+    },
+    "actor_mean_max_abs": 0.0,
+    "trace_vs_reload_max_abs": 2.384185791015625e-07,
+    "execution_clamp_max_abs": 0.0,
+    "default_joint_target": [
+      0.10000000149011612,
+      0.8999999761581421,
+      -1.7999999523162842,
+      -0.10000000149011612,
+      0.8999999761581421,
+      -1.7999999523162842,
+      0.10000000149011612,
+      0.8999999761581421,
+      -1.7999999523162842,
+      -0.10000000149011612,
+      0.8999999761581421,
+      -1.7999999523162842
+    ],
+    "scale": 0.5,
+    "motor_target_max_abs": 0.0,
+    "ctrl_dt": 0.02,
+    "sim_dt": 0.004,
+    "actuator_gain": [
+      35.0,
+      35.0,
+      35.0,
+      35.0,
+      35.0,
+      35.0,
+      35.0,
+      35.0,
+      35.0,
+      35.0,
+      35.0,
+      35.0
+    ],
+    "actuator_bias": [
+      [
+        -35.0,
+        0.0
+      ],
+      [
+        -35.0,
+        0.0
+      ],
+      [
+        -35.0,
+        0.0
+      ],
+      [
+        -35.0,
+        0.0
+      ],
+      [
+        -35.0,
+        0.0
+      ],
+      [
+        -35.0,
+        0.0
+      ],
+      [
+        -35.0,
+        0.0
+      ],
+      [
+        -35.0,
+        0.0
+      ],
+      [
+        -35.0,
+        0.0
+      ],
+      [
+        -35.0,
+        0.0
+      ],
+      [
+        -35.0,
+        0.0
+      ],
+      [
+        -35.0,
+        0.0
+      ]
+    ]
+  },
+  {
+    "model": "B_202",
+    "checkpoint_sha256": "61cf3cd1d3f64386aa6a5ccd3bb737116af0d5eaf0aad938ceddabc097757e54",
+    "full_observations": 400,
+    "actor_fields": 48,
+    "critic_fields": 123,
+    "command_offset": 45,
+    "max_command_in_obs": 0.0,
+    "normalization_max_abs": 0.0,
+    "norm_buffers": {
+      "actor_obs_normalizer._mean": 0.0,
+      "actor_obs_normalizer._var": 0.0,
+      "actor_obs_normalizer._std": 0.0,
+      "actor_obs_normalizer.count": 0.0,
+      "critic_obs_normalizer._mean": 0.0,
+      "critic_obs_normalizer._var": 0.0,
+      "critic_obs_normalizer._std": 0.0,
+      "critic_obs_normalizer.count": 0.0
+    },
+    "actor_mean_max_abs": 0.0,
+    "trace_vs_reload_max_abs": 3.5762786865234375e-07,
+    "execution_clamp_max_abs": 0.0,
+    "default_joint_target": [
+      0.10000000149011612,
+      0.8999999761581421,
+      -1.7999999523162842,
+      -0.10000000149011612,
+      0.8999999761581421,
+      -1.7999999523162842,
+      0.10000000149011612,
+      0.8999999761581421,
+      -1.7999999523162842,
+      -0.10000000149011612,
+      0.8999999761581421,
+      -1.7999999523162842
+    ],
+    "scale": 0.5,
+    "motor_target_max_abs": 0.0,
+    "ctrl_dt": 0.02,
+    "sim_dt": 0.004,
+    "actuator_gain": [
+      35.0,
+      35.0,
+      35.0,
+      35.0,
+      35.0,
+      35.0,
+      35.0,
+      35.0,
+      35.0,
+      35.0,
+      35.0,
+      35.0
+    ],
+    "actuator_bias": [
+      [
+        -35.0,
+        0.0
+      ],
+      [
+        -35.0,
+        0.0
+      ],
+      [
+        -35.0,
+        0.0
+      ],
+      [
+        -35.0,
+        0.0
+      ],
+      [
+        -35.0,
+        0.0
+      ],
+      [
+        -35.0,
+        0.0
+      ],
+      [
+        -35.0,
+        0.0
+      ],
+      [
+        -35.0,
+        0.0
+      ],
+      [
+        -35.0,
+        0.0
+      ],
+      [
+        -35.0,
+        0.0
+      ],
+      [
+        -35.0,
+        0.0
+      ],
+      [
+        -35.0,
+        0.0
+      ]
+    ]
+  },
+  {
+    "model": "F_202",
+    "checkpoint_sha256": "34db1c600393b2398b941db82bcae4b7aa6b3848fc0833650a83138b122f0625",
+    "full_observations": 400,
+    "actor_fields": 48,
+    "critic_fields": 123,
+    "command_offset": 45,
+    "max_command_in_obs": 0.0,
+    "normalization_max_abs": 0.0,
+    "norm_buffers": {
+      "actor_obs_normalizer._mean": 0.0,
+      "actor_obs_normalizer._var": 0.0,
+      "actor_obs_normalizer._std": 0.0,
+      "actor_obs_normalizer.count": 0.0,
+      "critic_obs_normalizer._mean": 0.0,
+      "critic_obs_normalizer._var": 0.0,
+      "critic_obs_normalizer._std": 0.0,
+      "critic_obs_normalizer.count": 0.0
+    },
+    "actor_mean_max_abs": 0.0,
+    "trace_vs_reload_max_abs": 3.5762786865234375e-07,
+    "execution_clamp_max_abs": 0.0,
+    "default_joint_target": [
+      0.10000000149011612,
+      0.8999999761581421,
+      -1.7999999523162842,
+      -0.10000000149011612,
+      0.8999999761581421,
+      -1.7999999523162842,
+      0.10000000149011612,
+      0.8999999761581421,
+      -1.7999999523162842,
+      -0.10000000149011612,
+      0.8999999761581421,
+      -1.7999999523162842
+    ],
+    "scale": 0.5,
+    "motor_target_max_abs": 0.0,
+    "ctrl_dt": 0.02,
+    "sim_dt": 0.004,
+    "actuator_gain": [
+      35.0,
+      35.0,
+      35.0,
+      35.0,
+      35.0,
+      35.0,
+      35.0,
+      35.0,
+      35.0,
+      35.0,
+      35.0,
+      35.0
+    ],
+    "actuator_bias": [
+      [
+        -35.0,
+        0.0
+      ],
+      [
+        -35.0,
+        0.0
+      ],
+      [
+        -35.0,
+        0.0
+      ],
+      [
+        -35.0,
+        0.0
+      ],
+      [
+        -35.0,
+        0.0
+      ],
+      [
+        -35.0,
+        0.0
+      ],
+      [
+        -35.0,
+        0.0
+      ],
+      [
+        -35.0,
+        0.0
+      ],
+      [
+        -35.0,
+        0.0
+      ],
+      [
+        -35.0,
+        0.0
+      ],
+      [
+        -35.0,
+        0.0
+      ],
+      [
+        -35.0,
+        0.0
+      ]
+    ]
+  }
+]
