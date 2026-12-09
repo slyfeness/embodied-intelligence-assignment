@@ -1,0 +1,6 @@
+..................................
+----------------------------------------------------------------------
+Ran 34 tests in 0.252s
+
+OK
+V6 integrated smoke passed [{'label': 'D2SMOKE', 'ppo_steps': 9216, 'probe_rounds': 2, 'probe_steps': 96000, 'training_and_probe_states_isolated': True, 'version_boundaries_verified': True, 'probe_rows': 36}, {'label': 'B1PSMOKE', 'ppo_steps': 9216, 'probe_rounds': 2, 'probe_steps': 96000, 'training_and_probe_states_isolated': True, 'version_boundaries_verified': True, 'probe_rows': 36}]

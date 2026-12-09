@@ -1,0 +1,12 @@
+2026-12-09T08:05:26Z V6 native integrated smoke: D2 and B1-P.
+Traceback (most recent call last):
+  File "<frozen runpy>", line 189, in _run_module_as_main
+  File "<frozen runpy>", line 159, in _get_module_details
+  File "<frozen importlib._bootstrap_external>", line 1074, in get_code
+  File "<frozen importlib._bootstrap_external>", line 1004, in source_to_code
+  File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+  File "/file_storage01/home/weiyu/lanyi/projects/go1_push_curriculum/v6-20261209/tools/v6_jobs.py", line 53
+    base=ROOT/"logs"\n        folder=(base/"base" if phase=="base" else base/"diagnostic"/label)/str(seed)
+                     ^
+SyntaxError: unexpected character after line continuation character
+srun: error: gpu10: task 0: Exited with exit code 1

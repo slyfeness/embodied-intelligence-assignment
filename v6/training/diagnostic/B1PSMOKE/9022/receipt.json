@@ -1,0 +1,37 @@
+{
+  "condition": {
+    "seed": 9022,
+    "group": "B1-P",
+    "may_push": true,
+    "updates": 3,
+    "learning_rate": 3e-05,
+    "epochs": 5,
+    "smoke": true,
+    "environments": 128
+  },
+  "checked": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "completed_updates": 3,
+  "checkpoint_hashes": {
+    "0": "5f2e1ca1fd6e7914fa16e139146158bc41f4ea4480bdce68a68d9645c18685e2",
+    "1": "782f9690818c8133202db2274a39848ad98a57fd2c0083c1e2d647b7fdaf3779",
+    "2": "7d5ea31f4d1eb1349a0043c899cee8c9c691f7b770b71f4f05d534c1d0e4f3c2",
+    "3": "96ca49ff55730e3ea4136e960be13de360ed3799e7f5fe2c2a7eb632962078cf"
+  },
+  "environment_steps": 9216,
+  "wall_seconds": 202.16214235126972,
+  "actual_learning_rate": 3e-05,
+  "checkpoint_seconds": 0.35288186743855476,
+  "probe_rounds": 2,
+  "probe_numerical_episodes": 0,
+  "probe_environment_steps": 96000,
+  "probe_wall_seconds": 143.82493129000068,
+  "actual_force": {
+    "active_samples": 0,
+    "max_abs_force_N": 0.0
+  }
+}

@@ -1,0 +1,16 @@
+.E...
+======================================================================
+ERROR: test_four_policy_modes_distinguish_start_and_later_updates (test_v6.LearnabilityTests.test_four_policy_modes_distinguish_start_and_later_updates)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/file_storage01/home/weiyu/lanyi/projects/go1_push_curriculum/v6-20261209/tests/test_v6.py", line 22, in test_four_policy_modes_distinguish_start_and_later_updates
+    a=c.probe(0,[[0,32,0]]*3,64)
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/file_storage01/home/weiyu/lanyi/projects/go1_push_curriculum/v6-20261209/go1study/learnability.py", line 60, in probe
+    raise ValueError("Expected per-speed frontier counts")
+ValueError: Expected per-speed frontier counts
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.098s
+
+FAILED (errors=1)

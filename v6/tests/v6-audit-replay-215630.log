@@ -1,0 +1,32 @@
+B1_9666 14 3
+B2_9666 14 4
+B1_9777 14 3
+B2_9777 14 4
+B1_9888 12 0
+B2_9888 12 0
+B1_9999 13 0
+B2_9999 12 0
+B1_10001 14 4
+B2_10001 14 3
+B1_10002 15 5
+B2_10002 14 3
+{"b1p_required": true, "triggered_seeds": [9666, 9777, 10001, 10002], "qualifying_decisions": 29, "changed_in_any_observed": 34, "censored_decisions": 12, "max_absolute_relevant_delta": 0.6102900930487137, "seeds": {"9666": 7, "9777": 7, "9888": 0, "9999": 0, "10001": 7, "10002": 8}, "runs": 12, "true_decisions": 162, "note": "Retrospective, same-start version cohort. Unobserved right-censored outcomes are not imputed."}
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/file_storage01/home/weiyu/lanyi/projects/go1_push_curriculum/v6-20261209/tools/v6_public_recompute.py", line 222, in <module>
+    evidence={"feedback":feedback(a.v6),"probes":probe(a.v6),"training":training(a.v6),"formal":formal(a.v6)}
+                                                 ^^^^^^^^^^^
+  File "/file_storage01/home/weiyu/lanyi/projects/go1_push_curriculum/v6-20261209/tools/v6_public_recompute.py", line 49, in probe
+    config=load(root/"configs/v6.json")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/file_storage01/home/weiyu/lanyi/projects/go1_push_curriculum/v6-20261209/tools/v6_public_recompute.py", line 20, in load
+    return json.loads(p.read_text())
+                      ^^^^^^^^^^^^^
+  File "/persist_data/home/weiyu/.local/share/uv/python/cpython-3.11.16-linux-x86_64-gnu/lib/python3.11/pathlib.py", line 1058, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/persist_data/home/weiyu/.local/share/uv/python/cpython-3.11.16-linux-x86_64-gnu/lib/python3.11/pathlib.py", line 1044, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/file_storage01/home/weiyu/lanyi/projects/go1_push_curriculum/v6-20261209/cache/audit-replay.TDM2n2/configs/v6.json'

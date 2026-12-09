@@ -1,0 +1,4 @@
+2026-12-09T08:05:38Z V6 native integrated smoke: D2 and B1-P.
+{"event": "completed", "task": "D2SMOKE-9021", "returncode": 0, "elapsed_seconds": 148.0205207169056, "log": "logs/queues/V6-smoke-all/D2SMOKE-9021.1.1796803538324444111.log"}
+{"event": "completed", "task": "B1PSMOKE-9022", "returncode": 0, "elapsed_seconds": 218.01388291828334, "log": "logs/queues/V6-smoke-all/B1PSMOKE-9022.1.1796803538334785926.log"}
+2026-12-09T08:09:17Z V6 integrated smoke finished. Waiting for acceptance of state isolation and sampler evidence.

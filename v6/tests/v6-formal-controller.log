@@ -1,0 +1,38 @@
+2026-12-09T09:22:31Z V6 formal wave 1.
+{"event": "completed", "task": "D0_11011-11011", "returncode": 0, "elapsed_seconds": 1258.1188004426658, "log": "logs/queues/V6-formal-wave1/D0_11011-11011.1.1796808151966860307.log"}
+{"event": "completed", "task": "D1_11011-11011", "returncode": 0, "elapsed_seconds": 1260.1137391030788, "log": "logs/queues/V6-formal-wave1/D1_11011-11011.1.1796808151970852513.log"}
+{"event": "completed", "task": "D2_11011-11011", "returncode": 0, "elapsed_seconds": 1274.1090276278555, "log": "logs/queues/V6-formal-wave1/D2_11011-11011.1.1796808151976573425.log"}
+{"event": "completed", "task": "B0_11011-11011", "returncode": 0, "elapsed_seconds": 1276.1309692934155, "log": "logs/queues/V6-formal-wave1/B0_11011-11011.1.1796808151956739992.log"}
+{"event": "completed", "task": "B1-P_11011-11011", "returncode": 0, "elapsed_seconds": 1276.103491269052, "log": "logs/queues/V6-formal-wave1/B1-P_11011-11011.1.1796808151982719338.log"}
+{"event": "completed", "task": "B1_11011-11011", "returncode": 0, "elapsed_seconds": 1278.1260484158993, "log": "logs/queues/V6-formal-wave1/B1_11011-11011.1.1796808151961632490.log"}
+{"event": "completed", "task": "B0_11022-11022", "returncode": 0, "elapsed_seconds": 1282.0985344685614, "log": "logs/queues/V6-formal-wave1/B0_11022-11022.1.1796808151989169828.log"}
+{"event": "completed", "task": "B1_11022-11022", "returncode": 0, "elapsed_seconds": 1290.0940694697201, "log": "logs/queues/V6-formal-wave1/B1_11022-11022.1.1796808151994901816.log"}
+2026-12-09T09:44:02Z V6 formal wave 2.
+{"event": "completed", "task": "B1-P_11022-11022", "returncode": 0, "elapsed_seconds": 1084.0979075040668, "log": "logs/queues/V6-formal-wave2/B1-P_11022-11022.1.1796809442873743945.log"}
+{"event": "completed", "task": "D0_11022-11022", "returncode": 0, "elapsed_seconds": 1112.11844551377, "log": "logs/queues/V6-formal-wave2/D0_11022-11022.1.1796809442857615971.log"}
+{"event": "completed", "task": "D1_11022-11022", "returncode": 0, "elapsed_seconds": 1112.1129616238177, "log": "logs/queues/V6-formal-wave2/D1_11022-11022.1.1796809442862032562.log"}
+{"event": "completed", "task": "D2_11022-11022", "returncode": 0, "elapsed_seconds": 1128.1087153013796, "log": "logs/queues/V6-formal-wave2/D2_11022-11022.1.1796809442868238383.log"}
+{"event": "completed", "task": "D1_11033-11033", "returncode": 0, "elapsed_seconds": 1274.0883680749685, "log": "logs/queues/V6-formal-wave2/D1_11033-11033.1.1796809442898464079.log"}
+{"event": "completed", "task": "B0_11033-11033", "returncode": 0, "elapsed_seconds": 1280.1064497046173, "log": "logs/queues/V6-formal-wave2/B0_11033-11033.1.1796809442879986176.log"}
+{"event": "completed", "task": "D0_11033-11033", "returncode": 0, "elapsed_seconds": 1280.094868293032, "log": "logs/queues/V6-formal-wave2/D0_11033-11033.1.1796809442892315331.log"}
+{"event": "completed", "task": "B1_11033-11033", "returncode": 0, "elapsed_seconds": 1282.1014497373253, "log": "logs/queues/V6-formal-wave2/B1_11033-11033.1.1796809442886960807.log"}
+2026-12-09T10:05:25Z V6 formal wave 3.
+{"event": "completed", "task": "B1-P_11033-11033", "returncode": 0, "elapsed_seconds": 1108.1392591726035, "log": "logs/queues/V6-formal-wave3/B1-P_11033-11033.1.1796810725779471233.log"}
+{"event": "completed", "task": "D2_11033-11033", "returncode": 0, "elapsed_seconds": 1112.1460079960525, "log": "logs/queues/V6-formal-wave3/D2_11033-11033.1.1796810725774523134.log"}
+{"event": "completed", "task": "D1_11044-11044", "returncode": 0, "elapsed_seconds": 1262.1044229175895, "log": "logs/queues/V6-formal-wave3/D1_11044-11044.1.1796810725824799117.log"}
+{"event": "completed", "task": "D0_11044-11044", "returncode": 0, "elapsed_seconds": 1272.1118714865297, "log": "logs/queues/V6-formal-wave3/D0_11044-11044.1.1796810725817575146.log"}
+{"event": "completed", "task": "B0_11044-11044", "returncode": 0, "elapsed_seconds": 1334.1347506921738, "log": "logs/queues/V6-formal-wave3/B0_11044-11044.1.1796810725787024650.log"}
+{"event": "completed", "task": "D2_11044-11044", "returncode": 0, "elapsed_seconds": 1342.0916043817997, "log": "logs/queues/V6-formal-wave3/D2_11044-11044.1.1796810725830023504.log"}
+{"event": "completed", "task": "B1_11044-11044", "returncode": 0, "elapsed_seconds": 1344.1227284260094, "log": "logs/queues/V6-formal-wave3/B1_11044-11044.1.1796810725804574676.log"}
+{"event": "completed", "task": "B1-P_11044-11044", "returncode": 0, "elapsed_seconds": 1346.08800939098, "log": "logs/queues/V6-formal-wave3/B1-P_11044-11044.1.1796810725848414296.log"}
+2026-12-09T10:27:52Z V6 formal wave 4.
+{"event": "completed", "task": "D0_11055-11055", "returncode": 0, "elapsed_seconds": 968.0849279556423, "log": "logs/queues/V6-formal-wave4/D0_11055-11055.1.1796812072712045880.log"}
+{"event": "completed", "task": "D1_11055-11055", "returncode": 0, "elapsed_seconds": 970.0803919993341, "log": "logs/queues/V6-formal-wave4/D1_11055-11055.1.1796812072717818322.log"}
+{"event": "completed", "task": "B1-P_11055-11055", "returncode": 0, "elapsed_seconds": 1226.0834637731314, "log": "logs/queues/V6-formal-wave4/B1-P_11055-11055.1.1796812072729070615.log"}
+{"event": "completed", "task": "B1_11055-11055", "returncode": 0, "elapsed_seconds": 1238.106635544449, "log": "logs/queues/V6-formal-wave4/B1_11055-11055.1.1796812072705941012.log"}
+{"event": "completed", "task": "B0_11055-11055", "returncode": 0, "elapsed_seconds": 1248.113532943651, "log": "logs/queues/V6-formal-wave4/B0_11055-11055.1.1796812072699706261.log"}
+{"event": "completed", "task": "D2_11055-11055", "returncode": 0, "elapsed_seconds": 1266.0912723653018, "log": "logs/queues/V6-formal-wave4/D2_11055-11055.1.1796812072723261352.log"}
+Submitted batch job 215858
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+FileNotFoundError: [Errno 2] No such file or directory: 'results/v6_formal_terminal.json'

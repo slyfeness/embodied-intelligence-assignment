@@ -1,0 +1,12 @@
+{
+  "baseline_sha256": "846672efe148cb9622b49725484832f5e73214d3eddfc28dbf775979566d1186",
+  "probe_sha256": "188e5c64905c498250d0b0dc87a8008fe7708a66ce9eb393f34a3c4c0ace54c6",
+  "exact": {
+    "actor_mean": true,
+    "actor_std": true,
+    "critic": true,
+    "normalizers": true,
+    "deterministic_action": true
+  },
+  "optimizer_initial_entries": 0
+}

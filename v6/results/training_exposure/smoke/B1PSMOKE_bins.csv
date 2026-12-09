@@ -1,0 +1,7 @@
+cohort,label,seed,block,speed_bin,interval,starts,completed,used_control_steps,exposed,early_failures,successes,total_peak_N,total_abs_impulse_Ns,strong_exposed
+smoke,B1PSMOKE,9022,0,0,-2,18,0,1296,0,0,0,0.0,0.0,0
+smoke,B1PSMOKE,9022,0,0,-1,35,0,2520,0,0,0,0.0,0.0,0
+smoke,B1PSMOKE,9022,0,1,-2,7,0,504,0,0,0,0.0,0.0,0
+smoke,B1PSMOKE,9022,0,1,-1,26,0,1872,0,0,0,0.0,0.0,0
+smoke,B1PSMOKE,9022,0,2,-2,12,0,864,0,0,0,0.0,0.0,0
+smoke,B1PSMOKE,9022,0,2,-1,30,0,2160,0,0,0,0.0,0.0,0

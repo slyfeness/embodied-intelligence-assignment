@@ -1,0 +1,13 @@
+2026-12-09T08:05:26Z V6 native integrated smoke: D2 and B1-P.
+2026-12-09T08:05:38Z V6 native integrated smoke: D2 and B1-P.
+2026-12-09T08:09:17Z V6 integrated smoke finished. Waiting for acceptance of state isolation and sampler evidence.
+2026-12-09T08:10:55Z V6 starting five paired developer arms × two seeds.
+2026-12-09T09:04:38Z V6 development gate passed.
+2026-12-09T09:04:38Z V6 training six independent BASE policies.
+2026-12-09T09:21:01Z V6 fewer than four eligible seeds. Stop formal comparisons.
+2026-12-09T09:22:31Z V6 formal wave 1.
+2026-12-09T09:44:02Z V6 formal wave 2.
+2026-12-09T10:05:25Z V6 formal wave 3.
+2026-12-09T10:27:52Z V6 formal wave 4.
+2026-12-09T10:50:45Z CPU rough-terrain evaluations 215864 for 35 final models.
+2026-12-09T11:00:46Z V6 formal GPU evaluation and exposure audit finished. CPU rough array: 215864.

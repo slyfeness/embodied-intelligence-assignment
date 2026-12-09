@@ -1,0 +1,24 @@
+{
+  "b1p_required": true,
+  "triggered_seeds": [
+    9666,
+    9777,
+    10001,
+    10002
+  ],
+  "qualifying_decisions": 29,
+  "changed_in_any_observed": 34,
+  "censored_decisions": 12,
+  "max_absolute_relevant_delta": 0.6102900930487137,
+  "seeds": {
+    "9666": 7,
+    "9777": 7,
+    "9888": 0,
+    "9999": 0,
+    "10001": 7,
+    "10002": 8
+  },
+  "runs": 12,
+  "true_decisions": 162,
+  "note": "Retrospective, same-start version cohort. Unobserved right-censored outcomes are not imputed."
+}

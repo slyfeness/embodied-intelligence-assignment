@@ -1,0 +1,108 @@
+{
+  "eligible": [
+    11011,
+    11022,
+    11033,
+    11044,
+    11055
+  ],
+  "all_seeds": [
+    11011,
+    11022,
+    11033,
+    11044,
+    11055,
+    11066
+  ],
+  "rows": [
+    {
+      "seed": 11011,
+      "motion_pass": true,
+      "motion": {
+        "normal_success": 1.0,
+        "normal_tracking": 0.9494401408506314,
+        "normal_survival": 1.0,
+        "normal_rmse": 0.12672965890007143,
+        "motion_pass": true,
+        "failed_bands": []
+      },
+      "checkpoint_sha256": "4b43ed6b30f2f774e56ebdccb72041d55877f5aee866e218d306ad706d830cc7"
+    },
+    {
+      "seed": 11022,
+      "motion_pass": true,
+      "motion": {
+        "normal_success": 1.0,
+        "normal_tracking": 0.9615816274860829,
+        "normal_survival": 1.0,
+        "normal_rmse": 0.11239655719348575,
+        "motion_pass": true,
+        "failed_bands": []
+      },
+      "checkpoint_sha256": "040e8ee942ad25a99b8c2f0434f74de83d9e7982bea190cb5f29b805e24d651e"
+    },
+    {
+      "seed": 11033,
+      "motion_pass": true,
+      "motion": {
+        "normal_success": 1.0,
+        "normal_tracking": 0.9458345773426361,
+        "normal_survival": 1.0,
+        "normal_rmse": 0.13175242609214646,
+        "motion_pass": true,
+        "failed_bands": []
+      },
+      "checkpoint_sha256": "846672efe148cb9622b49725484832f5e73214d3eddfc28dbf775979566d1186"
+    },
+    {
+      "seed": 11044,
+      "motion_pass": true,
+      "motion": {
+        "normal_success": 1.0,
+        "normal_tracking": 0.9456400003440684,
+        "normal_survival": 1.0,
+        "normal_rmse": 0.1334673477500686,
+        "motion_pass": true,
+        "failed_bands": []
+      },
+      "checkpoint_sha256": "274b3bb65fd2f8dd0b9cdc8f2eb2df7f092bf60329f111e07269ba0da476c40f"
+    },
+    {
+      "seed": 11055,
+      "motion_pass": true,
+      "motion": {
+        "normal_success": 1.0,
+        "normal_tracking": 0.947894345147655,
+        "normal_survival": 1.0,
+        "normal_rmse": 0.1303170944561941,
+        "motion_pass": true,
+        "failed_bands": []
+      },
+      "checkpoint_sha256": "ca0c20714d6f9652cd3c14a52d09aeb02bde147b0b4da7c9a8bf221407ec6ad0"
+    },
+    {
+      "seed": 11066,
+      "motion_pass": false,
+      "motion": {
+        "normal_success": 0.9833333333333333,
+        "normal_tracking": 0.9470296580553592,
+        "normal_survival": 0.9833333333333333,
+        "normal_rmse": 0.14964935219335657,
+        "motion_pass": false,
+        "failed_bands": [
+          2
+        ]
+      },
+      "checkpoint_sha256": "90e7ea35cfd2fbf1b94c1ab658f39359971e7f528addec009afc3a6b6f22d9bc"
+    }
+  ],
+  "checkpoint_sha256": {
+    "11011": "4b43ed6b30f2f774e56ebdccb72041d55877f5aee866e218d306ad706d830cc7",
+    "11022": "040e8ee942ad25a99b8c2f0434f74de83d9e7982bea190cb5f29b805e24d651e",
+    "11033": "846672efe148cb9622b49725484832f5e73214d3eddfc28dbf775979566d1186",
+    "11044": "274b3bb65fd2f8dd0b9cdc8f2eb2df7f092bf60329f111e07269ba0da476c40f",
+    "11055": "ca0c20714d6f9652cd3c14a52d09aeb02bde147b0b4da7c9a8bf221407ec6ad0",
+    "11066": "90e7ea35cfd2fbf1b94c1ab658f39359971e7f528addec009afc3a6b6f22d9bc"
+  },
+  "passed": true
+}

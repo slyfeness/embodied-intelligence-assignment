@@ -1,0 +1,14 @@
+{
+  "rows": 60,
+  "checkpoint_sha256": "337a1a7fd4d1b0130c5847f67d06d9c7f2383ab3f9fe117322b20693782b5bca",
+  "manifest_sha256": "145d2b22fd46e6118348a537c58ef3a14258d41f91da2af5a96a02aad5e0b150",
+  "rows_sha256": "22aeddd6dc59242dc3b34fc2edb45cb21c20eed63321ea343c7897d56aebf01e",
+  "native_backend": "warp",
+  "dt": 0.02,
+  "trace_case": null,
+  "nonfinite_evaluation_episodes": 0,
+  "rough_physics_sha256": null,
+  "first_step_seconds": 0.02182849682867527,
+  "reset_seconds": 9.928907785564661,
+  "evaluation_seconds": 28.974176831543446
+}

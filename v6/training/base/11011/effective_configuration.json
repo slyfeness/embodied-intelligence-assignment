@@ -1,0 +1,160 @@
+{
+  "args": {
+    "group": "BASE",
+    "seed": 11011,
+    "smoke": false,
+    "v4": false,
+    "v5": false,
+    "v6": true,
+    "phase": "base",
+    "variant": "original"
+  },
+  "budget": {
+    "environments": 4096,
+    "steps_per_update": 24,
+    "updates": 850,
+    "processes_per_gpu": 2
+  },
+  "seed_runtime": 11011,
+  "reward_weights": {
+    "tracking_lin_vel": 2.0,
+    "pose": 0.5,
+    "base_updates": 850,
+    "base_learning_rate": 0.00015
+  },
+  "environment": {
+    "Kd": 0.5,
+    "Kp": 35.0,
+    "action_repeat": 1,
+    "action_scale": 0.5,
+    "command_config": {
+      "a": [
+        1.5,
+        0.8,
+        1.2
+      ],
+      "b": [
+        0.9,
+        0.25,
+        0.5
+      ]
+    },
+    "ctrl_dt": 0.02,
+    "episode_length": 1000,
+    "history_len": 1,
+    "impl": "warp",
+    "naconmax": 32768,
+    "njmax": 40,
+    "noise_config": {
+      "level": 1.0,
+      "scales": {
+        "gravity": 0.05,
+        "gyro": 0.2,
+        "joint_pos": 0.03,
+        "joint_vel": 1.5,
+        "linvel": 0.1
+      }
+    },
+    "pert_config": {
+      "enable": false,
+      "kick_durations": [
+        0.05,
+        0.2
+      ],
+      "kick_wait_times": [
+        1.0,
+        3.0
+      ],
+      "velocity_kick": [
+        0.0,
+        3.0
+      ]
+    },
+    "reward_config": {
+      "max_foot_height": 0.1,
+      "scales": {
+        "action_rate": -0.01,
+        "ang_vel_xy": -0.05,
+        "dof_pos_limits": -1.0,
+        "energy": -0.001,
+        "feet_air_time": 0.1,
+        "feet_clearance": -2.0,
+        "feet_height": -0.2,
+        "feet_slip": -0.1,
+        "lin_vel_z": -0.5,
+        "orientation": -5.0,
+        "pose": 0.5,
+        "stand_still": -1.0,
+        "termination": -1.0,
+        "torques": -0.0002,
+        "tracking_ang_vel": 0.5,
+        "tracking_lin_vel": 2.0
+      },
+      "tracking_sigma": 0.25
+    },
+    "sim_dt": 0.004,
+    "soft_joint_pos_limit_factor": 0.95
+  },
+  "rsl_rl": {
+    "algorithm": {
+      "class_name": "PPO",
+      "clip_param": 0.2,
+      "desired_kl": 0.01,
+      "entropy_coef": 0.001,
+      "gamma": 0.99,
+      "lam": 0.95,
+      "learning_rate": 0.00015,
+      "max_grad_norm": 1.0,
+      "num_learning_epochs": 5,
+      "num_mini_batches": 4,
+      "schedule": "fixed",
+      "use_clipped_value_loss": true,
+      "value_loss_coef": 1.0
+    },
+    "checkpoint": -1,
+    "empirical_normalization": true,
+    "experiment_name": "test",
+    "load_run": "-1",
+    "logger": "tensorboard",
+    "max_iterations": 850,
+    "num_steps_per_env": 24,
+    "obs_groups": {
+      "critic": [
+        "privileged_state"
+      ],
+      "policy": [
+        "state"
+      ]
+    },
+    "policy": {
+      "activation": "elu",
+      "actor_hidden_dims": [
+        512,
+        256,
+        128
+      ],
+      "class_name": "ActorCritic",
+      "critic_hidden_dims": [
+        512,
+        256,
+        128
+      ],
+      "init_noise_std": 1.0
+    },
+    "resume": false,
+    "resume_path": null,
+    "run_name": "BASE-11011",
+    "runner_class_name": "OnPolicyRunner",
+    "save_interval": 50,
+    "seed": 11011
+  },
+  "device_mask": "1",
+  "slurm_job": "214928",
+  "slurm_step": "14",
+  "project_config_sha256": "c9ce3973ce3415f0e6b7bc66bf0672c858e8db3f9ac082a934a751fbf2d372d2",
+  "optimizer_param_groups_lr": [
+    0.00015
+  ],
+  "phase": "V6 formal base",
+  "stable_receipt_sha256": "7d271366ca0c58b9e6684eeaaea36cf25ed1de173f69110cc68ec6e3a39b8cba"
+}

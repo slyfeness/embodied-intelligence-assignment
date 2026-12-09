@@ -1,0 +1,38 @@
+2026-12-09T10:50:45Z CPU rough-terrain evaluations 215864 for 35 final models.
+{"event": "completed", "task": "BASE-11044", "returncode": 0, "elapsed_seconds": 110.1307371519506, "log": "logs/queues/V6-test-all/BASE-11044.1.1796813445593665414.log"}
+{"event": "completed", "task": "BASE-11022", "returncode": 0, "elapsed_seconds": 112.15739987231791, "log": "logs/queues/V6-test-all/BASE-11022.1.1796813445579129654.log"}
+{"event": "completed", "task": "BASE-11033", "returncode": 0, "elapsed_seconds": 112.15058871917427, "log": "logs/queues/V6-test-all/BASE-11033.1.1796813445587638902.log"}
+{"event": "completed", "task": "BASE-11055", "returncode": 0, "elapsed_seconds": 112.13852373324335, "log": "logs/queues/V6-test-all/BASE-11055.1.1796813445599026229.log"}
+{"event": "completed", "task": "B0_11011-11011", "returncode": 0, "elapsed_seconds": 112.0898291952908, "log": "logs/queues/V6-test-all/B0_11011-11011.1.1796813445606293144.log"}
+{"event": "completed", "task": "D0_11011-11011", "returncode": 0, "elapsed_seconds": 112.0224645100534, "log": "logs/queues/V6-test-all/D0_11011-11011.1.1796813445713290095.log"}
+{"event": "completed", "task": "BASE-11011", "returncode": 0, "elapsed_seconds": 114.19528198800981, "log": "logs/queues/V6-test-all/BASE-11011.1.1796813445574862697.log"}
+{"event": "completed", "task": "B1_11011-11011", "returncode": 0, "elapsed_seconds": 114.0830267034471, "log": "logs/queues/V6-test-all/B1_11011-11011.1.1796813445655553636.log"}
+{"event": "completed", "task": "D1_11022-11022", "returncode": 0, "elapsed_seconds": 92.01368086412549, "log": "logs/queues/V6-test-all/D1_11022-11022.1.1796813559774807788.log"}
+{"event": "completed", "task": "D1_11011-11011", "returncode": 0, "elapsed_seconds": 98.06191147863865, "log": "logs/queues/V6-test-all/D1_11011-11011.1.1796813555731720347.log"}
+{"event": "completed", "task": "B1-P_11011-11011", "returncode": 0, "elapsed_seconds": 96.0505574028939, "log": "logs/queues/V6-test-all/B1-P_11011-11011.1.1796813557750955801.log"}
+{"event": "completed", "task": "B0_11022-11022", "returncode": 0, "elapsed_seconds": 96.04440626129508, "log": "logs/queues/V6-test-all/B0_11022-11022.1.1796813557755325150.log"}
+{"event": "completed", "task": "B1_11022-11022", "returncode": 0, "elapsed_seconds": 96.03826267458498, "log": "logs/queues/V6-test-all/B1_11022-11022.1.1796813557761873253.log"}
+{"event": "completed", "task": "D0_11022-11022", "returncode": 0, "elapsed_seconds": 96.03210519254208, "log": "logs/queues/V6-test-all/D0_11022-11022.1.1796813557767884111.log"}
+{"event": "completed", "task": "D2_11022-11022", "returncode": 0, "elapsed_seconds": 94.0183693189174, "log": "logs/queues/V6-test-all/D2_11022-11022.1.1796813559780450764.log"}
+{"event": "completed", "task": "D2_11011-11011", "returncode": 0, "elapsed_seconds": 98.0938988532871, "log": "logs/queues/V6-test-all/D2_11011-11011.1.1796813557744845636.log"}
+{"event": "completed", "task": "B1-P_11022-11022", "returncode": 0, "elapsed_seconds": 98.05524915456772, "log": "logs/queues/V6-test-all/B1-P_11022-11022.1.1796813651795342843.log"}
+{"event": "completed", "task": "B0_11033-11033", "returncode": 0, "elapsed_seconds": 96.0479527078569, "log": "logs/queues/V6-test-all/B0_11033-11033.1.1796813653806678932.log"}
+{"event": "completed", "task": "B1_11033-11033", "returncode": 0, "elapsed_seconds": 96.0419113971293, "log": "logs/queues/V6-test-all/B1_11033-11033.1.1796813653813668267.log"}
+{"event": "completed", "task": "D0_11033-11033", "returncode": 0, "elapsed_seconds": 96.0358452051878, "log": "logs/queues/V6-test-all/D0_11033-11033.1.1796813653819887931.log"}
+{"event": "completed", "task": "D1_11033-11033", "returncode": 0, "elapsed_seconds": 96.02962613478303, "log": "logs/queues/V6-test-all/D1_11033-11033.1.1796813653826121740.log"}
+{"event": "completed", "task": "D2_11033-11033", "returncode": 0, "elapsed_seconds": 96.02413811162114, "log": "logs/queues/V6-test-all/D2_11033-11033.1.1796813653832400706.log"}
+{"event": "completed", "task": "B1-P_11033-11033", "returncode": 0, "elapsed_seconds": 96.01768536679447, "log": "logs/queues/V6-test-all/B1-P_11033-11033.1.1796813653838147150.log"}
+{"event": "completed", "task": "B0_11044-11044", "returncode": 0, "elapsed_seconds": 94.00839775241911, "log": "logs/queues/V6-test-all/B0_11044-11044.1.1796813655845477631.log"}
+{"event": "completed", "task": "D1_11044-11044", "returncode": 0, "elapsed_seconds": 96.0427142046392, "log": "logs/queues/V6-test-all/D1_11044-11044.1.1796813749880823941.log"}
+{"event": "completed", "task": "B0_11055-11055", "returncode": 0, "elapsed_seconds": 96.02322350814939, "log": "logs/queues/V6-test-all/B0_11055-11055.1.1796813749901243259.log"}
+{"event": "completed", "task": "B1_11044-11044", "returncode": 0, "elapsed_seconds": 98.07516166195273, "log": "logs/queues/V6-test-all/B1_11044-11044.1.1796813749863340448.log"}
+{"event": "completed", "task": "D0_11044-11044", "returncode": 0, "elapsed_seconds": 98.06856131926179, "log": "logs/queues/V6-test-all/D0_11044-11044.1.1796813749874252521.log"}
+{"event": "completed", "task": "D2_11044-11044", "returncode": 0, "elapsed_seconds": 98.0553046669811, "log": "logs/queues/V6-test-all/D2_11044-11044.1.1796813749887711344.log"}
+{"event": "completed", "task": "B1-P_11044-11044", "returncode": 0, "elapsed_seconds": 98.04831597581506, "log": "logs/queues/V6-test-all/B1-P_11044-11044.1.1796813749894225657.log"}
+{"event": "completed", "task": "B1_11055-11055", "returncode": 0, "elapsed_seconds": 98.03339368291199, "log": "logs/queues/V6-test-all/B1_11055-11055.1.1796813749907927536.log"}
+{"event": "completed", "task": "D0_11055-11055", "returncode": 0, "elapsed_seconds": 98.0255630556494, "log": "logs/queues/V6-test-all/D0_11055-11055.1.1796813749916284650.log"}
+{"event": "completed", "task": "D1_11055-11055", "returncode": 0, "elapsed_seconds": 92.01903760246933, "log": "logs/queues/V6-test-all/D1_11055-11055.1.1796813845931598908.log"}
+{"event": "completed", "task": "D2_11055-11055", "returncode": 0, "elapsed_seconds": 92.01315752789378, "log": "logs/queues/V6-test-all/D2_11055-11055.1.1796813845942506497.log"}
+{"event": "completed", "task": "B1-P_11055-11055", "returncode": 0, "elapsed_seconds": 92.0058014318347, "log": "logs/queues/V6-test-all/B1-P_11055-11055.1.1796813847949557148.log"}
+Submitted batch job 215903
+2026-12-09T11:00:46Z V6 formal GPU evaluation and exposure audit finished. CPU rough array: 215864.

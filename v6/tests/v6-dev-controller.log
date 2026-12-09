@@ -1,0 +1,25 @@
+2026-12-09T08:10:55Z V6 starting five paired developer arms × two seeds.
+{"event": "completed", "task": "D1_9021-9021", "returncode": 0, "elapsed_seconds": 1896.163902098313, "log": "logs/queues/V6-dev-all/D1_9021-9021.1.1796803855932926695.log"}
+{"event": "completed", "task": "D2_9021-9021", "returncode": 0, "elapsed_seconds": 1896.156472865492, "log": "logs/queues/V6-dev-all/D2_9021-9021.1.1796803855939824800.log"}
+{"event": "completed", "task": "B1_9021-9021", "returncode": 0, "elapsed_seconds": 1898.1979361623526, "log": "logs/queues/V6-dev-all/B1_9021-9021.1.1796803855922011838.log"}
+{"event": "completed", "task": "B1-P_9021-9021", "returncode": 0, "elapsed_seconds": 1898.171022420749, "log": "logs/queues/V6-dev-all/B1-P_9021-9021.1.1796803855948005743.log"}
+{"event": "completed", "task": "D1_9022-9022", "returncode": 0, "elapsed_seconds": 1900.148678291589, "log": "logs/queues/V6-dev-all/D1_9022-9022.1.1796803855971671486.log"}
+{"event": "completed", "task": "B1_9022-9022", "returncode": 0, "elapsed_seconds": 1902.163641732186, "log": "logs/queues/V6-dev-all/B1_9022-9022.1.1796803855955860003.log"}
+{"event": "completed", "task": "D0_9021-9021", "returncode": 0, "elapsed_seconds": 1908.1945804953575, "log": "logs/queues/V6-dev-all/D0_9021-9021.1.1796803855926550899.log"}
+{"event": "completed", "task": "D0_9022-9022", "returncode": 0, "elapsed_seconds": 1910.1564367935061, "log": "logs/queues/V6-dev-all/D0_9022-9022.1.1796803855963897628.log"}
+{"event": "completed", "task": "B1-P_9022-9022", "returncode": 0, "elapsed_seconds": 1216.0567856710404, "log": "logs/queues/V6-dev-all/B1-P_9022-9022.1.1796805752117839853.log"}
+{"event": "completed", "task": "D2_9022-9022", "returncode": 0, "elapsed_seconds": 1220.0651880279183, "log": "logs/queues/V6-dev-all/D2_9022-9022.1.1796805752103190260.log"}
+Submitted batch job 215724
+2026-12-09T09:04:38Z V6 development gate passed.
+2026-12-09T09:04:38Z V6 training six independent BASE policies.
+{"event": "completed", "task": "BASE-11033", "returncode": 0, "elapsed_seconds": 594.0657176245004, "log": "logs/queues/V6-base-all/BASE-11033.1.1796807079021105747.log"}
+{"event": "completed", "task": "BASE-11044", "returncode": 0, "elapsed_seconds": 594.0527936089784, "log": "logs/queues/V6-base-all/BASE-11044.1.1796807079026711017.log"}
+{"event": "completed", "task": "BASE-11011", "returncode": 0, "elapsed_seconds": 940.0987787377089, "log": "logs/queues/V6-base-all/BASE-11011.1.1796807079008195643.log"}
+{"event": "completed", "task": "BASE-11022", "returncode": 0, "elapsed_seconds": 940.0932797659189, "log": "logs/queues/V6-base-all/BASE-11022.1.1796807079014957818.log"}
+{"event": "completed", "task": "BASE-11055", "returncode": 0, "elapsed_seconds": 940.0686685163528, "log": "logs/queues/V6-base-all/BASE-11055.1.1796807079040086992.log"}
+{"event": "completed", "task": "BASE-11066", "returncode": 0, "elapsed_seconds": 940.0633994396776, "log": "logs/queues/V6-base-all/BASE-11066.1.1796807079045820121.log"}
+Submitted batch job 215742
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+FileNotFoundError: [Errno 2] No such file or directory: 'results/v6_base_gate.json'
+2026-12-09T09:21:01Z V6 fewer than four eligible seeds. Stop formal comparisons.

@@ -1,0 +1,18 @@
+...
+----------------------------------------------------------------------
+Ran 3 tests in 0.000s
+
+OK
+B1_9666 14 3
+B2_9666 14 4
+B1_9777 14 3
+B2_9777 14 4
+B1_9888 12 0
+B2_9888 12 0
+B1_9999 13 0
+B2_9999 12 0
+B1_10001 14 4
+B2_10001 14 3
+B1_10002 15 5
+B2_10002 14 3
+{"b1p_required": true, "triggered_seeds": [9666, 9777, 10001, 10002], "qualifying_decisions": 29, "changed_in_any_observed": 34, "censored_decisions": 12, "max_absolute_relevant_delta": 0.6102900930487137, "seeds": {"9666": 7, "9777": 7, "9888": 0, "9999": 0, "10001": 7, "10002": 8}, "runs": 12, "true_decisions": 162, "note": "Retrospective, same-start version cohort. Unobserved right-censored outcomes are not imputed."}

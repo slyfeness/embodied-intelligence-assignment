@@ -1,0 +1,52 @@
+{
+  "update": 100,
+  "seed": 11033,
+  "policy_sha256": "e6b43701baa8c836af17cd384cfca4d47ee8a254e8404965646c9b41b8351c6a",
+  "model_and_normalizers": "8023e6cf60d53f1f82b85dd2d9e42eb05d6a6a5d9f4a6cd8c0d7f41a17a2a2e9",
+  "isolation_verified": true,
+  "optimizer_steps": 0,
+  "training_snapshot_verified": true,
+  "planned_cases": 576,
+  "counts": [
+    [
+      62,
+      63,
+      62
+    ],
+    [
+      52,
+      44,
+      43
+    ],
+    [
+      12,
+      19,
+      10
+    ]
+  ],
+  "n": 64,
+  "numerical": 0,
+  "episodes_sha256": "71a72652af23ed52cb06a335f2d18b14a9fbca768de4bebae9ef63af4c15f171",
+  "case_sha256": "97a5a2779cc9583b16320d4adc22701384b5c50307cfb5b6728aefc0dddab491",
+  "cost": {
+    "nominal_episode_steps": 576000,
+    "used_episode_steps": 576000,
+    "actual_environment_steps": 768000,
+    "unused_after_episode": 0,
+    "parallel_padding_steps": 192000,
+    "lower_compile": [
+      {
+        "reset_lower_compile_seconds": 9.468027589842677,
+        "step_lower_compile_seconds": 11.555188208818436,
+        "reset_execution_seconds": 0.025527507066726685
+      }
+    ],
+    "execution_seconds": [
+      14.115174520760775
+    ],
+    "wall_seconds": 36.18667787499726,
+    "shared_gpu_util_mean": 57.410714285714285,
+    "shared_gpu_peak_mib": 3935,
+    "gpu_samples": 56
+  }
+}

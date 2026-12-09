@@ -1,0 +1,28 @@
+{
+  "dev": {
+    "path": "v6_dev_manifest.json",
+    "sha256": "145d2b22fd46e6118348a537c58ef3a14258d41f91da2af5a96a02aad5e0b150",
+    "seed": 609451,
+    "counts": {
+      "flat": 360
+    }
+  },
+  "base": {
+    "path": "v6_base_manifest.json",
+    "sha256": "2fa0282ed25b31f5265986ea52ee8d9330aedbf38e117db71236c00c255ae396",
+    "seed": 609452,
+    "counts": {
+      "flat": 60
+    }
+  },
+  "formal": {
+    "path": "v6_formal_manifest.json",
+    "sha256": "12f16558eb594c1198b3d2b1a26dd21ff24c4f9eef7e9967eb73e8120775885c",
+    "seed": 609453,
+    "counts": {
+      "flat": 360,
+      "rough": 20,
+      "ood": 60
+    }
+  }
+}

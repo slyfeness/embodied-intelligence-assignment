@@ -1,0 +1,23 @@
+{
+  "passed": true,
+  "runs": [
+    {
+      "label": "D2SMOKE",
+      "ppo_steps": 9216,
+      "probe_rounds": 2,
+      "probe_steps": 96000,
+      "training_and_probe_states_isolated": true,
+      "version_boundaries_verified": true,
+      "probe_rows": 36
+    },
+    {
+      "label": "B1PSMOKE",
+      "ppo_steps": 9216,
+      "probe_rounds": 2,
+      "probe_steps": 96000,
+      "training_and_probe_states_isolated": true,
+      "version_boundaries_verified": true,
+      "probe_rows": 36
+    }
+  ]
+}

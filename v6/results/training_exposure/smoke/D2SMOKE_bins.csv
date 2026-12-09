@@ -1,0 +1,15 @@
+cohort,label,seed,block,speed_bin,interval,starts,completed,used_control_steps,exposed,early_failures,successes,total_peak_N,total_abs_impulse_Ns,strong_exposed
+smoke,D2SMOKE,9021,0,0,-2,13,0,936,0,0,0,0.0,0.0,0
+smoke,D2SMOKE,9021,0,0,-1,28,0,2016,0,0,0,0.0,0.0,0
+smoke,D2SMOKE,9021,0,0,0,2,0,144,0,0,0,0.0,0.0,0
+smoke,D2SMOKE,9021,0,0,1,4,0,288,0,0,0,0.0,0.0,0
+smoke,D2SMOKE,9021,0,0,2,3,0,216,0,0,0,0.0,0.0,0
+smoke,D2SMOKE,9021,0,1,-2,13,0,936,0,0,0,0.0,0.0,0
+smoke,D2SMOKE,9021,0,1,-1,19,0,1368,0,0,0,0.0,0.0,0
+smoke,D2SMOKE,9021,0,1,0,1,0,72,0,0,0,0.0,0.0,0
+smoke,D2SMOKE,9021,0,1,1,2,0,144,0,0,0,0.0,0.0,0
+smoke,D2SMOKE,9021,0,1,2,3,0,216,0,0,0,0.0,0.0,0
+smoke,D2SMOKE,9021,0,2,-2,11,0,792,0,0,0,0.0,0.0,0
+smoke,D2SMOKE,9021,0,2,-1,25,0,1800,0,0,0,0.0,0.0,0
+smoke,D2SMOKE,9021,0,2,1,2,0,144,0,0,0,0.0,0.0,0
+smoke,D2SMOKE,9021,0,2,2,2,0,144,0,0,0,0.0,0.0,0

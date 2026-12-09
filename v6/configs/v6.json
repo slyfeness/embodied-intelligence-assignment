@@ -1,0 +1,17 @@
+{
+  "v5_commit": "89511172495beec91bcd35c571e64030a6da331a",
+  "challenge_intervals": [[3.0, 4.0], [4.0, 5.0], [5.0, 6.0]],
+  "lower_interval": [0.0, 3.0],
+  "exploration": 0.2,
+  "challenge_fraction": 0.2,
+  "probe_rounds": [0, 100, 200, 300, 400, 500, 600, 700, 800, 900],
+  "probe_per_speed_cell": 64,
+  "probe_pool": 768,
+  "probe_seed": 609447,
+  "dev_seeds": [9021, 9022],
+  "formal_seed_candidates": [11011, 11022, 11033, 11044, 11055, 11066],
+  "evaluation_seeds": {"dev": 609451, "base": 609452, "formal": 609453},
+  "checkpoints": [0, 1, 5, 10, 25, 50, 100, 200, 300, 400, 500, 600, 700, 750, 800, 900, 1000],
+  "dev_force_checkpoints": [0, 100, 300, 500, 750, 1000],
+  "activation": {"minimum_tv": 0.05, "required_rounds": 2, "minimum_formal_seeds": 4}
+}

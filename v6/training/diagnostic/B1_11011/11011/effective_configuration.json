@@ -1,0 +1,249 @@
+{
+  "seed": 11011,
+  "runtime_seed": 21011,
+  "rsl_rl": {
+    "algorithm": {
+      "class_name": "PPO",
+      "clip_param": 0.2,
+      "desired_kl": 0.01,
+      "entropy_coef": 0.001,
+      "gamma": 0.99,
+      "lam": 0.95,
+      "learning_rate": 3e-05,
+      "max_grad_norm": 1.0,
+      "num_learning_epochs": 5,
+      "num_mini_batches": 4,
+      "schedule": "fixed",
+      "use_clipped_value_loss": true,
+      "value_loss_coef": 1.0
+    },
+    "checkpoint": -1,
+    "empirical_normalization": true,
+    "experiment_name": "test",
+    "load_run": "-1",
+    "logger": "tensorboard",
+    "max_iterations": 1000,
+    "num_steps_per_env": 24,
+    "obs_groups": {
+      "critic": [
+        "privileged_state"
+      ],
+      "policy": [
+        "state"
+      ]
+    },
+    "policy": {
+      "activation": "elu",
+      "actor_hidden_dims": [
+        512,
+        256,
+        128
+      ],
+      "class_name": "ActorCritic",
+      "critic_hidden_dims": [
+        512,
+        256,
+        128
+      ],
+      "init_noise_std": 1.0
+    },
+    "resume": false,
+    "resume_path": null,
+    "run_name": "",
+    "runner_class_name": "OnPolicyRunner",
+    "save_interval": 1000000,
+    "seed": 21011
+  },
+  "cpu_and_sim_settings": {
+    "official_revision": "124a73fa3303f75a62f8fe04d329b829ed0ebdfb",
+    "task": "Go1JoystickFlatTerrain",
+    "rough_task": "Go1JoystickRoughTerrain",
+    "sim_impl": "warp",
+    "training": {
+      "envs": 4096,
+      "steps": 24,
+      "updates": 1000,
+      "backend": "cuda",
+      "seeds": [
+        101,
+        202,
+        303
+      ],
+      "development_seed": 9001,
+      "smoke_envs": 128,
+      "smoke_updates": 8,
+      "probe_updates": 20,
+      "checkpoint_interval": 50
+    },
+    "command": {
+      "bins": [
+        [
+          0.3,
+          0.6
+        ],
+        [
+          0.6,
+          1
+        ],
+        [
+          1,
+          1.5
+        ]
+      ],
+      "yaw_range": [
+        -0.35,
+        0.35
+      ],
+      "ramp_budget_fraction": 0.1,
+      "start_scale": 0.3
+    },
+    "course": {
+      "initial": 3.0,
+      "minimum": 0.3,
+      "maximum": 6,
+      "increment": 0.3,
+      "cadence": 25,
+      "min_episodes": 32,
+      "raise_threshold": 0.8,
+      "lower_threshold": 0.6,
+      "push_episode_probability": 0.7,
+      "success_length_fraction": 0.9,
+      "success_tracking_fraction": 0.8,
+      "force_epsilon": 1e-08,
+      "frontier_fraction": 0.8,
+      "push_time_s": [
+        3,
+        6
+      ]
+    },
+    "groups": {
+      "B0": {
+        "caps": "fixed",
+        "action_rate": -0.01
+      },
+      "B1": {
+        "caps": "global",
+        "action_rate": -0.01
+      },
+      "B2": {
+        "caps": "speed",
+        "action_rate": -0.01
+      },
+      "B3": {
+        "caps": "speed",
+        "action_rate": 0
+      }
+    },
+    "evaluation": {
+      "seed": 732731,
+      "episodes": 100,
+      "minimum_episodes": 20,
+      "smoke_episodes": 2,
+      "speeds": [
+        0.4,
+        0.8,
+        1.2
+      ],
+      "push_time_s": 5,
+      "push_amplitudes": [
+        0.4,
+        1,
+        1.5,
+        2,
+        2.5,
+        3,
+        4,
+        5,
+        6
+      ],
+      "push_duration_s": 0.16,
+      "rough_spawn_xy": [
+        [
+          0,
+          0
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          -2,
+          -2
+        ],
+        [
+          3,
+          -3
+        ],
+        [
+          -3,
+          3
+        ]
+      ],
+      "rough_speed": 0.4,
+      "calibration_episodes": 60,
+      "target_band": [
+        0.4,
+        0.7
+      ],
+      "stable_velocity_error": 0.2,
+      "stable_attitude_deg": 15,
+      "recovery_horizon_s": 2,
+      "stable_window_s": 0.5,
+      "post_failure_speed_error": 2.5,
+      "success_tracking_rough": 0.8,
+      "ood_friction": 0.2,
+      "ood_torso_added_mass": 3.0,
+      "render_width": 1280,
+      "render_height": 720,
+      "rough_height_scales": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "task_tracking_threshold": 0.8
+    }
+  },
+  "native_stage2_group": "B1",
+  "envs": 4096,
+  "may_push": true,
+  "config_sha256": "87b2c48acc42b3854a33fe54c4ccee8139364dc499c5de7c541b03975df281d2",
+  "slurm_job": "214928",
+  "slurm_step": "15",
+  "gpu": "NVIDIA A800-SXM4-80GB",
+  "condition": {
+    "seed": 11011,
+    "group": "B1",
+    "may_push": true,
+    "updates": 1000,
+    "learning_rate": 3e-05,
+    "epochs": 5
+  },
+  "optimizer_param_groups_lr": [
+    3e-05
+  ],
+  "full_stage2_command_range": true,
+  "native_rewards": {
+    "action_rate": -0.01,
+    "ang_vel_xy": -0.05,
+    "dof_pos_limits": -1.0,
+    "energy": -0.001,
+    "feet_air_time": 0.1,
+    "feet_clearance": -2.0,
+    "feet_height": -0.2,
+    "feet_slip": -0.1,
+    "lin_vel_z": -0.5,
+    "orientation": -5.0,
+    "pose": 0.5,
+    "stand_still": -1.0,
+    "termination": -1.0,
+    "torques": -0.0002,
+    "tracking_ang_vel": 0.5,
+    "tracking_lin_vel": 2.0
+  },
+  "plan_sha256": "74576bc2487c0ae826d8ccbaaf3b5df074232b3652da5badc579c9bcb861b5cb",
+  "experiment_config_sha256": "4317ae2fcfa4a864d4dac3320b3da850b8fb4416218412df1a0a1f119ef256d2",
+  "git_commit": "88adb673dfae0893acd7edcc44d95ce5c60e716a",
+  "source_model_sha256": "4b43ed6b30f2f774e56ebdccb72041d55877f5aee866e218d306ad706d830cc7"
+}

@@ -1,0 +1,61 @@
+{
+  "condition": {
+    "seed": 9022,
+    "group": "B1",
+    "may_push": true,
+    "updates": 1000,
+    "learning_rate": 3e-05,
+    "epochs": 5
+  },
+  "checked": [
+    0,
+    1,
+    5,
+    10,
+    25,
+    50,
+    100,
+    200,
+    300,
+    400,
+    500,
+    600,
+    700,
+    750,
+    800,
+    900,
+    1000
+  ],
+  "completed_updates": 1000,
+  "checkpoint_hashes": {
+    "0": "17f3eadddc36637d4eeeb84c088de36b5e2081c22b316938f138ad4993920fde",
+    "1": "92c390fe508c0ce12a4ffcdfbb3809512b0f59a620753e107751553e2759bd44",
+    "5": "3266f8bd6ecd2e44569abe1ecead3193e183becab5f66ee7bf24fffae5df8148",
+    "10": "076348ccb7150f5a2da127ac45f5adb3acf58f463165ee76a20d00d7c93463ee",
+    "25": "e6d163e12258e99cbc3286f53c48f430f77a00fd3361f83f4746cd5d4c6d4d55",
+    "50": "4743568df4a012f8e444000e0dabac5d1e080e202ff65952074214942c7d75a6",
+    "100": "94020336833d4344bc1bbe4f30c90bbbb402514dd97151bd5ea01871c3f95dc5",
+    "200": "fa3d659858bec947c5ee57fb38b870116c04d795ed71c95e24dd824bf5288813",
+    "300": "532dbb050582f34207162d7acf5863e246a5fbd5b5881669161a088ec0ae8189",
+    "400": "8afa1a7a027e7253d27f1314414a19f240ae6e67274393f30fe96063c4f2ed81",
+    "500": "ca020b5130057caa782d96f8bb517db67945fac9b765c47a177129ed16715027",
+    "600": "fdb4fa57ca1646b33a887f5dca4e602ecdff9410a35a362a2e85343a4d1e8a57",
+    "700": "850559ec41e783ccc863375c4b6389c68879ac0d6381126657d7ed71c4c4fd0a",
+    "750": "29d130ce57e4cdb8e0bb5260c686a5db2500c6d69126d0d4be8be3a4cbe31b00",
+    "800": "fb9b63b911f840d6b7f2d603ebdbef98fa0ac75fe7f85b6b1b263b5cc761f1ef",
+    "900": "86ced088d708a4a72255aebb653e7af12f33e2c5de1926a164e6174f1d9e5e9e",
+    "1000": "31d5e3e9c158ab5ec6da289f3e5cfb8a37baae4179fe410592896ece23cdb057"
+  },
+  "environment_steps": 98304000,
+  "wall_seconds": 1376.0348660368472,
+  "actual_learning_rate": 3e-05,
+  "checkpoint_seconds": 1.454124953597784,
+  "probe_rounds": 10,
+  "probe_numerical_episodes": 0,
+  "probe_environment_steps": 7680000,
+  "probe_wall_seconds": 524.7045556083322,
+  "actual_force": {
+    "active_samples": 439974,
+    "max_abs_force_N": 647.142333984375
+  }
+}

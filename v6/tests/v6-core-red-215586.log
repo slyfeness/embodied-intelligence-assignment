@@ -1,0 +1,20 @@
+E
+======================================================================
+ERROR: test_v6 (unittest.loader._FailedTest.test_v6)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_v6
+Traceback (most recent call last):
+  File "/persist_data/home/weiyu/.local/share/uv/python/cpython-3.11.16-linux-x86_64-gnu/lib/python3.11/unittest/loader.py", line 419, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/persist_data/home/weiyu/.local/share/uv/python/cpython-3.11.16-linux-x86_64-gnu/lib/python3.11/unittest/loader.py", line 362, in _get_module_from_name
+    __import__(name)
+  File "/file_storage01/home/weiyu/lanyi/projects/go1_push_curriculum/v6-20261209/tests/test_v6.py", line 5, in <module>
+    from go1study.learnability import ChallengeCourse, sampling_plan, score, wilson
+ModuleNotFoundError: No module named 'go1study.learnability'
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)
