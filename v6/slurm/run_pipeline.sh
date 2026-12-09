@@ -54,6 +54,11 @@ if [[ "$stage" == formal || "$stage" == dev || "$stage" == base ]]; then
         gpu formal --limit 8 --batch "wave$wave"
     done
     cpu terminal
+    for i in {1..18}; do
+        test ! -s results/v6_formal_terminal.json || break
+        sleep 5
+    done
+    test -s results/v6_formal_terminal.json
     count=$(env/bin/python -c 'import json; print(json.load(open("results/v6_formal_terminal.json"))["evaluable_models"])')
     rough=$(sbatch --parsable --array="0-$((count-1))%8" -p gre -A professors -N1 -n1 -c8 --mem=24G -t 01:15:00 \
       -o 'logs/v6-rough-%A_%a.log' cache/run_cpu.sh rough)
