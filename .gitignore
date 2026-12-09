@@ -7,3 +7,9 @@ results/formal/
 results/development/
 results/smoke/
 policies/*.pt
+release/
+results/BOOTSTRAP_READY
+results/DEVELOPMENT_DONE
+results/FORMAL_TRAINS_DONE
+results/FORMAL_EVAL_DONE
+results/RELEASE_PREPARED
