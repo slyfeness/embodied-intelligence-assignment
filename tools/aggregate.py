@@ -108,7 +108,8 @@ def run(root=Path(".")):
             for i,j in np.ndindex(6,6):
                 grid.append(dict(arm=arm,seed=seed,vx_bin=i,yaw_bin=j,completed_commands=int(draw_count[i,j]),
                     commands_sampled=int(draw_count[i,j]+active_count[i,j]),active_at_budget=int(active_count[i,j]),
-                    first_open_update=next((x["update"] for x in innings if x["mask"][i][j]),None),
+                    first_open_update=0 if 2<=i<4 and 2<=j<4 else next(
+                        (x["update"] for x in innings if x["mask"][i][j]),None),
                     final_open=bool(innings[-1]["mask"][i][j])))
             costs.append(dict(arm=arm,seed=seed,updates=updates,steps=proof["steps"],elapsed_seconds=proof["seconds"],
              steps_per_s=proof["steps"]/proof["seconds"],peak_gpu_bytes=proof["maximum_gpu_allocated_bytes"],

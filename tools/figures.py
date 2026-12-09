@@ -29,7 +29,7 @@ def indices():
 
 def heat(ax, values, title, **kw):
     result=ax.imshow(values,origin="lower",**kw)
-    ax.set(title=title,xlabel="Yaw bin",ylabel="Forward bin",xticks=range(6),yticks=range(6),
+    ax.set(title=title,xlabel="Yaw bin (width 0.4 rad/s)",ylabel="Forward bin (width 0.5 m/s)",xticks=range(6),yticks=range(6),
            xticklabels=indices(),yticklabels=indices())
     return result
 
@@ -91,7 +91,7 @@ def support(grid):
             for row in grid:
                 if row["arm"]==name and int(row["seed"])==seed and row["first_open_update"]:
                     arr[int(row["vx_bin"]),int(row["yaw_bin"])]=int(row["first_open_update"])
-            im=heat(axes[i,j],arr,f"{name} / {seed}",vmin=1,vmax=limit,cmap="viridis")
+            im=heat(axes[i,j],arr,f"{name} / {seed}",vmin=0,vmax=max(1,limit),cmap="viridis")
     for axis in axes.ravel():
         axis.set_facecolor("#e4e9ef")
     fig.colorbar(im,ax=axes[:,2],label="First open PPO update",shrink=.9)
@@ -109,7 +109,7 @@ def final_grid(updates):
             arr=np.zeros((6,6))
             for x,y in np.ndindex(6,6):
                 arr[x,y]=mean(float(r[field]) for r in allrows if int(r["vx_bin"])==x and int(r["yaw_bin"])==y)
-            vmax=(.7,.75)[i]
+            vmax=(3.0,2.4)[i]
             img=heat(axes[i,j],arr,arm+" · "+("forward [m/s]" if i==0 else "yaw [rad/s]"),
                      cmap="magma_r",vmin=0,vmax=vmax)
             fig.colorbar(img,ax=axes[i,j],fraction=.045,pad=.02)
