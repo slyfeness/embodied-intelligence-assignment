@@ -1,0 +1,1412 @@
+[
+  {
+    "asset": "Go1_Stage1_Development.tar.gz",
+    "member": "stage1/data/native/smoke/9001/update_0000.pt",
+    "size": 1686164,
+    "sha256": "50564d26471d5c18cbb879fa83f4213ae6b072de855ab63f3e1f70f9a7cf40c1"
+  },
+  {
+    "asset": "Go1_Stage1_Development.tar.gz",
+    "member": "stage1/data/native/smoke/9001/effective.json",
+    "size": 3984,
+    "sha256": "ae7e704e0779d238ad39da325faa3a8a1c440e9876eb38a2e7b64ba9e4f21168"
+  },
+  {
+    "asset": "Go1_Stage1_Development.tar.gz",
+    "member": "stage1/data/native/smoke/9001/upstream_logs/Go1JoystickFlatTerrain-20261209-180312-smoke-9001/model_0.pt",
+    "size": 5049151,
+    "sha256": "96da80331720140a675073e9baeb1315151ecd0bf63c89b4e66d5644f97ebbac"
+  },
+  {
+    "asset": "Go1_Stage1_Development.tar.gz",
+    "member": "stage1/data/native/smoke/9001/upstream_logs/Go1JoystickFlatTerrain-20261209-180312-smoke-9001/model_2.pt",
+    "size": 5049151,
+    "sha256": "4a406623cd3660d4eb26c73069ca07918f253651ce76aab54462357bb3b4c231"
+  },
+  {
+    "asset": "Go1_Stage1_Development.tar.gz",
+    "member": "stage1/data/native/smoke/9001/upstream_logs/Go1JoystickFlatTerrain-20261209-180312-smoke-9001/checkpoints/config.json",
+    "size": 1599,
+    "sha256": "96d63a417e5032705fd7608bfb38bab163a4cdf639ab937f714c3eebc09d43ce"
+  },
+  {
+    "asset": "Go1_Stage1_Development.tar.gz",
+    "member": "stage1/data/native/smoke/9001/upstream_logs/Go1JoystickFlatTerrain-20261209-180312-smoke-9001/events.out.tfevents.1796839432.gpu10.20785.0",
+    "size": 4912,
+    "sha256": "24153d894741d2681b53730d640a8d5b49e9c857a0c26e8777ef274c6deef19a"
+  },
+  {
+    "asset": "Go1_Stage1_Development.tar.gz",
+    "member": "stage1/data/native/smoke/9001/update_0003.pt",
+    "size": 5050055,
+    "sha256": "d3e53f4ee92fd5019714be8260f24eb36c5aeaa84263ae5ef60765c8b7799660"
+  },
+  {
+    "asset": "Go1_Stage1_Development.tar.gz",
+    "member": "stage1/data/native/smoke/9001/training.jsonl",
+    "size": 886,
+    "sha256": "a3143e6aba0d489ac5d7c44549716a0782b80dee30b60da6b36333026000b967"
+  },
+  {
+    "asset": "Go1_Stage1_Development.tar.gz",
+    "member": "stage1/data/native/smoke/9001/receipt.json",
+    "size": 430,
+    "sha256": "bd42769704d8c49197ad7f8d16403ed96aae96b7b32a99ad49e3e93eb3429ec2"
+  },
+  {
+    "asset": "Go1_Stage1_Development.tar.gz",
+    "member": "stage1/data/native/dev/9001/update_0000.pt",
+    "size": 1686164,
+    "sha256": "50564d26471d5c18cbb879fa83f4213ae6b072de855ab63f3e1f70f9a7cf40c1"
+  },
+  {
+    "asset": "Go1_Stage1_Development.tar.gz",
+    "member": "stage1/data/native/dev/9001/update_0250.pt",
+    "size": 5050055,
+    "sha256": "e918931656f22f2353d3aa7f37355e44530f760282b94f2a72c94f52ec17269d"
+  },
+  {
+    "asset": "Go1_Stage1_Development.tar.gz",
+    "member": "stage1/data/native/dev/9001/effective.json",
+    "size": 3945,
+    "sha256": "e7a0d1e11da56a2fd13e8dbc0f401a5dc85f1176cb930db66b35c2793020cf36"
+  },
+  {
+    "asset": "Go1_Stage1_Development.tar.gz",
+    "member": "stage1/data/native/dev/9001/update_0500.pt",
+    "size": 5050055,
+    "sha256": "8ccb3c82ff9d10035109fb428bc98bb00ed3dd8d3c439b4143a06e426c92c36a"
+  },
+  {
+    "asset": "Go1_Stage1_Development.tar.gz",
+    "member": "stage1/data/native/dev/9001/update_0750.pt",
+    "size": 5050055,
+    "sha256": "a838efab0fa4ee313a7db19cf148efb2e1f0aef1c8f9e002321a64dd7ab87cc4"
+  },
+  {
+    "asset": "Go1_Stage1_Development.tar.gz",
+    "member": "stage1/data/native/dev/9001/upstream_logs/Go1JoystickFlatTerrain-20261209-180511-dev-9001/model_300.pt",
+    "size": 5049763,
+    "sha256": "bc430ffa24841dd4259d40d4ef7296682079f5f575f4656040e0882dff7c5ff0"
+  },
+  {
+    "asset": "Go1_Stage1_Development.tar.gz",
+    "member": "stage1/data/native/dev/9001/upstream_logs/Go1JoystickFlatTerrain-20261209-180511-dev-9001/model_850.pt",
+    "size": 5049763,
+    "sha256": "c060d2ca2c10034839be20b3251db93b595cb7c439d680febcc623a1311fa734"
+  },
+  {
+    "asset": "Go1_Stage1_Development.tar.gz",
+    "member": "stage1/data/native/dev/9001/upstream_logs/Go1JoystickFlatTerrain-20261209-180511-dev-9001/model_400.pt",
+    "size": 5049763,
+    "sha256": "c116a7c9558c43549e77e11f3b2ba7f4bf050641194fcf26e48b48bb7c44293a"
+  },
+  {
+    "asset": "Go1_Stage1_Development.tar.gz",
+    "member": "stage1/data/native/dev/9001/upstream_logs/Go1JoystickFlatTerrain-20261209-180511-dev-9001/model_650.pt",
+    "size": 5049763,
+    "sha256": "6fd23e3cec27bda8e74350de52276e1953edbc26cb925a228a173471a83a4178"
+  },
+  {
+    "asset": "Go1_Stage1_Development.tar.gz",
+    "member": "stage1/data/native/dev/9001/upstream_logs/Go1JoystickFlatTerrain-20261209-180511-dev-9001/model_700.pt",
+    "size": 5049763,
+    "sha256": "b7b6465bc1cf095092dde1efdcaefbb75526adc8dce97d7d6f14436cdf394847"
+  },
+  {
+    "asset": "Go1_Stage1_Development.tar.gz",
+    "member": "stage1/data/native/dev/9001/upstream_logs/Go1JoystickFlatTerrain-20261209-180511-dev-9001/model_550.pt",
+    "size": 5049763,
+    "sha256": "f473a082809c36661ce72117f5ae81ee6d134cf62860da0d76380e900cb7049f"
+  },
+  {
+    "asset": "Go1_Stage1_Development.tar.gz",
+    "member": "stage1/data/native/dev/9001/upstream_logs/Go1JoystickFlatTerrain-20261209-180511-dev-9001/model_50.pt",
+    "size": 5049681,
+    "sha256": "ed70ff3ee610752fb63d62826c3005f1e0d7896f6a449cc8d19a61ea5b718f0e"
+  },
+  {
+    "asset": "Go1_Stage1_Development.tar.gz",
+    "member": "stage1/data/native/dev/9001/upstream_logs/Go1JoystickFlatTerrain-20261209-180511-dev-9001/model_750.pt",
+    "size": 5049763,
+    "sha256": "db286cbfef9a763bf73f3c75de6c8e39994e447887999196219c972f2a83e0ef"
+  },
+  {
+    "asset": "Go1_Stage1_Development.tar.gz",
+    "member": "stage1/data/native/dev/9001/upstream_logs/Go1JoystickFlatTerrain-20261209-180511-dev-9001/model_0.pt",
+    "size": 5049151,
+    "sha256": "7a742e26931a9c891fae236e153b4137302e7a2b053934af7388f5e7712d8ba1"
+  },
+  {
+    "asset": "Go1_Stage1_Development.tar.gz",
+    "member": "stage1/data/native/dev/9001/upstream_logs/Go1JoystickFlatTerrain-20261209-180511-dev-9001/events.out.tfevents.1796839524.gpu10.21952.0",
+    "size": 1651100,
+    "sha256": "5232b7dd54cd9b940390d9b5655477ac971cbd1f96bddd1615548585f6b2b7d6"
+  },
+  {
+    "asset": "Go1_Stage1_Development.tar.gz",
+    "member": "stage1/data/native/dev/9001/upstream_logs/Go1JoystickFlatTerrain-20261209-180511-dev-9001/model_200.pt",
+    "size": 5049763,
+    "sha256": "9fb81f561c3d14c5ea78ac80e37bfe6b0cd2e4159dd46b20a642f62c547cc840"
+  },
+  {
+    "asset": "Go1_Stage1_Development.tar.gz",
+    "member": "stage1/data/native/dev/9001/upstream_logs/Go1JoystickFlatTerrain-20261209-180511-dev-9001/model_950.pt",
+    "size": 5049763,
+    "sha256": "42f76b36efee76a7a5dc86d6818be029ffc0039a18f36a7b1645099f8706c910"
+  },
+  {
+    "asset": "Go1_Stage1_Development.tar.gz",
+    "member": "stage1/data/native/dev/9001/upstream_logs/Go1JoystickFlatTerrain-20261209-180511-dev-9001/model_100.pt",
+    "size": 5049763,
+    "sha256": "479ea97c9d2a3a951447f04d48856e2d32cde9df5366116ce55953c2a790f827"
+  },
+  {
+    "asset": "Go1_Stage1_Development.tar.gz",
+    "member": "stage1/data/native/dev/9001/upstream_logs/Go1JoystickFlatTerrain-20261209-180511-dev-9001/model_150.pt",
+    "size": 5049763,
+    "sha256": "f69bb7ad8455f631a89530359794d4659cdb7331c1788de96578706f2d373a5c"
+  },
+  {
+    "asset": "Go1_Stage1_Development.tar.gz",
+    "member": "stage1/data/native/dev/9001/upstream_logs/Go1JoystickFlatTerrain-20261209-180511-dev-9001/model_999.pt",
+    "size": 5049763,
+    "sha256": "82187c773356fcb7a2155224b17106bd44492e1ed92c174ec1e955f8f50ee84d"
+  },
+  {
+    "asset": "Go1_Stage1_Development.tar.gz",
+    "member": "stage1/data/native/dev/9001/upstream_logs/Go1JoystickFlatTerrain-20261209-180511-dev-9001/model_500.pt",
+    "size": 5049763,
+    "sha256": "e99f99a8f8ab5815ded291bca5a9dae222a347973baf3dbdd8ee3e090b47ff08"
+  },
+  {
+    "asset": "Go1_Stage1_Development.tar.gz",
+    "member": "stage1/data/native/dev/9001/upstream_logs/Go1JoystickFlatTerrain-20261209-180511-dev-9001/model_800.pt",
+    "size": 5049763,
+    "sha256": "1d7f15d31af18e6c581eacec991c8be4bbb337c4a47b15462550306b24839507"
+  },
+  {
+    "asset": "Go1_Stage1_Development.tar.gz",
+    "member": "stage1/data/native/dev/9001/upstream_logs/Go1JoystickFlatTerrain-20261209-180511-dev-9001/model_600.pt",
+    "size": 5049763,
+    "sha256": "7522f2f5ca6672157c03fc6caf0c7138b26dedc7f3350b3b73911ead53bf3cad"
+  },
+  {
+    "asset": "Go1_Stage1_Development.tar.gz",
+    "member": "stage1/data/native/dev/9001/upstream_logs/Go1JoystickFlatTerrain-20261209-180511-dev-9001/model_450.pt",
+    "size": 5049763,
+    "sha256": "aa99425816c31d2bb06ed7a44500a666f0c68dbf07ac281aa578395589374768"
+  },
+  {
+    "asset": "Go1_Stage1_Development.tar.gz",
+    "member": "stage1/data/native/dev/9001/upstream_logs/Go1JoystickFlatTerrain-20261209-180511-dev-9001/model_250.pt",
+    "size": 5049763,
+    "sha256": "f3ae1d23a38a1eb211699b6ebd05cd20e7094da70cc9eac5239def755b73e4d4"
+  },
+  {
+    "asset": "Go1_Stage1_Development.tar.gz",
+    "member": "stage1/data/native/dev/9001/upstream_logs/Go1JoystickFlatTerrain-20261209-180511-dev-9001/checkpoints/config.json",
+    "size": 1599,
+    "sha256": "96d63a417e5032705fd7608bfb38bab163a4cdf639ab937f714c3eebc09d43ce"
+  },
+  {
+    "asset": "Go1_Stage1_Development.tar.gz",
+    "member": "stage1/data/native/dev/9001/upstream_logs/Go1JoystickFlatTerrain-20261209-180511-dev-9001/model_900.pt",
+    "size": 5049763,
+    "sha256": "8480e2989dbcc4f9794ac24b00252d492139b8a3f761626f0e9ab991053c3e8b"
+  },
+  {
+    "asset": "Go1_Stage1_Development.tar.gz",
+    "member": "stage1/data/native/dev/9001/upstream_logs/Go1JoystickFlatTerrain-20261209-180511-dev-9001/model_350.pt",
+    "size": 5049763,
+    "sha256": "821ae78e014da64558bb96595e2f99b41246311e8fffb42b54dd133e09d9bc5d"
+  },
+  {
+    "asset": "Go1_Stage1_Development.tar.gz",
+    "member": "stage1/data/native/dev/9001/update_1000.pt",
+    "size": 5050055,
+    "sha256": "3cca114f1d0a36ab714df929645ea4c63b5340ed9ff94bad557e33732f617054"
+  },
+  {
+    "asset": "Go1_Stage1_Development.tar.gz",
+    "member": "stage1/data/native/dev/9001/training.jsonl",
+    "size": 301880,
+    "sha256": "b30680e98c180a99301b4549174b482c41a26a324979459ceeae1f97b289427f"
+  },
+  {
+    "asset": "Go1_Stage1_Development.tar.gz",
+    "member": "stage1/data/native/dev/9001/receipt.json",
+    "size": 673,
+    "sha256": "81f23a7286cf3d5105e57f788c3a708997785d4a664f8f794400d5c0b61344af"
+  },
+  {
+    "asset": "Go1_Stage1_Development.tar.gz",
+    "member": "stage1/data/native_eval/dev/9001_750/episodes.csv",
+    "size": 73660,
+    "sha256": "487ac51d08c0a3feda7019e394ddcd57ff08b24340a43908987bb79f765551a3"
+  },
+  {
+    "asset": "Go1_Stage1_Development.tar.gz",
+    "member": "stage1/data/native_eval/dev/9001_750/steps.npz",
+    "size": 39002450,
+    "sha256": "b2e042f3504a801542f919a2d1ca217c74a2bb4db0bc20eeffed582591ad2958"
+  },
+  {
+    "asset": "Go1_Stage1_Development.tar.gz",
+    "member": "stage1/data/native_eval/dev/9001_750/receipt.json",
+    "size": 380,
+    "sha256": "90cdd00ab65e8c840e23200732b8745e3925f2d5dd068da9d83e5363bb84e25d"
+  },
+  {
+    "asset": "Go1_Stage1_Development.tar.gz",
+    "member": "stage1/data/native_eval/dev/9001_1000/episodes.csv",
+    "size": 73454,
+    "sha256": "f48850e201d3bf21b53496452dd332a676dbe581a9bdb5b7d474e6993dfb21e6"
+  },
+  {
+    "asset": "Go1_Stage1_Development.tar.gz",
+    "member": "stage1/data/native_eval/dev/9001_1000/steps.npz",
+    "size": 39036928,
+    "sha256": "c1c2df4bcaff708879746bec9a87c8df3c66a141b8929e97c895a91bcc97507b"
+  },
+  {
+    "asset": "Go1_Stage1_Development.tar.gz",
+    "member": "stage1/data/native_eval/dev/9001_1000/receipt.json",
+    "size": 380,
+    "sha256": "b184e813b5b445e760864ac64de5e140f33484c16ed53305bb363aed1eabcabf"
+  },
+  {
+    "asset": "Go1_Stage1_Development.tar.gz",
+    "member": "stage1/data/native_eval/dev/9001_250/episodes.csv",
+    "size": 73425,
+    "sha256": "0a5d9d93b71868c7ab38b3c061cb8a8a63e0dcfc87e74f42dbb6aa8377dad686"
+  },
+  {
+    "asset": "Go1_Stage1_Development.tar.gz",
+    "member": "stage1/data/native_eval/dev/9001_250/steps.npz",
+    "size": 39154823,
+    "sha256": "f234fe8bc2b7cdb0cf3c1c38249bbb9cacf3a472fbae79616343eca5a0804888"
+  },
+  {
+    "asset": "Go1_Stage1_Development.tar.gz",
+    "member": "stage1/data/native_eval/dev/9001_250/receipt.json",
+    "size": 380,
+    "sha256": "36b034509ab85096224339558a4173af26f7171de2f8c3188bfaadc569cc86b0"
+  },
+  {
+    "asset": "Go1_Stage1_Development.tar.gz",
+    "member": "stage1/data/native_eval/dev/9001_500/episodes.csv",
+    "size": 73190,
+    "sha256": "045fbaf32e6590ddf3806c271bcba7b10066df3d0f3ec6f9f708acb05a30ee1d"
+  },
+  {
+    "asset": "Go1_Stage1_Development.tar.gz",
+    "member": "stage1/data/native_eval/dev/9001_500/steps.npz",
+    "size": 39150582,
+    "sha256": "da749f103fecd664629e1da6d3133d6ffa579c84bde06a0e36dbb459ce732ee1"
+  },
+  {
+    "asset": "Go1_Stage1_Development.tar.gz",
+    "member": "stage1/data/native_eval/dev/9001_500/receipt.json",
+    "size": 380,
+    "sha256": "3ecf8fa2d2e30360916800d07f8cef7a38fcccc8807d86f50533946667963c6f"
+  },
+  {
+    "asset": "Go1_Stage1_Development.tar.gz",
+    "member": "stage1/data/native_playcheck/episodes.csv",
+    "size": 4952,
+    "sha256": "372238c37687d88f2ca048ccd8691b8ed4429eec389e3a77002e6155cfb5a710"
+  },
+  {
+    "asset": "Go1_Stage1_Development.tar.gz",
+    "member": "stage1/data/native_playcheck/steps.npz",
+    "size": 6266191,
+    "sha256": "2e592fba7dd300ad14d9ea611e0ede26c18229293dc6574734d5d8b18e119cfa"
+  },
+  {
+    "asset": "Go1_Stage1_Development.tar.gz",
+    "member": "stage1/data/native_playcheck/receipt.json",
+    "size": 15466,
+    "sha256": "a4bd5781d58bf0cd0881bcea6703b26c649fbdd35b3311bd44d90da66e8a358a"
+  },
+  {
+    "asset": "Go1_Stage1_Development.tar.gz",
+    "member": "logs/dispatch/stage1-native-smoke/official_9001.log",
+    "size": 8663,
+    "sha256": "b86a21feca4e30711118ce33694e38e5be06c97492f1ed46c1173e5557030eed"
+  },
+  {
+    "asset": "Go1_Stage1_Development.tar.gz",
+    "member": "logs/dispatch/stage1-native-smoke/gpu.csv",
+    "size": 4829,
+    "sha256": "82e9ba17af01d7825337cbf1c0ba07bb87cfd593ff3e91cf67942d51440926c3"
+  },
+  {
+    "asset": "Go1_Stage1_Development.tar.gz",
+    "member": "logs/dispatch/stage1-native-smoke/receipt.json",
+    "size": 113,
+    "sha256": "cac22c66c99569b8d2369762c24f0962c011a90a9e126600880664f9cce3983a"
+  },
+  {
+    "asset": "Go1_Stage1_Development.tar.gz",
+    "member": "logs/dispatch/stage1-native-dev/official_9001.log",
+    "size": 1805280,
+    "sha256": "e57378a69f18d2a7c0ff771f66fcc3494ea0c5365e83830e3f701af3210253f6"
+  },
+  {
+    "asset": "Go1_Stage1_Development.tar.gz",
+    "member": "logs/dispatch/stage1-native-dev/gpu.csv",
+    "size": 29676,
+    "sha256": "a4c0e18783862cff3222e430224444b7538ccf35805bd2319b979fd19d55f85d"
+  },
+  {
+    "asset": "Go1_Stage1_Development.tar.gz",
+    "member": "logs/dispatch/stage1-native-dev/receipt.json",
+    "size": 113,
+    "sha256": "99ff92a1d839779296a43ae0af7b20c6dfb52ac07cd0406704486ec7c88da9f5"
+  },
+  {
+    "asset": "Go1_Stage1_Development.tar.gz",
+    "member": "logs/dispatch/stage1-development-eval/native_9001_250.log",
+    "size": 1215,
+    "sha256": "2fffbf6ce7491f6edca6466f784ba7b68e5d215ba3fcdf007f1fc742c38ee97c"
+  },
+  {
+    "asset": "Go1_Stage1_Development.tar.gz",
+    "member": "logs/dispatch/stage1-development-eval/native_9001_1000.log",
+    "size": 1216,
+    "sha256": "c9a62573b1fa051201afddcf0c501a085f703ceaf6b8a2d98aa50ef1601277f8"
+  },
+  {
+    "asset": "Go1_Stage1_Development.tar.gz",
+    "member": "logs/dispatch/stage1-development-eval/native_9001_500.log",
+    "size": 1215,
+    "sha256": "835647c614ae390cc24342f44ea8490db09f32f8a25b5a02477d788658589407"
+  },
+  {
+    "asset": "Go1_Stage1_Development.tar.gz",
+    "member": "logs/dispatch/stage1-development-eval/native_9001_750.log",
+    "size": 1215,
+    "sha256": "9e0427c9edab6568ec956dd3d6c45114720997eb1d6bba49b2311c3d91a6df40"
+  },
+  {
+    "asset": "Go1_Stage1_Development.tar.gz",
+    "member": "logs/dispatch/stage1-development-eval/gpu.csv",
+    "size": 5185,
+    "sha256": "39967969dcf306b599318fbe9867a3fb0acc389131d7a253d95a35b55dc64023"
+  },
+  {
+    "asset": "Go1_Stage1_Development.tar.gz",
+    "member": "logs/dispatch/stage1-development-eval/receipt.json",
+    "size": 451,
+    "sha256": "1f45032418c54ed3bcb2433bd7548a1e1f8ab57ad9717cf8acf185742b09e76b"
+  },
+  {
+    "asset": "Go1_Stage1_Development.tar.gz",
+    "member": "logs/dispatch/stage1-formal-eval/stock_playcheck_9001.log",
+    "size": 3440,
+    "sha256": "0ad7d01951fab8fb4ed56ace9ba9ac2ce6d08e203c6bcf3a5ebd6c2e5e9d871a"
+  },
+  {
+    "asset": "Go1_Stage1_Frozen_Cases.tar.gz",
+    "member": "stage1/configs/formal_plan.json",
+    "size": 28883,
+    "sha256": "44c573adbfc7339f0589861d0f023371abda488a5107437cc0ad1057e6482246"
+  },
+  {
+    "asset": "Go1_Stage1_Frozen_Cases.tar.gz",
+    "member": "stage1/configs/protocol.json",
+    "size": 1272,
+    "sha256": "6e2e9bd65c79d731e40dfab3bc5e8d49896113bf6a1ed6ce4e517e4a55f25c22"
+  },
+  {
+    "asset": "Go1_Stage1_Frozen_Cases.tar.gz",
+    "member": "stage1/configs/native_runtime.json",
+    "size": 195,
+    "sha256": "df8be12d81072d8c16d9cfb794bbec2e60e7165884eaf1a4ceedc118eac0669d"
+  },
+  {
+    "asset": "Go1_Stage1_Frozen_Cases.tar.gz",
+    "member": "logs/dispatch/stage1-native-formal/receipt.json",
+    "size": 330,
+    "sha256": "5e7d3e756c8775b386302e50c1f4b9b32822c4dc6f96ea7e5f1b97c882daa236"
+  },
+  {
+    "asset": "Go1_Stage1_Frozen_Cases.tar.gz",
+    "member": "logs/dispatch/stage1-formal-eval/receipt.json",
+    "size": 457,
+    "sha256": "8c96998ce6cffbb4f1b336e85ca6a2be2c34c528ecb262fa6b27251f39d1298e"
+  },
+  {
+    "asset": "Go1_Stage1_Frozen_Cases.tar.gz",
+    "member": "logs/dispatch/stage1-native-formal/gpu.csv",
+    "size": 33931,
+    "sha256": "026cbeb6d05ce58bccdbd31c4e36b4c0844876d8158988c098eb3d10a2b59086"
+  },
+  {
+    "asset": "Go1_Stage1_Frozen_Cases.tar.gz",
+    "member": "logs/dispatch/stage1-formal-eval/gpu.csv",
+    "size": 5905,
+    "sha256": "6f3cb41535838a8e3765130f2ee15d2183205910f0917d77c30dccbbf458906d"
+  },
+  {
+    "asset": "Go1_Stage1_Motion_Evidence.tar.gz",
+    "member": "stage1/data/m2/F_202/episodes.csv",
+    "size": 10848,
+    "sha256": "91b595d262269ef2427322078642f97a7b795ead7964bb57b0c64755d0f49ff0"
+  },
+  {
+    "asset": "Go1_Stage1_Motion_Evidence.tar.gz",
+    "member": "stage1/data/m2/F_202/vx_+0.8.mp4",
+    "size": 2751439,
+    "sha256": "0a99a88197695e69898d1c287694592547a30a62ba46186bc39a281b6ed28285"
+  },
+  {
+    "asset": "Go1_Stage1_Motion_Evidence.tar.gz",
+    "member": "stage1/data/m2/F_202/vx_-0.8.mp4",
+    "size": 2731887,
+    "sha256": "dcd82ef751ad537dba0e7dbae11bd417f6fed9671e399058526ffe7cba3ed2a2"
+  },
+  {
+    "asset": "Go1_Stage1_Motion_Evidence.tar.gz",
+    "member": "stage1/data/m2/F_202/steps.npz",
+    "size": 39167158,
+    "sha256": "941822fdfb34c275dd8c1420b75f811b0a518cfa6a65e4ddbbbbd140611f4956"
+  },
+  {
+    "asset": "Go1_Stage1_Motion_Evidence.tar.gz",
+    "member": "stage1/data/m2/F_202/vx_-0.4.mp4",
+    "size": 2714394,
+    "sha256": "603b671e8039c4397109fd33118b36e421e0454e89029c15552a2eeecc5adb3e"
+  },
+  {
+    "asset": "Go1_Stage1_Motion_Evidence.tar.gz",
+    "member": "stage1/data/m2/F_202/vx_+0.4.mp4",
+    "size": 2767804,
+    "sha256": "88f5c815b1d9441e1f3a26ae403882490f5821c5a9e528205eb3d6bf6915bcce"
+  },
+  {
+    "asset": "Go1_Stage1_Motion_Evidence.tar.gz",
+    "member": "stage1/data/m2/F_202/receipt.json",
+    "size": 379,
+    "sha256": "d3e24d37f13c3f292dc1b36cf8d0168ad45e62a2e853a6356382221c0170fd4d"
+  },
+  {
+    "asset": "Go1_Stage1_Motion_Evidence.tar.gz",
+    "member": "stage1/data/m2/B_101/episodes.csv",
+    "size": 10607,
+    "sha256": "48c07b99d5248ced1db413c9d27ebe84ed3d3036f75b6aa015c5d8b5d1f53d15"
+  },
+  {
+    "asset": "Go1_Stage1_Motion_Evidence.tar.gz",
+    "member": "stage1/data/m2/B_101/vx_+0.8.mp4",
+    "size": 6623694,
+    "sha256": "bd1082d6020501de894eba1a98517db3f2474b3dc45142557752a9d6179ff445"
+  },
+  {
+    "asset": "Go1_Stage1_Motion_Evidence.tar.gz",
+    "member": "stage1/data/m2/B_101/vx_-0.8.mp4",
+    "size": 5776187,
+    "sha256": "3dfae13562e0e760ffe78213e6cefc1016e9345d8343b2d73a51c3293ca973c0"
+  },
+  {
+    "asset": "Go1_Stage1_Motion_Evidence.tar.gz",
+    "member": "stage1/data/m2/B_101/steps.npz",
+    "size": 40864704,
+    "sha256": "dd91966e154c961e11ec391956ce4dc891563807d9578265cdb0123a35f36d6b"
+  },
+  {
+    "asset": "Go1_Stage1_Motion_Evidence.tar.gz",
+    "member": "stage1/data/m2/B_101/vx_-0.4.mp4",
+    "size": 5316036,
+    "sha256": "8567afba55cea2edf265d3211f61cf1ab8f8ddb9636eafaea6af2667233c3ce6"
+  },
+  {
+    "asset": "Go1_Stage1_Motion_Evidence.tar.gz",
+    "member": "stage1/data/m2/B_101/vx_+0.4.mp4",
+    "size": 6255199,
+    "sha256": "f0d6408f8a2efcbd3286cfd003f7e82dbba5245daed3bedba091cd05169e7b43"
+  },
+  {
+    "asset": "Go1_Stage1_Motion_Evidence.tar.gz",
+    "member": "stage1/data/m2/B_101/receipt.json",
+    "size": 379,
+    "sha256": "98b75db5005be53f90b270b37e5eb2e39b3937a33f218dfc678a011014437d53"
+  },
+  {
+    "asset": "Go1_Stage1_Motion_Evidence.tar.gz",
+    "member": "stage1/data/m2/B_202/episodes.csv",
+    "size": 10743,
+    "sha256": "70dab6c11e080ec3288e3c6b1d01c1eace36d6952dba6102e688fcbb6d951bac"
+  },
+  {
+    "asset": "Go1_Stage1_Motion_Evidence.tar.gz",
+    "member": "stage1/data/m2/B_202/vx_+0.8.mp4",
+    "size": 2847284,
+    "sha256": "c47a9c560cd515222da20a57cbbbacf39ac49309606feb19bb19375ed67b33cd"
+  },
+  {
+    "asset": "Go1_Stage1_Motion_Evidence.tar.gz",
+    "member": "stage1/data/m2/B_202/vx_-0.8.mp4",
+    "size": 5267410,
+    "sha256": "f466c891184362a9652895304158b2d646f8e6da8e6d70f8f2759f6b0910a06e"
+  },
+  {
+    "asset": "Go1_Stage1_Motion_Evidence.tar.gz",
+    "member": "stage1/data/m2/B_202/steps.npz",
+    "size": 39902001,
+    "sha256": "8aee7d171ee8fc981bd2f3433eb0b125289f5e81b6dc75be27a4094c5dee69c7"
+  },
+  {
+    "asset": "Go1_Stage1_Motion_Evidence.tar.gz",
+    "member": "stage1/data/m2/B_202/vx_-0.4.mp4",
+    "size": 4200195,
+    "sha256": "ee5436f11b1b858ec203c2c4661bb46cbbcc8a1fbf4b54b79e21588dc5290017"
+  },
+  {
+    "asset": "Go1_Stage1_Motion_Evidence.tar.gz",
+    "member": "stage1/data/m2/B_202/vx_+0.4.mp4",
+    "size": 2940918,
+    "sha256": "b19d7579a60e37780316e34cc4f9deeb791a0053eb8880ad0ca3c07dcba47890"
+  },
+  {
+    "asset": "Go1_Stage1_Motion_Evidence.tar.gz",
+    "member": "stage1/data/m2/B_202/receipt.json",
+    "size": 379,
+    "sha256": "1c02752a74b9dd92e7d563f3c31691f0eea1a2325abc316b7c50e223c5979605"
+  },
+  {
+    "asset": "Go1_Stage1_Motion_Evidence.tar.gz",
+    "member": "stage1/data/m3/policy_parity.json",
+    "size": 5861,
+    "sha256": "25e50503ceef1761ed3c20956f8234c3fc4b9a35706a0c675e707b9e21f9fecd"
+  },
+  {
+    "asset": "Go1_Stage1_Motion_Evidence.tar.gz",
+    "member": "stage1/data/m3/fall.json",
+    "size": 128980,
+    "sha256": "ec55972f9ae1d7712fa20f15f6f7bf36432443fe66e8dbcc17e56c6cf059a585"
+  },
+  {
+    "asset": "Go1_Stage1_Motion_Evidence.tar.gz",
+    "member": "stage1/data/m3/timeout.json",
+    "size": 129721,
+    "sha256": "6ffd955d1129e522345f55a0130e7012d1623d3139d54121e2db1e1675301d03"
+  },
+  {
+    "asset": "Go1_Stage1_Motion_Evidence.tar.gz",
+    "member": "stage1/data/stochastic/F_202/episodes.csv",
+    "size": 3172,
+    "sha256": "acabe3fd965ba44ef11bd9ffef754da95f24a3fd9cbfd21e3b3f418f86d6630e"
+  },
+  {
+    "asset": "Go1_Stage1_Motion_Evidence.tar.gz",
+    "member": "stage1/data/stochastic/F_202/steps.npz",
+    "size": 9838296,
+    "sha256": "220db20628ac88d75c4d8732a050dc80112606c4491a86da53cf325a258af7be"
+  },
+  {
+    "asset": "Go1_Stage1_Motion_Evidence.tar.gz",
+    "member": "stage1/data/stochastic/F_202/receipt.json",
+    "size": 378,
+    "sha256": "e4de076af065e6b8ec961d1991d6796ec2161f935d4df7fd89dd23cc1bd4e6fa"
+  },
+  {
+    "asset": "Go1_Stage1_Motion_Evidence.tar.gz",
+    "member": "stage1/data/stochastic/B_202/episodes.csv",
+    "size": 3179,
+    "sha256": "1e51db3b40fc2c1d3797e1a5e414f92177d1c5f26b7a160cbf6986ee74299fb2"
+  },
+  {
+    "asset": "Go1_Stage1_Motion_Evidence.tar.gz",
+    "member": "stage1/data/stochastic/B_202/steps.npz",
+    "size": 9849149,
+    "sha256": "3b5ad859baf47cbc3a16cf4efba7817bd8b296b51140d5f881787e5154e11266"
+  },
+  {
+    "asset": "Go1_Stage1_Motion_Evidence.tar.gz",
+    "member": "stage1/data/stochastic/B_202/receipt.json",
+    "size": 378,
+    "sha256": "db3ff5d3bb1364a6baa2e6772b77041493c626c35311e6af7f1980a1ebefc396"
+  },
+  {
+    "asset": "Go1_Stage1_Motion_Evidence.tar.gz",
+    "member": "logs/dispatch/stage1-m2/B_202.log",
+    "size": 3519,
+    "sha256": "aa8c1741d2679b814c01040f7a26d73a9a364b3eefda0d74cece4020b72f4410"
+  },
+  {
+    "asset": "Go1_Stage1_Motion_Evidence.tar.gz",
+    "member": "logs/dispatch/stage1-m2/B_101.log",
+    "size": 3518,
+    "sha256": "32c3d379bfc40ba2e53d6ee6928c90d6ee9120593f89cb01ce810b72de25100d"
+  },
+  {
+    "asset": "Go1_Stage1_Motion_Evidence.tar.gz",
+    "member": "logs/dispatch/stage1-m2/gpu.csv",
+    "size": 8238,
+    "sha256": "243f9a5dbdec959c1fbb4a19ece67cd81f328e2ac0881fca8a82a636b1b0ab77"
+  },
+  {
+    "asset": "Go1_Stage1_Motion_Evidence.tar.gz",
+    "member": "logs/dispatch/stage1-m2/F_202.log",
+    "size": 3519,
+    "sha256": "1912bac4d7e9816feea87b321e05a9c3db3000601ace99794f607315263296cb"
+  },
+  {
+    "asset": "Go1_Stage1_Motion_Evidence.tar.gz",
+    "member": "logs/dispatch/stage1-m2/receipt.json",
+    "size": 307,
+    "sha256": "0e82f7924f7abd354bda3aee133c0be9c7123f37b55bf69b22f553c2a603ee79"
+  },
+  {
+    "asset": "Go1_Stage1_Motion_Evidence.tar.gz",
+    "member": "logs/dispatch/stage1-m3/B_202.log",
+    "size": 3434,
+    "sha256": "12cfff44b6f94f3f4ae3ae1f8d6cb63b76249de87924b3991867b50f8c8b0723"
+  },
+  {
+    "asset": "Go1_Stage1_Motion_Evidence.tar.gz",
+    "member": "logs/dispatch/stage1-m3/frozen_interface.log",
+    "size": 6629,
+    "sha256": "f183958417613efda8533f11b09832abf0e79435c447c6981cd791eb396cfe41"
+  },
+  {
+    "asset": "Go1_Stage1_Motion_Evidence.tar.gz",
+    "member": "logs/dispatch/stage1-m3/gpu.csv",
+    "size": 3333,
+    "sha256": "14d1b9920ab0945f3205c5121700096dd8062514daf6d166ff9f31669c1e6e26"
+  },
+  {
+    "asset": "Go1_Stage1_Motion_Evidence.tar.gz",
+    "member": "logs/dispatch/stage1-m3/F_202.log",
+    "size": 3434,
+    "sha256": "d96251bb218c498cc927151fe87d2f709e1a685cca42bebfd6971dbc87d262ad"
+  },
+  {
+    "asset": "Go1_Stage1_Motion_Evidence.tar.gz",
+    "member": "logs/dispatch/stage1-m3/receipt.json",
+    "size": 320,
+    "sha256": "7857fb39283686d16f3014c430972c29b8e68b1a74cabe4125fbca7f98243ddd"
+  },
+  {
+    "asset": "Go1_Stage1_Official_101.tar.gz",
+    "member": "stage1/data/native/formal/101/update_0000.pt",
+    "size": 1686164,
+    "sha256": "ee7d47bec95aa4df8c58a87334cc33fa43f1b04095fe66765d8d4900613ab3bc"
+  },
+  {
+    "asset": "Go1_Stage1_Official_101.tar.gz",
+    "member": "stage1/data/native/formal/101/update_0250.pt",
+    "size": 5050055,
+    "sha256": "b97b03b94a4cccc2a8e2d269dde1b110025d45f62b204f78a4ae3ddd29a3288b"
+  },
+  {
+    "asset": "Go1_Stage1_Official_101.tar.gz",
+    "member": "stage1/data/native/formal/101/effective.json",
+    "size": 3946,
+    "sha256": "c330b6d7cb1eba358941f8447a0d39b9a513909a7481b61676602e75af502168"
+  },
+  {
+    "asset": "Go1_Stage1_Official_101.tar.gz",
+    "member": "stage1/data/native/formal/101/update_0500.pt",
+    "size": 5050055,
+    "sha256": "389fc726e30f538f6f3886efadffcff100e14ce81f24c1b239a65f01c53ac458"
+  },
+  {
+    "asset": "Go1_Stage1_Official_101.tar.gz",
+    "member": "stage1/data/native/formal/101/update_0750.pt",
+    "size": 5050055,
+    "sha256": "cfd0b673131373d89cca6266ce2b4c423799177380ec1b03693d823890210609"
+  },
+  {
+    "asset": "Go1_Stage1_Official_101.tar.gz",
+    "member": "stage1/data/native/formal/101/upstream_logs/Go1JoystickFlatTerrain-20261209-181755-formal-101/model_300.pt",
+    "size": 5049763,
+    "sha256": "78cb582e29be7dc0c4e93f7c79685f415fe9097fe307f3b3de673a4cf8a50e62"
+  },
+  {
+    "asset": "Go1_Stage1_Official_101.tar.gz",
+    "member": "stage1/data/native/formal/101/upstream_logs/Go1JoystickFlatTerrain-20261209-181755-formal-101/model_850.pt",
+    "size": 5049763,
+    "sha256": "3898732d7d46f1e3de40168cb594eb1466d5359a0c84e4c8efa994094a8dc0ba"
+  },
+  {
+    "asset": "Go1_Stage1_Official_101.tar.gz",
+    "member": "stage1/data/native/formal/101/upstream_logs/Go1JoystickFlatTerrain-20261209-181755-formal-101/model_400.pt",
+    "size": 5049763,
+    "sha256": "1612783733b02723951f6f96f7f3b3b5063f617fd414bd73f4b317d2dae027b4"
+  },
+  {
+    "asset": "Go1_Stage1_Official_101.tar.gz",
+    "member": "stage1/data/native/formal/101/upstream_logs/Go1JoystickFlatTerrain-20261209-181755-formal-101/model_650.pt",
+    "size": 5049763,
+    "sha256": "38e9fd914d7e99c2425339a044dd4f7f9b85a505d51c4255741ac1f79626eac2"
+  },
+  {
+    "asset": "Go1_Stage1_Official_101.tar.gz",
+    "member": "stage1/data/native/formal/101/upstream_logs/Go1JoystickFlatTerrain-20261209-181755-formal-101/model_700.pt",
+    "size": 5049763,
+    "sha256": "a498722750fed44021e7783f6a56423d847fef1383250b1c1649e220bcbb26b0"
+  },
+  {
+    "asset": "Go1_Stage1_Official_101.tar.gz",
+    "member": "stage1/data/native/formal/101/upstream_logs/Go1JoystickFlatTerrain-20261209-181755-formal-101/model_550.pt",
+    "size": 5049763,
+    "sha256": "2e7403ad39e25f950e8015279708251333ed011c5d794a9842c3211ad8ceff55"
+  },
+  {
+    "asset": "Go1_Stage1_Official_101.tar.gz",
+    "member": "stage1/data/native/formal/101/upstream_logs/Go1JoystickFlatTerrain-20261209-181755-formal-101/model_50.pt",
+    "size": 5049681,
+    "sha256": "e7e5cce90665f0177b4395613d94283c6dc2f1eced34a93e8801760e1c54f6de"
+  },
+  {
+    "asset": "Go1_Stage1_Official_101.tar.gz",
+    "member": "stage1/data/native/formal/101/upstream_logs/Go1JoystickFlatTerrain-20261209-181755-formal-101/model_750.pt",
+    "size": 5049763,
+    "sha256": "9246824980fb5910a955fa349b8c100b265ef3b8124df2d6a163310bd08b5e27"
+  },
+  {
+    "asset": "Go1_Stage1_Official_101.tar.gz",
+    "member": "stage1/data/native/formal/101/upstream_logs/Go1JoystickFlatTerrain-20261209-181755-formal-101/model_0.pt",
+    "size": 5049151,
+    "sha256": "f522ca6f16ee0badc084dc3cb66e576449c902d9440b8e46330aedd72870021c"
+  },
+  {
+    "asset": "Go1_Stage1_Official_101.tar.gz",
+    "member": "stage1/data/native/formal/101/upstream_logs/Go1JoystickFlatTerrain-20261209-181755-formal-101/model_200.pt",
+    "size": 5049763,
+    "sha256": "d4f850b7b7ce368454dedaad602dd3f6ed6bab4808bf3a833ba68b2a4e459d44"
+  },
+  {
+    "asset": "Go1_Stage1_Official_101.tar.gz",
+    "member": "stage1/data/native/formal/101/upstream_logs/Go1JoystickFlatTerrain-20261209-181755-formal-101/events.out.tfevents.1796840315.gpu10.27343.0",
+    "size": 1651210,
+    "sha256": "9a737d48ca5ca111b149e67c489f64dd9728107fb11d05cb4f52eb65a003cad1"
+  },
+  {
+    "asset": "Go1_Stage1_Official_101.tar.gz",
+    "member": "stage1/data/native/formal/101/upstream_logs/Go1JoystickFlatTerrain-20261209-181755-formal-101/model_950.pt",
+    "size": 5049763,
+    "sha256": "480d966f9872dce01da01682df9b33a9daffe0bd6b73c336ccaef4aebf759631"
+  },
+  {
+    "asset": "Go1_Stage1_Official_101.tar.gz",
+    "member": "stage1/data/native/formal/101/upstream_logs/Go1JoystickFlatTerrain-20261209-181755-formal-101/model_100.pt",
+    "size": 5049763,
+    "sha256": "0d3ab9b4b90c44e695579c444173d66f4d4362c918501140c9059919a6cef2fc"
+  },
+  {
+    "asset": "Go1_Stage1_Official_101.tar.gz",
+    "member": "stage1/data/native/formal/101/upstream_logs/Go1JoystickFlatTerrain-20261209-181755-formal-101/model_150.pt",
+    "size": 5049763,
+    "sha256": "eef29940f198dd59aac0bf91ab33712d0175c522656272e3285b01501b6219ac"
+  },
+  {
+    "asset": "Go1_Stage1_Official_101.tar.gz",
+    "member": "stage1/data/native/formal/101/upstream_logs/Go1JoystickFlatTerrain-20261209-181755-formal-101/model_999.pt",
+    "size": 5049763,
+    "sha256": "7404babe2dd74802936997a4b1fe7e1cfcf405f63f4ca21a7763ddc9632242ad"
+  },
+  {
+    "asset": "Go1_Stage1_Official_101.tar.gz",
+    "member": "stage1/data/native/formal/101/upstream_logs/Go1JoystickFlatTerrain-20261209-181755-formal-101/model_500.pt",
+    "size": 5049763,
+    "sha256": "278235f6d257b1ca3154f4148c7d50f0a586e8d2393dfeef109763a37cf8aa41"
+  },
+  {
+    "asset": "Go1_Stage1_Official_101.tar.gz",
+    "member": "stage1/data/native/formal/101/upstream_logs/Go1JoystickFlatTerrain-20261209-181755-formal-101/model_800.pt",
+    "size": 5049763,
+    "sha256": "2b801064429ae745afc6cb3489d7ab300e740f16561fda63731974d6cddd7ffc"
+  },
+  {
+    "asset": "Go1_Stage1_Official_101.tar.gz",
+    "member": "stage1/data/native/formal/101/upstream_logs/Go1JoystickFlatTerrain-20261209-181755-formal-101/model_600.pt",
+    "size": 5049763,
+    "sha256": "232957ed61411af95cff70634e572edcf1a2a4d58122210edcd4ec99a0886a06"
+  },
+  {
+    "asset": "Go1_Stage1_Official_101.tar.gz",
+    "member": "stage1/data/native/formal/101/upstream_logs/Go1JoystickFlatTerrain-20261209-181755-formal-101/model_450.pt",
+    "size": 5049763,
+    "sha256": "bebb0348f783dbd61091d9332a030450bc77c89e9dbfb1de33ed6390f916ce90"
+  },
+  {
+    "asset": "Go1_Stage1_Official_101.tar.gz",
+    "member": "stage1/data/native/formal/101/upstream_logs/Go1JoystickFlatTerrain-20261209-181755-formal-101/model_250.pt",
+    "size": 5049763,
+    "sha256": "69fc6c7955a2045eb80eec73a7aea0ccb043da3064457948201d5e86b10824f8"
+  },
+  {
+    "asset": "Go1_Stage1_Official_101.tar.gz",
+    "member": "stage1/data/native/formal/101/upstream_logs/Go1JoystickFlatTerrain-20261209-181755-formal-101/checkpoints/config.json",
+    "size": 1599,
+    "sha256": "96d63a417e5032705fd7608bfb38bab163a4cdf639ab937f714c3eebc09d43ce"
+  },
+  {
+    "asset": "Go1_Stage1_Official_101.tar.gz",
+    "member": "stage1/data/native/formal/101/upstream_logs/Go1JoystickFlatTerrain-20261209-181755-formal-101/model_900.pt",
+    "size": 5049763,
+    "sha256": "f7658deadd28d420d5303745fef59eb8cc1e98429fd7fc4d399a061dffdc0870"
+  },
+  {
+    "asset": "Go1_Stage1_Official_101.tar.gz",
+    "member": "stage1/data/native/formal/101/upstream_logs/Go1JoystickFlatTerrain-20261209-181755-formal-101/model_350.pt",
+    "size": 5049763,
+    "sha256": "afd1baae4d80d29f2b115d2a7892a1fb71e23255cc79698816c607d748101ca2"
+  },
+  {
+    "asset": "Go1_Stage1_Official_101.tar.gz",
+    "member": "stage1/data/native/formal/101/update_1000.pt",
+    "size": 5050055,
+    "sha256": "ff7e611ef3cdc043538b9d07fd698a05898d36fbcc509894d1b4d2f35a15d6a1"
+  },
+  {
+    "asset": "Go1_Stage1_Official_101.tar.gz",
+    "member": "stage1/data/native/formal/101/training.jsonl",
+    "size": 300919,
+    "sha256": "faa71035eebfb35441b551cf074ee4667bd224510aacad550070efd223926ec8"
+  },
+  {
+    "asset": "Go1_Stage1_Official_101.tar.gz",
+    "member": "stage1/data/native/formal/101/receipt.json",
+    "size": 675,
+    "sha256": "17484968b57b4925c496839319e7dc5fd261fd3f0e6db89453a30de81a390615"
+  },
+  {
+    "asset": "Go1_Stage1_Official_101.tar.gz",
+    "member": "stage1/data/native_eval/formal/101_1000/vx_+0.8_yaw_+0.0.mp4",
+    "size": 2798211,
+    "sha256": "d40b52199e845434b09d88442a03e04679d8cdf5364d74854919fc926a176ffa"
+  },
+  {
+    "asset": "Go1_Stage1_Official_101.tar.gz",
+    "member": "stage1/data/native_eval/formal/101_1000/episodes.csv",
+    "size": 73384,
+    "sha256": "355db5c7566f9acc3deaa979ed6f9754d3fe09ec8b92dda2759eb0023bdb175a"
+  },
+  {
+    "asset": "Go1_Stage1_Official_101.tar.gz",
+    "member": "stage1/data/native_eval/formal/101_1000/vx_+0.8_yaw_+0.6.mp4",
+    "size": 4985309,
+    "sha256": "6a1c372d47bb839ff3b6e52d8abb4ab29df93b8917e28ee14d4f6ddd742f53e2"
+  },
+  {
+    "asset": "Go1_Stage1_Official_101.tar.gz",
+    "member": "stage1/data/native_eval/formal/101_1000/vx_+0.0_yaw_+0.6.mp4",
+    "size": 5081202,
+    "sha256": "42af6d73c05cb5efde6fa7aeab6f151169f9b8ef1572226e62f8c8f6578332f4"
+  },
+  {
+    "asset": "Go1_Stage1_Official_101.tar.gz",
+    "member": "stage1/data/native_eval/formal/101_1000/steps.npz",
+    "size": 40094276,
+    "sha256": "a29760d810fe337b24fc7b5cc84300a36a8aca8ac0e7f4f29dc588c2c1f91452"
+  },
+  {
+    "asset": "Go1_Stage1_Official_101.tar.gz",
+    "member": "stage1/data/native_eval/formal/101_1000/vx_-0.8_yaw_+0.0.mp4",
+    "size": 2737794,
+    "sha256": "7f55cc60573e32e693b3fefded29d5667f37847ebc3c389c1ef5bb206a74879a"
+  },
+  {
+    "asset": "Go1_Stage1_Official_101.tar.gz",
+    "member": "stage1/data/native_eval/formal/101_1000/receipt.json",
+    "size": 380,
+    "sha256": "096f8ebadd7aeb302e2c2f8e540127994d625d54a5713262540f96c19416f1bb"
+  },
+  {
+    "asset": "Go1_Stage1_Official_101.tar.gz",
+    "member": "logs/dispatch/stage1-native-formal/official_101.log",
+    "size": 1807444,
+    "sha256": "59fc58fb4b2a2278cbed18c6cc49efab344615142cc13e7b9cf927e7b9776783"
+  },
+  {
+    "asset": "Go1_Stage1_Official_101.tar.gz",
+    "member": "logs/dispatch/stage1-formal-eval/native_101_1000.log",
+    "size": 1219,
+    "sha256": "ed9cefaf66b9ff54f013578e403d4bda8e9742c12dd2613721c4c01b1d5ae084"
+  },
+  {
+    "asset": "Go1_Stage1_Official_202.tar.gz",
+    "member": "stage1/data/native/formal/202/update_0000.pt",
+    "size": 1686164,
+    "sha256": "66879e302b704422cdc0dbb885f24deab7c565e2a072836babe7484cfb6a84a2"
+  },
+  {
+    "asset": "Go1_Stage1_Official_202.tar.gz",
+    "member": "stage1/data/native/formal/202/update_0250.pt",
+    "size": 5050055,
+    "sha256": "a9809b0e080dbcd8e9382e599e9596d485aebe44c6d12d475c62d2279439fe7e"
+  },
+  {
+    "asset": "Go1_Stage1_Official_202.tar.gz",
+    "member": "stage1/data/native/formal/202/effective.json",
+    "size": 3945,
+    "sha256": "e0e763a65871c87c308b796d81bad8d4109884b9ba021e6909cc777cbad1b8bf"
+  },
+  {
+    "asset": "Go1_Stage1_Official_202.tar.gz",
+    "member": "stage1/data/native/formal/202/update_0500.pt",
+    "size": 5050055,
+    "sha256": "f23d88cf191473a1db1f3a921ad14de5047aa44f755acf4968876e6b28999a80"
+  },
+  {
+    "asset": "Go1_Stage1_Official_202.tar.gz",
+    "member": "stage1/data/native/formal/202/update_0750.pt",
+    "size": 5050055,
+    "sha256": "6840f04febba0ffe26dd9a6207873abe5b9ddf2d05cfc5d3559f5fd41aabf389"
+  },
+  {
+    "asset": "Go1_Stage1_Official_202.tar.gz",
+    "member": "stage1/data/native/formal/202/upstream_logs/Go1JoystickFlatTerrain-20261209-181755-formal-202/model_300.pt",
+    "size": 5049763,
+    "sha256": "716e2be9842f759a74a55cd19d7a2accb54e28b39384fce09de061f61282099e"
+  },
+  {
+    "asset": "Go1_Stage1_Official_202.tar.gz",
+    "member": "stage1/data/native/formal/202/upstream_logs/Go1JoystickFlatTerrain-20261209-181755-formal-202/model_850.pt",
+    "size": 5049763,
+    "sha256": "c8854301fc8604398f378358eb3097661f7a0e2afec0c4e76982ced39800e000"
+  },
+  {
+    "asset": "Go1_Stage1_Official_202.tar.gz",
+    "member": "stage1/data/native/formal/202/upstream_logs/Go1JoystickFlatTerrain-20261209-181755-formal-202/model_400.pt",
+    "size": 5049763,
+    "sha256": "6faf2fad495cf7c6035477d26933455e78c8d4d8ce5fc3d2834d1520ac5561c3"
+  },
+  {
+    "asset": "Go1_Stage1_Official_202.tar.gz",
+    "member": "stage1/data/native/formal/202/upstream_logs/Go1JoystickFlatTerrain-20261209-181755-formal-202/model_650.pt",
+    "size": 5049763,
+    "sha256": "545b43d5b29ebdc6e73e431f68f2c3d3efbbc3d63e4060a9944b9eb8a7342d44"
+  },
+  {
+    "asset": "Go1_Stage1_Official_202.tar.gz",
+    "member": "stage1/data/native/formal/202/upstream_logs/Go1JoystickFlatTerrain-20261209-181755-formal-202/model_700.pt",
+    "size": 5049763,
+    "sha256": "9cb9fcd013da1b8a5baa232d4268b7a9742fb42c5ccc236a66662edd6de1dcc0"
+  },
+  {
+    "asset": "Go1_Stage1_Official_202.tar.gz",
+    "member": "stage1/data/native/formal/202/upstream_logs/Go1JoystickFlatTerrain-20261209-181755-formal-202/model_550.pt",
+    "size": 5049763,
+    "sha256": "182cb932c0289a17941d215af3a295e325590351d417adc3e99dd630e3098f28"
+  },
+  {
+    "asset": "Go1_Stage1_Official_202.tar.gz",
+    "member": "stage1/data/native/formal/202/upstream_logs/Go1JoystickFlatTerrain-20261209-181755-formal-202/model_50.pt",
+    "size": 5049681,
+    "sha256": "5c4584422f67a1a9181302cfdc389a3d0654db834c3a3e15b78fa6a18397ab7b"
+  },
+  {
+    "asset": "Go1_Stage1_Official_202.tar.gz",
+    "member": "stage1/data/native/formal/202/upstream_logs/Go1JoystickFlatTerrain-20261209-181755-formal-202/model_750.pt",
+    "size": 5049763,
+    "sha256": "907baac6cf8be5b3ee5a2321921f8bb43c657eaee165c178cf3cbe4ea156cb5b"
+  },
+  {
+    "asset": "Go1_Stage1_Official_202.tar.gz",
+    "member": "stage1/data/native/formal/202/upstream_logs/Go1JoystickFlatTerrain-20261209-181755-formal-202/model_0.pt",
+    "size": 5049151,
+    "sha256": "ab17a26d4509cbaf014c42b06f520bf23cc8c47a6fe7b02db8bd25d75e6fdb34"
+  },
+  {
+    "asset": "Go1_Stage1_Official_202.tar.gz",
+    "member": "stage1/data/native/formal/202/upstream_logs/Go1JoystickFlatTerrain-20261209-181755-formal-202/model_200.pt",
+    "size": 5049763,
+    "sha256": "cd69ebb30538e97eadf18c440e813334a27dfb84a4a643f8ac4b5f633658ea45"
+  },
+  {
+    "asset": "Go1_Stage1_Official_202.tar.gz",
+    "member": "stage1/data/native/formal/202/upstream_logs/Go1JoystickFlatTerrain-20261209-181755-formal-202/model_950.pt",
+    "size": 5049763,
+    "sha256": "6cb92929494f31a69c01296578d0830b3d44d22f0f853fdc34b2c98d4a12fc78"
+  },
+  {
+    "asset": "Go1_Stage1_Official_202.tar.gz",
+    "member": "stage1/data/native/formal/202/upstream_logs/Go1JoystickFlatTerrain-20261209-181755-formal-202/model_100.pt",
+    "size": 5049763,
+    "sha256": "65614059b40c7e692ca990e14a730d084ff1ae2134af55982df78cce83da7367"
+  },
+  {
+    "asset": "Go1_Stage1_Official_202.tar.gz",
+    "member": "stage1/data/native/formal/202/upstream_logs/Go1JoystickFlatTerrain-20261209-181755-formal-202/model_150.pt",
+    "size": 5049763,
+    "sha256": "03d445b0dfa2c5fb323184e2d027ddabe104237d612b688981e75ee1669143a1"
+  },
+  {
+    "asset": "Go1_Stage1_Official_202.tar.gz",
+    "member": "stage1/data/native/formal/202/upstream_logs/Go1JoystickFlatTerrain-20261209-181755-formal-202/model_999.pt",
+    "size": 5049763,
+    "sha256": "b91aabc6d8af46d67ac07cb0e1e15e66d4c5c00db02806f84e6cf175839c9df2"
+  },
+  {
+    "asset": "Go1_Stage1_Official_202.tar.gz",
+    "member": "stage1/data/native/formal/202/upstream_logs/Go1JoystickFlatTerrain-20261209-181755-formal-202/model_500.pt",
+    "size": 5049763,
+    "sha256": "09b77451ef41203aaebd98c653a786bb771ed399a5221bbb7105b84df29ce026"
+  },
+  {
+    "asset": "Go1_Stage1_Official_202.tar.gz",
+    "member": "stage1/data/native/formal/202/upstream_logs/Go1JoystickFlatTerrain-20261209-181755-formal-202/model_800.pt",
+    "size": 5049763,
+    "sha256": "f503f1d107928aa15461170d57d6006b4cda6fed9797e8f15767e0c8a5690cc1"
+  },
+  {
+    "asset": "Go1_Stage1_Official_202.tar.gz",
+    "member": "stage1/data/native/formal/202/upstream_logs/Go1JoystickFlatTerrain-20261209-181755-formal-202/model_600.pt",
+    "size": 5049763,
+    "sha256": "3e522a281c884f71a1e4614075d24accbb946bf349eee36ca5034b5328e7461e"
+  },
+  {
+    "asset": "Go1_Stage1_Official_202.tar.gz",
+    "member": "stage1/data/native/formal/202/upstream_logs/Go1JoystickFlatTerrain-20261209-181755-formal-202/events.out.tfevents.1796840315.gpu10.27345.0",
+    "size": 1651214,
+    "sha256": "0b3ea24f2e48bf2c41191923194ab85ec5d3932d6d8b5e1404abd43f63aa7806"
+  },
+  {
+    "asset": "Go1_Stage1_Official_202.tar.gz",
+    "member": "stage1/data/native/formal/202/upstream_logs/Go1JoystickFlatTerrain-20261209-181755-formal-202/model_450.pt",
+    "size": 5049763,
+    "sha256": "5997e8af144507411e77ccd45e98184c825380c139f0e02596ab90df9ca2e09d"
+  },
+  {
+    "asset": "Go1_Stage1_Official_202.tar.gz",
+    "member": "stage1/data/native/formal/202/upstream_logs/Go1JoystickFlatTerrain-20261209-181755-formal-202/model_250.pt",
+    "size": 5049763,
+    "sha256": "b39d1ae3438cbd9e2ca924731bf4e9d8c188f9ea8b1e95e321a4f25a703c4319"
+  },
+  {
+    "asset": "Go1_Stage1_Official_202.tar.gz",
+    "member": "stage1/data/native/formal/202/upstream_logs/Go1JoystickFlatTerrain-20261209-181755-formal-202/checkpoints/config.json",
+    "size": 1599,
+    "sha256": "96d63a417e5032705fd7608bfb38bab163a4cdf639ab937f714c3eebc09d43ce"
+  },
+  {
+    "asset": "Go1_Stage1_Official_202.tar.gz",
+    "member": "stage1/data/native/formal/202/upstream_logs/Go1JoystickFlatTerrain-20261209-181755-formal-202/model_900.pt",
+    "size": 5049763,
+    "sha256": "2d28eb93b5b4d6e2c29e8a3f1a0ff3d616cc9d0fb8dd02f34f4223b85e858d60"
+  },
+  {
+    "asset": "Go1_Stage1_Official_202.tar.gz",
+    "member": "stage1/data/native/formal/202/upstream_logs/Go1JoystickFlatTerrain-20261209-181755-formal-202/model_350.pt",
+    "size": 5049763,
+    "sha256": "551b56e209b8e886972c81605adde2dbc5d9354ffd6858b6e2ba7d3cdd5548f5"
+  },
+  {
+    "asset": "Go1_Stage1_Official_202.tar.gz",
+    "member": "stage1/data/native/formal/202/update_1000.pt",
+    "size": 5050055,
+    "sha256": "8dfe8502b85217de5c07e7f00767716fa76b6a968f9cc93143c5b70392e9fc79"
+  },
+  {
+    "asset": "Go1_Stage1_Official_202.tar.gz",
+    "member": "stage1/data/native/formal/202/training.jsonl",
+    "size": 301156,
+    "sha256": "88dc14fa88fd7fef4e4dc074255ca032c7ed22c5a99d7076d38bdd49b4d888da"
+  },
+  {
+    "asset": "Go1_Stage1_Official_202.tar.gz",
+    "member": "stage1/data/native/formal/202/receipt.json",
+    "size": 675,
+    "sha256": "1b32ffedd75eb3e025a797c99416eb39bd12268d007aaab6aae22075860f7099"
+  },
+  {
+    "asset": "Go1_Stage1_Official_202.tar.gz",
+    "member": "stage1/data/native_eval/formal/202_1000/vx_+0.8_yaw_+0.0.mp4",
+    "size": 2702804,
+    "sha256": "258689639d4b262d5bfba35f9901e98d07e77ebb787070a6fd469369059cec34"
+  },
+  {
+    "asset": "Go1_Stage1_Official_202.tar.gz",
+    "member": "stage1/data/native_eval/formal/202_1000/episodes.csv",
+    "size": 73582,
+    "sha256": "d8f2340a261db1ef6b426bfd6ec9fef3b3d882385e35efc069baf75014ebad37"
+  },
+  {
+    "asset": "Go1_Stage1_Official_202.tar.gz",
+    "member": "stage1/data/native_eval/formal/202_1000/vx_+0.8_yaw_+0.6.mp4",
+    "size": 2705415,
+    "sha256": "23b9ef52c3ca1e241af3a3f1123687e9649be679bf06c1d47f6139ce2789f4be"
+  },
+  {
+    "asset": "Go1_Stage1_Official_202.tar.gz",
+    "member": "stage1/data/native_eval/formal/202_1000/vx_+0.0_yaw_+0.6.mp4",
+    "size": 2757381,
+    "sha256": "d134da9967148d136881030ab922e48a9fc40cfeda25d81e1b766f553d2eae70"
+  },
+  {
+    "asset": "Go1_Stage1_Official_202.tar.gz",
+    "member": "stage1/data/native_eval/formal/202_1000/steps.npz",
+    "size": 39873266,
+    "sha256": "ec26d70948a7b44929eee611729a2172e8c4148281577698d7a5aa5636bdaecf"
+  },
+  {
+    "asset": "Go1_Stage1_Official_202.tar.gz",
+    "member": "stage1/data/native_eval/formal/202_1000/vx_-0.8_yaw_+0.0.mp4",
+    "size": 2775286,
+    "sha256": "8e1c2731650ed569099248920722106d3e3ae3aa6870de55a777ace3b36b2d8c"
+  },
+  {
+    "asset": "Go1_Stage1_Official_202.tar.gz",
+    "member": "stage1/data/native_eval/formal/202_1000/receipt.json",
+    "size": 380,
+    "sha256": "e0de5fef2925a9b2c4b39a6b0ca12ce7370935f2f0234d04960308a5abd9cdc2"
+  },
+  {
+    "asset": "Go1_Stage1_Official_202.tar.gz",
+    "member": "logs/dispatch/stage1-native-formal/official_202.log",
+    "size": 1807665,
+    "sha256": "065cef9946b58751a76c5ecb94fe2c21d9494dce9d46571bfdc3f18b73566202"
+  },
+  {
+    "asset": "Go1_Stage1_Official_202.tar.gz",
+    "member": "logs/dispatch/stage1-formal-eval/native_202_1000.log",
+    "size": 1218,
+    "sha256": "0eac11331b66ad73c9ecc990f4d03f323dceedc95c05d4a95f09980dd4d0d185"
+  },
+  {
+    "asset": "Go1_Stage1_Official_303.tar.gz",
+    "member": "stage1/data/native/formal/303/update_0000.pt",
+    "size": 1686164,
+    "sha256": "bbcca0b99f6c3959cd58951d855fb443bfb6b19d6b7a45df58f281b3716738da"
+  },
+  {
+    "asset": "Go1_Stage1_Official_303.tar.gz",
+    "member": "stage1/data/native/formal/303/update_0250.pt",
+    "size": 5050055,
+    "sha256": "542498444fef5bc9676fddb55e3b30bd4979e92e5adf83f2506ee9441f0de9a1"
+  },
+  {
+    "asset": "Go1_Stage1_Official_303.tar.gz",
+    "member": "stage1/data/native/formal/303/effective.json",
+    "size": 3946,
+    "sha256": "2208a5c0fdc734c5f7a91ce408a068605d702a78b43336305ba25be2bcf06283"
+  },
+  {
+    "asset": "Go1_Stage1_Official_303.tar.gz",
+    "member": "stage1/data/native/formal/303/update_0500.pt",
+    "size": 5050055,
+    "sha256": "7843a3ec09a541fbf38ee22303b6950beccd796e1bc3afe3013519f544d897c0"
+  },
+  {
+    "asset": "Go1_Stage1_Official_303.tar.gz",
+    "member": "stage1/data/native/formal/303/update_0750.pt",
+    "size": 5050055,
+    "sha256": "142cfb933f08ec6b8db39155197f8ec9df59bb5721c1a8fea0461dba89f9e278"
+  },
+  {
+    "asset": "Go1_Stage1_Official_303.tar.gz",
+    "member": "stage1/data/native/formal/303/upstream_logs/Go1JoystickFlatTerrain-20261209-181755-formal-303/events.out.tfevents.1796840315.gpu10.27344.0",
+    "size": 1651218,
+    "sha256": "27ff7ce33383b712a366956c26c5f2141cd958866d505a0d75c1f0a41e58f5e9"
+  },
+  {
+    "asset": "Go1_Stage1_Official_303.tar.gz",
+    "member": "stage1/data/native/formal/303/upstream_logs/Go1JoystickFlatTerrain-20261209-181755-formal-303/model_300.pt",
+    "size": 5049763,
+    "sha256": "a095acdceb8f06b259e3bf74dae5be8a2a0ed97e96091d5082fb47533f51b0e7"
+  },
+  {
+    "asset": "Go1_Stage1_Official_303.tar.gz",
+    "member": "stage1/data/native/formal/303/upstream_logs/Go1JoystickFlatTerrain-20261209-181755-formal-303/model_850.pt",
+    "size": 5049763,
+    "sha256": "599310eaf9669f034c6b42cb1a7c4b130241fc33ecb0c249e2428a7f5a77485a"
+  },
+  {
+    "asset": "Go1_Stage1_Official_303.tar.gz",
+    "member": "stage1/data/native/formal/303/upstream_logs/Go1JoystickFlatTerrain-20261209-181755-formal-303/model_400.pt",
+    "size": 5049763,
+    "sha256": "fd7a5e086dc4c053a47edc8215c86189a24b2d39ffd8cf230c282102ed163655"
+  },
+  {
+    "asset": "Go1_Stage1_Official_303.tar.gz",
+    "member": "stage1/data/native/formal/303/upstream_logs/Go1JoystickFlatTerrain-20261209-181755-formal-303/model_650.pt",
+    "size": 5049763,
+    "sha256": "40e3b4fe66847ac906c5d93cde4bf3bd3d097ee0edea167b5592b2e9ee742808"
+  },
+  {
+    "asset": "Go1_Stage1_Official_303.tar.gz",
+    "member": "stage1/data/native/formal/303/upstream_logs/Go1JoystickFlatTerrain-20261209-181755-formal-303/model_700.pt",
+    "size": 5049763,
+    "sha256": "badc5602bf93acaff791e290c516c6efcaee2a84518233e63beaba634ab80b52"
+  },
+  {
+    "asset": "Go1_Stage1_Official_303.tar.gz",
+    "member": "stage1/data/native/formal/303/upstream_logs/Go1JoystickFlatTerrain-20261209-181755-formal-303/model_550.pt",
+    "size": 5049763,
+    "sha256": "1932082109b12870635eb9caf7bb3e93fd82433487a490e51f43a8edcd78cc7e"
+  },
+  {
+    "asset": "Go1_Stage1_Official_303.tar.gz",
+    "member": "stage1/data/native/formal/303/upstream_logs/Go1JoystickFlatTerrain-20261209-181755-formal-303/model_50.pt",
+    "size": 5049681,
+    "sha256": "9e2f9e771f2ba6ace949faac4efa85a25232e7afd8045be72a58ffea7c025282"
+  },
+  {
+    "asset": "Go1_Stage1_Official_303.tar.gz",
+    "member": "stage1/data/native/formal/303/upstream_logs/Go1JoystickFlatTerrain-20261209-181755-formal-303/model_750.pt",
+    "size": 5049763,
+    "sha256": "537c554ca4cb1ac012208e770040bc19c22f0b13e99e0f2028abda9c36a289c2"
+  },
+  {
+    "asset": "Go1_Stage1_Official_303.tar.gz",
+    "member": "stage1/data/native/formal/303/upstream_logs/Go1JoystickFlatTerrain-20261209-181755-formal-303/model_0.pt",
+    "size": 5049151,
+    "sha256": "43060282431e45aae36a0a9e8b1e710f25e36ae360e5035c68da06207bffb114"
+  },
+  {
+    "asset": "Go1_Stage1_Official_303.tar.gz",
+    "member": "stage1/data/native/formal/303/upstream_logs/Go1JoystickFlatTerrain-20261209-181755-formal-303/model_200.pt",
+    "size": 5049763,
+    "sha256": "8fba7a4e244217956e96881c1e5f19303a5542e6aa8b3d07d58938972205f9ed"
+  },
+  {
+    "asset": "Go1_Stage1_Official_303.tar.gz",
+    "member": "stage1/data/native/formal/303/upstream_logs/Go1JoystickFlatTerrain-20261209-181755-formal-303/model_950.pt",
+    "size": 5049763,
+    "sha256": "532de7bea0a7b6725a5e5d564c8399a6427971bcc5d26cc3d2c9a50c3ca75d2b"
+  },
+  {
+    "asset": "Go1_Stage1_Official_303.tar.gz",
+    "member": "stage1/data/native/formal/303/upstream_logs/Go1JoystickFlatTerrain-20261209-181755-formal-303/model_100.pt",
+    "size": 5049763,
+    "sha256": "87d3005afa8651ede5ba2414732ca07919c3ad6a1b8939d7e2792a52715ad77d"
+  },
+  {
+    "asset": "Go1_Stage1_Official_303.tar.gz",
+    "member": "stage1/data/native/formal/303/upstream_logs/Go1JoystickFlatTerrain-20261209-181755-formal-303/model_150.pt",
+    "size": 5049763,
+    "sha256": "1a7151a7fa634b93883fca00f371d12e91f4eeff4c8a46b5b0fae3b9983dc946"
+  },
+  {
+    "asset": "Go1_Stage1_Official_303.tar.gz",
+    "member": "stage1/data/native/formal/303/upstream_logs/Go1JoystickFlatTerrain-20261209-181755-formal-303/model_999.pt",
+    "size": 5049763,
+    "sha256": "643ebe3e153816d9296dbddd02a4b707fb1f8bcbd8df3d3b9595874e0c057b62"
+  },
+  {
+    "asset": "Go1_Stage1_Official_303.tar.gz",
+    "member": "stage1/data/native/formal/303/upstream_logs/Go1JoystickFlatTerrain-20261209-181755-formal-303/model_500.pt",
+    "size": 5049763,
+    "sha256": "6045f7aceb6351a6b5edc9c5c60aab71663396029b11588b8ec6ff09712fa702"
+  },
+  {
+    "asset": "Go1_Stage1_Official_303.tar.gz",
+    "member": "stage1/data/native/formal/303/upstream_logs/Go1JoystickFlatTerrain-20261209-181755-formal-303/model_800.pt",
+    "size": 5049763,
+    "sha256": "f6b79f99abc1c1718ba330ba64ef71c4c9bd351e9009b24f351163976168bd41"
+  },
+  {
+    "asset": "Go1_Stage1_Official_303.tar.gz",
+    "member": "stage1/data/native/formal/303/upstream_logs/Go1JoystickFlatTerrain-20261209-181755-formal-303/model_600.pt",
+    "size": 5049763,
+    "sha256": "d72d35ab76f199645d2fb9f9b904ec51e8a6b45307030000e63421f8483ddd5b"
+  },
+  {
+    "asset": "Go1_Stage1_Official_303.tar.gz",
+    "member": "stage1/data/native/formal/303/upstream_logs/Go1JoystickFlatTerrain-20261209-181755-formal-303/model_450.pt",
+    "size": 5049763,
+    "sha256": "d77c0d287b6f988a9d4adc7e5a2214f5f5887d5bfa35d4d57c27894404b8ddd3"
+  },
+  {
+    "asset": "Go1_Stage1_Official_303.tar.gz",
+    "member": "stage1/data/native/formal/303/upstream_logs/Go1JoystickFlatTerrain-20261209-181755-formal-303/model_250.pt",
+    "size": 5049763,
+    "sha256": "03fdd235f1607e6e940b5aeb99f679731281e9e0d5369e32e0f13b0ac8476729"
+  },
+  {
+    "asset": "Go1_Stage1_Official_303.tar.gz",
+    "member": "stage1/data/native/formal/303/upstream_logs/Go1JoystickFlatTerrain-20261209-181755-formal-303/checkpoints/config.json",
+    "size": 1599,
+    "sha256": "96d63a417e5032705fd7608bfb38bab163a4cdf639ab937f714c3eebc09d43ce"
+  },
+  {
+    "asset": "Go1_Stage1_Official_303.tar.gz",
+    "member": "stage1/data/native/formal/303/upstream_logs/Go1JoystickFlatTerrain-20261209-181755-formal-303/model_900.pt",
+    "size": 5049763,
+    "sha256": "311327b9bcce6060c74ea6ea4a01759f2c0a840cf50dc0497e6522afbfec4fe4"
+  },
+  {
+    "asset": "Go1_Stage1_Official_303.tar.gz",
+    "member": "stage1/data/native/formal/303/upstream_logs/Go1JoystickFlatTerrain-20261209-181755-formal-303/model_350.pt",
+    "size": 5049763,
+    "sha256": "af346fd432c06f22dab2c8bc6659173b85672faaf866c84199f4520cafe3d3af"
+  },
+  {
+    "asset": "Go1_Stage1_Official_303.tar.gz",
+    "member": "stage1/data/native/formal/303/update_1000.pt",
+    "size": 5050055,
+    "sha256": "a74e24f149ff02f80e10420e624cb38084a7e5800d94b01eb4bf1b1097d2d5d0"
+  },
+  {
+    "asset": "Go1_Stage1_Official_303.tar.gz",
+    "member": "stage1/data/native/formal/303/training.jsonl",
+    "size": 301431,
+    "sha256": "1383db67247e87f2feecbd522bdd56486979e3399ffd5cf196045a15ed3a0cb9"
+  },
+  {
+    "asset": "Go1_Stage1_Official_303.tar.gz",
+    "member": "stage1/data/native/formal/303/receipt.json",
+    "size": 675,
+    "sha256": "de6ef9a729c31e6497d73673f22f5e13265b2b89dd4a18784f8e8573323f34cd"
+  },
+  {
+    "asset": "Go1_Stage1_Official_303.tar.gz",
+    "member": "stage1/data/native_eval/formal/303_1000/vx_+0.8_yaw_+0.0.mp4",
+    "size": 2701856,
+    "sha256": "d175a60e8fae566f8b86ec9fd7c59bb180c1a06c2e39875e08afd07e98b26276"
+  },
+  {
+    "asset": "Go1_Stage1_Official_303.tar.gz",
+    "member": "stage1/data/native_eval/formal/303_1000/episodes.csv",
+    "size": 73383,
+    "sha256": "8b865eda055c53923bdaaafba85aea49090bb8719189bbf8dd1558e7839758a8"
+  },
+  {
+    "asset": "Go1_Stage1_Official_303.tar.gz",
+    "member": "stage1/data/native_eval/formal/303_1000/vx_+0.8_yaw_+0.6.mp4",
+    "size": 2648932,
+    "sha256": "3ae27bcb5c760bab0f24224479289241c7a9d6262b97902a48549e7dbfcb8efd"
+  },
+  {
+    "asset": "Go1_Stage1_Official_303.tar.gz",
+    "member": "stage1/data/native_eval/formal/303_1000/vx_+0.0_yaw_+0.6.mp4",
+    "size": 2676803,
+    "sha256": "ded4c98972f358cefe2ff2467a45e1e7141d578728c167cdd9a43744d85326d5"
+  },
+  {
+    "asset": "Go1_Stage1_Official_303.tar.gz",
+    "member": "stage1/data/native_eval/formal/303_1000/steps.npz",
+    "size": 39782058,
+    "sha256": "792b0d6a9bad92ad1fc71048d5d975bfe08c8a2f2d12bab438c60d159c6955b5"
+  },
+  {
+    "asset": "Go1_Stage1_Official_303.tar.gz",
+    "member": "stage1/data/native_eval/formal/303_1000/vx_-0.8_yaw_+0.0.mp4",
+    "size": 2686655,
+    "sha256": "3f9042512dbce1008a728bde149022d384d60faa1a0c697ec3ee3f61ae70adc4"
+  },
+  {
+    "asset": "Go1_Stage1_Official_303.tar.gz",
+    "member": "stage1/data/native_eval/formal/303_1000/receipt.json",
+    "size": 380,
+    "sha256": "8a786653f82bdad0a0efe3dcc22e09e0c7e5e1bc292319302c1cefa72c4de41e"
+  },
+  {
+    "asset": "Go1_Stage1_Official_303.tar.gz",
+    "member": "logs/dispatch/stage1-native-formal/official_303.log",
+    "size": 1808000,
+    "sha256": "098b6b8722ef43499977e9b887eff75e52ac313762e0d6f880f39505966b188e"
+  },
+  {
+    "asset": "Go1_Stage1_Official_303.tar.gz",
+    "member": "logs/dispatch/stage1-formal-eval/native_303_1000.log",
+    "size": 1218,
+    "sha256": "367ef2d87f901cc21ef632e37cdee2554f7be758390f3927d8a996af86b8d46e"
+  }
+]

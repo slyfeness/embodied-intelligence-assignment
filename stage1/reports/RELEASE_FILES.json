@@ -1,0 +1,37 @@
+[
+  {
+    "name": "Go1_Stage1_Development.tar.gz",
+    "size": 297030074,
+    "sha256": "038e4d0a014bdb0f6d1212673d3cfacebd6cdcc8e4b031d831f453f4f56c6cdd"
+  },
+  {
+    "name": "Go1_Stage1_Frozen_Cases.tar.gz",
+    "size": 7159,
+    "sha256": "31bfb26b07f87713ad653e4a72d7844274016ee788fd1c3917080cc742fe5608"
+  },
+  {
+    "name": "Go1_Stage1_Motion_Evidence.tar.gz",
+    "size": 187278407,
+    "sha256": "20b8b53df2cf440102371ee90adf0b05abc13468a75f0d7d16c56db28f08f122"
+  },
+  {
+    "name": "Go1_Stage1_Official_101.tar.gz",
+    "size": 173755401,
+    "sha256": "c89a736865d6c6e08109cece8fbec4e8c92d5a02f2ad6a83a4ebe05a48ea2684"
+  },
+  {
+    "name": "Go1_Stage1_Official_202.tar.gz",
+    "size": 168942268,
+    "sha256": "c22e7e16f36e563ca283f403412f36f7a6ef97bae13829a25005bbd22c4d6884"
+  },
+  {
+    "name": "Go1_Stage1_Official_303.tar.gz",
+    "size": 168580852,
+    "sha256": "ac227844a7268897388ffa4522267243dc69f538ec64e05593806c3ef842e3f9"
+  },
+  {
+    "name": "SHA256SUMS.txt",
+    "size": 584,
+    "sha256": "f878e6d48a46312ceea27bd724305789d8489ab7deaa31b50b3301bfe3cfb132"
+  }
+]

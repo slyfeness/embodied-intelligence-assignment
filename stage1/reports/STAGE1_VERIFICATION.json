@@ -1,0 +1,199 @@
+{
+  "native": [
+    {
+      "seed": 101,
+      "training_seconds": 616.8975944574922,
+      "pure_straight_survived": 120,
+      "pure_straight_success": 0,
+      "pure_straight_max_contact_switches_after_2s": 0,
+      "pure_straight_median_total_contact_switches_after_2s": 0.0,
+      "native_frozen_checkpoints": 5,
+      "turn": [
+        {
+          "yaw_command": 0.6,
+          "successes": 20,
+          "n": 20,
+          "average_yaw_rate": 0.5079617500305176
+        },
+        {
+          "yaw_command": -0.6,
+          "successes": 0,
+          "n": 20,
+          "average_yaw_rate": -0.010875741019845009
+        }
+      ]
+    },
+    {
+      "seed": 202,
+      "training_seconds": 620.2747544404119,
+      "pure_straight_survived": 120,
+      "pure_straight_success": 0,
+      "pure_straight_max_contact_switches_after_2s": 0,
+      "pure_straight_median_total_contact_switches_after_2s": 0.0,
+      "native_frozen_checkpoints": 5,
+      "turn": [
+        {
+          "yaw_command": 0.6,
+          "successes": 0,
+          "n": 20,
+          "average_yaw_rate": 0.0015028706984594464
+        },
+        {
+          "yaw_command": -0.6,
+          "successes": 0,
+          "n": 20,
+          "average_yaw_rate": -0.004930648021399975
+        }
+      ]
+    },
+    {
+      "seed": 303,
+      "training_seconds": 629.4456616267562,
+      "pure_straight_survived": 120,
+      "pure_straight_success": 0,
+      "pure_straight_max_contact_switches_after_2s": 0,
+      "pure_straight_median_total_contact_switches_after_2s": 0.0,
+      "native_frozen_checkpoints": 5,
+      "turn": [
+        {
+          "yaw_command": 0.6,
+          "successes": 0,
+          "n": 20,
+          "average_yaw_rate": 0.00446831900626421
+        },
+        {
+          "yaw_command": -0.6,
+          "successes": 0,
+          "n": 20,
+          "average_yaw_rate": -0.00556250661611557
+        }
+      ]
+    }
+  ],
+  "formal_plan_sha256": "44c573adbfc7339f0589861d0f023371abda488a5107437cc0ad1057e6482246",
+  "m2_cases": 120,
+  "legacy_clips": [
+    {
+      "path": "data/m2/B_101/vx_+0.4.mp4",
+      "frames": 500,
+      "sha256": "f0d6408f8a2efcbd3286cfd003f7e82dbba5245daed3bedba091cd05169e7b43"
+    },
+    {
+      "path": "data/m2/B_101/vx_+0.8.mp4",
+      "frames": 500,
+      "sha256": "bd1082d6020501de894eba1a98517db3f2474b3dc45142557752a9d6179ff445"
+    },
+    {
+      "path": "data/m2/B_101/vx_-0.4.mp4",
+      "frames": 500,
+      "sha256": "8567afba55cea2edf265d3211f61cf1ab8f8ddb9636eafaea6af2667233c3ce6"
+    },
+    {
+      "path": "data/m2/B_101/vx_-0.8.mp4",
+      "frames": 500,
+      "sha256": "3dfae13562e0e760ffe78213e6cefc1016e9345d8343b2d73a51c3293ca973c0"
+    },
+    {
+      "path": "data/m2/B_202/vx_+0.4.mp4",
+      "frames": 500,
+      "sha256": "b19d7579a60e37780316e34cc4f9deeb791a0053eb8880ad0ca3c07dcba47890"
+    },
+    {
+      "path": "data/m2/B_202/vx_+0.8.mp4",
+      "frames": 500,
+      "sha256": "c47a9c560cd515222da20a57cbbbacf39ac49309606feb19bb19375ed67b33cd"
+    },
+    {
+      "path": "data/m2/B_202/vx_-0.4.mp4",
+      "frames": 500,
+      "sha256": "ee5436f11b1b858ec203c2c4661bb46cbbcc8a1fbf4b54b79e21588dc5290017"
+    },
+    {
+      "path": "data/m2/B_202/vx_-0.8.mp4",
+      "frames": 500,
+      "sha256": "f466c891184362a9652895304158b2d646f8e6da8e6d70f8f2759f6b0910a06e"
+    },
+    {
+      "path": "data/m2/F_202/vx_+0.4.mp4",
+      "frames": 500,
+      "sha256": "88f5c815b1d9441e1f3a26ae403882490f5821c5a9e528205eb3d6bf6915bcce"
+    },
+    {
+      "path": "data/m2/F_202/vx_+0.8.mp4",
+      "frames": 500,
+      "sha256": "0a99a88197695e69898d1c287694592547a30a62ba46186bc39a281b6ed28285"
+    },
+    {
+      "path": "data/m2/F_202/vx_-0.4.mp4",
+      "frames": 500,
+      "sha256": "603b671e8039c4397109fd33118b36e421e0454e89029c15552a2eeecc5adb3e"
+    },
+    {
+      "path": "data/m2/F_202/vx_-0.8.mp4",
+      "frames": 500,
+      "sha256": "dcd82ef751ad537dba0e7dbae11bd417f6fed9671e399058526ffe7cba3ed2a2"
+    }
+  ],
+  "official_clips": [
+    {
+      "path": "data/native_eval/formal/101_1000/vx_+0.0_yaw_+0.6.mp4",
+      "frames": 500,
+      "sha256": "42af6d73c05cb5efde6fa7aeab6f151169f9b8ef1572226e62f8c8f6578332f4"
+    },
+    {
+      "path": "data/native_eval/formal/101_1000/vx_+0.8_yaw_+0.0.mp4",
+      "frames": 500,
+      "sha256": "d40b52199e845434b09d88442a03e04679d8cdf5364d74854919fc926a176ffa"
+    },
+    {
+      "path": "data/native_eval/formal/101_1000/vx_+0.8_yaw_+0.6.mp4",
+      "frames": 500,
+      "sha256": "6a1c372d47bb839ff3b6e52d8abb4ab29df93b8917e28ee14d4f6ddd742f53e2"
+    },
+    {
+      "path": "data/native_eval/formal/101_1000/vx_-0.8_yaw_+0.0.mp4",
+      "frames": 500,
+      "sha256": "7f55cc60573e32e693b3fefded29d5667f37847ebc3c389c1ef5bb206a74879a"
+    },
+    {
+      "path": "data/native_eval/formal/202_1000/vx_+0.0_yaw_+0.6.mp4",
+      "frames": 500,
+      "sha256": "d134da9967148d136881030ab922e48a9fc40cfeda25d81e1b766f553d2eae70"
+    },
+    {
+      "path": "data/native_eval/formal/202_1000/vx_+0.8_yaw_+0.0.mp4",
+      "frames": 500,
+      "sha256": "258689639d4b262d5bfba35f9901e98d07e77ebb787070a6fd469369059cec34"
+    },
+    {
+      "path": "data/native_eval/formal/202_1000/vx_+0.8_yaw_+0.6.mp4",
+      "frames": 500,
+      "sha256": "23b9ef52c3ca1e241af3a3f1123687e9649be679bf06c1d47f6139ce2789f4be"
+    },
+    {
+      "path": "data/native_eval/formal/202_1000/vx_-0.8_yaw_+0.0.mp4",
+      "frames": 500,
+      "sha256": "8e1c2731650ed569099248920722106d3e3ae3aa6870de55a777ace3b36b2d8c"
+    },
+    {
+      "path": "data/native_eval/formal/303_1000/vx_+0.0_yaw_+0.6.mp4",
+      "frames": 500,
+      "sha256": "ded4c98972f358cefe2ff2467a45e1e7141d578728c167cdd9a43744d85326d5"
+    },
+    {
+      "path": "data/native_eval/formal/303_1000/vx_+0.8_yaw_+0.0.mp4",
+      "frames": 500,
+      "sha256": "d175a60e8fae566f8b86ec9fd7c59bb180c1a06c2e39875e08afd07e98b26276"
+    },
+    {
+      "path": "data/native_eval/formal/303_1000/vx_+0.8_yaw_+0.6.mp4",
+      "frames": 500,
+      "sha256": "3ae27bcb5c760bab0f24224479289241c7a9d6262b97902a48549e7dbfcb8efd"
+    },
+    {
+      "path": "data/native_eval/formal/303_1000/vx_-0.8_yaw_+0.0.mp4",
+      "frames": 500,
+      "sha256": "3f9042512dbce1008a728bde149022d384d60faa1a0c697ec3ee3f61ae70adc4"
+    }
+  ]
+}
