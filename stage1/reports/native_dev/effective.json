@@ -1,0 +1,179 @@
+{
+  "official_entry_sha256": "aba4a2803f5fb5d9103afe349d41f99903df79330898b127e5c9ab2882b2e808",
+  "impl": "jax",
+  "official_cli_default_impl": "jax",
+  "env_cfg": {
+    "Kd": 0.5,
+    "Kp": 35.0,
+    "action_repeat": 1,
+    "action_scale": 0.5,
+    "command_config": {
+      "a": [
+        1.5,
+        0.8,
+        1.2
+      ],
+      "b": [
+        0.9,
+        0.25,
+        0.5
+      ]
+    },
+    "ctrl_dt": 0.02,
+    "episode_length": 1000,
+    "history_len": 1,
+    "impl": "jax",
+    "naconmax": 32768,
+    "njmax": 40,
+    "noise_config": {
+      "level": 1.0,
+      "scales": {
+        "gravity": 0.05,
+        "gyro": 0.2,
+        "joint_pos": 0.03,
+        "joint_vel": 1.5,
+        "linvel": 0.1
+      }
+    },
+    "pert_config": {
+      "enable": false,
+      "kick_durations": [
+        0.05,
+        0.2
+      ],
+      "kick_wait_times": [
+        1.0,
+        3.0
+      ],
+      "velocity_kick": [
+        0.0,
+        3.0
+      ]
+    },
+    "reward_config": {
+      "max_foot_height": 0.1,
+      "scales": {
+        "action_rate": -0.01,
+        "ang_vel_xy": -0.05,
+        "dof_pos_limits": -1.0,
+        "energy": -0.001,
+        "feet_air_time": 0.1,
+        "feet_clearance": -2.0,
+        "feet_height": -0.2,
+        "feet_slip": -0.1,
+        "lin_vel_z": -0.5,
+        "orientation": -5.0,
+        "pose": 0.5,
+        "stand_still": -1.0,
+        "termination": -1.0,
+        "torques": -0.0002,
+        "tracking_ang_vel": 0.5,
+        "tracking_lin_vel": 1.0
+      },
+      "tracking_sigma": 0.25
+    },
+    "sim_dt": 0.004,
+    "soft_joint_pos_limit_factor": 0.95
+  },
+  "ppo": {
+    "algorithm": {
+      "class_name": "PPO",
+      "clip_param": 0.2,
+      "desired_kl": 0.01,
+      "entropy_coef": 0.001,
+      "gamma": 0.99,
+      "lam": 0.95,
+      "learning_rate": 0.0003,
+      "max_grad_norm": 1.0,
+      "num_learning_epochs": 5,
+      "num_mini_batches": 4,
+      "schedule": "fixed",
+      "use_clipped_value_loss": true,
+      "value_loss_coef": 1.0
+    },
+    "checkpoint": -1,
+    "empirical_normalization": true,
+    "experiment_name": "test",
+    "load_run": "-1",
+    "max_iterations": 1000,
+    "num_steps_per_env": 24,
+    "obs_groups": {
+      "critic": [
+        "privileged_state"
+      ],
+      "policy": [
+        "state"
+      ]
+    },
+    "policy": {
+      "activation": "elu",
+      "actor_hidden_dims": [
+        512,
+        256,
+        128
+      ],
+      "class_name": "ActorCritic",
+      "critic_hidden_dims": [
+        512,
+        256,
+        128
+      ],
+      "init_noise_std": 1.0
+    },
+    "resume": false,
+    "resume_path": null,
+    "run_name": "Go1JoystickFlatTerrain-20261209-180511-dev-9001",
+    "runner_class_name": "OnPolicyRunner",
+    "save_interval": 50,
+    "seed": 9001
+  },
+  "effective_policy": {
+    "activation": "elu",
+    "actor_hidden_dims": [
+      512,
+      256,
+      128
+    ],
+    "critic_hidden_dims": [
+      512,
+      256,
+      128
+    ],
+    "init_noise_std": 1.0,
+    "actor_obs_normalization": true,
+    "critic_obs_normalization": true
+  },
+  "batch": 4096,
+  "seed": 9001,
+  "slurm_job": "214928",
+  "slurm_step": "39",
+  "torch_initial_model_sha256": "28f708342170792728f0436eb180fe90d6b6b8f5c472bdaf112c1e2ff8f765ea",
+  "randomized": {
+    "body_mass": {
+      "min": 0.0,
+      "max": 6.68980073928833,
+      "changed": 13
+    },
+    "geom_friction": {
+      "min": 9.999999747378752e-05,
+      "max": 1.0,
+      "changed": 1
+    },
+    "body_ipos": {
+      "min": -0.14619700610637665,
+      "max": 0.07228567451238632,
+      "changed": 3
+    },
+    "dof_frictionloss": {
+      "min": 0.0,
+      "max": 1.0999927520751953,
+      "changed": 12
+    }
+  },
+  "changes": [
+    "logging path moved to the experiment directory",
+    "native wrapper cfg exposed to RSL-RL 3.2 logger",
+    "Torch, NumPy and Python seeded to match native environment seed",
+    "read-only loss/throughput sampling and fixed-iteration checkpoint copies"
+  ]
+}

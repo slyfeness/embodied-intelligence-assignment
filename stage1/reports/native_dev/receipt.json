@@ -1,0 +1,17 @@
+{
+  "seed": 9001,
+  "profile": "dev",
+  "impl": "jax",
+  "budget_steps": 98304000,
+  "updates": 1000,
+  "elapsed_seconds": 563.9416417274624,
+  "snapshots": {
+    "0": "50564d26471d5c18cbb879fa83f4213ae6b072de855ab63f3e1f70f9a7cf40c1",
+    "250": "e918931656f22f2353d3aa7f37355e44530f760282b94f2a72c94f52ec17269d",
+    "500": "8ccb3c82ff9d10035109fb428bc98bb00ed3dd8d3c439b4143a06e426c92c36a",
+    "750": "a838efab0fa4ee313a7db19cf148efb2e1f0aef1c8f9e002321a64dd7ab87cc4",
+    "1000": "3cca114f1d0a36ab714df929645ea4c63b5340ed9ff94bad557e33732f617054"
+  },
+  "init_sha": "28f708342170792728f0436eb180fe90d6b6b8f5c472bdaf112c1e2ff8f765ea",
+  "torch_peak_bytes": 558735360
+}

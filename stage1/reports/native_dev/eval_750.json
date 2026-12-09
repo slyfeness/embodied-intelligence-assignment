@@ -1,0 +1,10 @@
+{
+  "cases": 260,
+  "stochastic": false,
+  "controller_backend": "jax",
+  "checkpoint_sha256": "a838efab0fa4ee313a7db19cf148efb2e1f0aef1c8f9e002321a64dd7ab87cc4",
+  "episodes_sha256": "487ac51d08c0a3feda7019e394ddcd57ff08b24340a43908987bb79f765551a3",
+  "steps_sha256": "b2e042f3504a801542f919a2d1ca217c74a2bb4db0bc20eeffed582591ad2958",
+  "valid_steps": 260000,
+  "numeric": 0
+}
