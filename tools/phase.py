@@ -96,7 +96,7 @@ def main():
     elif a.phase=="development":
         dispatch(a.phase,[train_job("F",seed,"development")])
     elif a.phase=="development-eval":
-        dispatch(a.phase,[eval_job("F",seed,n,"development",["main","straight"]) for n in (500,1000)])
+        dispatch(a.phase,[eval_job("F",seed,n,"development",["main","straight"]) for n in (250,500,1000)])
     elif a.phase=="formal":
         frozen=json.loads(Path("configs/frozen.json").read_text())
         schedule=[]

@@ -1,0 +1,15 @@
+test_box_individual_threshold (test_curriculum.CourseTest.test_box_individual_threshold) ... ok
+test_failures_and_padding_cannot_open (test_curriculum.CourseTest.test_failures_and_padding_cannot_open) ... ok
+test_grid_opens_orthogonal_only (test_curriculum.CourseTest.test_grid_opens_orthogonal_only) ... ok
+test_initial_and_fixed (test_curriculum.CourseTest.test_initial_and_fixed) ... ok
+test_round_trip (test_curriculum.CourseTest.test_round_trip) ... ok
+test_sample_open_cells_and_bounds (test_curriculum.CourseTest.test_sample_open_cells_and_bounds) ... ok
+test_fall_costs_the_rest_of_the_fixed_horizon (test_eval_metrics.FrozenMetricTest.test_fall_costs_the_rest_of_the_fixed_horizon) ... ok
+test_nan_at_first_step_remains_in_the_denominator (test_eval_metrics.FrozenMetricTest.test_nan_at_first_step_remains_in_the_denominator) ... ok
+test_recovery_requires_window_before_deadline (test_eval_metrics.FrozenMetricTest.test_recovery_requires_window_before_deadline) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 4.191s
+
+OK
+291 distributions from the pinned Python executable

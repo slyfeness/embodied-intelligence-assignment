@@ -16,7 +16,7 @@ def main():
     receipt=json.loads((original/"receipt.json").read_text())
     assert receipt["updates"]==config["training"]["updates"]
     summaries=[]
-    for update in (500,1000):
+    for update in (250,500,1000):
         folder=Path("results/development")/f"F_{dev}"/f"{update:04d}"
         for scenario in ("main","straight"):
             file=folder/f"{scenario}.csv"
