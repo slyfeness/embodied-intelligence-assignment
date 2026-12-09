@@ -15,6 +15,7 @@ def check_paired_probe_conditions(records, rounds):
         complete=[r for r in records if r["seed"]==seed and r["complete"]]
         for update in rounds:
             expected=None
+            amplitude_reference=None
             for row in complete:
                 doc=load_json(ROOT/"results/probes"/row["label"]/f"{update:04d}"/"cases.json")
                 exact=("pair_id","slot","interval","band","command","start_step","duration_steps","direction")
@@ -24,6 +25,12 @@ def check_paired_probe_conditions(records, rounds):
                 else:
                     assert expected==paired,(seed,update,row["label"])
                     checked+=len(doc["cases"])
+                if row["group"]!="B1-P":
+                    amplitude=[case["amplitude"] for case in doc["cases"]]
+                    if amplitude_reference is None:
+                        amplitude_reference=amplitude
+                    else:
+                        assert amplitude==amplitude_reference,(seed,update,row["label"])
     return checked
 
 
@@ -93,11 +100,14 @@ if __name__=="__main__":
     else:
         retained=[]
         spec=load_json(SPEC)
-        for row in load_json(ROOT/"results/v6_formal_terminal.json")["records"]:
+        roster=load_json(ROOT/"results/v6_formal_terminal.json")["records"]
+        checked=check_paired_probe_conditions(
+            [r|{"complete":r["evaluable"]} for r in roster if r["group"]!="BASE"],spec["probe_rounds"])
+        for row in roster:
             if row["evaluable"] and row["group"]!="BASE":
                 label,seed=row["label"],row["seed"]
                 summary=exposure(label,seed,"formal")
                 if row["group"]=="D2":
                     history=load_json(ROOT/"logs/diagnostic"/label/str(seed)/"sampling_decisions.json")
                     retained.append(activation(label,seed,history,summary,spec["activation"]["minimum_tv"]))
-        write_json(ROOT/"results/v6_formal_sampling_behavior.json",{"records":retained})
+        write_json(ROOT/"results/v6_formal_sampling_behavior.json",{"records":retained,"paired_native_probe_rows":checked})

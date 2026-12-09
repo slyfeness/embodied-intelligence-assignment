@@ -296,6 +296,15 @@ def report():
                                     ("D2-B1","相对传统全局课程")):
             by_question=next(r for r in pairs if r["comparison"]==comparison and r["metric"]==agg.PRIMARY)
             lines.append(f"\\n{question}的强扰 AUC 差为 {estimate(by_question)}。")
+        exposed=RESULT/"v6_formal_sampling_behavior.json"
+        if exposed.exists():
+            e=load_json(exposed)
+            lines.extend(["",f"正式续训已核对 {e['paired_native_probe_rows']:,} 个跨方法配对测评回合。"
+                          "D2 各种子达到 TV≥0.05 的轮数与确认实际曝光变化的轮数如下。",
+                          "", "| 种子 | TV 达标轮数 | 施力和采样联动轮数 |", "|---|---:|---:|"])
+            for row in e["records"]:
+                lines.append(f"| {row['seed']} | {row['threshold_rounds']} | {row['exposure_linked_rounds']} |")
+            lines.extend(["","[正式采样核对](../results/v6_formal_sampling_behavior.json)"])
         normal=next(r for r in pairs if r["comparison"]=="D2-B1" and r["metric"]=="normal_rmse")
         if normal["n_seeds"]:
             lines.extend(["",f"D2−B1 平地无扰速度 RMSE 平均差为 {normal['mean']:+.4f} m/s。",
