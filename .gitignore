@@ -20,3 +20,8 @@ results/RELEASE_PREPARED
 /stage1/logs/
 /stage1/control/
 /stage1/release/
+
+/brax_diagnostics/data/
+/brax_diagnostics/control/
+/brax_diagnostics/logs/
+/brax_diagnostics/release/

@@ -1,0 +1,32 @@
+[
+  {
+    "name": "Go1_Brax9001_Assay_100.tar.gz",
+    "size": 148285071,
+    "sha256": "b753278c2c0ca2a35e45d08e0cb71d505ba30331c5d77686afef40e0583c960e"
+  },
+  {
+    "name": "Go1_Brax9001_Assay_25.tar.gz",
+    "size": 137078193,
+    "sha256": "449ee5054613fdaa6781e5dfeae1d50b3c74cb9f0fbb79a583e3a7951cf2fc2a"
+  },
+  {
+    "name": "Go1_Brax9001_Assay_50.tar.gz",
+    "size": 137079688,
+    "sha256": "f0507e5a74bbeb15e0bd7e188f7a1e4e5295b292616c8b17eff5ff9965ab4522"
+  },
+  {
+    "name": "Go1_Brax9001_Assay_75.tar.gz",
+    "size": 137059928,
+    "sha256": "8e9358675162c7dd25df0327466c028ee343258075b23e63e8cab99c0ad2a020"
+  },
+  {
+    "name": "Go1_Brax9001_Training.tar.gz",
+    "size": 171273204,
+    "sha256": "0f53685df1a348143f065a12477f8da8d11c8bf9b2e410d7dc38b4e4a8e0cf5d"
+  },
+  {
+    "name": "SHA256SUMS.txt",
+    "size": 476,
+    "sha256": "c4d37930e8f906f858db5e13acacfa2878f6a9237b94e93fc73b0ea702caa79b"
+  }
+]

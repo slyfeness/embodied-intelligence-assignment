@@ -1,0 +1,11 @@
+{
+  "windows": 8,
+  "training_samples": 128000,
+  "checkpoints": 4,
+  "native_final_parameter_leaves_equal": 25,
+  "frozen_assay_episodes": 1040,
+  "historical_release": "go1-native-baseline-stage1-20261209",
+  "historical_main_table": "stage1/reports/M6_ACCEPTANCE.md",
+  "official_internal_log_points": 10,
+  "trace_episode_segments": 949
+}
