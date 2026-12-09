@@ -1,0 +1,15 @@
+{
+  "frozen": false,
+  "bounds": [1.5, 1.2],
+  "threshold": 0.8,
+  "formal_seeds": [101, 202, 303],
+  "development_seed": 9001,
+  "training": {"environments": 4096, "rollout_steps": 24, "episode_steps": 1000, "updates": 1000},
+  "evaluation": {
+    "seed": 452037, "episodes_per_case": 20,
+    "joint_rmse_thresholds": [0.3, 0.35], "failure_error": [3.0, 2.4],
+    "slope_deg": 7.0, "push_peak_n": 130.0, "push_start": 250, "push_ticks": 8,
+    "recovery_steps": 100, "recovery_contiguous_steps": 25, "recovery_speed_tol": 0.2,
+    "recovery_attitude_limit_deg": 15.0
+  }
+}

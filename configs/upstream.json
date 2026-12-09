@@ -1,0 +1,10 @@
+{
+  "playground": {
+    "commit": "124a73fa3303f75a62f8fe04d329b829ed0ebdfb",
+    "tar_sha256": "6b707f7eefa0cb1bd812dd67a492537bd16453aa4c0949991c08b488ea121146"
+  },
+  "rapid": {
+    "commit": "f5143ef940e934849c00284e34caf164d6ce7b6e",
+    "tar_sha256": "a2bb130a413278a63edc1dffcd48213f1fbe8ffc317e197cfe7d2c6be995bc21"
+  }
+}
