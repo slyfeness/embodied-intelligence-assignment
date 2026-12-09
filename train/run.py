@@ -148,6 +148,14 @@ def run(args):
     assert final["optimizer_state_dict"]["state"]
     assert init_sha(final["model_state_dict"])!=initial
     assert all(torch.isfinite(x).all() for x in final["model_state_dict"].values())
+    active_cells=np.asarray(bridge.env_state.info["grid_cell"])
+    active_steps=np.asarray(bridge.env_state.info["grid_totals"])[:,2].astype(int)
+    active_commands=np.asarray(bridge.env_state.info["command"])
+    with (output/"final_active_episodes.csv").open("w",newline="") as f:
+        writer=csv.writer(f)
+        writer.writerow(("environment","vx_bin","yaw_bin","vx_cmd","yaw_cmd","steps"))
+        for env,(cell,command,n) in enumerate(zip(active_cells,active_commands,active_steps,strict=True)):
+            writer.writerow((env,*cell,command[0],command[2],n))
     dump(output/"receipt.json",dict(arm=args.arm,seed=args.seed,scope=args.kind,smoke=args.smoke,
         updates=last,steps=bridge.clock*bridge.num_envs,seconds=time.perf_counter()-begun,
         checkpoint_sha256=saves,init_model_sha256=initial,course_state_sha256=sha(output/f"course_{last:04d}.json"),

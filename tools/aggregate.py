@@ -94,14 +94,20 @@ def run(root=Path(".")):
                         continue
                     assert -1e-6<=float(x["r_v_fixed"])<=1.00001
                     assert -1e-6<=float(x["r_yaw_fixed"])<=1.00001
+            active_count=np.zeros((6,6),int)
+            active=read_csv(run/"final_active_episodes.csv")
+            assert len(active)==config["training"]["environments"]
+            for x in active:
+                active_count[int(x["vx_bin"]),int(x["yaw_bin"])]+=1
             for i,j in np.ndindex(6,6):
                 grid.append(dict(arm=arm,seed=seed,vx_bin=i,yaw_bin=j,completed_commands=int(draw_count[i,j]),
+                    commands_sampled=int(draw_count[i,j]+active_count[i,j]),active_at_budget=int(active_count[i,j]),
                     first_open_update=next((x["update"] for x in innings if x["mask"][i][j]),None),
                     final_open=bool(innings[-1]["mask"][i][j])))
             costs.append(dict(arm=arm,seed=seed,updates=updates,steps=proof["steps"],elapsed_seconds=proof["seconds"],
              steps_per_s=proof["steps"]/proof["seconds"],peak_gpu_bytes=proof["maximum_gpu_allocated_bytes"],
              collected_seconds=sum(x["rollout_seconds"] for x in innings),update_seconds=sum(x["learn_seconds"] for x in innings),
-             completed_commands=int(draw_count.sum()),final_open_bins=proof["final_open_bins"]))
+             completed_commands=int(draw_count.sum()),commands_sampled=int(draw_count.sum()+active_count.sum()),final_open_bins=proof["final_open_bins"]))
             for step in clocks:
                 folder=results/"formal"/name/f"{step:04d}"
                 files=SCENES if step==updates else ("main",)
