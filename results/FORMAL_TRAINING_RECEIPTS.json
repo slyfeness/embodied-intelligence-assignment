@@ -1,0 +1,870 @@
+{
+  "models": [
+    {
+      "arm": "F",
+      "seed": 101,
+      "scope": "formal",
+      "smoke": false,
+      "updates": 1000,
+      "steps": 98304000,
+      "seconds": 610.2007075268775,
+      "checkpoint_sha256": {
+        "0": "22d81ffbdb5ac2f7ea46eadccb9cbeb52c8d3508c6c35caec17e1c44a06610d9",
+        "250": "bee329861a3c3e1f77503d97215c0d289e5904aae8e0d0f6be0905d548af8a10",
+        "500": "561f87be41070a0bd56e4c325a30c108e3c3e516713137a6bc0315a7b83c405f",
+        "750": "6aa3816e61aa16dc816878918d4539d52e26c4e736b4a8819b981d23bed73d16",
+        "1000": "f08f9b0a22cae43576a1a83d166ee26f33825fef861b33c3a9ac880379a9ad67"
+      },
+      "init_model_sha256": "11adcd3a47092b72bceedbd245bcfad0003f06a37e1f7bdb60acea2331b0a364",
+      "course_state_sha256": "72deebc9a72a26dc0278f6a0b8655d84a8d8bbf02fa3258648589c84d4540583",
+      "initial_bin_counts": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          994,
+          1005,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1016,
+          1081,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "final_open_bins": 36,
+      "maximum_gpu_allocated_bytes": 558735360,
+      "effective_config_sha256": "79caf09e2549616b47bcdcb1155c246bf9d119b5359f32d449aae1807dfb197f",
+      "domain_randomization_sha256": "8ab3af717e8f60a12296fe320a4a9b29f00653bbc68e0cfe2bdf5cdc58b9362b"
+    },
+    {
+      "arm": "F",
+      "seed": 202,
+      "scope": "formal",
+      "smoke": false,
+      "updates": 1000,
+      "steps": 98304000,
+      "seconds": 534.9746187645942,
+      "checkpoint_sha256": {
+        "0": "e5faf0f9d4ae94116c9e239f232709300d5b655cfec567f760611017f07043f7",
+        "250": "82e60eb4833cff0728affda0e276e1683056282bdc9bfe08a4b2adf05b9a9301",
+        "500": "61171a3b88e10b270f5aab80bc36f793229055b4e05767978ddfa0a3a21f12ba",
+        "750": "f261aed9aaf75c5470e05c21c3a4142abc920c6a709d4f54c4e01f55d6e16523",
+        "1000": "34db1c600393b2398b941db82bcae4b7aa6b3848fc0833650a83138b122f0625"
+      },
+      "init_model_sha256": "8c9d174c93c140cc752c80563bc8396542cce2615899f08d692a6185671a718c",
+      "course_state_sha256": "72deebc9a72a26dc0278f6a0b8655d84a8d8bbf02fa3258648589c84d4540583",
+      "initial_bin_counts": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1008,
+          1033,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1041,
+          1014,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "final_open_bins": 36,
+      "maximum_gpu_allocated_bytes": 558735360,
+      "effective_config_sha256": "ac124c1e18a3080b7981c71a6f237d7be5bbeef8976e7d884737f70a9f53ab3c",
+      "domain_randomization_sha256": "6000f36da83b98012857a2bb18ad8919cddab51b9ac35e5578e013f0080d0193"
+    },
+    {
+      "arm": "F",
+      "seed": 303,
+      "scope": "formal",
+      "smoke": false,
+      "updates": 1000,
+      "steps": 98304000,
+      "seconds": 596.1720388811082,
+      "checkpoint_sha256": {
+        "0": "430c2514cb5ba55f3d399fe0153112b4809a79d9e8d5f189ea8ccefaf627b9d8",
+        "250": "895c4fb883990e7ad1ca9ee99e27b36e02ec5d1b51bbf51bdc866af1cbe79d7c",
+        "500": "fd78163bbd06dab6f764dfeb0e98363c74cf9faf376af4924f62763c17df4fdb",
+        "750": "6839a248cdc02b0e928a28d1f49c61a7e44198a93f920675afd5043c90c777b3",
+        "1000": "19b74ef72074748e48155bc1172ad4e7229268f00554a414067f111b98bff3b1"
+      },
+      "init_model_sha256": "381e2a438283f07b7c75733fbea82d7f6ac59e68e2320c8bf74f9fb7688520f9",
+      "course_state_sha256": "72deebc9a72a26dc0278f6a0b8655d84a8d8bbf02fa3258648589c84d4540583",
+      "initial_bin_counts": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1057,
+          1027,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1019,
+          993,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "final_open_bins": 36,
+      "maximum_gpu_allocated_bytes": 558735360,
+      "effective_config_sha256": "fdce9d599632145be5602bad5d443e854aa0da8bb7c4f79ffcbbeb1db13414ae",
+      "domain_randomization_sha256": "def73b6e8192d858588b137e2549294f3e48aa9192445546e0a221b2fb7f8337"
+    },
+    {
+      "arm": "B",
+      "seed": 101,
+      "scope": "formal",
+      "smoke": false,
+      "updates": 1000,
+      "steps": 98304000,
+      "seconds": 609.3453717492521,
+      "checkpoint_sha256": {
+        "0": "a8404c2721bc023a3c8c04499126533329dfaa1d1882c0302b720d52c13d8f17",
+        "250": "3252527ceed2dc196f80a07d7e49620d55e74ada9b486d9460b6cf1b2ca1b4e5",
+        "500": "592f8d671b0e8bef241746c35a4c153a03fc0b8e8178ba52ebe5bf126c0699af",
+        "750": "41e103152fc443815630c0d35e6654ec69fa9d26d3f8ba4872d806c81a1bb421",
+        "1000": "6167a8d336a9a290d85b365321a7f98e3b12c53223d589676222f2bc853f2466"
+      },
+      "init_model_sha256": "11adcd3a47092b72bceedbd245bcfad0003f06a37e1f7bdb60acea2331b0a364",
+      "course_state_sha256": "a7c33e3bed157014d2798413bd1a175813ce7aa6530846b6b97d562a00e42d1f",
+      "initial_bin_counts": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1010,
+          989,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1064,
+          1033,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "final_open_bins": 36,
+      "maximum_gpu_allocated_bytes": 558735360,
+      "effective_config_sha256": "fee4cb90cdbd96266a70e184e63eee495ecbbe5b12a22db28fa468d1e0737f7e",
+      "domain_randomization_sha256": "8ab3af717e8f60a12296fe320a4a9b29f00653bbc68e0cfe2bdf5cdc58b9362b"
+    },
+    {
+      "arm": "B",
+      "seed": 202,
+      "scope": "formal",
+      "smoke": false,
+      "updates": 1000,
+      "steps": 98304000,
+      "seconds": 602.6313122864813,
+      "checkpoint_sha256": {
+        "0": "9e5bf523939df16585bcb5b62464a7131b7551fc669e9aa39670f486ef0f2b27",
+        "250": "b2147ed7e11da22518dfff7f46c1bba3957f698ea4d401f5ba119c8004f4c28d",
+        "500": "6765034319fafc74bff6de19a2b91b1878c5e6c5f347a921c7199130f8e7f798",
+        "750": "01fb37f846693b6159c5f10424d99abd8554bee7b36d4dbbecf0936979bba8f5",
+        "1000": "61cf3cd1d3f64386aa6a5ccd3bb737116af0d5eaf0aad938ceddabc097757e54"
+      },
+      "init_model_sha256": "8c9d174c93c140cc752c80563bc8396542cce2615899f08d692a6185671a718c",
+      "course_state_sha256": "762f2c75e93a7ff5ef70e638a60d0cca527620aa6a75e187c9e7f6d04d4b880e",
+      "initial_bin_counts": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1052,
+          989,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1037,
+          1018,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "final_open_bins": 30,
+      "maximum_gpu_allocated_bytes": 558735360,
+      "effective_config_sha256": "7b7de06475c3a788d4a89fcd67e05ad8421b701cb532e34a21fc7e9241d58cf4",
+      "domain_randomization_sha256": "6000f36da83b98012857a2bb18ad8919cddab51b9ac35e5578e013f0080d0193"
+    },
+    {
+      "arm": "B",
+      "seed": 303,
+      "scope": "formal",
+      "smoke": false,
+      "updates": 1000,
+      "steps": 98304000,
+      "seconds": 598.2115216143429,
+      "checkpoint_sha256": {
+        "0": "52ee11dc4c8c515a970321a70219b17c58a70ee2565afd11a429da4b1e0444f5",
+        "250": "196d9d3f235caeb2c18ace9e3cec8d03bd2e09a601deaa7a062a288cc8f36c6f",
+        "500": "9207a1fa4581ea1a0c1189c4c31df92f7da2ea98d2dbcb25e38a855bccf39915",
+        "750": "57a4576be07438a1617638d3792a8fb4fac0fff0f8c1c32ed8673b67a463b728",
+        "1000": "f5e2166b5c260d3221c05ea1f15c327ad7fc327d78192060b231ffcd1e0ba796"
+      },
+      "init_model_sha256": "381e2a438283f07b7c75733fbea82d7f6ac59e68e2320c8bf74f9fb7688520f9",
+      "course_state_sha256": "762f2c75e93a7ff5ef70e638a60d0cca527620aa6a75e187c9e7f6d04d4b880e",
+      "initial_bin_counts": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1073,
+          1011,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1023,
+          989,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "final_open_bins": 30,
+      "maximum_gpu_allocated_bytes": 558735360,
+      "effective_config_sha256": "8f0e37f0f618f427daad8de2da41a925ea14e3826d701f981be81e105c1036b4",
+      "domain_randomization_sha256": "def73b6e8192d858588b137e2549294f3e48aa9192445546e0a221b2fb7f8337"
+    },
+    {
+      "arm": "G",
+      "seed": 101,
+      "scope": "formal",
+      "smoke": false,
+      "updates": 1000,
+      "steps": 98304000,
+      "seconds": 600.7187413796782,
+      "checkpoint_sha256": {
+        "0": "2daaa35cf8355fef167fd187e5185f12eee6b7fd4a4645339cb83ce8ddbf01e6",
+        "250": "5e416a6c63a023bd1cdb81c6dafaeb8dcaa4d9587b93524389e4c84996362293",
+        "500": "dfff4baf6e44171bddd169c63cd8847fd249ab29f1decbfd0b76c8dfe7abc8b4",
+        "750": "2ff6a0a17c5abd8c52722debd176237c4adb0999f923713edc4abdac3c963f27",
+        "1000": "d3b4d7e818fa38b55042ff46fd363e1824a0578e3439f4eb096b43e1ff0240b9"
+      },
+      "init_model_sha256": "11adcd3a47092b72bceedbd245bcfad0003f06a37e1f7bdb60acea2331b0a364",
+      "course_state_sha256": "ca3474cf02b7ef128b2df74bad9217bb41e247aee19275718b8446b253cc80e5",
+      "initial_bin_counts": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          994,
+          1005,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1016,
+          1081,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "final_open_bins": 36,
+      "maximum_gpu_allocated_bytes": 558735360,
+      "effective_config_sha256": "1de2cc31b8862bd9f5c0a71d1e755767d41aacfe0721d259b266e6c8429ee1e8",
+      "domain_randomization_sha256": "8ab3af717e8f60a12296fe320a4a9b29f00653bbc68e0cfe2bdf5cdc58b9362b"
+    },
+    {
+      "arm": "G",
+      "seed": 202,
+      "scope": "formal",
+      "smoke": false,
+      "updates": 1000,
+      "steps": 98304000,
+      "seconds": 599.7856492474675,
+      "checkpoint_sha256": {
+        "0": "66942558fd8d919fd19df00043a73671c3cca4f7a3d3f6083dede1c7ff7976a3",
+        "250": "30ea6d722af0363070e7f652c7fc7651b8306fcb89d437bb964b7933b6eaf193",
+        "500": "253bf22b44afb504dec9e41d97baaf22814039a8ab1872aaa0dc7d940cf58bc3",
+        "750": "9c6303ef69f7a5291b4e547bdb4095b7c30e771072e86a6d4167957f7a092fff",
+        "1000": "a912ccce1e5d35b14c8b1a17ba622318cc129540efa6159ac98f6543be251bb1"
+      },
+      "init_model_sha256": "8c9d174c93c140cc752c80563bc8396542cce2615899f08d692a6185671a718c",
+      "course_state_sha256": "beb4a52a4ddbc698f9db1862e1f79b8adb66c3e35ffb4025cac1b25ed85b6caf",
+      "initial_bin_counts": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1008,
+          1033,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1041,
+          1014,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "final_open_bins": 30,
+      "maximum_gpu_allocated_bytes": 558735360,
+      "effective_config_sha256": "1f303fa460935e41929202ad04aa9d6bad6e26b94553ead050164c3e6cebd9f3",
+      "domain_randomization_sha256": "6000f36da83b98012857a2bb18ad8919cddab51b9ac35e5578e013f0080d0193"
+    },
+    {
+      "arm": "G",
+      "seed": 303,
+      "scope": "formal",
+      "smoke": false,
+      "updates": 1000,
+      "steps": 98304000,
+      "seconds": 601.8832521121949,
+      "checkpoint_sha256": {
+        "0": "4a3e7e1fd8024fc5d505971c8da8f86a81207d262b0271db9c120a51d8dca752",
+        "250": "16fd3c41e5670cfc0b076e64219cea5863c0a2bed7a5757f0d76217300960ab6",
+        "500": "4106c6f1274f0e2f0968079aec06bbce08df16dbea9cf879ac10f13c28fec5cd",
+        "750": "f21ef352dd69c8a1ee003185e25faafd030d7b815c057e48f20587124b5580d4",
+        "1000": "eb22dc9ddfb569a317b2ce45d920f3288734d21b150bad5af86aa7d06ba62749"
+      },
+      "init_model_sha256": "381e2a438283f07b7c75733fbea82d7f6ac59e68e2320c8bf74f9fb7688520f9",
+      "course_state_sha256": "b7abb09cb04693f6174b267f0bf0849975707b51dc2ee58510ab1f5ecfbb84d5",
+      "initial_bin_counts": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1057,
+          1027,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1019,
+          993,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "final_open_bins": 23,
+      "maximum_gpu_allocated_bytes": 558735360,
+      "effective_config_sha256": "281d18dc66b4bd2e25302532799e3ac4037a3f80bbb978c0db425107f99cd26b",
+      "domain_randomization_sha256": "def73b6e8192d858588b137e2549294f3e48aa9192445546e0a221b2fb7f8337"
+    },
+    {
+      "arm": "G-R",
+      "seed": 101,
+      "scope": "formal",
+      "smoke": false,
+      "updates": 1000,
+      "steps": 98304000,
+      "seconds": 582.2005934305489,
+      "checkpoint_sha256": {
+        "0": "8a4d7423a30b4611592478707b0b79a57474de1445071e0f330ffee1d6e10fae",
+        "250": "6377b074393b6b8f9a6348c6a6db301ea712db87cc7ff6de8d31af441352c689",
+        "500": "c74d32dc29417659dd4d627852bd0a32b1ec546736609d30e2885c49ea104d03",
+        "750": "09cc4677d48883830b989446bc5467a66ef9ebfa2e16924a27669b542021f869",
+        "1000": "452c4aca66a1484084c88054d16fe33f05ddf3522b73a16fecf2983c557f5cd6"
+      },
+      "init_model_sha256": "11adcd3a47092b72bceedbd245bcfad0003f06a37e1f7bdb60acea2331b0a364",
+      "course_state_sha256": "071ac4b938bebaaf9073a4060a58137567b5ad43be9fdde6fd8cccf561af13c3",
+      "initial_bin_counts": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          994,
+          1005,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1016,
+          1081,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "final_open_bins": 20,
+      "maximum_gpu_allocated_bytes": 558735360,
+      "effective_config_sha256": "8a7932af9e2858ceb23db7eb453b2e13673d4acdd50819d8be6c974fab4f4e87",
+      "domain_randomization_sha256": "8ab3af717e8f60a12296fe320a4a9b29f00653bbc68e0cfe2bdf5cdc58b9362b"
+    },
+    {
+      "arm": "G-R",
+      "seed": 202,
+      "scope": "formal",
+      "smoke": false,
+      "updates": 1000,
+      "steps": 98304000,
+      "seconds": 593.7293965108693,
+      "checkpoint_sha256": {
+        "0": "1a35a81ebb1f6a8b43ea29094061aea438119369700dcdc80dc064d9f1cf6fbe",
+        "250": "9c212c1c97fbf3e9aa1a63318ba135672b5e1cf5bee6fffdd0e2df67593ad279",
+        "500": "ea3d191f1edef04bd0fa7b21e838b4718024f13099ea1011291aed9062c6a7a3",
+        "750": "54e040ad9a00505cf36b74a575321b22ce622f339637c6ae0f581ef9467828cd",
+        "1000": "8d763eb853bc641221fa2c0a6dd416441ba27c7f3f4a6bdbe3a419d5c47a6f04"
+      },
+      "init_model_sha256": "8c9d174c93c140cc752c80563bc8396542cce2615899f08d692a6185671a718c",
+      "course_state_sha256": "ad389df8c03ccb074068e545d42170a78b90fe59557a4909fc7be8ca87e033c8",
+      "initial_bin_counts": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1008,
+          1033,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1041,
+          1014,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "final_open_bins": 30,
+      "maximum_gpu_allocated_bytes": 558735360,
+      "effective_config_sha256": "89230e6c1c356085c185a80ba37fe4e89f7e68cb15bfdf305ba97ee565fbafb8",
+      "domain_randomization_sha256": "6000f36da83b98012857a2bb18ad8919cddab51b9ac35e5578e013f0080d0193"
+    },
+    {
+      "arm": "G-R",
+      "seed": 303,
+      "scope": "formal",
+      "smoke": false,
+      "updates": 1000,
+      "steps": 98304000,
+      "seconds": 593.1569165419787,
+      "checkpoint_sha256": {
+        "0": "dded3a8d0b3fdd730f11647a69c1dcebd0ca429e3914227e477c3a403dfefb10",
+        "250": "b4693f1615899978f21722e36b73580d49e35c6115e5febd28c4974eed0570e5",
+        "500": "959a9e728b15a0a1162c601af0d99cafbf3652b4fdfb3aa8a465bbecc29fec35",
+        "750": "8c0d28d6e5abb70d1212f0b8961d5ae6287a7e1aca73c2261347864640768fe1",
+        "1000": "3441a4f751239119bfc455a79ed6846be2a6aedba0e0e34ba7587a0a6a239463"
+      },
+      "init_model_sha256": "381e2a438283f07b7c75733fbea82d7f6ac59e68e2320c8bf74f9fb7688520f9",
+      "course_state_sha256": "426099af136ff226e0f977bc83efbae5b2c997fc7af0829de78f281b2e0d9ddf",
+      "initial_bin_counts": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1057,
+          1027,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1019,
+          993,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "final_open_bins": 36,
+      "maximum_gpu_allocated_bytes": 558735360,
+      "effective_config_sha256": "3d97791b5ac3ff9235f58a1aaa9cfd41421a2a4e329b0554507e063a41e98685",
+      "domain_randomization_sha256": "def73b6e8192d858588b137e2549294f3e48aa9192445546e0a221b2fb7f8337"
+    }
+  ],
+  "checkpoint_files": 60,
+  "total_steps": 1179648000
+}
