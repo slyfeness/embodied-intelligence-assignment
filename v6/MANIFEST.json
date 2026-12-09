@@ -29519,6 +29519,11 @@
       "sha256": "b89e5a4047ecd13f571b0911bf5fd2d63af8dea055cbe14dbfcedc0c8a61d608",
       "size": 1944,
       "location": "go1-v6-dev-source.tar.gz"
+    },
+    "v6/PUBLIC_RECOMPUTE.json": {
+      "location": "git",
+      "size": 13730,
+      "sha256": "310ac5fe94d831b6562858d21b1a268ed6243886ad4c34bcc86d70950d301700"
     }
   },
   "releases": [
@@ -29833,5 +29838,18 @@
   "secret_scan": {
     "files": 5904,
     "potential_matches": 0
+  },
+  "independent_public_reproduction": {
+    "verified_input_commit": "101df73a3c103b1a836790311e00522be866bb83",
+    "download": {
+      "files_verified": 1572,
+      "anonymous_files": 56,
+      "bytes": 435806290,
+      "input_data_commit": "82e1ae6d08567891db59abe3b7215468f93a15f1",
+      "refreshed_paths": [
+        "tools/v6_public_recompute.py",
+        "v6/MANIFEST.json"
+      ]
+    }
   }
 }

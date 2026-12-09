@@ -1,0 +1,589 @@
+{
+  "feedback": {
+    "b1p_required": true,
+    "triggered_seeds": [
+      9666,
+      9777,
+      10001,
+      10002
+    ],
+    "qualifying_decisions": 29,
+    "changed_in_any_observed": 34,
+    "censored_decisions": 12,
+    "max_absolute_relevant_delta": 0.6102900930487137,
+    "seeds": {
+      "9666": 7,
+      "9777": 7,
+      "9888": 0,
+      "9999": 0,
+      "10001": 7,
+      "10002": 8
+    },
+    "runs": 12,
+    "true_decisions": 162,
+    "note": "Retrospective, same-start version cohort. Unobserved right-censored outcomes are not imputed."
+  },
+  "probes": {
+    "rounds": 400,
+    "episode_rows": 230400,
+    "cost": {
+      "B0_11011": {
+        "rounds": 10,
+        "episodes": 5760,
+        "used_steps": 5683236,
+        "probe_steps": 7680000
+      },
+      "B0_11022": {
+        "rounds": 10,
+        "episodes": 5760,
+        "used_steps": 5739766,
+        "probe_steps": 7680000
+      },
+      "B0_11033": {
+        "rounds": 10,
+        "episodes": 5760,
+        "used_steps": 5744838,
+        "probe_steps": 7680000
+      },
+      "B0_11044": {
+        "rounds": 10,
+        "episodes": 5760,
+        "used_steps": 5692670,
+        "probe_steps": 7680000
+      },
+      "B0_11055": {
+        "rounds": 10,
+        "episodes": 5760,
+        "used_steps": 5710224,
+        "probe_steps": 7680000
+      },
+      "B1-P_11011": {
+        "rounds": 10,
+        "episodes": 5760,
+        "used_steps": 5719160,
+        "probe_steps": 7680000
+      },
+      "B1-P_11022": {
+        "rounds": 10,
+        "episodes": 5760,
+        "used_steps": 5749420,
+        "probe_steps": 7680000
+      },
+      "B1-P_11033": {
+        "rounds": 10,
+        "episodes": 5760,
+        "used_steps": 5755190,
+        "probe_steps": 7680000
+      },
+      "B1-P_11044": {
+        "rounds": 10,
+        "episodes": 5760,
+        "used_steps": 5746242,
+        "probe_steps": 7680000
+      },
+      "B1-P_11055": {
+        "rounds": 10,
+        "episodes": 5760,
+        "used_steps": 5752867,
+        "probe_steps": 7680000
+      },
+      "B1-P_9021": {
+        "rounds": 10,
+        "episodes": 5760,
+        "used_steps": 5644532,
+        "probe_steps": 7680000
+      },
+      "B1-P_9022": {
+        "rounds": 10,
+        "episodes": 5760,
+        "used_steps": 5461589,
+        "probe_steps": 7680000
+      },
+      "B1_11011": {
+        "rounds": 10,
+        "episodes": 5760,
+        "used_steps": 5658121,
+        "probe_steps": 7680000
+      },
+      "B1_11022": {
+        "rounds": 10,
+        "episodes": 5760,
+        "used_steps": 5738253,
+        "probe_steps": 7680000
+      },
+      "B1_11033": {
+        "rounds": 10,
+        "episodes": 5760,
+        "used_steps": 5744161,
+        "probe_steps": 7680000
+      },
+      "B1_11044": {
+        "rounds": 10,
+        "episodes": 5760,
+        "used_steps": 5692928,
+        "probe_steps": 7680000
+      },
+      "B1_11055": {
+        "rounds": 10,
+        "episodes": 5760,
+        "used_steps": 5723430,
+        "probe_steps": 7680000
+      },
+      "B1_9021": {
+        "rounds": 10,
+        "episodes": 5760,
+        "used_steps": 5533932,
+        "probe_steps": 7680000
+      },
+      "B1_9022": {
+        "rounds": 10,
+        "episodes": 5760,
+        "used_steps": 5107156,
+        "probe_steps": 7680000
+      },
+      "D0_11011": {
+        "rounds": 10,
+        "episodes": 5760,
+        "used_steps": 5667706,
+        "probe_steps": 7680000
+      },
+      "D0_11022": {
+        "rounds": 10,
+        "episodes": 5760,
+        "used_steps": 5741179,
+        "probe_steps": 7680000
+      },
+      "D0_11033": {
+        "rounds": 10,
+        "episodes": 5760,
+        "used_steps": 5746440,
+        "probe_steps": 7680000
+      },
+      "D0_11044": {
+        "rounds": 10,
+        "episodes": 5760,
+        "used_steps": 5707561,
+        "probe_steps": 7680000
+      },
+      "D0_11055": {
+        "rounds": 10,
+        "episodes": 5760,
+        "used_steps": 5712095,
+        "probe_steps": 7680000
+      },
+      "D0_9021": {
+        "rounds": 10,
+        "episodes": 5760,
+        "used_steps": 5544453,
+        "probe_steps": 7680000
+      },
+      "D0_9022": {
+        "rounds": 10,
+        "episodes": 5760,
+        "used_steps": 5156304,
+        "probe_steps": 7680000
+      },
+      "D1_11011": {
+        "rounds": 10,
+        "episodes": 5760,
+        "used_steps": 5646992,
+        "probe_steps": 7680000
+      },
+      "D1_11022": {
+        "rounds": 10,
+        "episodes": 5760,
+        "used_steps": 5734645,
+        "probe_steps": 7680000
+      },
+      "D1_11033": {
+        "rounds": 10,
+        "episodes": 5760,
+        "used_steps": 5741603,
+        "probe_steps": 7680000
+      },
+      "D1_11044": {
+        "rounds": 10,
+        "episodes": 5760,
+        "used_steps": 5703572,
+        "probe_steps": 7680000
+      },
+      "D1_11055": {
+        "rounds": 10,
+        "episodes": 5760,
+        "used_steps": 5723341,
+        "probe_steps": 7680000
+      },
+      "D1_9021": {
+        "rounds": 10,
+        "episodes": 5760,
+        "used_steps": 5572615,
+        "probe_steps": 7680000
+      },
+      "D1_9022": {
+        "rounds": 10,
+        "episodes": 5760,
+        "used_steps": 5153657,
+        "probe_steps": 7680000
+      },
+      "D2_11011": {
+        "rounds": 10,
+        "episodes": 5760,
+        "used_steps": 5655494,
+        "probe_steps": 7680000
+      },
+      "D2_11022": {
+        "rounds": 10,
+        "episodes": 5760,
+        "used_steps": 5742960,
+        "probe_steps": 7680000
+      },
+      "D2_11033": {
+        "rounds": 10,
+        "episodes": 5760,
+        "used_steps": 5744503,
+        "probe_steps": 7680000
+      },
+      "D2_11044": {
+        "rounds": 10,
+        "episodes": 5760,
+        "used_steps": 5681149,
+        "probe_steps": 7680000
+      },
+      "D2_11055": {
+        "rounds": 10,
+        "episodes": 5760,
+        "used_steps": 5715167,
+        "probe_steps": 7680000
+      },
+      "D2_9021": {
+        "rounds": 10,
+        "episodes": 5760,
+        "used_steps": 5549938,
+        "probe_steps": 7680000
+      },
+      "D2_9022": {
+        "rounds": 10,
+        "episodes": 5760,
+        "used_steps": 5114226,
+        "probe_steps": 7680000
+      }
+    }
+  },
+  "training": {
+    "B1-P_9021": {
+      "starts": 102973,
+      "used_control_steps": 98304000,
+      "completed": 98877,
+      "exposed": 68962,
+      "strong_exposed": 3573
+    },
+    "B1-P_9022": {
+      "starts": 102817,
+      "used_control_steps": 98304000,
+      "completed": 98721,
+      "exposed": 70032,
+      "strong_exposed": 3358
+    },
+    "B1_9021": {
+      "starts": 103057,
+      "used_control_steps": 98304000,
+      "completed": 98961,
+      "exposed": 69014,
+      "strong_exposed": 6085
+    },
+    "B1_9022": {
+      "starts": 102877,
+      "used_control_steps": 98304000,
+      "completed": 98781,
+      "exposed": 70110,
+      "strong_exposed": 4295
+    },
+    "D0_9021": {
+      "starts": 102872,
+      "used_control_steps": 98304000,
+      "completed": 98776,
+      "exposed": 69100,
+      "strong_exposed": 6777
+    },
+    "D0_9022": {
+      "starts": 102999,
+      "used_control_steps": 98304000,
+      "completed": 98903,
+      "exposed": 70422,
+      "strong_exposed": 7091
+    },
+    "D1_9021": {
+      "starts": 102821,
+      "used_control_steps": 98304000,
+      "completed": 98725,
+      "exposed": 69249,
+      "strong_exposed": 9838
+    },
+    "D1_9022": {
+      "starts": 103288,
+      "used_control_steps": 98304000,
+      "completed": 99192,
+      "exposed": 70808,
+      "strong_exposed": 9779
+    },
+    "D2_9021": {
+      "starts": 102811,
+      "used_control_steps": 98304000,
+      "completed": 98715,
+      "exposed": 69317,
+      "strong_exposed": 10055
+    },
+    "D2_9022": {
+      "starts": 103328,
+      "used_control_steps": 98304000,
+      "completed": 99232,
+      "exposed": 70835,
+      "strong_exposed": 9457
+    },
+    "B0_11011": {
+      "starts": 102887,
+      "used_control_steps": 98304000,
+      "completed": 98791,
+      "exposed": 68880,
+      "strong_exposed": 17127
+    },
+    "B0_11022": {
+      "starts": 102426,
+      "used_control_steps": 98304000,
+      "completed": 98330,
+      "exposed": 69055,
+      "strong_exposed": 17307
+    },
+    "B0_11033": {
+      "starts": 102405,
+      "used_control_steps": 98304000,
+      "completed": 98309,
+      "exposed": 68849,
+      "strong_exposed": 17127
+    },
+    "B0_11044": {
+      "starts": 102714,
+      "used_control_steps": 98304000,
+      "completed": 98618,
+      "exposed": 69096,
+      "strong_exposed": 17420
+    },
+    "B0_11055": {
+      "starts": 102470,
+      "used_control_steps": 98304000,
+      "completed": 98374,
+      "exposed": 69267,
+      "strong_exposed": 17430
+    },
+    "B1-P_11011": {
+      "starts": 103400,
+      "used_control_steps": 98304000,
+      "completed": 99304,
+      "exposed": 68586,
+      "strong_exposed": 0
+    },
+    "B1-P_11022": {
+      "starts": 102410,
+      "used_control_steps": 98304000,
+      "completed": 98314,
+      "exposed": 68963,
+      "strong_exposed": 3515
+    },
+    "B1-P_11033": {
+      "starts": 102414,
+      "used_control_steps": 98304000,
+      "completed": 98318,
+      "exposed": 68802,
+      "strong_exposed": 0
+    },
+    "B1-P_11044": {
+      "starts": 102467,
+      "used_control_steps": 98304000,
+      "completed": 98371,
+      "exposed": 68858,
+      "strong_exposed": 0
+    },
+    "B1-P_11055": {
+      "starts": 102411,
+      "used_control_steps": 98304000,
+      "completed": 98315,
+      "exposed": 69035,
+      "strong_exposed": 0
+    },
+    "B1_11011": {
+      "starts": 102758,
+      "used_control_steps": 98304000,
+      "completed": 98662,
+      "exposed": 68555,
+      "strong_exposed": 0
+    },
+    "B1_11022": {
+      "starts": 102418,
+      "used_control_steps": 98304000,
+      "completed": 98322,
+      "exposed": 68996,
+      "strong_exposed": 6026
+    },
+    "B1_11033": {
+      "starts": 102410,
+      "used_control_steps": 98304000,
+      "completed": 98314,
+      "exposed": 68802,
+      "strong_exposed": 0
+    },
+    "B1_11044": {
+      "starts": 102498,
+      "used_control_steps": 98304000,
+      "completed": 98402,
+      "exposed": 68831,
+      "strong_exposed": 0
+    },
+    "B1_11055": {
+      "starts": 102411,
+      "used_control_steps": 98304000,
+      "completed": 98315,
+      "exposed": 69033,
+      "strong_exposed": 0
+    },
+    "D0_11011": {
+      "starts": 102709,
+      "used_control_steps": 98304000,
+      "completed": 98613,
+      "exposed": 68729,
+      "strong_exposed": 6956
+    },
+    "D0_11022": {
+      "starts": 102411,
+      "used_control_steps": 98304000,
+      "completed": 98315,
+      "exposed": 68977,
+      "strong_exposed": 6855
+    },
+    "D0_11033": {
+      "starts": 102417,
+      "used_control_steps": 98304000,
+      "completed": 98321,
+      "exposed": 68830,
+      "strong_exposed": 6780
+    },
+    "D0_11044": {
+      "starts": 102463,
+      "used_control_steps": 98304000,
+      "completed": 98367,
+      "exposed": 68928,
+      "strong_exposed": 6781
+    },
+    "D0_11055": {
+      "starts": 102431,
+      "used_control_steps": 98304000,
+      "completed": 98335,
+      "exposed": 69102,
+      "strong_exposed": 7045
+    },
+    "D1_11011": {
+      "starts": 103013,
+      "used_control_steps": 98304000,
+      "completed": 98917,
+      "exposed": 68804,
+      "strong_exposed": 7358
+    },
+    "D1_11022": {
+      "starts": 102413,
+      "used_control_steps": 98304000,
+      "completed": 98317,
+      "exposed": 69003,
+      "strong_exposed": 8692
+    },
+    "D1_11033": {
+      "starts": 102411,
+      "used_control_steps": 98304000,
+      "completed": 98315,
+      "exposed": 68828,
+      "strong_exposed": 6605
+    },
+    "D1_11044": {
+      "starts": 102593,
+      "used_control_steps": 98304000,
+      "completed": 98497,
+      "exposed": 68903,
+      "strong_exposed": 7041
+    },
+    "D1_11055": {
+      "starts": 102422,
+      "used_control_steps": 98304000,
+      "completed": 98326,
+      "exposed": 69137,
+      "strong_exposed": 7555
+    },
+    "D2_11011": {
+      "starts": 102862,
+      "used_control_steps": 98304000,
+      "completed": 98766,
+      "exposed": 68780,
+      "strong_exposed": 7421
+    },
+    "D2_11022": {
+      "starts": 102420,
+      "used_control_steps": 98304000,
+      "completed": 98324,
+      "exposed": 68996,
+      "strong_exposed": 9018
+    },
+    "D2_11033": {
+      "starts": 102406,
+      "used_control_steps": 98304000,
+      "completed": 98310,
+      "exposed": 68830,
+      "strong_exposed": 6830
+    },
+    "D2_11044": {
+      "starts": 102523,
+      "used_control_steps": 98304000,
+      "completed": 98427,
+      "exposed": 68926,
+      "strong_exposed": 7029
+    },
+    "D2_11055": {
+      "starts": 102418,
+      "used_control_steps": 98304000,
+      "completed": 98322,
+      "exposed": 69128,
+      "strong_exposed": 7312
+    },
+    "B1PSMOKE": {
+      "starts": 128,
+      "used_control_steps": 9216,
+      "completed": 0,
+      "exposed": 0,
+      "strong_exposed": 0
+    },
+    "D2SMOKE": {
+      "starts": 128,
+      "used_control_steps": 9216,
+      "completed": 0,
+      "exposed": 0,
+      "strong_exposed": 0
+    }
+  },
+  "formal": {
+    "evaluated_models": 35,
+    "episode_rows": 15400,
+    "core_contrasts": 18
+  },
+  "public_input_commit": "101df73a3c103b1a836790311e00522be866bb83",
+  "formal_cost_verification": {
+    "verified_model_cost_rows": 35,
+    "total_ppo_steps": 3366912000,
+    "total_probe_steps": 230400000
+  },
+  "public_download": {
+    "files_verified": 1572,
+    "anonymous_files": 56,
+    "bytes": 435806290,
+    "input_data_commit": "82e1ae6d08567891db59abe3b7215468f93a15f1",
+    "refreshed_paths": [
+      "tools/v6_public_recompute.py",
+      "v6/MANIFEST.json"
+    ]
+  }
+}
