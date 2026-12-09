@@ -193,7 +193,10 @@ F、B、G 的对比检验同一 PPO 系统内的课程推进和取样规则，G-
 [3] ZAKKA K, TABANPOUR B, LIAO Q, et al. Demonstrating MuJoCo Playground[C]//Robotics: Science and Systems XXI. 2025. DOI: 10.15607/RSS.2025.XXI.020.
 [4] MARGOLIS G B, AGRAWAL P. Walk these ways: tuning robot control for generalization with multiplicity of behavior[C]//Proceedings of the 6th Conference on Robot Learning. PMLR, 2023, 205: 22–31.
 [5] AGARWAL R, SCHWARZER M, CASTRO P S, et al. Deep reinforcement learning at the edge of the statistical precipice[C]//Advances in Neural Information Processing Systems. 2021, 34: 29304–29320."""))
-    out.append(Page("附录 A　评估关键帧", """同一 G/101 检查点，固定平地直行和 7° 坡面场景。图内 timestamp 来自控制步，索引和原始仿真状态保存在对应 frames.npz。图中四格分别源于本案例回放，顺序为 0、49、149、299（从零计步）。""",
+    trace_root = Path("results/formal/G_101")/f"{protocol['training']['updates']:04d}"
+    frame_ticks = {scene:json.loads((trace_root/f"{scene}.json").read_text())["frame_ticks"]
+                   for scene in ("straight","slope")}
+    out.append(Page("附录 A　评估关键帧", f"""同一 G/101 检查点，固定平地直行和 7° 坡面场景。图内 timestamp 来自控制步，索引和原始仿真状态保存在对应 frames.npz。图中四格分别源于本案例回放，控制步从零计，平地为 {frame_ticks["straight"]}，坡面为 {frame_ticks["slope"]}。""",
         ("07_straight_keyframes.png","08_slope_keyframes.png")))
     out.append(Page("附录 B　复算与 AI 使用声明", """代码入口为 tools/reproduce.sh，训练配置及冻结个案见 configs。逐回合 CSV 与回执使独立复核可以逐行核对同一清单、正式种子、策略 SHA、终止和误差；图表从原始输出生成，引用索引见 figures/FIGURE_INDEX.md。训练资产包包括五个策略快照、课程记录、PPO 日志、随机化和模型命令采样账本。评估资产包包括所有场景、逐回合输出与帧状态。用 Release 的 SHA256SUMS.txt 校验。
 

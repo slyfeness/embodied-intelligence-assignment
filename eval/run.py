@@ -189,13 +189,14 @@ def evaluate(checkpoint,scenes,manifest,config,out,trace=False,smoke=False):
         state=reset(keys,commands,push,direction)
         stack=[]
         snapshots=[]
+        capture_ticks=(0,1,2,3,5,9,19,49,149,299)
         with torch.inference_mode():
             for tick in range(horizon):
                 obs=_jax_to_torch(state.obs["state"])
                 action=actor.act_inference(TensorDict({"state":obs},batch_size=[len(trials)])).clamp(-1,1)
                 state,packet=advance(state,_torch_to_jax(action))
                 stack.append(_jax_to_torch(packet))
-                if trace and scenario in ("straight","slope") and tick in (0,49,149,299):
+                if trace and scenario in ("straight","slope") and tick in capture_ticks:
                     snapshots.append((tick,np.asarray(state.data.qpos),np.asarray(state.data.qvel),np.asarray(state.data.ctrl)))
         packet=torch.stack(stack).cpu().numpy()
         rows=summarize(packet,trials,scenario,options)
@@ -208,14 +209,23 @@ def evaluate(checkpoint,scenes,manifest,config,out,trace=False,smoke=False):
                     numerical=sum(r["stop"]=="NUMERICAL" for r in rows))
         if snapshots:
             selected=next((i for i,r in enumerate(rows) if r["steps"]>299),None)
+            wanted=(0,49,149,299)
+            if selected is None:
+                selected=max(range(len(rows)),key=lambda i:rows[i]["steps"])
+                available=[tick for tick in capture_ticks if tick<rows[selected]["steps"]]
+                if len(available)>=4:
+                    wanted=tuple(available[i] for i in np.linspace(0,len(available)-1,4,dtype=int))
+                else:
+                    selected=None
             if selected is not None:
-                frames=[(tick,qpos[selected],qvel[selected],ctrl[selected]) for tick,qpos,qvel,ctrl in snapshots]
+                frames=[(tick,qpos[selected],qvel[selected],ctrl[selected])
+                        for tick,qpos,qvel,ctrl in snapshots if tick in wanted]
                 raw=out/f"{scenario}_frames.npz"
                 np.savez_compressed(raw,episode=selected,tick=[r[0] for r in frames],
                     qpos=[r[1] for r in frames],qvel=[r[2] for r in frames],ctrl=[r[3] for r in frames],
                     packet=packet[:rows[selected]["steps"],selected],fields=FEATURES)
                 render_frames(sim,frames,trials[selected],scenario,out/f"{scenario}_frames.png")
-                record.update(render_episode=selected,frames_sha256=sha(raw),png_sha256=sha(out/f"{scenario}_frames.png"))
+                record.update(render_episode=selected,frame_ticks=[int(t) for t in wanted],frames_sha256=sha(raw),png_sha256=sha(out/f"{scenario}_frames.png"))
         dump(receipt,record)
         print(f"{scenario}: {len(rows)} episodes, {sum(r['success'] for r in rows)} passed; {record['seconds']:.1f} s",flush=True)
         del sim,advance,reset,state,packet,stack
