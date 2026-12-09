@@ -1,0 +1,8 @@
+{
+  "impl": "jax",
+  "updates": 1000,
+  "num_envs": 4096,
+  "smoke_receipt": "stage1/data/native/smoke/9001/receipt.json",
+  "smoke_updates": 3,
+  "choice": "official command-line default JAX"
+}

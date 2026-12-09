@@ -125,6 +125,11 @@ if __name__=="__main__":
     args=p.parse_args()
     lock=Path("stage1/configs/native_runtime.json")
     impl=json.loads(lock.read_text())["impl"] if lock.exists() else "jax"
+    if args.profile=="formal":
+        manifest=json.loads(Path("stage1/configs/formal_plan.json").read_text())
+        assert args.seed in manifest["training_seeds"]
+        assert sha(lock)==manifest["native_runtime_sha256"]
+        assert sha(Path("stage1/configs/protocol.json"))==manifest["protocol_sha256"]
     if args.profile!="smoke" and not lock.is_file():
         p.error("verify the official smoke before freezing native development")
     run(args.seed,args.profile,impl)

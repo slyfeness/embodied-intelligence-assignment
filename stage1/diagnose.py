@@ -10,6 +10,7 @@ import jax
 import jax.numpy as jnp
 from jax import random
 import mujoco
+from mujoco import mjx
 from mujoco_playground._src.wrapper_torch import _jax_to_torch, _torch_to_jax
 import numpy as np
 from tensordict import TensorDict
@@ -21,6 +22,12 @@ from train.run import dump, sha
 
 
 class Recorder(Assay):
+    def __init__(self,scenario,settings,episodes,implementation):
+        super().__init__(scenario,settings,episodes)
+        if implementation!=self.mjx_model.impl.value:
+            self._config.impl=implementation
+            self._mjx_model=mjx.put_model(self.mj_model,impl=implementation)
+
     def reset_case(self, key, command, push, side):
         state = super().reset_case(key, command, push, side)
         fields = self._config.reward_config.scales.to_dict()
@@ -70,7 +77,7 @@ def make_video(sim, arrays, chosen, row, path):
                 renderer.update_scene(data,camera=camera)
                 frame=cv2.cvtColor(renderer.render(),cv2.COLOR_RGB2BGR)
                 vx,world=arrays["local"][tick,chosen,0],arrays["world"][tick,chosen,0]
-                overlay=f"target {row['vx']:+.2f} m/s | local {vx:+.2f} | world {world:+.2f} | {tick/50:.2f} s"
+                overlay=f"target {row['vx']:+.2f} m/s, yaw {row['yaw']:+.2f} rad/s | local {vx:+.2f} | world {world:+.2f} | {tick/50:.2f} s"
                 cv2.rectangle(frame,(0,0),(width,30),(20,26,31),-1)
                 cv2.putText(frame,overlay,(14,22),cv2.FONT_HERSHEY_SIMPLEX,.55,(250,245,235),1,cv2.LINE_AA)
                 stream.write(frame)
@@ -83,12 +90,13 @@ def make_video(sim, arrays, chosen, row, path):
         reader.release()
 
 
-def capture(checkpoint, cases, options, out, traced=False, videos=False, stochastic=False):
+def capture(checkpoint, cases, options, out, traced=False, videos=False, stochastic=False,
+            full_tape=True, implementation="warp"):
     warp.config.kernel_cache_dir=os.environ["WARP_CACHE_PATH"]
     out.mkdir(exist_ok=False,parents=True)
     torch.set_num_threads(2)
     policy=load_policy(checkpoint)
-    sim=Recorder("straight",options,len(cases)) if traced else Assay("straight",options,len(cases))
+    sim=Recorder("straight",options,len(cases),implementation) if traced else Assay("straight",options,len(cases))
     reset=jax.jit(jax.vmap(sim.reset_case))
     advance=jax.jit(jax.vmap(sim.tick if traced else sim.step))
     keys=jax.vmap(random.PRNGKey)(jnp.asarray([r["seed"] for r in cases],jnp.uint32))
@@ -142,13 +150,21 @@ def capture(checkpoint, cases, options, out, traced=False, videos=False, stochas
             r["displacement_world_x_m"]=float(dv[n-1,i,0]) if n else None
             r["displacement_initial_heading_m"]=float(initial_forward_displacement[n-1,i]) if n else None
             r["valid_motion_steps"]=n
-        np.savez_compressed(out/"steps.npz",**arrays, reward_names=np.asarray(names),
+        motion_fields=("qpos","local","world","rpy","contacts","valid","command","displacement_world",
+                       "initial_forward_displacement","cumulative_distance_m")
+        if full_tape:
+            saved=arrays
+        else:
+            saved={k:arrays[k] for k in motion_fields}
+        np.savez_compressed(out/"steps.npz",**saved,reward_names=np.asarray(names),
                             case_seeds=np.asarray([r["seed"] for r in rows]),initial_qpos=base,summary_packet=packet)
         if videos:
-            for vx in sorted({r["vx"] for r in rows}):
-                i=next((i for i,r in enumerate(rows) if r["vx"]==vx and r["steps"]==1000),
-                       max((i for i,r in enumerate(rows) if r["vx"]==vx),key=lambda k:rows[k]["steps"]))
-                make_video(sim,arrays,i,rows[i],out/f"vx_{vx:+.1f}.mp4")
+            showcased=(sorted({(r["vx"],r["yaw"]) for r in rows}) if full_tape else
+                       [(0.8,0.),(-0.8,0.),(0.,0.6),(0.8,0.6)])
+            for vx,yaw in showcased:
+                eligible=[i for i,r in enumerate(rows) if (r["vx"],r["yaw"])==(vx,yaw)]
+                i=max(eligible,key=lambda k:rows[k]["steps"])
+                make_video(sim,arrays,i,rows[i],out/f"vx_{vx:+.1f}_yaw_{yaw:+.1f}.mp4")
     else:
         # Preserve signed body velocity for every formal case even without the high-volume tape.
         for i,r in enumerate(rows):
@@ -185,7 +201,15 @@ def main():
         count=plan["formal_eval_seeds"]
         first=plan["formal_eval_seed_first"] if suite=="acceptance" else plan["development_eval_seed_first"]
     cases=[dict(vx=v,yaw=w,cell=None,seed=k) for v,w in commands for k in range(first,first+count)]
-    capture(a.checkpoint,cases,settings,a.out,traced=True,videos=suite in ("m2","acceptance"),stochastic=suite=="stochastic")
+    if suite=="acceptance":
+        sealed=json.loads(Path("stage1/configs/formal_plan.json").read_text())
+        assert sha(Path("stage1/configs/protocol.json"))==sealed["protocol_sha256"]
+        assert sha(Path("stage1/configs/native_runtime.json"))==sealed["native_runtime_sha256"]
+        assert cases==[{k:v for k,v in row.items() if k!="vy"} for row in sealed["cases"]]
+    historical=suite in ("m2","stochastic")
+    implementation="warp" if historical else json.loads(Path("stage1/configs/native_runtime.json").read_text())["impl"]
+    capture(a.checkpoint,cases,settings,a.out,traced=True,videos=suite in ("m2","acceptance"),
+            stochastic=suite=="stochastic",full_tape=historical,implementation=implementation)
 
 
 if __name__=="__main__":

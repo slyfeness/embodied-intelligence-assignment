@@ -1,0 +1,14 @@
+{
+  "seed": 9001,
+  "profile": "smoke",
+  "impl": "jax",
+  "budget_steps": 294912,
+  "updates": 3,
+  "elapsed_seconds": 77.20272681303322,
+  "snapshots": {
+    "0": "50564d26471d5c18cbb879fa83f4213ae6b072de855ab63f3e1f70f9a7cf40c1",
+    "3": "d3e53f4ee92fd5019714be8260f24eb36c5aeaa84263ae5ef60765c8b7799660"
+  },
+  "init_sha": "28f708342170792728f0436eb180fe90d6b6b8f5c472bdaf112c1e2ff8f765ea",
+  "torch_peak_bytes": 558735360
+}
