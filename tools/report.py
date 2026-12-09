@@ -261,7 +261,6 @@ def build(details, font_path):
         writer.append((width-margin-42,813),f"{idx:02d} / {len(details):02d}",font,8)
         writer.write_text(page,color=navy)
     document.set_metadata({"title":title,"subject":"Unitree Go1 simulation course project","keywords":"Go1, PPO, Grid Adaptive Curriculum"})
-    document.subset_fonts()
     document.save(target/"REPORT.pdf",garbage=4,deflate=True)
     (target/"REPORT.md").write_text("\n".join(md)+"\n",encoding="utf-8")
 
