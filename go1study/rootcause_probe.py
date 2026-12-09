@@ -49,7 +49,8 @@ def stacks(series):
     return {k:numpy(torch.stack(v)) for k,v in series.items()}
 
 
-def construct(seed,group,folder,may_push=True,envs=4096,source=None,course_start=None,course_overrides=None):
+def construct(seed,group,folder,may_push=True,envs=4096,source=None,course_start=None,course_overrides=None,
+              course_factory=None):
     frozen=load_json(V2/"configs/v2_training_frozen.json")
     core=load_json(ROOT/"configs/v2.json")
     settings=config()
@@ -64,7 +65,8 @@ def construct(seed,group,folder,may_push=True,envs=4096,source=None,course_start
     torch.manual_seed(runtime_seed)
     torch.set_num_threads(2)
     warp.config.kernel_cache_dir=os.environ["WARP_CACHE_PATH"]
-    course=MeasuredCourse(settings,group,1000,24,envs,"push",frozen["weights"])
+    factory=course_factory or MeasuredCourse
+    course=factory(settings,group,1000,24,envs,"push",frozen["weights"])
     if course_start is not None:
         course.base_caps=jnp.asarray(course_start["caps"],dtype=jnp.float32)
         course.starting_version=course_start["version"]

@@ -232,9 +232,10 @@ def run(results, source=None):
                                   right_censored_episodes=len(censor)))
             chosen=max(changed or decisions,key=lambda row: row["max_absolute_relevant_delta"])
             dest=folder/"example.json"
-            dest.write_text(json.dumps(chosen|{"episode_columns":[f.name for f in fields(Episode)],
-                                               "episodes":[astuple(e) for e in examples[chosen["update"]]]},
-                                       indent=2)+"\n")
+            if source:
+                dest.write_text(json.dumps(chosen|{"episode_columns":[f.name for f in fields(Episode)],
+                                                   "episodes":[astuple(e) for e in examples[chosen["update"]]]},
+                                           indent=2)+"\n")
             print(label,len(decisions),len(changed),flush=True)
     output_by_seed=Counter()
     for e in seeds_out:

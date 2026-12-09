@@ -6,7 +6,7 @@
   "challenge_fraction": 0.2,
   "probe_rounds": [0, 100, 200, 300, 400, 500, 600, 700, 800, 900],
   "probe_per_speed_cell": 64,
-  "probe_pool": 320,
+  "probe_pool": 768,
   "probe_seed": 609447,
   "dev_seeds": [9021, 9022],
   "formal_seed_candidates": [11011, 11022, 11033, 11044, 11055, 11066],

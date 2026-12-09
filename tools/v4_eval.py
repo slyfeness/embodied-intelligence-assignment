@@ -73,12 +73,12 @@ def destinations(cohort, label, seed, budget):
     return [(n,folder/f"update_{n:04d}.pt",receipt["checkpoint_hashes"][str(n)]) for n in updates]
 
 
-def run(args,*, namespace="v4", frozen_cases=None):
+def run(args,*, namespace="v4", frozen_cases=None, budget_overrides=None):
     if args.cohort=="formal" and namespace=="v4":
         assert args.seed in load_json(ROOT/"results/v4_base_gate.json")["eligible"]
         assert load_json(ROOT/"results/v4_stable.json")["passed"]
     warp.config.kernel_cache_dir=os.environ["WARP_CACHE_PATH"]
-    budget=load_json(SPEC)
+    budget=load_json(SPEC) | (budget_overrides or {})
     cases_path=freeze_source(args.cohort) if frozen_cases is None else frozen_cases
     cases_doc=load_json(cases_path)
     settings=config()
@@ -116,17 +116,17 @@ def run(args,*, namespace="v4", frozen_cases=None):
             sim.state=initial
             model=load_actor(ck,device="cpu" if scenario=="rough" else "cuda:0")
             trace=args.trace and scenario=="flat" and (
-                args.cohort=="formal" or namespace=="v5" and args.cohort=="dev" and update==budget["stage2_updates"])
+                args.cohort=="formal" or namespace in ("v5","v6") and args.cohort=="dev" and update==budget["stage2_updates"])
             trace_idx=next((i for i,c in enumerate(data) if c["a"]==4.5 and c["speed_bin"]==2),0)
             metrics,states,timing=sim.simulate(model,trace=trace,trace_case=trace_idx)
-            rows,_=summarize(metrics,data,settings,SCENARIOS[scenario],sim.env.dt,nonfinite_as_failure=namespace=="v5")
+            rows,_=summarize(metrics,data,settings,SCENARIOS[scenario],sim.env.dt,nonfinite_as_failure=namespace in ("v5","v6"))
             for r,c in zip(rows,data):
                 r["planned_push_duration_s"]=c["duration"] if r["scheduled_push"] else 0
             for row,stream,case in zip(rows,metrics.swapaxes(0,1),data,strict=True):
                 sampled=np.linalg.norm(stream[:row["steps"],9:12],axis=1)>settings["course"]["force_epsilon"]
                 row["actual_force_sample_count"]=int(sampled.sum())
                 row["actual_force_duration_s"]=sim.env.dt*int(sampled.sum())
-                if namespace=="v5":
+                if namespace in ("v5","v6"):
                     end=row["push_end_tick"]
                     tick=row["recovered_tick"]
                     row["recovery_time_s"]=None if not row["scheduled_push"] or tick is None else sim.env.dt*(tick-end)

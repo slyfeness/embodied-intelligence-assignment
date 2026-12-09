@@ -59,14 +59,14 @@ def run(label, late=False, v4_plan=None):
     course_start=None
     study_version=plan.get("study_version","v4")
     course_overrides=None
-    if study_version=="v5":
+    if study_version in ("v5","v6"):
         locked=ROOT/"configs/v5_course_locked.json"
         assert digest(locked)==plan["course_sha256"]
         selection=load_json(locked)
         assert selection["passed"]
         course_overrides=selection["frozen_course"]
         if plan["cohort"]=="formal":
-            assert load_json(ROOT/"results/v5_mechanism_gate.json")["passed"]
+            assert load_json(ROOT/"results"/f"{study_version}_mechanism_gate.json")["passed"]
     if v4_plan and plan["cohort"]=="formal":
         gate=load_json(ROOT/"results"/f"{study_version}_base_gate.json")
         stable=load_json(ROOT/("results/v4_stable.json" if study_version=="v4" else "source/v4/results/v4_stable.json"))
@@ -82,8 +82,18 @@ def run(label, late=False, v4_plan=None):
         cadence=(config()["course"] | load_json(ROOT/"configs/v2.json")["course"])["cadence"]
         course_start=exact_ledger_state(origin,index+1,cadence)
         write_json(folder/"historical_start.json",course_start|{"original_checkpoint":str(source),"checkpoint_sha256":digest(source)})
-    runner,env,fixed,initial_checkpoint=construct(seed,item["group"],folder,may_push=item.get("may_push",True),
-                                                  source=source,course_start=course_start,course_overrides=course_overrides)
+    v6_session=None
+    factory=None
+    if study_version=="v6":
+        from go1study.v6_session import V6Session
+        from tools.v3_eval import base_path
+        source=source or base_path(seed)
+        v6_session=V6Session(label,item,source,folder)
+        factory=v6_session.course_factory()
+    native_group="B1" if item["group"]=="B1-P" or item["group"].startswith("D") else item["group"]
+    runner,env,fixed,initial_checkpoint=construct(seed,native_group,folder,may_push=item.get("may_push",True),
+                                                  source=source,course_start=course_start,course_overrides=course_overrides,
+                                                  envs=item.get("environments",4096),course_factory=factory)
     if late:
         assert initial_checkpoint["iter"] == item["v2_checkpoint_index"]
         assert initial_checkpoint["optimizer_state_dict"]["state"]
@@ -113,9 +123,10 @@ def run(label, late=False, v4_plan=None):
         alg.num_learning_epochs=item["epochs"]
         params=optimizer_receipt(item["learning_rate"],[float(g["lr"]) for g in alg.optimizer.param_groups],alg.learning_rate)
         assert not alg.optimizer.state and alg.schedule=="fixed" and alg.clip_param==declared["clip_param"]
-        assert alg.num_mini_batches==declared["minibatches"] and bridge.num_envs==declared["environments"]
+        assert alg.num_mini_batches==declared["minibatches"]
+        assert bridge.num_envs==(item["environments"] if item.get("smoke") else declared["environments"])
         assert runtime["rsl_rl"]["num_steps_per_env"]==declared["steps_per_update"]
-        assert item["updates"]==declared["stage2_updates"] and env.push_training
+        assert (item.get("smoke") or item["updates"]==declared["stage2_updates"]) and env.push_training
         allowed_probability=.7 if item["may_push"] else 0.0
         assert env.course["push_episode_probability"]==allowed_probability
         runtime["rsl_rl"]["algorithm"].update(learning_rate=alg.learning_rate,num_learning_epochs=alg.num_learning_epochs)
@@ -124,14 +135,17 @@ def run(label, late=False, v4_plan=None):
                   "plan_sha256":digest(plan_path),"experiment_config_sha256":digest(ROOT/"configs/v4.json"),
                   "git_commit":code,"source_model_sha256":load_json(folder/"initialization.json")["baseline_sha256"]})
     monitor=PPOAudit(alg,fixed,bridge)
-    scheduler=CapScheduler(env.course,env.study["groups"][item["group"]]["caps"])
+    mode=env.study["groups"][native_group]["caps"]
+    scheduler=v6_session.make_scheduler(env.course,mode) if v6_session else CapScheduler(env.course,mode)
+    if v6_session:
+        v6_session.initial(runner,scheduler)
     if course_start is not None:
         scheduler.caps[:]=course_start["caps"]
         scheduler.version=course_start["version"]
         scheduler.counts[:]=course_start["counts"]
         scheduler.successes[:]=course_start["successes"]
     start_index=course_start["completed_updates"] if course_start else 0
-    ledger=EpisodeLedger(folder,scheduler,env._config.episode_length,env.dt,detailed=study_version=="v5")
+    ledger=EpisodeLedger(folder,scheduler,env._config.episode_length,env.dt,detailed=study_version in ("v5","v6"))
     original_update=alg.update
     checks=plan["checks"] if v4_plan else [0,*sorted(set([n for n in (1,5,10,25,50,100) if n<=updates]+[updates]))]
     total_force={"active_samples":0,"max_abs_force_N":0.0}
@@ -213,6 +227,8 @@ def run(label, late=False, v4_plan=None):
                 save(n)
                 np.savez_compressed(folder/f"probe_{n:04d}.npz",actor_mean=mu.cpu().numpy(),actor_std=std.cpu().numpy(),
                                     critic=value.cpu().numpy(),**{k:v.cpu().numpy() for k,v in fixed.items()})
+            if v6_session:
+                v6_session.update_at(n,folder/f"update_{n:04d}.pt",runner,scheduler)
             proof["completed"]=n
             original_log(**kw)
         runner.logger.log=log
@@ -222,10 +238,12 @@ def run(label, late=False, v4_plan=None):
             ledger.close()
     assert proof["completed"]==updates and set(files)==set(map(str,checks))
     write_json(folder/"ppo_correctness.json",{"first_rollout":monitor.first_rollout,"actual_timeout":monitor.timeout_proof})
+    sample_cost=v6_session.finish(bridge.env_state,ledger.steps,ledger.events) if v6_session else {}
     write_json(folder/"receipt.json",{"condition":item,"checked":checks,"completed_updates":updates,
                 "checkpoint_hashes":files,"environment_steps":updates*24*bridge.num_envs,
                 "wall_seconds":time.perf_counter()-begin,"actual_learning_rate":alg.learning_rate,
-                "checkpoint_seconds":sum(runner.checkpoint_seconds),**({"actual_force":total_force} if v4_plan else {})})
+                "checkpoint_seconds":sum(runner.checkpoint_seconds),**sample_cost,
+                **({"actual_force":total_force} if v4_plan else {})})
 
 
 def main():

@@ -1,0 +1,35 @@
+{
+  "study_version": "v6",
+  "cohort": "smoke",
+  "checks": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "runs": {
+    "D2SMOKE": {
+      "seed": 9021,
+      "group": "D2",
+      "may_push": true,
+      "updates": 3,
+      "learning_rate": 3e-05,
+      "epochs": 5,
+      "smoke": true,
+      "environments": 128
+    },
+    "B1PSMOKE": {
+      "seed": 9022,
+      "group": "B1-P",
+      "may_push": true,
+      "updates": 3,
+      "learning_rate": 3e-05,
+      "epochs": 5,
+      "smoke": true,
+      "environments": 128
+    }
+  },
+  "course_sha256": "8960f06ed76a057cd287d62051d0d78dd006c04979a3dc33c41f9f9c5082d49f",
+  "v6_spec_sha256": "80818c90817f1da82cd2f2bb7062bfb0abdb9adfb1f615d7c4d354d6d6fe5c94",
+  "feedback_audit_sha256": "4a189fd77163092390cc8698f78f5a56f6d02966a0aa39063c3b9a1ef8242136"
+}

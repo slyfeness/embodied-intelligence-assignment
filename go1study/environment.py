@@ -13,6 +13,12 @@ PACKET_COLUMNS = (
 
 
 class CourseJoystick(joystick.Joystick):
+    extra_episode_fields = ()
+    extra_control_fields = ()
+
+    def initial_sampling_controls(self):
+        return {}
+
     def __init__(self, settings, group, updates, steps, parallel_envs, phase, weights):
         self.study = settings
         self.group = group
@@ -38,6 +44,7 @@ class CourseJoystick(joystick.Joystick):
         state=super().reset(native)
         info=dict(state.info, study_rng=key, study_clock=jnp.int32(0), study_caps=self.base_caps,
                   study_version=jnp.int32(0), study_packet=jnp.zeros(len(PACKET_COLUMNS),jnp.float32))
+        info.update(self.initial_sampling_controls())
         info,obs=self._start_bits(info,state.obs)
         return state.replace(info=info,obs={**state.obs,**obs})
 
@@ -132,10 +139,11 @@ class CourseJoystick(joystick.Joystick):
                "study_episode_cap","study_episode_version","study_recovered","study_stable","command",
                "steps_until_next_cmd","last_act","last_last_act","feet_air_time","last_contact","swing_peak",
                "steps_until_next_pert","pert_duration_seconds","pert_duration","steps_since_last_pert","pert_steps",
-               "pert_dir","pert_mag")
+               "pert_dir","pert_mag")+self.extra_episode_fields
         fields={name:after.info[name] for name in names}
         fields.update(study_clock=after.info["study_clock"],study_caps=after.info["study_caps"],
                       study_version=after.info["study_version"])
+        fields.update({name:after.info[name] for name in self.extra_control_fields})
         init_info,init_obs=jax.vmap(self._start_bits)(fields,after.obs)
         def choose(old,new):
             mask=after.done.reshape((after.done.shape[0],)+(1,)*(old.ndim-1))

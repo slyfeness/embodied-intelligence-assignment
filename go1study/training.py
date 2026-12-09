@@ -94,6 +94,7 @@ def args_for():
     parser.add_argument("--smoke", action="store_true")
     parser.add_argument("--v4", action="store_true")
     parser.add_argument("--v5", action="store_true")
+    parser.add_argument("--v6", action="store_true")
     parser.add_argument("--phase", choices=["dev","base","push"],required=True)
     parser.add_argument("--variant", choices=tuple(VARIANTS),default="original")
     return parser.parse_args()
@@ -112,6 +113,10 @@ def main():
         assert not args.v4 and args.phase=="base" and not args.smoke
         assert load_json(ROOT/"results/v5_mechanism_gate.json")["passed"]
         spec["formal_seeds"]=load_json(ROOT/"results/v5_seed_lock.json")["used"]
+    if args.v6:
+        assert not (args.v4 or args.v5 or args.smoke) and args.phase=="base"
+        assert load_json(ROOT/"results/v6_mechanism_gate.json")["passed"]
+        spec["formal_seeds"]=load_json(ROOT/"results/v6_seed_lock.json")["used"]
     options = settings["training"]
     settings["course"].update(spec["course"])
     if args.smoke:
@@ -175,15 +180,15 @@ def main():
         "slurm_step": os.environ.get("SLURM_STEP_ID"), "project_config_sha256": digest(ROOT / "configs/study.json"),
     })
     runner = TimedRunner(bridge, train_cfg, log_dir=str(folder), device="cuda:0")
-    if args.v4 or args.v5:
+    if args.v4 or args.v5 or args.v6:
         from tools.v4_protocol import optimizer_receipt
         params=optimizer_receipt(weights["base_learning_rate"],
                                  [float(p["lr"]) for p in runner.alg.optimizer.param_groups],runner.alg.learning_rate)
         assert not runner.alg.optimizer.state
         actual=load_json(folder/"configuration.json")
         write_json(folder/"effective_configuration.json",actual|{"optimizer_param_groups_lr":params,
-                   "phase":"V5 formal base" if args.v5 else "V4 formal base",
-                   "stable_receipt_sha256":digest(ROOT/("source/v4/results/v4_stable.json" if args.v5 else "results/v4_stable.json"))})
+                   "phase":("V6" if args.v6 else "V5" if args.v5 else "V4")+" formal base",
+                   "stable_receipt_sha256":digest(ROOT/("source/v4/results/v4_stable.json" if args.v5 or args.v6 else "results/v4_stable.json"))})
     initial = None
     if args.phase=="push":
         base=ROOT/"logs/base"/str(args.seed) if not args.smoke else ROOT/"logs/smoke_v2/base/BASE"/str(args.seed)
@@ -212,7 +217,7 @@ def main():
             for k, value in kwargs["loss_dict"].items():
                 item[k] = float(value)
                 if not np.isfinite(item[k]):
-                    if args.v5:
+                    if args.v5 or args.v6:
                         write_json(folder/"numerical_anomaly.json",{"update":completed,"nonfinite_loss":k,
                                    "stage":"formal_base"})
                     raise FloatingPointError(f"{k} failed at update {completed}")

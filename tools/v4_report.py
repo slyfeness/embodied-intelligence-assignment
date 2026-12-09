@@ -149,17 +149,17 @@ def tradeoff_figure(models,groups):
     save(fig,"08_motion_robustness_tradeoff.png")
 
 
-def frames(seeds,*, namespace="v4", cohort="formal", filename="09_same_case_keyframes.png"):
+def frames(seeds,*, namespace="v4", cohort="formal", filename="09_same_case_keyframes.png", arms=("B1","B2")):
     from PIL import Image,ImageDraw
     from tools.render_traces import draw
     root=ROOT/"results"/namespace
     trace_dir=root/cohort
     first=next((s for s in seeds if all((trace_dir/f"{g}_{s}"/str(s)/"1000_flat.npz").exists()
-                                        for g in ("B1","B2"))),None)
+                                        for g in arms)),None)
     if first is None:
         write_json(root/"summary/frame_provenance.json",{"status":"No paired final state traces were available"})
         return
-    files=[trace_dir/f"{name}_{first}"/str(first)/"1000_flat.npz" for name in ("B1","B2")]
+    files=[trace_dir/f"{name}_{first}"/str(first)/"1000_flat.npz" for name in arms]
     case,other=[load_json(f.with_suffix(".json"))["trace_case"] for f in files]
     assert case==other
     lengths=[len(np.load(f)["qpos"]) for f in files]
@@ -169,7 +169,7 @@ def frames(seeds,*, namespace="v4", cohort="formal", filename="09_same_case_keyf
     pen=ImageDraw.Draw(canvas)
     pen.text((30,20),f"Go1 paired trajectories | seed {first} | vx {case['command'][0]} m/s | a={case['a']}",
              fill="white",font_size=28)
-    for j,(label,path,length) in enumerate(zip(("B1","B2"),files,lengths)):
+    for j,(label,path,length) in enumerate(zip(arms,files,lengths)):
         valid=[p for p in points if p<length]
         observed=draw(path,valid,scene="S2",title=label,labels=case["pair_id"])[0] if valid else []
         mapping=dict(zip(valid,observed))
