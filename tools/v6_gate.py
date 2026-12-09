@@ -9,6 +9,24 @@ from tools.v6_eval import SPEC,case_path
 from tools.v6_exposure import activation,exposure
 
 
+def check_paired_probe_conditions(records, rounds):
+    checked=0
+    for seed in sorted({r["seed"] for r in records}):
+        complete=[r for r in records if r["seed"]==seed and r["complete"]]
+        for update in rounds:
+            expected=None
+            for row in complete:
+                doc=load_json(ROOT/"results/probes"/row["label"]/f"{update:04d}"/"cases.json")
+                exact=("pair_id","slot","interval","band","command","start_step","duration_steps","direction")
+                paired=(doc["seeds"],[{key:case[key] for key in exact} for case in doc["cases"]])
+                if expected is None:
+                    expected=paired
+                else:
+                    assert expected==paired,(seed,update,row["label"])
+                    checked+=len(doc["cases"])
+    return checked
+
+
 def test_cohort():
     spec=load_json(SPEC)
     plan=load_json(ROOT/"configs/v6_dev_plan.json")
@@ -56,7 +74,9 @@ def test_cohort():
     stable=len(treatment)==2 and all(r["complete"] and r["stable"] for r in treatment)
     activated=any(a["threshold_rounds"]>=spec["activation"]["required_rounds"] and a["exposure_linked_rounds"]>0
                   for a in behavior)
-    record={"passed":stable and activated,"stable":stable,"activated":activated,"mechanics":behavior,"records":output}
+    paired=check_paired_probe_conditions(output,spec["probe_rounds"])
+    record={"passed":stable and activated,"stable":stable,"activated":activated,"mechanics":behavior,"records":output,
+            "paired_native_probe_rows":paired}
     write_json(ROOT/"results/v6_mechanism_gate.json",record)
     print({k:record[k] for k in ("passed","stable","activated")},flush=True)
     for m in behavior:
@@ -71,6 +91,13 @@ if __name__=="__main__":
     if a.cohort=="dev":
         test_cohort()
     else:
+        retained=[]
+        spec=load_json(SPEC)
         for row in load_json(ROOT/"results/v6_formal_terminal.json")["records"]:
             if row["evaluable"] and row["group"]!="BASE":
-                exposure(row["label"],row["seed"],"formal")
+                label,seed=row["label"],row["seed"]
+                summary=exposure(label,seed,"formal")
+                if row["group"]=="D2":
+                    history=load_json(ROOT/"logs/diagnostic"/label/str(seed)/"sampling_decisions.json")
+                    retained.append(activation(label,seed,history,summary,spec["activation"]["minimum_tv"]))
+        write_json(ROOT/"results/v6_formal_sampling_behavior.json",{"records":retained})

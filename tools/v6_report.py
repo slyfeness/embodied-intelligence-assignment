@@ -196,10 +196,40 @@ def estimate(row):
         f"{100*row['mean']:+.2f} 个百分点，95% 配对区间 [{100*row['ci_low']:+.2f}, {100*row['ci_high']:+.2f}]")
 
 
+def sampling_distribution(roster, stage):
+    all_rows=[]
+    numeric_rows=[]
+    for label,points in schedules(roster).items():
+        for p in points:
+            probe=p["probe"]
+            all_rows.append({"cohort":stage,"label":label,"seed":probe["seed"],"after_ppo_update":p["update"],
+                             "sampling_version":p["version"],"applied_q":p["applied_q"],"rho":p["rho"],
+                             "applied_frontier_cap":p["applied_cap"],"candidate_q":p.get("q"),
+                             "speed_interval_p":p.get("p"),"per_speed_interval_score":p.get("scores"),
+                             "b1p_speed_frontier":p.get("frontier_p"),"tv_from_zero":p["tv_from_zero"],
+                             "planned_probe_episodes":probe["planned_cases"],"policy_sha256":probe["policy_sha256"],
+                             "episode_source":f"../probes/{label}/{p['update']:04d}/episodes.csv"})
+            if p["update"]==0:
+                numeric_rows.append(all_rows[-1])
+    if all_rows:
+        out=RESULT/"sampling_distribution"
+        out.mkdir(exist_ok=True)
+        dump(out/f"{stage}.csv",all_rows)
+        cal=RESULT/"calibration"
+        cal.mkdir(exist_ok=True)
+        dump(cal/f"{stage}_initial_probe.csv",numeric_rows)
+
+
 def report():
     audit=RESULT/"feedback_audit"
     m0=load_json(audit/"audit_gate.json")
     audit_figure(audit)
+    source_audit=load_csv(audit/"feedback_bias_by_decision.csv")
+    discarded=load_csv(audit/"expired_feedback.csv")
+    picked=max((r for r in source_audit if r["gate_case"]=="True"),
+               key=lambda r:float(r["max_absolute_relevant_delta"]))
+    expired_count=sum(int(e["expired"]) for e in discarded)
+    expired_successes=sum(int(e["successes"]) for e in discarded)
     path=RESULT/"v6_mechanism_gate.json"
     dev=load_json(path) if path.exists() else None
     lines=["# Go1 V6｜可学习性引导的扰动课程采样","",
@@ -208,6 +238,10 @@ def report():
            f"复算 {m0['runs']} 个运行与 {m0['true_decisions']} 次有效课程决定。无右截断且改变实际上界的决定有 "
            f"{m0['qualifying_decisions']} 次。满足重复变化条件的独立种子为 {m0['triggered_seeds']}。"
            f"{m0['censored_decisions']} 次决定有潜在前沿右截断，排除于触发判据。"
+           f"过期的前沿回合共 {expired_count:,} 个，其中 {expired_successes:,} 个恢复且存活。"
+           f"最大已确认门槛跨越之一发生在 {picked['arm']} 种子 {picked['seed']} 的第 {picked['update']} 次更新，"
+           f"原接纳成功率为 {picked['accepted_rates']}，后来补齐的启动群体为 {picked['full_observed_rates']}，"
+           f"实际与回顾上界分别为 {picked['applied_next']}、{picked['retrospective_next']}。",
            "该比较用实际继续训练中后来完成的回合，策略随训练更新。V6 保留 B1，并加入同时改变测评方式和调度节奏的 B1-P。",
            "[原始账本索引和审计表](../results/feedback_audit/) · [反馈偏差图](../figures/01_feedback_bias.png)","",
            "## 冻结测评与开发验收",""]
@@ -215,7 +249,14 @@ def report():
     if dev:
         roster=dev["records"]
         tables=schedules(roster)
+        sampling_distribution(roster,"development")
         dev_figures(dev,tables)
+        initial_cells=[float(x) for label,d in tables.items() if label.startswith("D2_") for speed in d[0]["p"] for x in speed]
+        if initial_cells:
+            lines.extend([f"D2 的第 0 轮共有 {len(initial_cells)} 个速度×扰动单元。"
+                          f"其中 {sum(0<p<1 for p in initial_cells)} 个出现过成功和失败，"
+                          f"成功率范围 {min(initial_cells):.1%}–{max(initial_cells):.1%}。"
+                          "逐轮 Wilson 区间和每档评分保留在逐轮记录，单个高分只表达当前成功率接近中段。",""])
         lines.append(f"开发门槛 {'通过' if dev['passed'] else '未通过'}。D2 运动和数值稳定性 {dev['stable']}，采样激活 {dev['activated']}。")
         lines.append("")
         lines.extend(["| D2 种子 | TV≥0.05 轮次 | 真实采样和实际曝光随之变化的轮次 | 最大 TV |",
@@ -231,9 +272,19 @@ def report():
     if terminal.exists():
         official=load_json(terminal)
         roster=official["records"]
+        sampling_distribution(roster,"formal")
         models,cells,pairs=agg.run()
         formal_figures(models,cells,pairs)
-        lines.extend(["","## 正式评价","",
+        primary=next(r for r in pairs if r["primary"])
+        if primary["n_seeds"]<4:
+            verdict="主比较的可评配对不足四个，结果仅作描述。"
+        elif primary["ci_low"]>0:
+            verdict="主比较支持 D2 在本轮仿真中优于 B1。"
+        elif primary["ci_high"]<0:
+            verdict="主比较支持 D2 在本轮仿真中低于 B1。"
+        else:
+            verdict="主比较区间跨零，本轮未建立 D2 相对 B1 的稳定优势。"
+        lines.extend(["","## 正式评价","",verdict,"",
                       f"计划最终模型 {official['planned_models']} 个，完成正式评价 {len(models)} 个，共 {len(models)*440:,} 个预定回合。",
                       "主比较为同训练种子的 D2−B1 强扰 AUC。配对区间以独立训练种子为单位。强扰和最弱档的辅助比较按同一家族报告 Holm 校正 p 值。",
                       "", "| 比较 | 指标 | 效应与区间 | 配对种子 | Holm p |","|---|---|---|---:|---:|"])
@@ -241,11 +292,15 @@ def report():
             if r["metric"] in (agg.PRIMARY,agg.WORST):
                 adj="—" if r["p_value_holm"] is None else f"{r['p_value_holm']:.4g}"
                 lines.append(f"| {r['comparison']} | {'强扰 AUC' if r['metric']==agg.PRIMARY else '最弱档 AUC'} | {estimate(r)} | {r['n_seeds']} | {adj} |")
+        for comparison,question in (("D2-D0","相对均匀挑战采样"),("D2-D1","周期更新相对只用初始评分"),
+                                    ("D2-B1","相对传统全局课程")):
+            by_question=next(r for r in pairs if r["comparison"]==comparison and r["metric"]==agg.PRIMARY)
+            lines.append(f"\\n{question}的强扰 AUC 差为 {estimate(by_question)}。")
         normal=next(r for r in pairs if r["comparison"]=="D2-B1" and r["metric"]=="normal_rmse")
         if normal["n_seeds"]:
             lines.extend(["",f"D2−B1 平地无扰速度 RMSE 平均差为 {normal['mean']:+.4f} m/s。",
                           "三个训练课程的采样幅值和实际施力分布均可逐回合复核。D2、D1、D0 控制允许范围和预计挑战比例，所接触的实际扰动分布仍随采样策略而变。",
-                          "[逐模型和配对表](../results/v6/summary/) · [正式逐回合评价](../results/v6/formal/) · [正式训练终态](../results/v6_formal_terminal.json)"])
+                          "[逐模型和配对表](../results/summary/) · [正式逐回合评价](../results/formal/) · [正式训练终态](../results/v6_formal_terminal.json)"])
     tables=schedules(roster)
     stage="formal" if terminal.exists() else "development"
     dose=[row for f in sorted((RESULT/"training_exposure"/stage).glob("*_bins.csv")) for row in load_csv(f)]

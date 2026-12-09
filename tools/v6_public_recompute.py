@@ -166,7 +166,7 @@ def training(root):
 
 
 def formal(root):
-    data=root/"results/v6/formal"
+    data=root/"results/formal"
     if not data.exists():
         return None
     manifest=load(root/"configs/v6_formal_manifest.json")
@@ -194,7 +194,7 @@ def formal(root):
         preds[arm,seed]={KIND[0]:mean(auc),KIND[1]:min(auc)}
     assert set(preds)=={(r["group"],r["seed"]) for r in terminal["records"] if r["evaluable"]}
     count=0
-    for r in rows(root/"results/v6/summary/paired.csv"):
+    for r in rows(root/"results/summary/paired.csv"):
         if r["metric"] not in KIND:
             continue
         a,b=(r["comparison"].rsplit("-",1) if r["comparison"]=="B1-P-B1" else
