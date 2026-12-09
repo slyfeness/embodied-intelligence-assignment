@@ -190,7 +190,7 @@ F、B、G 的对比检验同一 PPO 系统内的课程推进和取样规则，G-
 参考文献
 [1] RUDIN N, HOELLER D, REIST P, et al. Learning to walk in minutes using massively parallel deep reinforcement learning[C]//Proceedings of the 5th Conference on Robot Learning. PMLR, 2022, 164: 91–100.
 [2] MARGOLIS G B, YANG G, PAIGWAR K, et al. Rapid locomotion via reinforcement learning[C]//Robotics: Science and Systems XVIII. 2022. DOI: 10.15607/RSS.2022.XVIII.022.
-[3] ZAKKA K, TASSEV V, GILEADI N, et al. MuJoCo Playground[C]//Robotics: Science and Systems XXI. 2025. DOI: 10.48550/arXiv.2502.08844.
+[3] ZAKKA K, TABANPOUR B, LIAO Q, et al. Demonstrating MuJoCo Playground[C]//Robotics: Science and Systems XXI. 2025. DOI: 10.15607/RSS.2025.XXI.020.
 [4] MARGOLIS G B, AGRAWAL P. Walk these ways: tuning robot control for generalization with multiplicity of behavior[C]//Proceedings of the 6th Conference on Robot Learning. PMLR, 2023, 205: 22–31.
 [5] AGARWAL R, SCHWARZER M, CASTRO P S, et al. Deep reinforcement learning at the edge of the statistical precipice[C]//Advances in Neural Information Processing Systems. 2021, 34: 29304–29320."""))
     out.append(Page("附录 A　评估关键帧", """同一 G/101 检查点，固定平地直行和 7° 坡面场景。图内 timestamp 来自控制步，索引和原始仿真状态保存在对应 frames.npz。图中四格分别源于本案例回放，顺序为 0、49、149、299（从零计步）。""",

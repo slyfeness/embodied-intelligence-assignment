@@ -22,3 +22,5 @@ MuJoCo Playground v0.2.0 锁定在 `124a73fa3303f75a62f8fe04d329b829ed0ebdfb`（
 RSL-RL 3.2.0 的 runner 要求 VecEnv 提供 cfg 供日志记录，Playground v0.2.0 的桥接类没有暴露这一属性。本工程适配层提供实际原生配置的字典。冒烟失败日志保留。该修改不介入物理、动作、奖励和 PPO 更新。
 
 重新启动后，桥接层暴露的维度 tuple 已按原生 wrapper 的返回结构拆出数值。随后短训及重载完成。四组 GPU 回执、直行和坡面文件哈希在 results/smoke_checks，失败启动 stderr 在开发归档。
+
+[Rapid Locomotion 正式会议版](https://roboticsproceedings.org/rss18/p022.html) · [Demonstrating MuJoCo Playground 正式会议版](https://www.roboticsproceedings.org/rss21/p020.html)
