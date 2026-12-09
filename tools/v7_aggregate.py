@@ -157,6 +157,17 @@ def controls(results,summary,strict=False):
     if rows:
         write_rows(summary/"controlled_metrics.csv",rows)
         write_rows(summary/"controlled_exposure.csv",exposures)
+        overall=[]
+        for (arm,seed,update),bands in sorted(groups(rows,("arm","seed","update")).items()):
+            assert len(bands)==3
+            overall.append(dict(arm=arm,seed=seed,update=update,
+                overall_strong_auc=avg(r["strong_auc"] for r in bands),
+                worst_band_strong_auc=min(r["strong_auc"] for r in bands),
+                ordinary_success=avg(r["ordinary"] for r in bands),
+                strict_no_push=avg(r["strict"] for r in bands),
+                normal_rmse=avg(r["normal_rmse"] for r in bands),
+                mean_net_loss=avg(r["strong_net_loss"] for r in bands)))
+        write_rows(summary/"controlled_overall.csv",overall)
     return rows,exposures
 
 

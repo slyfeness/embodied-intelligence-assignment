@@ -145,7 +145,7 @@ def main():
         f"强扰 AUC 变化 {pp(c0['mean_recovery_change'])}。受扰总恢复可随基础能力一起变化。"
         "配对净损失与正向损失、反向翻转分别留在逐档表，供区分独立抗扰变化。",
         "",
-        "[原始评价](../results/controlled_training/) · [共享初始探测](../results/shared_initial_probes/) · "
+        "[原始评价](../results/controlled_training/) · [全速度 AUC](../results/summary/controlled_overall.csv) · [共享初始探测](../results/shared_initial_probes/) · "
         "[实际曝光](../results/summary/controlled_exposure.csv) · [控制曲线](../figures/07_controlled_training.png)",
         "",
         "## 5. 能力感知任务采样",

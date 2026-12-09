@@ -76,7 +76,7 @@ def run(source, out):
     for row in sampling:
         by_label[row["label"]].append(row)
     out.mkdir(parents=True,exist_ok=True)
-    progress, perturbations, saturation = [], [], []
+    progress, perturbations, saturation, all_rounds = [], [], [], []
     for label, timeline in sorted(by_label.items()):
         arm, train_seed = label.split("_")
         starts, active = exposure(source/"results/training_exposure/formal"/f"{label}.csv.gz", rounds)
@@ -139,20 +139,25 @@ def run(source, out):
                     counts=json.dumps(counts.tolist(),separators=(",",":")),source=str(ep.relative_to(source))))
             ledger[t]=(cells,counts,applied,str(ep.relative_to(source)))
         assert list(ledger)==rounds
-        for t,next_t in zip(rounds,rounds[1:]):
+        for t in rounds:
+            next_t=t+100 if t+100 in ledger else None
             cells, counts,q,source_ref=ledger[t]
-            next_counts=ledger[next_t][1]
+            next_counts=ledger[next_t][1] if next_t is not None else None
             for b,j in sorted(cells):
                 entry=dict(arm=arm,seed=train_seed,update=t,next_update=next_t,band=b,interval=j,
                     applied_q=q[j],global_l=float((4*(counts/n)*(1-counts/n)).mean(axis=0)[j]),
-                    planned_cells=len(cells[b,j]),current_successes=counts[b,j],next_successes=next_counts[b,j],
-                    p_next=next_counts[b,j]/n,n_starts=int(starts[t,b,j][0]),start_owned_steps=int(starts[t,b,j][1]),
+                    planned_cells=len(cells[b,j]),current_successes=counts[b,j],next_successes=next_counts[b,j] if next_counts is not None else None,
+                    p_next=next_counts[b,j]/n if next_counts is not None else None,n_starts=int(starts[t,b,j][0]),start_owned_steps=int(starts[t,b,j][1]),
                     actual_interval_steps=active[t,b,j],force_exposures=int(starts[t,b,j][2]),
                     start_mean_amplitude=starts[t,b,j][3]/max(1,starts[t,b,j][0]),
                     impulse_per_exposed=starts[t,b,j][4]/max(1,starts[t,b,j][2]),
                     force_peak_per_exposed=starts[t,b,j][5]/max(1,starts[t,b,j][2]),
-                    current_source=source_ref,next_source=ledger[next_t][3])
+                    current_source=source_ref,next_source=ledger[next_t][3] if next_t is not None else None)
                 full=counts[b,j]/n
+                all_rounds.append(dict(entry,p_current=full,L=4*full*(1-full),
+                                       G=entry["p_next"]-full if next_t is not None else None))
+                if next_t is None:
+                    continue
                 progress.append(dict(entry,split="full",p_for_L=full,p_current=full,L=4*full*(1-full),G=entry["p_next"]-full))
                 for salt in SPLITS:
                     parts=split(cells[b,j],label,t,b,j,salt)
@@ -172,7 +177,7 @@ def run(source, out):
         residual=lambda z:z-design@np.linalg.lstsq(design,z,rcond=None)[0]
         correlations.append(dict(arm=arm,seed=seed,split=split_id,band=band,n=len(data),pearson=coefficient(x,y),
                                  spearman=coefficient(x,y,True),residual_spearman=coefficient(residual(x),residual(y),True)))
-    for name, data in (("learnability_vs_future_progress",progress),("probe_noise_sensitivity",perturbations),
+    for name, data in (("learnability_ledger",all_rounds),("learnability_vs_future_progress",progress),("probe_noise_sensitivity",perturbations),
                       ("sampling_saturation_analysis",saturation),("per_seed_correlations",correlations)):
         write_rows(out/f"{name}.csv",data)
 
