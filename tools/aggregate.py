@@ -54,7 +54,13 @@ def scores(rows):
         assert all(len(pair)==2 and pair[True]["seed"]==pair[False]["seed"] for pair in push.values())
         force=mean(x["recovery_survived"]=="True" for x in forced_rows)
     measured={k:mean(float(x[k]) for x in rows) for k in ("rmse_v","rmse_yaw","action_change","reward")}
+    angle_fields=("roll_rmse_deg","pitch_rmse_deg")
+    angle_counts={key:sum(bool(x[key]) for x in rows) for key in angle_fields}
+    for key in angle_fields:
+        values=[float(x[key]) for x in rows if x[key]]
+        measured[key]=mean(values) if values else None
     return dict(episodes=len(rows),success=success,coverage=coverage,fall=mean(x["stop"]=="FALL" for x in rows),
+                angle_valid_episodes=min(angle_counts.values()),
                 numerical=sum(x["stop"]=="NUMERICAL" for x in rows),
                 recovered=force,**measured)
 
@@ -68,7 +74,7 @@ def run(root=Path(".")):
     results=root/"results"
     table_dir=results/"summary"
     table_dir.mkdir(exist_ok=True,parents=True)
-    trial, grid, pair, training, costs=[],[],[],[],[]
+    trial, grid, pair, training, costs, strata=[],[],[],[],[],[]
     initial={}
     for arm in ARMS:
         for seed in SEEDS:
@@ -125,6 +131,11 @@ def run(root=Path(".")):
                         assert float(row["yaw"])==case["yaw"]
                     overall=scores(rows)
                     trial.append(dict(arm=arm,seed=seed,update=step,scene=scenario,**overall))
+                    if scenario in ("straight","slope") and step==updates:
+                        commands=sorted({(row["vx"],row["yaw"]) for row in rows})
+                        for vx,yaw in commands:
+                            cohort=[row for row in rows if (row["vx"],row["yaw"])==(vx,yaw)]
+                            strata.append(dict(arm=arm,seed=seed,scene=scenario,vx=vx,yaw=yaw,**scores(cohort)))
                     if scenario=="push" and step==updates:
                         pushed={x["pair"]:x for x in rows if float(x["peak_target_n"])>0}
                         for x in rows:
@@ -139,7 +150,7 @@ def run(root=Path(".")):
     assert {(r["arm"],r["seed"],r["update"],r["scene"]) for r in trial}==expected
     contrasts=[]
     groups=[]
-    metrics=("success","coverage","fall","rmse_v","rmse_yaw","action_change","recovered")
+    metrics=("success","coverage","fall","rmse_v","rmse_yaw","roll_rmse_deg","pitch_rmse_deg","action_change","recovered")
     runs={(r["arm"],r["seed"],r["scene"]):r for r in trial if r["update"]==updates}
     for sc in SCENES:
         for metric in metrics:
@@ -157,7 +168,7 @@ def run(root=Path(".")):
                 contrasts.append(dict(scene=sc,metric=metric,comparison=f"{a} - {b}",diff=center,sd=sd,
                                       ci95_lo=lo,ci95_hi=hi,seed_101=seq[0],seed_202=seq[1],seed_303=seq[2]))
     for name,values in (("per_seed",trial),("group_metrics",groups),("paired_differences",contrasts),
-                        ("training_commands",grid),("push_pairs",pair),("cost",costs)):
+                        ("training_commands",grid),("push_pairs",pair),("cost",costs),("fixed_command_strata",strata)):
         write_csv(table_dir/f"{name}.csv",values)
     with (table_dir/"training.jsonl").open("w") as f:
         for row in training:
