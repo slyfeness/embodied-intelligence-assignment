@@ -1,0 +1,17 @@
+{
+  "historical_public_commit": "3e52719b12b5f1322b4284cec301c914bbc653d7",
+  "playground_commit": "124a73fa3303f75a62f8fe04d329b829ed0ebdfb",
+  "rsl_rl": "3.2.0",
+  "evaluation": {"control_steps": 1000, "control_hz": 50, "joint_rmse_ms": 0.30, "joint_rmse_rads": 0.35,
+    "diagnostic_seed_first": 580001, "diagnostic_seeds": 10, "diagnostic_vx": [0.4,0.8,-0.4,-0.8],
+    "development_eval_seed_first": 586001, "formal_eval_seed_first": 590001, "formal_eval_seeds": 20,
+    "fixed_cases_vx_yaw": [[0.4,0],[0.8,0],[1.2,0],[-0.4,0],[-0.8,0],[-1.2,0],
+                           [0,0.6],[0,-0.6],[0.4,0.4],[0.8,0.6],[0.8,-0.6],[-0.8,0.6],[-0.8,-0.6]]},
+  "formal_gate": {"straight_survival_min": 0.95, "straight_joint_success_min": 0.90,
+                  "straight_mean_vx_rmse_max": 0.25, "require_each_speed_each_seed": true,
+                  "require_speed_stratum_mean_signed_motion": true, "numerical_episodes_allowed": 0},
+  "official_baseline": {"env_name": "Go1JoystickFlatTerrain", "num_envs": 4096,
+                        "updates": 1000, "rollout_steps": 24, "development_seed": 9001,
+                        "acceptance_seeds": [101,202,303], "checkpoints": [250,500,750,1000],
+                        "cli_default_impl": "jax", "env_default_impl": "warp"}
+}
