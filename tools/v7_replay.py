@@ -127,7 +127,7 @@ def freeze():
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument("mode",choices=("freeze","smoke","replay","qualify","control"))
+    p.add_argument("mode",choices=("freeze","smoke","replay","qualify","baseline","control"))
     p.add_argument("--seed",type=int)
     p.add_argument("--label")
     p.add_argument("--update",type=int)
@@ -147,13 +147,37 @@ def main():
             for repeat in ("a","b"):
                 replay(checkpoint,manifest["repeated"],dst/f"repeat_{repeat}")
     else:
-        if a.mode=="qualify":
+        if a.mode in ("qualify","baseline"):
             checkpoint = ((ROOT.parent/"v2-20261207/logs/dev/track2_base850_half_lr"/str(a.seed)/"final.pt")
                           if a.seed in (9021,9022) else V6/"logs/base"/str(a.seed)/"final.pt")
-            name=ROOT/"results/development_qualification"/str(a.seed)
+            if a.mode=="qualify":
+                name=ROOT/"results/development_qualification"/str(a.seed)
+            else:
+                name=ROOT/"results/shared_initial_probes"/str(a.seed)/"development_evaluation"
+                if (name/"receipt.json").exists():
+                    proof=load_json(name/"receipt.json")
+                    assert proof["checkpoint_sha256"]==digest(checkpoint)
+                    assert all(digest(name/k)==v for k,v in proof["sha256"].items())
+                    return
         else:
             checkpoint=ROOT/"logs/diagnostic"/a.label/str(a.seed)/f"update_{a.update:04d}.pt"
             name=ROOT/"results/controlled_training"/a.label/f"{a.update:04d}"
+        if a.mode=="control" and a.update==0:
+            from shutil import copy2
+            from tools.v6_probe import tensor_digest
+            shared=ROOT/"results/shared_initial_probes"/str(a.seed)/"development_evaluation"
+            proof=load_json(shared/"receipt.json")
+            src=Path(proof["checkpoint"])
+            assert digest(src)==proof["checkpoint_sha256"]
+            state=lambda f:torch.load(f,map_location="cpu",weights_only=False)["model_state_dict"]
+            assert tensor_digest(state(src))==tensor_digest(state(checkpoint))
+            assert all(digest(shared/k)==v for k,v in proof["sha256"].items())
+            name.mkdir(parents=True,exist_ok=True)
+            for fname in proof["sha256"]:
+                copy2(shared/fname,name/fname)
+            write_json(name/"receipt.json",proof|dict(checkpoint_sha256=digest(checkpoint),checkpoint=str(checkpoint),
+                shared_source_checkpoint_sha256=digest(src),reused_evaluation_receipt_sha256=digest(shared/"receipt.json")))
+            return
         cases=load_json(ROOT/"configs/v7_development_manifest.json")["flat"]["cases"]
         if a.mode=="qualify":
             cases=[c for c in cases if not c["a"]]

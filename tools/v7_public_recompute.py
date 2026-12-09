@@ -95,7 +95,7 @@ def main():
     measured=source/"v7/results"
     v7_capability.run(source/"v6",a.output/"capability_audit")
     v7_progress.run(source/"v6",a.output/"learnability_analysis")
-    for folder in ("controlled_training","paired_replay"):
+    for folder in ("controlled_training","paired_replay","shared_initial_probes"):
         destination=a.output/folder
         if not destination.exists():
             destination.symlink_to(measured/folder,target_is_directory=True)

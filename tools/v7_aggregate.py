@@ -142,6 +142,11 @@ def controls(results,summary,strict=False):
         for n in (0,100,250):
             receipt, episodes=load_run(folder/f"{n:04d}")
             assert len(episodes)==360 and receipt["checkpoint_sha256"]==proof["checkpoint_hashes"][str(n)]
+            if n==0:
+                origin=results/"shared_initial_probes"/seed/"development_evaluation"/"receipt.json"
+                parent=load_json(origin)
+                assert sha(origin)==receipt["reused_evaluation_receipt_sha256"]
+                assert parent["sha256"]==receipt["sha256"]
             rows.extend(dict(arm=arm,seed=int(seed),update=n,**r) for r in compare(episodes))
         effective=load_json(history/"effective_configuration.json")
         assert effective["source_model_sha256"]==load_json(history/"initialization.json")["baseline_sha256"]

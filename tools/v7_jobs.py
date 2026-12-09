@@ -14,8 +14,9 @@ def call(name,*args):
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument("phase",choices=("replay","qualification","shared-probes","train","smoke-train","worker"))
+    p.add_argument("phase",choices=("replay","qualification","shared-probes","train","smoke-train","worker-shared","worker"))
     p.add_argument("--label")
+    p.add_argument("--seed",type=int)
     p.add_argument("--plan",default="v7_train_plan.json")
     a=p.parse_args()
     if a.phase=="replay":
@@ -30,8 +31,11 @@ def main():
         call("tools.v7_control","select")
     elif a.phase=="shared-probes":
         plan=load_json(ROOT/"configs/v7_controls.json")
-        rows=[(str(s),"tools.v7_control",["probe","--seed",str(s)]) for s in plan["seeds"]]
+        rows=[(str(s),"tools.v7_jobs",["worker-shared","--seed",str(s)]) for s in plan["seeds"]]
         run_grid("V7_shared_probes",rows,1)
+    elif a.phase=="worker-shared":
+        call("tools.v7_control","probe","--seed",a.seed)
+        call("tools.v7_replay","baseline","--seed",a.seed)
     elif a.phase=="smoke-train":
         first=11066
         run_grid("V7_probe_smoke",[(str(first),"tools.v7_control",["probe","--seed",str(first),"--smoke"])],1)
