@@ -79,7 +79,11 @@ def flow():
         pages.append(dict(page=i,text_chars=len(extracts),image_count=len(page.get_images())))
     assert 12 <= len(pages)-2 <= 20
     assert sum(p["image_count"] for p in pages) >= 8
-    receipt = dict(report_sha256=sha("report/REPORT.pdf"),body_pages=len(pages)-2,
+    replay=json.loads((root/"replay_g101/check.json").read_text())
+    assert replay["original"]["seed"]==replay["replay"]["seed"]
+    assert replay["original"]["vx"]==replay["replay"]["vx"]
+    assert len(read_csv(root/"replay_g101/straight.csv"))==1
+    receipt = dict(replay=replay,report_sha256=sha("report/REPORT.pdf"),body_pages=len(pages)-2,
                    appendix_pages=2,figures=figures,frames=frames,force=force_proof,pages=pages,
                    validation=validation)
     dump(accepted/"publication_checks.json",receipt)
