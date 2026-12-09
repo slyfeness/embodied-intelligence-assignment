@@ -1,0 +1,329 @@
+{
+  "replay": {
+    "case": 1,
+    "original": {
+      "episode": "1",
+      "seed": "770323267",
+      "scenario": "straight",
+      "vx": "0.4",
+      "yaw": "0.0",
+      "vx_bin": "",
+      "yaw_bin": "",
+      "pair": "",
+      "peak_target_n": "",
+      "direction": "",
+      "steps": "1000",
+      "stop": "HORIZON",
+      "success": "True",
+      "rmse_v": "0.0755363330245018",
+      "rmse_yaw": "0.09164032340049744",
+      "rmse_v_while_valid": "0.0755363330245018",
+      "rmse_yaw_while_valid": "0.09164032340049744",
+      "roll_rmse_deg": "0.901206910610199",
+      "pitch_rmse_deg": "1.2051565647125244",
+      "action_change": "453.62725830078125",
+      "reward": "29.71982192993164",
+      "actual_peak_n": "0.0",
+      "actual_impulse_y_ns": "0.0",
+      "window": "",
+      "recovery_survived": ""
+    },
+    "replay": {
+      "episode": "0",
+      "seed": "770323267",
+      "scenario": "straight",
+      "vx": "0.4",
+      "yaw": "0.0",
+      "vx_bin": "",
+      "yaw_bin": "",
+      "pair": "",
+      "peak_target_n": "",
+      "direction": "",
+      "steps": "1000",
+      "stop": "HORIZON",
+      "success": "True",
+      "rmse_v": "0.07722851634025574",
+      "rmse_yaw": "0.0914125069975853",
+      "rmse_v_while_valid": "0.07722851634025574",
+      "rmse_yaw_while_valid": "0.0914125069975853",
+      "roll_rmse_deg": "0.8650768399238586",
+      "pitch_rmse_deg": "1.2123714685440063",
+      "action_change": "456.0242919921875",
+      "reward": "29.731584548950195",
+      "actual_peak_n": "0.0",
+      "actual_impulse_y_ns": "0.0",
+      "window": "",
+      "recovery_survived": ""
+    }
+  },
+  "report_sha256": "2471e90734154f478c5d2ef7712f41841e13110d651949da4d8182a7d4f29560",
+  "body_pages": 13,
+  "appendix_pages": 2,
+  "figures": [
+    {
+      "file": "figures/01_curriculum_mechanisms.png",
+      "dims": [
+        1695,
+        765
+      ],
+      "sha256": "f4c0db58987ee139e7f0e901794bfa8142d9273fcec58bcea3401a82231d7eb7"
+    },
+    {
+      "file": "figures/02_training_reward.png",
+      "dims": [
+        1620,
+        795
+      ],
+      "sha256": "d284f79296b752a5cb57bb88c8a60a87cf95d92216830b206e06b78ca557b5f8"
+    },
+    {
+      "file": "figures/03_actual_box_grid_progress.png",
+      "dims": [
+        1860,
+        1200
+      ],
+      "sha256": "5931b155bd890472de4944bc019ea02fa4fa4002dcbbdf635c9366064c2e74be"
+    },
+    {
+      "file": "figures/04_final_tracking_error_heatmaps.png",
+      "dims": [
+        1935,
+        1222
+      ],
+      "sha256": "5fde4dff7b89a7e28fcfe966bc1e7e3e0710403afd5112e137d2026e7352ab17"
+    },
+    {
+      "file": "figures/05_success_and_coverage.png",
+      "dims": [
+        1695,
+        795
+      ],
+      "sha256": "b9a62ff88c1a5bae22597e0a689588004e7069773d03dfb456e8339d5275cda8"
+    },
+    {
+      "file": "figures/06_action_penalty_ablation.png",
+      "dims": [
+        1620,
+        780
+      ],
+      "sha256": "052c0cfc8dcd43a456668b163db4b0dfa3f5840f7b28d9579ffba678ee6e936b"
+    },
+    {
+      "file": "figures/07_straight_keyframes.png",
+      "dims": [
+        1690,
+        1040
+      ],
+      "sha256": "190c07b314a81bc1e74731e26efea555a6072b484fc28dc32155c7057d1882e1"
+    },
+    {
+      "file": "figures/08_slope_keyframes.png",
+      "dims": [
+        1690,
+        1040
+      ],
+      "sha256": "37743e52e063f43ccf21cd50aecad94d1d4a476ebae5cde117b39d915719f037"
+    },
+    {
+      "file": "figures/09_fixed_grid_learning.png",
+      "dims": [
+        1620,
+        795
+      ],
+      "sha256": "92f4be3b0119733f0210af643da1fa36f045895688e900ba9ed826040e4c1110"
+    },
+    {
+      "file": "figures/10_generalization_scenarios.png",
+      "dims": [
+        2025,
+        1200
+      ],
+      "sha256": "46e655a19d85f35007725522bef5606ecaa2b14d567547411c017d387856e780"
+    }
+  ],
+  "frames": [
+    {
+      "scene": "straight",
+      "episode": 0,
+      "ticks": [
+        0,
+        49,
+        149,
+        299
+      ],
+      "sha256": "374596da4512edb0e96ee6180519f45391b8fb15e922c72fa42e6d6ebcf74b91"
+    },
+    {
+      "scene": "slope",
+      "episode": 0,
+      "ticks": [
+        0,
+        49,
+        149,
+        299
+      ],
+      "sha256": "31290686fe197a8b55968b7e2ae105fe1ad4e2f4050b0571d6e73ca4840d5572"
+    }
+  ],
+  "force": [
+    {
+      "arm": "F",
+      "seed": 101,
+      "eligible": 19,
+      "complete_force_episodes": 19
+    },
+    {
+      "arm": "F",
+      "seed": 202,
+      "eligible": 20,
+      "complete_force_episodes": 20
+    },
+    {
+      "arm": "F",
+      "seed": 303,
+      "eligible": 20,
+      "complete_force_episodes": 20
+    },
+    {
+      "arm": "B",
+      "seed": 101,
+      "eligible": 20,
+      "complete_force_episodes": 20
+    },
+    {
+      "arm": "B",
+      "seed": 202,
+      "eligible": 20,
+      "complete_force_episodes": 20
+    },
+    {
+      "arm": "B",
+      "seed": 303,
+      "eligible": 20,
+      "complete_force_episodes": 20
+    },
+    {
+      "arm": "G",
+      "seed": 101,
+      "eligible": 20,
+      "complete_force_episodes": 20
+    },
+    {
+      "arm": "G",
+      "seed": 202,
+      "eligible": 17,
+      "complete_force_episodes": 17
+    },
+    {
+      "arm": "G",
+      "seed": 303,
+      "eligible": 20,
+      "complete_force_episodes": 20
+    },
+    {
+      "arm": "G-R",
+      "seed": 101,
+      "eligible": 20,
+      "complete_force_episodes": 20
+    },
+    {
+      "arm": "G-R",
+      "seed": 202,
+      "eligible": 20,
+      "complete_force_episodes": 20
+    },
+    {
+      "arm": "G-R",
+      "seed": 303,
+      "eligible": 20,
+      "complete_force_episodes": 20
+    }
+  ],
+  "pages": [
+    {
+      "page": 1,
+      "text_chars": 693,
+      "image_count": 0
+    },
+    {
+      "page": 2,
+      "text_chars": 638,
+      "image_count": 0
+    },
+    {
+      "page": 3,
+      "text_chars": 715,
+      "image_count": 0
+    },
+    {
+      "page": 4,
+      "text_chars": 943,
+      "image_count": 0
+    },
+    {
+      "page": 5,
+      "text_chars": 516,
+      "image_count": 1
+    },
+    {
+      "page": 6,
+      "text_chars": 706,
+      "image_count": 0
+    },
+    {
+      "page": 7,
+      "text_chars": 667,
+      "image_count": 0
+    },
+    {
+      "page": 8,
+      "text_chars": 358,
+      "image_count": 2
+    },
+    {
+      "page": 9,
+      "text_chars": 1485,
+      "image_count": 1
+    },
+    {
+      "page": 10,
+      "text_chars": 452,
+      "image_count": 2
+    },
+    {
+      "page": 11,
+      "text_chars": 1101,
+      "image_count": 1
+    },
+    {
+      "page": 12,
+      "text_chars": 867,
+      "image_count": 1
+    },
+    {
+      "page": 13,
+      "text_chars": 1383,
+      "image_count": 0
+    },
+    {
+      "page": 14,
+      "text_chars": 187,
+      "image_count": 2
+    },
+    {
+      "page": 15,
+      "text_chars": 545,
+      "image_count": 0
+    }
+  ],
+  "validation": {
+    "models": 12,
+    "evaluation_checkpoints": 132,
+    "main_episodes": 8640,
+    "evaluated_rows": 49200,
+    "evaluated_numerical_episodes": 0,
+    "training_ppo_steps": 1179648000,
+    "matched_push_pairs": 240,
+    "same_initial_policy_per_seed": true
+  }
+}

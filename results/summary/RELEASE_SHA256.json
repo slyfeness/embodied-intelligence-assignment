@@ -1,0 +1,87 @@
+[
+  {
+    "name": "GO1_GRID_REPORT.pdf",
+    "size": 15802943,
+    "sha256": "2471e90734154f478c5d2ef7712f41841e13110d651949da4d8182a7d4f29560"
+  },
+  {
+    "name": "go1-B_101-training.tar.gz",
+    "size": 54453966,
+    "sha256": "02466b01e9efddcb45bc27c5241590d818262c63f8ccf7674ec083a84a7e63ba"
+  },
+  {
+    "name": "go1-B_202-training.tar.gz",
+    "size": 44197570,
+    "sha256": "3db74c4e17629dc15c8e04f2c25d0e4062ce6d3cf0d2e9994461df6e98b33cd2"
+  },
+  {
+    "name": "go1-B_303-training.tar.gz",
+    "size": 47864424,
+    "sha256": "d8e7e9993724c5c0f4436ce1cc1c8303e19ce635e37dc0a4e41f9b8ab4ee33d4"
+  },
+  {
+    "name": "go1-F_101-training.tar.gz",
+    "size": 54290598,
+    "sha256": "105f3bc33d1b47b6f5d05be384e1babc13f341ad7926d4890a6dcf7abcca27af"
+  },
+  {
+    "name": "go1-F_202-training.tar.gz",
+    "size": 44068582,
+    "sha256": "7bdef2e097fdf2ed0137e990633a5fed8a3bce616d610a0ff2f808f1dfb7cd87"
+  },
+  {
+    "name": "go1-F_303-training.tar.gz",
+    "size": 47824707,
+    "sha256": "dc68aeeedde491fa1f433cca6b28443f259282f93c9e528754e952856e518c3d"
+  },
+  {
+    "name": "go1-G-R_101-training.tar.gz",
+    "size": 50235029,
+    "sha256": "7c25741aa673916f1039ee04625aa208b42f1039f5cbf1b1cdf06da97fdc9fe2"
+  },
+  {
+    "name": "go1-G-R_202-training.tar.gz",
+    "size": 42584503,
+    "sha256": "c4b2aaa91ba05add1e0a44654bd9c71336d3128d358dd741da3aeb830490d97d"
+  },
+  {
+    "name": "go1-G-R_303-training.tar.gz",
+    "size": 45393535,
+    "sha256": "c398168da70570fa71823ad4fd92e8399c3fe11e0700656e81d2ed21c62f60ed"
+  },
+  {
+    "name": "go1-G_101-training.tar.gz",
+    "size": 56111659,
+    "sha256": "8120523f347c455433f0f7846a92ee518280c69f837485cfd9fa08fc8538a1ed"
+  },
+  {
+    "name": "go1-G_202-training.tar.gz",
+    "size": 43856449,
+    "sha256": "a3dabdbccddd9479b7c161b86ac74ab48f79b7e8cc3f776a621aab260cdba258"
+  },
+  {
+    "name": "go1-G_303-training.tar.gz",
+    "size": 47664639,
+    "sha256": "ffff5bd529c3a29aaff7cb6c7520959583098033586107274257358467f1cb4b"
+  },
+  {
+    "name": "go1-grid-development.tar.gz",
+    "size": 162174221,
+    "sha256": "ea41ca418eef5d3d80b25f4af673306e27fffceb5cc489d3b015e13b82c52099"
+  },
+  {
+    "name": "go1-grid-evaluations.tar.gz",
+    "size": 5474936,
+    "sha256": "ff6470c7a3ef70e5cf473292c736b605db8e2e217de13578f785370baf716497"
+  },
+  {
+    "name": "go1-grid-upstream.tar.gz",
+    "size": 32745181,
+    "sha256": "a823bd4ebb51d08bb96463a174c2bd6af3b22e3f20114dc91194ef1fa18d6d64"
+  },
+  {
+    "name": "SHA256SUMS.txt",
+    "size": 1475,
+    "sha256": "f545e273284a8ce8eb4343e8f5fe751bf52ecdc89ffb4515f99114c4c91964ad"
+  }
+]

@@ -13,3 +13,5 @@ results/DEVELOPMENT_DONE
 results/FORMAL_TRAINS_DONE
 results/FORMAL_EVAL_DONE
 results/RELEASE_PREPARED
+/report/preview/
+/red.sbatch

@@ -1,0 +1,2 @@
+episode,seed,scenario,vx,yaw,vx_bin,yaw_bin,pair,peak_target_n,direction,steps,stop,success,rmse_v,rmse_yaw,rmse_v_while_valid,rmse_yaw_while_valid,roll_rmse_deg,pitch_rmse_deg,action_change,reward,actual_peak_n,actual_impulse_y_ns,window,recovery_survived
+0,770323267,straight,0.4,0.0,,,,,,1000,HORIZON,True,0.07722851634025574,0.0914125069975853,0.07722851634025574,0.0914125069975853,0.8650768399238586,1.2123714685440063,456.0242919921875,29.731584548950195,0.0,0.0,,

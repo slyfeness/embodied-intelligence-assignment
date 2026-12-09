@@ -1,0 +1,11 @@
+{
+  "episodes": 1,
+  "checkpoint_sha256": "d3b4d7e818fa38b55042ff46fd363e1824a0578e3439f4eb096b43e1ff0240b9",
+  "csv_sha256": "dc1c55d84eab32f66031c1ab312548b4620de348cdba18c0a1ce5c8efa5953d4",
+  "seconds": 35.266651410609484,
+  "simulator": "warp",
+  "numerical": 0,
+  "control_dt": 0.02,
+  "physics_dt": 0.004,
+  "n_substeps": 5
+}

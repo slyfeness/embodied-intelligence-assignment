@@ -74,7 +74,7 @@ def flow():
             if len(block) > 6 and block[6] == 0:
                 x0,y0,x1,y1 = block[:4]
                 assert 41 < x0 < x1 < 550 and 26 < y0 < y1 < 827, (i,block)
-        if i in {1,4,8,9,13}:
+        if i in {1,4,8,9,13,14}:
             page.get_pixmap(matrix=pdf.Matrix(.9,.9)).save(preview/f"page-{i:02d}.jpg",jpg_quality=65)
         pages.append(dict(page=i,text_chars=len(extracts),image_count=len(page.get_images())))
     assert 12 <= len(pages)-2 <= 20

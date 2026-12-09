@@ -1,0 +1,4286 @@
+[
+  {
+    "asset": "go1-B_101-training.tar.gz",
+    "member": "logs/formal/B_101/update_0000.pt",
+    "bytes": 1686100,
+    "sha256": "a8404c2721bc023a3c8c04499126533329dfaa1d1882c0302b720d52c13d8f17"
+  },
+  {
+    "asset": "go1-B_101-training.tar.gz",
+    "member": "logs/formal/B_101/update_0250.pt",
+    "bytes": 5049991,
+    "sha256": "3252527ceed2dc196f80a07d7e49620d55e74ada9b486d9460b6cf1b2ca1b4e5"
+  },
+  {
+    "asset": "go1-B_101-training.tar.gz",
+    "member": "logs/formal/B_101/course_1000.json",
+    "bytes": 618,
+    "sha256": "a7c33e3bed157014d2798413bd1a175813ce7aa6530846b6b97d562a00e42d1f"
+  },
+  {
+    "asset": "go1-B_101-training.tar.gz",
+    "member": "logs/formal/B_101/update_0500.pt",
+    "bytes": 5049991,
+    "sha256": "592f8d671b0e8bef241746c35a4c153a03fc0b8e8178ba52ebe5bf126c0699af"
+  },
+  {
+    "asset": "go1-B_101-training.tar.gz",
+    "member": "logs/formal/B_101/update_0750.pt",
+    "bytes": 5049991,
+    "sha256": "41e103152fc443815630c0d35e6654ec69fa9d26d3f8ba4872d806c81a1bb421"
+  },
+  {
+    "asset": "go1-B_101-training.tar.gz",
+    "member": "logs/formal/B_101/course_0250.json",
+    "bytes": 633,
+    "sha256": "3c0a1e1ba7a6943d1517bed919831a6446545bb03756852f710e2cd857aaa7a0"
+  },
+  {
+    "asset": "go1-B_101-training.tar.gz",
+    "member": "logs/formal/B_101/update_1000.pt",
+    "bytes": 5049991,
+    "sha256": "6167a8d336a9a290d85b365321a7f98e3b12c53223d589676222f2bc853f2466"
+  },
+  {
+    "asset": "go1-B_101-training.tar.gz",
+    "member": "logs/formal/B_101/course_0750.json",
+    "bytes": 617,
+    "sha256": "00e32a1f19c04ff06a44cf796c497c4434172cc7ce7515b82d48935fdba1db98"
+  },
+  {
+    "asset": "go1-B_101-training.tar.gz",
+    "member": "logs/formal/B_101/course_0500.json",
+    "bytes": 617,
+    "sha256": "b8a16225474d6273670b0a8943e0ffc8c599421d94794e06cfbc0c782f9ee5cb"
+  },
+  {
+    "asset": "go1-B_101-training.tar.gz",
+    "member": "logs/formal/B_101/model_0.pt",
+    "bytes": 5049151,
+    "sha256": "84f920b51fd6bf2a7431c4dda1e983d0d6fc49d59f93e622a028aa8249049c88"
+  },
+  {
+    "asset": "go1-B_101-training.tar.gz",
+    "member": "logs/formal/B_101/episodes.csv.gz",
+    "bytes": 24267397,
+    "sha256": "e04d3ab2200d58c05defbc9002dcd7d2530563cc1672530d70a7d563ef2123f4"
+  },
+  {
+    "asset": "go1-B_101-training.tar.gz",
+    "member": "logs/formal/B_101/events.out.tfevents.1796832746.gpu10.4146333.0",
+    "bytes": 1651262,
+    "sha256": "17c8e5c12553b236fbc28548d9ded9b009b5e24748d2cecdde0d05c9a43ee445"
+  },
+  {
+    "asset": "go1-B_101-training.tar.gz",
+    "member": "logs/formal/B_101/effective_config.json",
+    "bytes": 3231,
+    "sha256": "fee4cb90cdbd96266a70e184e63eee495ecbbe5b12a22db28fa468d1e0737f7e"
+  },
+  {
+    "asset": "go1-B_101-training.tar.gz",
+    "member": "logs/formal/B_101/final_active_episodes.csv",
+    "bytes": 145191,
+    "sha256": "b50fe629320a3b8840ab180157a4813687688c97e3b5bc91e7885ad31eb7c952"
+  },
+  {
+    "asset": "go1-B_101-training.tar.gz",
+    "member": "logs/formal/B_101/model_999.pt",
+    "bytes": 5049763,
+    "sha256": "33e3947b8510594a2ce2ddc4660f744b9854e86b81ea16b345128ebb6db688a6"
+  },
+  {
+    "asset": "go1-B_101-training.tar.gz",
+    "member": "logs/formal/B_101/course_0000.json",
+    "bytes": 647,
+    "sha256": "fe7870eaf29652c323f14a8f152c7d63e281cca4d216522f413a91d44639b26d"
+  },
+  {
+    "asset": "go1-B_101-training.tar.gz",
+    "member": "logs/formal/B_101/randomization.json",
+    "bytes": 16044,
+    "sha256": "8ab3af717e8f60a12296fe320a4a9b29f00653bbc68e0cfe2bdf5cdc58b9362b"
+  },
+  {
+    "asset": "go1-B_101-training.tar.gz",
+    "member": "logs/formal/B_101/training.jsonl",
+    "bytes": 635048,
+    "sha256": "b69acf09e8773586567d6abe19cc59dd302dddade78d272ef408b9f6e4721260"
+  },
+  {
+    "asset": "go1-B_101-training.tar.gz",
+    "member": "logs/formal/B_101/receipt.json",
+    "bytes": 1256,
+    "sha256": "28a2be22ee8c0b9c120aefaf50538f042e8a8ae1bf923978563b4483ac9db3f3"
+  },
+  {
+    "asset": "go1-B_101-training.tar.gz",
+    "member": "logs/dispatch/formal/B_101.log",
+    "bytes": 1716628,
+    "sha256": "ffcafe2d86078663312c2fd3f4930619ebe6f5db5bc442f820b0f7c865cb78fd"
+  },
+  {
+    "asset": "go1-B_202-training.tar.gz",
+    "member": "logs/formal/B_202/update_0000.pt",
+    "bytes": 1686100,
+    "sha256": "9e5bf523939df16585bcb5b62464a7131b7551fc669e9aa39670f486ef0f2b27"
+  },
+  {
+    "asset": "go1-B_202-training.tar.gz",
+    "member": "logs/formal/B_202/events.out.tfevents.1796833370.gpu10.4151582.0",
+    "bytes": 1651256,
+    "sha256": "15669adc40929cbe92a9ff4cc55c55c50cb38a8393a8015cfa636bbe9a8aa78c"
+  },
+  {
+    "asset": "go1-B_202-training.tar.gz",
+    "member": "logs/formal/B_202/update_0250.pt",
+    "bytes": 5049991,
+    "sha256": "b2147ed7e11da22518dfff7f46c1bba3957f698ea4d401f5ba119c8004f4c28d"
+  },
+  {
+    "asset": "go1-B_202-training.tar.gz",
+    "member": "logs/formal/B_202/course_1000.json",
+    "bytes": 624,
+    "sha256": "762f2c75e93a7ff5ef70e638a60d0cca527620aa6a75e187c9e7f6d04d4b880e"
+  },
+  {
+    "asset": "go1-B_202-training.tar.gz",
+    "member": "logs/formal/B_202/update_0500.pt",
+    "bytes": 5049991,
+    "sha256": "6765034319fafc74bff6de19a2b91b1878c5e6c5f347a921c7199130f8e7f798"
+  },
+  {
+    "asset": "go1-B_202-training.tar.gz",
+    "member": "logs/formal/B_202/update_0750.pt",
+    "bytes": 5049991,
+    "sha256": "01fb37f846693b6159c5f10424d99abd8554bee7b36d4dbbecf0936979bba8f5"
+  },
+  {
+    "asset": "go1-B_202-training.tar.gz",
+    "member": "logs/formal/B_202/course_0250.json",
+    "bytes": 629,
+    "sha256": "c05d3f8e7a6e465459fd0d69de4f86db7518546353da08d36219c335fa90d69d"
+  },
+  {
+    "asset": "go1-B_202-training.tar.gz",
+    "member": "logs/formal/B_202/update_1000.pt",
+    "bytes": 5049991,
+    "sha256": "61cf3cd1d3f64386aa6a5ccd3bb737116af0d5eaf0aad938ceddabc097757e54"
+  },
+  {
+    "asset": "go1-B_202-training.tar.gz",
+    "member": "logs/formal/B_202/course_0750.json",
+    "bytes": 623,
+    "sha256": "76a1613915c43ad1665579ee776dc5ee5c0e4f7c3d90329f35066eae793ff257"
+  },
+  {
+    "asset": "go1-B_202-training.tar.gz",
+    "member": "logs/formal/B_202/course_0500.json",
+    "bytes": 623,
+    "sha256": "acd932a0251156a4567ff571170973b98b6ff78e8ed4fe0ed595b2347a60f8ec"
+  },
+  {
+    "asset": "go1-B_202-training.tar.gz",
+    "member": "logs/formal/B_202/model_0.pt",
+    "bytes": 5049151,
+    "sha256": "da797a1c49ee30b5a218e2ba64d1d7e73ce26a7a86efbebc018a98d5752e9d7e"
+  },
+  {
+    "asset": "go1-B_202-training.tar.gz",
+    "member": "logs/formal/B_202/episodes.csv.gz",
+    "bytes": 13992042,
+    "sha256": "876c88ef79e2312e654d1a7205e72ade6f9372583f981560f33071ca9c6f5183"
+  },
+  {
+    "asset": "go1-B_202-training.tar.gz",
+    "member": "logs/formal/B_202/effective_config.json",
+    "bytes": 3231,
+    "sha256": "7b7de06475c3a788d4a89fcd67e05ad8421b701cb532e34a21fc7e9241d58cf4"
+  },
+  {
+    "asset": "go1-B_202-training.tar.gz",
+    "member": "logs/formal/B_202/final_active_episodes.csv",
+    "bytes": 146556,
+    "sha256": "88bb290778c1e42040bc966790a4fcb04c4651dc5b4bd373de102163137333c5"
+  },
+  {
+    "asset": "go1-B_202-training.tar.gz",
+    "member": "logs/formal/B_202/model_999.pt",
+    "bytes": 5049763,
+    "sha256": "3cd14eeac2f2955c9220d4c865674e947afb8f8d34621fb45ab0fd4e5a197a03"
+  },
+  {
+    "asset": "go1-B_202-training.tar.gz",
+    "member": "logs/formal/B_202/course_0000.json",
+    "bytes": 647,
+    "sha256": "fe7870eaf29652c323f14a8f152c7d63e281cca4d216522f413a91d44639b26d"
+  },
+  {
+    "asset": "go1-B_202-training.tar.gz",
+    "member": "logs/formal/B_202/randomization.json",
+    "bytes": 16041,
+    "sha256": "6000f36da83b98012857a2bb18ad8919cddab51b9ac35e5578e013f0080d0193"
+  },
+  {
+    "asset": "go1-B_202-training.tar.gz",
+    "member": "logs/formal/B_202/training.jsonl",
+    "bytes": 637443,
+    "sha256": "c33b7493d5550ac617d6c84bed2d1f15fb3e0cc10cda7d63f1012ea87fb039ee"
+  },
+  {
+    "asset": "go1-B_202-training.tar.gz",
+    "member": "logs/formal/B_202/receipt.json",
+    "bytes": 1256,
+    "sha256": "21f0e94e2828b72c50940868eda50d3f83b7ea2e2709f1d4ab2473ae6cf58af0"
+  },
+  {
+    "asset": "go1-B_202-training.tar.gz",
+    "member": "logs/dispatch/formal/B_202.log",
+    "bytes": 1716535,
+    "sha256": "da47027196f42208201f6d169aa34aec966c69444a747370a206d300bbf4f62a"
+  },
+  {
+    "asset": "go1-B_303-training.tar.gz",
+    "member": "logs/formal/B_303/update_0000.pt",
+    "bytes": 1686100,
+    "sha256": "52ee11dc4c8c515a970321a70219b17c58a70ee2565afd11a429da4b1e0444f5"
+  },
+  {
+    "asset": "go1-B_303-training.tar.gz",
+    "member": "logs/formal/B_303/update_0250.pt",
+    "bytes": 5049991,
+    "sha256": "196d9d3f235caeb2c18ace9e3cec8d03bd2e09a601deaa7a062a288cc8f36c6f"
+  },
+  {
+    "asset": "go1-B_303-training.tar.gz",
+    "member": "logs/formal/B_303/course_1000.json",
+    "bytes": 624,
+    "sha256": "762f2c75e93a7ff5ef70e638a60d0cca527620aa6a75e187c9e7f6d04d4b880e"
+  },
+  {
+    "asset": "go1-B_303-training.tar.gz",
+    "member": "logs/formal/B_303/update_0500.pt",
+    "bytes": 5049991,
+    "sha256": "9207a1fa4581ea1a0c1189c4c31df92f7da2ea98d2dbcb25e38a855bccf39915"
+  },
+  {
+    "asset": "go1-B_303-training.tar.gz",
+    "member": "logs/formal/B_303/update_0750.pt",
+    "bytes": 5049991,
+    "sha256": "57a4576be07438a1617638d3792a8fb4fac0fff0f8c1c32ed8673b67a463b728"
+  },
+  {
+    "asset": "go1-B_303-training.tar.gz",
+    "member": "logs/formal/B_303/course_0250.json",
+    "bytes": 633,
+    "sha256": "3c0a1e1ba7a6943d1517bed919831a6446545bb03756852f710e2cd857aaa7a0"
+  },
+  {
+    "asset": "go1-B_303-training.tar.gz",
+    "member": "logs/formal/B_303/update_1000.pt",
+    "bytes": 5049991,
+    "sha256": "f5e2166b5c260d3221c05ea1f15c327ad7fc327d78192060b231ffcd1e0ba796"
+  },
+  {
+    "asset": "go1-B_303-training.tar.gz",
+    "member": "logs/formal/B_303/course_0750.json",
+    "bytes": 623,
+    "sha256": "76a1613915c43ad1665579ee776dc5ee5c0e4f7c3d90329f35066eae793ff257"
+  },
+  {
+    "asset": "go1-B_303-training.tar.gz",
+    "member": "logs/formal/B_303/course_0500.json",
+    "bytes": 633,
+    "sha256": "69aaa15c58a5f7eeb5cc10df48a20ab1e1a6d7d6f31bda6a1758ac70a5a06e46"
+  },
+  {
+    "asset": "go1-B_303-training.tar.gz",
+    "member": "logs/formal/B_303/model_0.pt",
+    "bytes": 5049151,
+    "sha256": "8eb4c9d97a31c69878cfd8afd598f6d129a7b7d89c09e279ed4147e07f73a938"
+  },
+  {
+    "asset": "go1-B_303-training.tar.gz",
+    "member": "logs/formal/B_303/episodes.csv.gz",
+    "bytes": 17668699,
+    "sha256": "d5794e54e5106ab2c28808210a6d09a4c356b97edaa9e8edb38c9be615802c42"
+  },
+  {
+    "asset": "go1-B_303-training.tar.gz",
+    "member": "logs/formal/B_303/effective_config.json",
+    "bytes": 3231,
+    "sha256": "8f0e37f0f618f427daad8de2da41a925ea14e3826d701f981be81e105c1036b4"
+  },
+  {
+    "asset": "go1-B_303-training.tar.gz",
+    "member": "logs/formal/B_303/events.out.tfevents.1796833928.gpu10.4155087.0",
+    "bytes": 1651250,
+    "sha256": "e29fc4a94bef766f7d58927aebb5a899a0131b71b1db66d19e5df6b3238c13b5"
+  },
+  {
+    "asset": "go1-B_303-training.tar.gz",
+    "member": "logs/formal/B_303/final_active_episodes.csv",
+    "bytes": 146356,
+    "sha256": "a08ab7275ca50aaf7757a1810741172262bab83f2237665a121da3f356816cd6"
+  },
+  {
+    "asset": "go1-B_303-training.tar.gz",
+    "member": "logs/formal/B_303/model_999.pt",
+    "bytes": 5049763,
+    "sha256": "dd9caf252dcf84b9fbf82386784e5003a1c03373dc26486c5d455df598298849"
+  },
+  {
+    "asset": "go1-B_303-training.tar.gz",
+    "member": "logs/formal/B_303/course_0000.json",
+    "bytes": 647,
+    "sha256": "fe7870eaf29652c323f14a8f152c7d63e281cca4d216522f413a91d44639b26d"
+  },
+  {
+    "asset": "go1-B_303-training.tar.gz",
+    "member": "logs/formal/B_303/randomization.json",
+    "bytes": 16046,
+    "sha256": "def73b6e8192d858588b137e2549294f3e48aa9192445546e0a221b2fb7f8337"
+  },
+  {
+    "asset": "go1-B_303-training.tar.gz",
+    "member": "logs/formal/B_303/training.jsonl",
+    "bytes": 640707,
+    "sha256": "25f19501e05898806c4a68964d194e6e1191251efa5302ef45a4309feb534d2f"
+  },
+  {
+    "asset": "go1-B_303-training.tar.gz",
+    "member": "logs/formal/B_303/receipt.json",
+    "bytes": 1256,
+    "sha256": "57f9cab6c038c46e6b63e16bd2bede6489714811e9e7ba65cd742a8a4f7c04dc"
+  },
+  {
+    "asset": "go1-B_303-training.tar.gz",
+    "member": "logs/dispatch/formal/B_303.log",
+    "bytes": 1716393,
+    "sha256": "47db4f85d1a87f52878e0bed08b2b8ab92e761d581b1577d4a7d209b360c2a81"
+  },
+  {
+    "asset": "go1-F_101-training.tar.gz",
+    "member": "logs/formal/F_101/update_0000.pt",
+    "bytes": 1686100,
+    "sha256": "22d81ffbdb5ac2f7ea46eadccb9cbeb52c8d3508c6c35caec17e1c44a06610d9"
+  },
+  {
+    "asset": "go1-F_101-training.tar.gz",
+    "member": "logs/formal/F_101/update_0250.pt",
+    "bytes": 5049991,
+    "sha256": "bee329861a3c3e1f77503d97215c0d289e5904aae8e0d0f6be0905d548af8a10"
+  },
+  {
+    "asset": "go1-F_101-training.tar.gz",
+    "member": "logs/formal/F_101/course_1000.json",
+    "bytes": 618,
+    "sha256": "72deebc9a72a26dc0278f6a0b8655d84a8d8bbf02fa3258648589c84d4540583"
+  },
+  {
+    "asset": "go1-F_101-training.tar.gz",
+    "member": "logs/formal/F_101/update_0500.pt",
+    "bytes": 5049991,
+    "sha256": "561f87be41070a0bd56e4c325a30c108e3c3e516713137a6bc0315a7b83c405f"
+  },
+  {
+    "asset": "go1-F_101-training.tar.gz",
+    "member": "logs/formal/F_101/update_0750.pt",
+    "bytes": 5049991,
+    "sha256": "6aa3816e61aa16dc816878918d4539d52e26c4e736b4a8819b981d23bed73d16"
+  },
+  {
+    "asset": "go1-F_101-training.tar.gz",
+    "member": "logs/formal/F_101/course_0250.json",
+    "bytes": 637,
+    "sha256": "9690bcc956446ba351d5cf32633d1ca6c3c9e403fe0ef90245218b8354c751da"
+  },
+  {
+    "asset": "go1-F_101-training.tar.gz",
+    "member": "logs/formal/F_101/update_1000.pt",
+    "bytes": 5049991,
+    "sha256": "f08f9b0a22cae43576a1a83d166ee26f33825fef861b33c3a9ac880379a9ad67"
+  },
+  {
+    "asset": "go1-F_101-training.tar.gz",
+    "member": "logs/formal/F_101/course_0750.json",
+    "bytes": 617,
+    "sha256": "1cc5476c58793cf2ebe989bd9769643461b50737a0f8e5e620108f8c7b1d80e4"
+  },
+  {
+    "asset": "go1-F_101-training.tar.gz",
+    "member": "logs/formal/F_101/course_0500.json",
+    "bytes": 617,
+    "sha256": "66ad2fe6ce423d5bd28b951b8ec21a2268bee2f3cdd9c5c438f434474d7b0c77"
+  },
+  {
+    "asset": "go1-F_101-training.tar.gz",
+    "member": "logs/formal/F_101/model_0.pt",
+    "bytes": 5049151,
+    "sha256": "0bf7369fe2293ae1a2c4ea03dd283a67062ee05beabb6553098e43e9b7b4f124"
+  },
+  {
+    "asset": "go1-F_101-training.tar.gz",
+    "member": "logs/formal/F_101/episodes.csv.gz",
+    "bytes": 24113428,
+    "sha256": "9686378461c3949483abbc6015c3dbdedb8562b5f82b40b3f559237269d69d90"
+  },
+  {
+    "asset": "go1-F_101-training.tar.gz",
+    "member": "logs/formal/F_101/events.out.tfevents.1796832747.gpu10.4146332.0",
+    "bytes": 1651258,
+    "sha256": "64c760c47f405a50ff565f5b7cbf352df09a572f58f1f9972e235638619dceef"
+  },
+  {
+    "asset": "go1-F_101-training.tar.gz",
+    "member": "logs/formal/F_101/effective_config.json",
+    "bytes": 3231,
+    "sha256": "79caf09e2549616b47bcdcb1155c246bf9d119b5359f32d449aae1807dfb197f"
+  },
+  {
+    "asset": "go1-F_101-training.tar.gz",
+    "member": "logs/formal/F_101/final_active_episodes.csv",
+    "bytes": 145106,
+    "sha256": "8ccdb9893dc288c72f0df694d734a978be8627c828d4bdfade4a55295495de18"
+  },
+  {
+    "asset": "go1-F_101-training.tar.gz",
+    "member": "logs/formal/F_101/model_999.pt",
+    "bytes": 5049763,
+    "sha256": "4f1f2222788b3d265443729216681067904a118c50bcddd34a2309bc6735a30e"
+  },
+  {
+    "asset": "go1-F_101-training.tar.gz",
+    "member": "logs/formal/F_101/course_0000.json",
+    "bytes": 647,
+    "sha256": "3280f2ff1f43e506a869c57b78a88dad0fdc99d13fd85d9fc64d84de40a58485"
+  },
+  {
+    "asset": "go1-F_101-training.tar.gz",
+    "member": "logs/formal/F_101/randomization.json",
+    "bytes": 16044,
+    "sha256": "8ab3af717e8f60a12296fe320a4a9b29f00653bbc68e0cfe2bdf5cdc58b9362b"
+  },
+  {
+    "asset": "go1-F_101-training.tar.gz",
+    "member": "logs/formal/F_101/training.jsonl",
+    "bytes": 639083,
+    "sha256": "dd9785056bfbb6a3cca59e13de1f8e47cfc29473995094fe6f55e405f1e3ae62"
+  },
+  {
+    "asset": "go1-F_101-training.tar.gz",
+    "member": "logs/formal/F_101/receipt.json",
+    "bytes": 1256,
+    "sha256": "0c621853b0eb75ad459b6241e4fb4b414f66e8c9c003673fb40210f3c13dac13"
+  },
+  {
+    "asset": "go1-F_101-training.tar.gz",
+    "member": "logs/dispatch/formal/F_101.log",
+    "bytes": 1716654,
+    "sha256": "0528ed83084b1434bb9a94daa8d1d1ee176a1aee5c95b4743a7a1f266ab35f61"
+  },
+  {
+    "asset": "go1-F_202-training.tar.gz",
+    "member": "logs/formal/F_202/update_0000.pt",
+    "bytes": 1686100,
+    "sha256": "e5faf0f9d4ae94116c9e239f232709300d5b655cfec567f760611017f07043f7"
+  },
+  {
+    "asset": "go1-F_202-training.tar.gz",
+    "member": "logs/formal/F_202/update_0250.pt",
+    "bytes": 5049991,
+    "sha256": "82e60eb4833cff0728affda0e276e1683056282bdc9bfe08a4b2adf05b9a9301"
+  },
+  {
+    "asset": "go1-F_202-training.tar.gz",
+    "member": "logs/formal/F_202/course_1000.json",
+    "bytes": 618,
+    "sha256": "72deebc9a72a26dc0278f6a0b8655d84a8d8bbf02fa3258648589c84d4540583"
+  },
+  {
+    "asset": "go1-F_202-training.tar.gz",
+    "member": "logs/formal/F_202/update_0500.pt",
+    "bytes": 5049991,
+    "sha256": "61171a3b88e10b270f5aab80bc36f793229055b4e05767978ddfa0a3a21f12ba"
+  },
+  {
+    "asset": "go1-F_202-training.tar.gz",
+    "member": "logs/formal/F_202/update_0750.pt",
+    "bytes": 5049991,
+    "sha256": "f261aed9aaf75c5470e05c21c3a4142abc920c6a709d4f54c4e01f55d6e16523"
+  },
+  {
+    "asset": "go1-F_202-training.tar.gz",
+    "member": "logs/formal/F_202/course_0250.json",
+    "bytes": 637,
+    "sha256": "9690bcc956446ba351d5cf32633d1ca6c3c9e403fe0ef90245218b8354c751da"
+  },
+  {
+    "asset": "go1-F_202-training.tar.gz",
+    "member": "logs/formal/F_202/update_1000.pt",
+    "bytes": 5049991,
+    "sha256": "34db1c600393b2398b941db82bcae4b7aa6b3848fc0833650a83138b122f0625"
+  },
+  {
+    "asset": "go1-F_202-training.tar.gz",
+    "member": "logs/formal/F_202/course_0750.json",
+    "bytes": 617,
+    "sha256": "1cc5476c58793cf2ebe989bd9769643461b50737a0f8e5e620108f8c7b1d80e4"
+  },
+  {
+    "asset": "go1-F_202-training.tar.gz",
+    "member": "logs/formal/F_202/course_0500.json",
+    "bytes": 617,
+    "sha256": "66ad2fe6ce423d5bd28b951b8ec21a2268bee2f3cdd9c5c438f434474d7b0c77"
+  },
+  {
+    "asset": "go1-F_202-training.tar.gz",
+    "member": "logs/formal/F_202/model_0.pt",
+    "bytes": 5049151,
+    "sha256": "b9a74eb93e5ed0134242d2f06da5944ce51e3b163d9e8fe8b4d201a98d6b48db"
+  },
+  {
+    "asset": "go1-F_202-training.tar.gz",
+    "member": "logs/formal/F_202/episodes.csv.gz",
+    "bytes": 13872816,
+    "sha256": "4f5aaffa16173cf8703f8ddc7c068b88c511c757a10e1b72ac29c7127e551116"
+  },
+  {
+    "asset": "go1-F_202-training.tar.gz",
+    "member": "logs/formal/F_202/effective_config.json",
+    "bytes": 3231,
+    "sha256": "ac124c1e18a3080b7981c71a6f237d7be5bbeef8976e7d884737f70a9f53ab3c"
+  },
+  {
+    "asset": "go1-F_202-training.tar.gz",
+    "member": "logs/formal/F_202/final_active_episodes.csv",
+    "bytes": 145686,
+    "sha256": "e44ed4ee1e5a71b04e2af688cb658477284a10f342d6b1af4f3b3c6e0cba7685"
+  },
+  {
+    "asset": "go1-F_202-training.tar.gz",
+    "member": "logs/formal/F_202/model_999.pt",
+    "bytes": 5049763,
+    "sha256": "07a5b3f049e3eb13c3281e5f24946a3eee03544b0554c35394d7b2441d5d1c53"
+  },
+  {
+    "asset": "go1-F_202-training.tar.gz",
+    "member": "logs/formal/F_202/events.out.tfevents.1796833365.gpu10.4151584.0",
+    "bytes": 1651204,
+    "sha256": "66251331a98ef92ba3def6eb7f0d2b16ceebb19eb844decb3b318d0d8340b1bd"
+  },
+  {
+    "asset": "go1-F_202-training.tar.gz",
+    "member": "logs/formal/F_202/course_0000.json",
+    "bytes": 647,
+    "sha256": "3280f2ff1f43e506a869c57b78a88dad0fdc99d13fd85d9fc64d84de40a58485"
+  },
+  {
+    "asset": "go1-F_202-training.tar.gz",
+    "member": "logs/formal/F_202/randomization.json",
+    "bytes": 16041,
+    "sha256": "6000f36da83b98012857a2bb18ad8919cddab51b9ac35e5578e013f0080d0193"
+  },
+  {
+    "asset": "go1-F_202-training.tar.gz",
+    "member": "logs/formal/F_202/training.jsonl",
+    "bytes": 639599,
+    "sha256": "6cd7da8f25b5a0f23f780d9901b38c4202a583e258c3f031c1f47999e71f2728"
+  },
+  {
+    "asset": "go1-F_202-training.tar.gz",
+    "member": "logs/formal/F_202/receipt.json",
+    "bytes": 1257,
+    "sha256": "5cbe138a530e32ca20699afd479868783aa47e357a97c71873da9a68b968cef9"
+  },
+  {
+    "asset": "go1-F_202-training.tar.gz",
+    "member": "logs/dispatch/formal/F_202.log",
+    "bytes": 1717313,
+    "sha256": "966a90e6053ac589114e5304c30da02c4d104f175afd896cfbc44f5cba33b99f"
+  },
+  {
+    "asset": "go1-F_303-training.tar.gz",
+    "member": "logs/formal/F_303/update_0000.pt",
+    "bytes": 1686100,
+    "sha256": "430c2514cb5ba55f3d399fe0153112b4809a79d9e8d5f189ea8ccefaf627b9d8"
+  },
+  {
+    "asset": "go1-F_303-training.tar.gz",
+    "member": "logs/formal/F_303/update_0250.pt",
+    "bytes": 5049991,
+    "sha256": "895c4fb883990e7ad1ca9ee99e27b36e02ec5d1b51bbf51bdc866af1cbe79d7c"
+  },
+  {
+    "asset": "go1-F_303-training.tar.gz",
+    "member": "logs/formal/F_303/course_1000.json",
+    "bytes": 618,
+    "sha256": "72deebc9a72a26dc0278f6a0b8655d84a8d8bbf02fa3258648589c84d4540583"
+  },
+  {
+    "asset": "go1-F_303-training.tar.gz",
+    "member": "logs/formal/F_303/update_0500.pt",
+    "bytes": 5049991,
+    "sha256": "fd78163bbd06dab6f764dfeb0e98363c74cf9faf376af4924f62763c17df4fdb"
+  },
+  {
+    "asset": "go1-F_303-training.tar.gz",
+    "member": "logs/formal/F_303/update_0750.pt",
+    "bytes": 5049991,
+    "sha256": "6839a248cdc02b0e928a28d1f49c61a7e44198a93f920675afd5043c90c777b3"
+  },
+  {
+    "asset": "go1-F_303-training.tar.gz",
+    "member": "logs/formal/F_303/course_0250.json",
+    "bytes": 637,
+    "sha256": "9690bcc956446ba351d5cf32633d1ca6c3c9e403fe0ef90245218b8354c751da"
+  },
+  {
+    "asset": "go1-F_303-training.tar.gz",
+    "member": "logs/formal/F_303/update_1000.pt",
+    "bytes": 5049991,
+    "sha256": "19b74ef72074748e48155bc1172ad4e7229268f00554a414067f111b98bff3b1"
+  },
+  {
+    "asset": "go1-F_303-training.tar.gz",
+    "member": "logs/formal/F_303/course_0750.json",
+    "bytes": 617,
+    "sha256": "1cc5476c58793cf2ebe989bd9769643461b50737a0f8e5e620108f8c7b1d80e4"
+  },
+  {
+    "asset": "go1-F_303-training.tar.gz",
+    "member": "logs/formal/F_303/course_0500.json",
+    "bytes": 617,
+    "sha256": "66ad2fe6ce423d5bd28b951b8ec21a2268bee2f3cdd9c5c438f434474d7b0c77"
+  },
+  {
+    "asset": "go1-F_303-training.tar.gz",
+    "member": "logs/formal/F_303/events.out.tfevents.1796833959.gpu10.4155837.0",
+    "bytes": 1651248,
+    "sha256": "0c438fd83ac468a4106ee5e7cb1da4089d5b0f76e4999ebdecd284fcec0da215"
+  },
+  {
+    "asset": "go1-F_303-training.tar.gz",
+    "member": "logs/formal/F_303/model_0.pt",
+    "bytes": 5049151,
+    "sha256": "bae20b09198e40d81c93823fc684d265dc961eddfd57a3e9237233d7d79e9c9b"
+  },
+  {
+    "asset": "go1-F_303-training.tar.gz",
+    "member": "logs/formal/F_303/episodes.csv.gz",
+    "bytes": 17619790,
+    "sha256": "c0afc8fcd6f2a3e3cfaed815072ad1c593aa244d77bc39af4aefce8a5d5cd399"
+  },
+  {
+    "asset": "go1-F_303-training.tar.gz",
+    "member": "logs/formal/F_303/effective_config.json",
+    "bytes": 3231,
+    "sha256": "fdce9d599632145be5602bad5d443e854aa0da8bb7c4f79ffcbbeb1db13414ae"
+  },
+  {
+    "asset": "go1-F_303-training.tar.gz",
+    "member": "logs/formal/F_303/final_active_episodes.csv",
+    "bytes": 145654,
+    "sha256": "fe64c15b1ce9aeac18022c81e31009d779c2b80db20dbcaa3c02eecffa819121"
+  },
+  {
+    "asset": "go1-F_303-training.tar.gz",
+    "member": "logs/formal/F_303/model_999.pt",
+    "bytes": 5049763,
+    "sha256": "172d91b8de0e216737d4662486204ff8a3b977018edb7b32050ebb35fa3d6413"
+  },
+  {
+    "asset": "go1-F_303-training.tar.gz",
+    "member": "logs/formal/F_303/course_0000.json",
+    "bytes": 647,
+    "sha256": "3280f2ff1f43e506a869c57b78a88dad0fdc99d13fd85d9fc64d84de40a58485"
+  },
+  {
+    "asset": "go1-F_303-training.tar.gz",
+    "member": "logs/formal/F_303/randomization.json",
+    "bytes": 16046,
+    "sha256": "def73b6e8192d858588b137e2549294f3e48aa9192445546e0a221b2fb7f8337"
+  },
+  {
+    "asset": "go1-F_303-training.tar.gz",
+    "member": "logs/formal/F_303/training.jsonl",
+    "bytes": 639848,
+    "sha256": "2e98631be1407905c42814d4075eacfae96f0584c0e15ad94599ef9c49a7fd41"
+  },
+  {
+    "asset": "go1-F_303-training.tar.gz",
+    "member": "logs/formal/F_303/receipt.json",
+    "bytes": 1256,
+    "sha256": "5bf8412a0a166ab9a96d32e509f63a129855708f2bb47d22a8c929a1de6de8b1"
+  },
+  {
+    "asset": "go1-F_303-training.tar.gz",
+    "member": "logs/dispatch/formal/F_303.log",
+    "bytes": 1716761,
+    "sha256": "406ca2e8d3f7706cebe850b33ef4456a47eb89941813ff5ddc2ac4680b688e26"
+  },
+  {
+    "asset": "go1-G-R_101-training.tar.gz",
+    "member": "logs/formal/G-R_101/update_0000.pt",
+    "bytes": 1686100,
+    "sha256": "8a4d7423a30b4611592478707b0b79a57474de1445071e0f330ffee1d6e10fae"
+  },
+  {
+    "asset": "go1-G-R_101-training.tar.gz",
+    "member": "logs/formal/G-R_101/update_0250.pt",
+    "bytes": 5049991,
+    "sha256": "6377b074393b6b8f9a6348c6a6db301ea712db87cc7ff6de8d31af441352c689"
+  },
+  {
+    "asset": "go1-G-R_101-training.tar.gz",
+    "member": "logs/formal/G-R_101/course_1000.json",
+    "bytes": 636,
+    "sha256": "071ac4b938bebaaf9073a4060a58137567b5ad43be9fdde6fd8cccf561af13c3"
+  },
+  {
+    "asset": "go1-G-R_101-training.tar.gz",
+    "member": "logs/formal/G-R_101/update_0500.pt",
+    "bytes": 5049991,
+    "sha256": "c74d32dc29417659dd4d627852bd0a32b1ec546736609d30e2885c49ea104d03"
+  },
+  {
+    "asset": "go1-G-R_101-training.tar.gz",
+    "member": "logs/formal/G-R_101/update_0750.pt",
+    "bytes": 5049991,
+    "sha256": "09cc4677d48883830b989446bc5467a66ef9ebfa2e16924a27669b542021f869"
+  },
+  {
+    "asset": "go1-G-R_101-training.tar.gz",
+    "member": "logs/formal/G-R_101/course_0250.json",
+    "bytes": 643,
+    "sha256": "056089ef7c43563e2e061d6b077b5b166245a65dadc693dea72afbb7d89f0541"
+  },
+  {
+    "asset": "go1-G-R_101-training.tar.gz",
+    "member": "logs/formal/G-R_101/update_1000.pt",
+    "bytes": 5049991,
+    "sha256": "452c4aca66a1484084c88054d16fe33f05ddf3522b73a16fecf2983c557f5cd6"
+  },
+  {
+    "asset": "go1-G-R_101-training.tar.gz",
+    "member": "logs/formal/G-R_101/course_0750.json",
+    "bytes": 636,
+    "sha256": "b606174a4b671c98faf65d07d9c7572f900af517625dd293397af636aec7c2cf"
+  },
+  {
+    "asset": "go1-G-R_101-training.tar.gz",
+    "member": "logs/formal/G-R_101/course_0500.json",
+    "bytes": 638,
+    "sha256": "077938490162d08d7f179111ffc525cd07617a359f232825a7145a12e036350e"
+  },
+  {
+    "asset": "go1-G-R_101-training.tar.gz",
+    "member": "logs/formal/G-R_101/model_0.pt",
+    "bytes": 5049151,
+    "sha256": "847a02731ff9789273b845c69f9a7f3e3ebb9848d5e4540156147f9d1527fd11"
+  },
+  {
+    "asset": "go1-G-R_101-training.tar.gz",
+    "member": "logs/formal/G-R_101/episodes.csv.gz",
+    "bytes": 20025787,
+    "sha256": "d2ddce77e686cface7ec7b4cf118eefd6290369e1f66c76357d49e4746612c4b"
+  },
+  {
+    "asset": "go1-G-R_101-training.tar.gz",
+    "member": "logs/formal/G-R_101/effective_config.json",
+    "bytes": 3231,
+    "sha256": "8a7932af9e2858ceb23db7eb453b2e13673d4acdd50819d8be6c974fab4f4e87"
+  },
+  {
+    "asset": "go1-G-R_101-training.tar.gz",
+    "member": "logs/formal/G-R_101/final_active_episodes.csv",
+    "bytes": 147580,
+    "sha256": "3dac1e5157adb1989c4a65902978e1278dbe4ff5d2bec46eed23589efe7331d8"
+  },
+  {
+    "asset": "go1-G-R_101-training.tar.gz",
+    "member": "logs/formal/G-R_101/model_999.pt",
+    "bytes": 5049763,
+    "sha256": "f6f199ffe84a60d6bb45c1f59b63224d5df72c318253e0f9fc402f449eff04f9"
+  },
+  {
+    "asset": "go1-G-R_101-training.tar.gz",
+    "member": "logs/formal/G-R_101/events.out.tfevents.1796832747.gpu10.4146335.0",
+    "bytes": 1651202,
+    "sha256": "f3528efcdc84f91c6bb90be2f7639e25235611dd45fee57ab0d53a805f52b9a5"
+  },
+  {
+    "asset": "go1-G-R_101-training.tar.gz",
+    "member": "logs/formal/G-R_101/course_0000.json",
+    "bytes": 649,
+    "sha256": "b3cc27af84099e724cacf6367f06c8582c6e1bf8b886e70254c60ad21e373d3c"
+  },
+  {
+    "asset": "go1-G-R_101-training.tar.gz",
+    "member": "logs/formal/G-R_101/randomization.json",
+    "bytes": 16044,
+    "sha256": "8ab3af717e8f60a12296fe320a4a9b29f00653bbc68e0cfe2bdf5cdc58b9362b"
+  },
+  {
+    "asset": "go1-G-R_101-training.tar.gz",
+    "member": "logs/formal/G-R_101/training.jsonl",
+    "bytes": 647477,
+    "sha256": "b354324b67554260793cdf8d23ff49c0ca657a4bbc0c79166ee69f5f05522ab6"
+  },
+  {
+    "asset": "go1-G-R_101-training.tar.gz",
+    "member": "logs/formal/G-R_101/receipt.json",
+    "bytes": 1258,
+    "sha256": "d0433516deb2079f5ed99a7e521baedfefd3f5161d3225ebf462b142d6f0b9ed"
+  },
+  {
+    "asset": "go1-G-R_101-training.tar.gz",
+    "member": "logs/dispatch/formal/G-R_101.log",
+    "bytes": 1715799,
+    "sha256": "ae6ab80e2f7db76b4a1590601345b6a335cb8dcdedc380c57910f2600c950525"
+  },
+  {
+    "asset": "go1-G-R_202-training.tar.gz",
+    "member": "logs/formal/G-R_202/update_0000.pt",
+    "bytes": 1686100,
+    "sha256": "1a35a81ebb1f6a8b43ea29094061aea438119369700dcdc80dc064d9f1cf6fbe"
+  },
+  {
+    "asset": "go1-G-R_202-training.tar.gz",
+    "member": "logs/formal/G-R_202/events.out.tfevents.1796833346.gpu10.4150830.0",
+    "bytes": 1651252,
+    "sha256": "236e498bbf4b1f9a8c1e85ad973be4e8586c92e603252966d5b0be6146ba53f2"
+  },
+  {
+    "asset": "go1-G-R_202-training.tar.gz",
+    "member": "logs/formal/G-R_202/update_0250.pt",
+    "bytes": 5049991,
+    "sha256": "9c212c1c97fbf3e9aa1a63318ba135672b5e1cf5bee6fffdd0e2df67593ad279"
+  },
+  {
+    "asset": "go1-G-R_202-training.tar.gz",
+    "member": "logs/formal/G-R_202/course_1000.json",
+    "bytes": 626,
+    "sha256": "ad389df8c03ccb074068e545d42170a78b90fe59557a4909fc7be8ca87e033c8"
+  },
+  {
+    "asset": "go1-G-R_202-training.tar.gz",
+    "member": "logs/formal/G-R_202/update_0500.pt",
+    "bytes": 5049991,
+    "sha256": "ea3d191f1edef04bd0fa7b21e838b4718024f13099ea1011291aed9062c6a7a3"
+  },
+  {
+    "asset": "go1-G-R_202-training.tar.gz",
+    "member": "logs/formal/G-R_202/update_0750.pt",
+    "bytes": 5049991,
+    "sha256": "54e040ad9a00505cf36b74a575321b22ce622f339637c6ae0f581ef9467828cd"
+  },
+  {
+    "asset": "go1-G-R_202-training.tar.gz",
+    "member": "logs/formal/G-R_202/course_0250.json",
+    "bytes": 641,
+    "sha256": "1a560e20a4cd53003caf6c8b998a7853e089fa361333c807e05ce1e284a295aa"
+  },
+  {
+    "asset": "go1-G-R_202-training.tar.gz",
+    "member": "logs/formal/G-R_202/update_1000.pt",
+    "bytes": 5049991,
+    "sha256": "8d763eb853bc641221fa2c0a6dd416441ba27c7f3f4a6bdbe3a419d5c47a6f04"
+  },
+  {
+    "asset": "go1-G-R_202-training.tar.gz",
+    "member": "logs/formal/G-R_202/course_0750.json",
+    "bytes": 630,
+    "sha256": "1623995a8918f9df359a646a2cc256d9edc4182e2a1a6d0a4f96ec2fb6aa2c83"
+  },
+  {
+    "asset": "go1-G-R_202-training.tar.gz",
+    "member": "logs/formal/G-R_202/course_0500.json",
+    "bytes": 635,
+    "sha256": "6cebeb9a97ece63b0a43370ca81dc41ae9c02a085f9c646c87418eb075e373cb"
+  },
+  {
+    "asset": "go1-G-R_202-training.tar.gz",
+    "member": "logs/formal/G-R_202/model_0.pt",
+    "bytes": 5049151,
+    "sha256": "a0cf68fbfbc0d4c699d609a4ebc501f015162850e07cc934854d84780ecafdd2"
+  },
+  {
+    "asset": "go1-G-R_202-training.tar.gz",
+    "member": "logs/formal/G-R_202/episodes.csv.gz",
+    "bytes": 12384244,
+    "sha256": "db1588c8a26649ffe2cf3851da3f11339e949510bbe6eb3a663a94ff7bb11391"
+  },
+  {
+    "asset": "go1-G-R_202-training.tar.gz",
+    "member": "logs/formal/G-R_202/effective_config.json",
+    "bytes": 3231,
+    "sha256": "89230e6c1c356085c185a80ba37fe4e89f7e68cb15bfdf305ba97ee565fbafb8"
+  },
+  {
+    "asset": "go1-G-R_202-training.tar.gz",
+    "member": "logs/formal/G-R_202/final_active_episodes.csv",
+    "bytes": 146404,
+    "sha256": "3c312c8e1519889734407bff6c7298321da75b43784659dbce6b323cdceda830"
+  },
+  {
+    "asset": "go1-G-R_202-training.tar.gz",
+    "member": "logs/formal/G-R_202/model_999.pt",
+    "bytes": 5049763,
+    "sha256": "6b6b5a4d68e20354691e5302cace3565def0b7159f169f5b474d0fb3eb0eb896"
+  },
+  {
+    "asset": "go1-G-R_202-training.tar.gz",
+    "member": "logs/formal/G-R_202/course_0000.json",
+    "bytes": 649,
+    "sha256": "b3cc27af84099e724cacf6367f06c8582c6e1bf8b886e70254c60ad21e373d3c"
+  },
+  {
+    "asset": "go1-G-R_202-training.tar.gz",
+    "member": "logs/formal/G-R_202/randomization.json",
+    "bytes": 16041,
+    "sha256": "6000f36da83b98012857a2bb18ad8919cddab51b9ac35e5578e013f0080d0193"
+  },
+  {
+    "asset": "go1-G-R_202-training.tar.gz",
+    "member": "logs/formal/G-R_202/training.jsonl",
+    "bytes": 643027,
+    "sha256": "1b359230069485baaaeef62ea278d18fc1868c88fc45024aaea778714e2a417a"
+  },
+  {
+    "asset": "go1-G-R_202-training.tar.gz",
+    "member": "logs/formal/G-R_202/receipt.json",
+    "bytes": 1259,
+    "sha256": "33c7389d84ea60c34b2d7f351aa7f2605c292e3d9f81d8a7ad34fb09b9073042"
+  },
+  {
+    "asset": "go1-G-R_202-training.tar.gz",
+    "member": "logs/dispatch/formal/G-R_202.log",
+    "bytes": 1715528,
+    "sha256": "16d04cc128e6c4cb36053259319348f781e9d2105b409bc2e19fe8427f06e149"
+  },
+  {
+    "asset": "go1-G-R_303-training.tar.gz",
+    "member": "logs/formal/G-R_303/events.out.tfevents.1796833972.gpu10.4156583.0",
+    "bytes": 1651250,
+    "sha256": "32dbeb6e790efe217e16e7d6ba7baa990d5b16bb3d51ebb34b7b96ddb3f38625"
+  },
+  {
+    "asset": "go1-G-R_303-training.tar.gz",
+    "member": "logs/formal/G-R_303/update_0000.pt",
+    "bytes": 1686100,
+    "sha256": "dded3a8d0b3fdd730f11647a69c1dcebd0ca429e3914227e477c3a403dfefb10"
+  },
+  {
+    "asset": "go1-G-R_303-training.tar.gz",
+    "member": "logs/formal/G-R_303/update_0250.pt",
+    "bytes": 5049991,
+    "sha256": "b4693f1615899978f21722e36b73580d49e35c6115e5febd28c4974eed0570e5"
+  },
+  {
+    "asset": "go1-G-R_303-training.tar.gz",
+    "member": "logs/formal/G-R_303/course_1000.json",
+    "bytes": 620,
+    "sha256": "426099af136ff226e0f977bc83efbae5b2c997fc7af0829de78f281b2e0d9ddf"
+  },
+  {
+    "asset": "go1-G-R_303-training.tar.gz",
+    "member": "logs/formal/G-R_303/update_0500.pt",
+    "bytes": 5049991,
+    "sha256": "959a9e728b15a0a1162c601af0d99cafbf3652b4fdfb3aa8a465bbecc29fec35"
+  },
+  {
+    "asset": "go1-G-R_303-training.tar.gz",
+    "member": "logs/formal/G-R_303/update_0750.pt",
+    "bytes": 5049991,
+    "sha256": "8c0d28d6e5abb70d1212f0b8961d5ae6287a7e1aca73c2261347864640768fe1"
+  },
+  {
+    "asset": "go1-G-R_303-training.tar.gz",
+    "member": "logs/formal/G-R_303/course_0250.json",
+    "bytes": 643,
+    "sha256": "056089ef7c43563e2e061d6b077b5b166245a65dadc693dea72afbb7d89f0541"
+  },
+  {
+    "asset": "go1-G-R_303-training.tar.gz",
+    "member": "logs/formal/G-R_303/update_1000.pt",
+    "bytes": 5049991,
+    "sha256": "3441a4f751239119bfc455a79ed6846be2a6aedba0e0e34ba7587a0a6a239463"
+  },
+  {
+    "asset": "go1-G-R_303-training.tar.gz",
+    "member": "logs/formal/G-R_303/course_0750.json",
+    "bytes": 624,
+    "sha256": "e20a263ee90040ed700dd37f7fe478597de052bb21c7dfeb2839a56269707a6a"
+  },
+  {
+    "asset": "go1-G-R_303-training.tar.gz",
+    "member": "logs/formal/G-R_303/course_0500.json",
+    "bytes": 636,
+    "sha256": "c350becb905432a0ccb20ab375a23a45923fad9906d77c1b5885aff887552136"
+  },
+  {
+    "asset": "go1-G-R_303-training.tar.gz",
+    "member": "logs/formal/G-R_303/model_0.pt",
+    "bytes": 5049151,
+    "sha256": "0873a40d6cf19b654e82e9be81359e57bb4c40b5ec54def409175f35ec9201df"
+  },
+  {
+    "asset": "go1-G-R_303-training.tar.gz",
+    "member": "logs/formal/G-R_303/episodes.csv.gz",
+    "bytes": 15214033,
+    "sha256": "95cc6e985cfb0a2c728d7dabff51fa0f09b47a66c1017b1727affc75a10d17f3"
+  },
+  {
+    "asset": "go1-G-R_303-training.tar.gz",
+    "member": "logs/formal/G-R_303/effective_config.json",
+    "bytes": 3231,
+    "sha256": "3d97791b5ac3ff9235f58a1aaa9cfd41421a2a4e329b0554507e063a41e98685"
+  },
+  {
+    "asset": "go1-G-R_303-training.tar.gz",
+    "member": "logs/formal/G-R_303/final_active_episodes.csv",
+    "bytes": 145411,
+    "sha256": "b8c6b37afd1e4087c02dd9fffa2d0ca81f89061f6e2ebacb5f419388cbacc889"
+  },
+  {
+    "asset": "go1-G-R_303-training.tar.gz",
+    "member": "logs/formal/G-R_303/model_999.pt",
+    "bytes": 5049763,
+    "sha256": "43b01126a3ec4c18cd954bacde2d6c80dd57a23ed53ef48d8af05b5e3fb29526"
+  },
+  {
+    "asset": "go1-G-R_303-training.tar.gz",
+    "member": "logs/formal/G-R_303/course_0000.json",
+    "bytes": 649,
+    "sha256": "b3cc27af84099e724cacf6367f06c8582c6e1bf8b886e70254c60ad21e373d3c"
+  },
+  {
+    "asset": "go1-G-R_303-training.tar.gz",
+    "member": "logs/formal/G-R_303/randomization.json",
+    "bytes": 16046,
+    "sha256": "def73b6e8192d858588b137e2549294f3e48aa9192445546e0a221b2fb7f8337"
+  },
+  {
+    "asset": "go1-G-R_303-training.tar.gz",
+    "member": "logs/formal/G-R_303/training.jsonl",
+    "bytes": 641297,
+    "sha256": "52817850a04130033cff7a7595aa24d1923ad24b22dca08c271c410231e8cabf"
+  },
+  {
+    "asset": "go1-G-R_303-training.tar.gz",
+    "member": "logs/formal/G-R_303/receipt.json",
+    "bytes": 1258,
+    "sha256": "92594ded1ce54226d0e2c5104f1a23903d88a52714aa84c57dc3dc06df4d96b9"
+  },
+  {
+    "asset": "go1-G-R_303-training.tar.gz",
+    "member": "logs/dispatch/formal/G-R_303.log",
+    "bytes": 1716031,
+    "sha256": "56439082dff5d8d69d32410ba5ac75afe84c17178408dcd466a56967eafe51bf"
+  },
+  {
+    "asset": "go1-G_101-training.tar.gz",
+    "member": "logs/formal/G_101/update_0000.pt",
+    "bytes": 1686100,
+    "sha256": "2daaa35cf8355fef167fd187e5185f12eee6b7fd4a4645339cb83ce8ddbf01e6"
+  },
+  {
+    "asset": "go1-G_101-training.tar.gz",
+    "member": "logs/formal/G_101/update_0250.pt",
+    "bytes": 5049991,
+    "sha256": "5e416a6c63a023bd1cdb81c6dafaeb8dcaa4d9587b93524389e4c84996362293"
+  },
+  {
+    "asset": "go1-G_101-training.tar.gz",
+    "member": "logs/formal/G_101/course_1000.json",
+    "bytes": 618,
+    "sha256": "ca3474cf02b7ef128b2df74bad9217bb41e247aee19275718b8446b253cc80e5"
+  },
+  {
+    "asset": "go1-G_101-training.tar.gz",
+    "member": "logs/formal/G_101/update_0500.pt",
+    "bytes": 5049991,
+    "sha256": "dfff4baf6e44171bddd169c63cd8847fd249ab29f1decbfd0b76c8dfe7abc8b4"
+  },
+  {
+    "asset": "go1-G_101-training.tar.gz",
+    "member": "logs/formal/G_101/update_0750.pt",
+    "bytes": 5049991,
+    "sha256": "2ff6a0a17c5abd8c52722debd176237c4adb0999f923713edc4abdac3c963f27"
+  },
+  {
+    "asset": "go1-G_101-training.tar.gz",
+    "member": "logs/formal/G_101/course_0250.json",
+    "bytes": 641,
+    "sha256": "c47bdebcecabc1b1a07354388ba846dab180b83f820c1429245c01e35def50d7"
+  },
+  {
+    "asset": "go1-G_101-training.tar.gz",
+    "member": "logs/formal/G_101/update_1000.pt",
+    "bytes": 5049991,
+    "sha256": "d3b4d7e818fa38b55042ff46fd363e1824a0578e3439f4eb096b43e1ff0240b9"
+  },
+  {
+    "asset": "go1-G_101-training.tar.gz",
+    "member": "logs/formal/G_101/course_0750.json",
+    "bytes": 623,
+    "sha256": "d2c4e87214fecd91aadd660225a5376f588555f600e7c0bf8eb1226f764e7c17"
+  },
+  {
+    "asset": "go1-G_101-training.tar.gz",
+    "member": "logs/formal/G_101/course_0500.json",
+    "bytes": 625,
+    "sha256": "04acf96ceed1c0bd8cc05c20d681b755f1dfad0764e4ec3abff5ef8d00396264"
+  },
+  {
+    "asset": "go1-G_101-training.tar.gz",
+    "member": "logs/formal/G_101/model_0.pt",
+    "bytes": 5049151,
+    "sha256": "fde8d3540f04b4f017ea58559a6eb1a84d54f9b695de508ab05c9793c9ad28f4"
+  },
+  {
+    "asset": "go1-G_101-training.tar.gz",
+    "member": "logs/formal/G_101/episodes.csv.gz",
+    "bytes": 25915244,
+    "sha256": "b05055f65874fbd117f17146c9f80b046d7e02cbe180869a5252c603b53a86d7"
+  },
+  {
+    "asset": "go1-G_101-training.tar.gz",
+    "member": "logs/formal/G_101/effective_config.json",
+    "bytes": 3231,
+    "sha256": "1de2cc31b8862bd9f5c0a71d1e755767d41aacfe0721d259b266e6c8429ee1e8"
+  },
+  {
+    "asset": "go1-G_101-training.tar.gz",
+    "member": "logs/formal/G_101/final_active_episodes.csv",
+    "bytes": 145522,
+    "sha256": "ac391c1d0c2f87f2fca527908db2f45bafc9256ec927272b4d194c995a0592bd"
+  },
+  {
+    "asset": "go1-G_101-training.tar.gz",
+    "member": "logs/formal/G_101/model_999.pt",
+    "bytes": 5049763,
+    "sha256": "da0d8c824c34f639aa81623a253395f95911f3955429dafec724e68aff2e42c2"
+  },
+  {
+    "asset": "go1-G_101-training.tar.gz",
+    "member": "logs/formal/G_101/events.out.tfevents.1796832746.gpu10.4146334.0",
+    "bytes": 1651252,
+    "sha256": "90c3253e1c8abf2abe077163c18f934fe7f0cf9da75c619339d5501c9700e91f"
+  },
+  {
+    "asset": "go1-G_101-training.tar.gz",
+    "member": "logs/formal/G_101/course_0000.json",
+    "bytes": 647,
+    "sha256": "bf602e7b88c361692e060c1b83a341cfbe4219bcf696dd0b68bc2703e05bcdb3"
+  },
+  {
+    "asset": "go1-G_101-training.tar.gz",
+    "member": "logs/formal/G_101/randomization.json",
+    "bytes": 16044,
+    "sha256": "8ab3af717e8f60a12296fe320a4a9b29f00653bbc68e0cfe2bdf5cdc58b9362b"
+  },
+  {
+    "asset": "go1-G_101-training.tar.gz",
+    "member": "logs/formal/G_101/training.jsonl",
+    "bytes": 640067,
+    "sha256": "670870a54ce03be79ae9d3b48535490824c880243e7947f2cfd979fff9c3762e"
+  },
+  {
+    "asset": "go1-G_101-training.tar.gz",
+    "member": "logs/formal/G_101/receipt.json",
+    "bytes": 1256,
+    "sha256": "19c06e5804ef78a12572256471f8fbdda20fa6a5ce53a930a55197e95802d38f"
+  },
+  {
+    "asset": "go1-G_101-training.tar.gz",
+    "member": "logs/dispatch/formal/G_101.log",
+    "bytes": 1716625,
+    "sha256": "a70522e36959c3dfc74b840a764f013433605d96fde3742cdabc8cc67c416701"
+  },
+  {
+    "asset": "go1-G_202-training.tar.gz",
+    "member": "logs/formal/G_202/update_0000.pt",
+    "bytes": 1686100,
+    "sha256": "66942558fd8d919fd19df00043a73671c3cca4f7a3d3f6083dede1c7ff7976a3"
+  },
+  {
+    "asset": "go1-G_202-training.tar.gz",
+    "member": "logs/formal/G_202/update_0250.pt",
+    "bytes": 5049991,
+    "sha256": "30ea6d722af0363070e7f652c7fc7651b8306fcb89d437bb964b7933b6eaf193"
+  },
+  {
+    "asset": "go1-G_202-training.tar.gz",
+    "member": "logs/formal/G_202/course_1000.json",
+    "bytes": 624,
+    "sha256": "beb4a52a4ddbc698f9db1862e1f79b8adb66c3e35ffb4025cac1b25ed85b6caf"
+  },
+  {
+    "asset": "go1-G_202-training.tar.gz",
+    "member": "logs/formal/G_202/update_0500.pt",
+    "bytes": 5049991,
+    "sha256": "253bf22b44afb504dec9e41d97baaf22814039a8ab1872aaa0dc7d940cf58bc3"
+  },
+  {
+    "asset": "go1-G_202-training.tar.gz",
+    "member": "logs/formal/G_202/update_0750.pt",
+    "bytes": 5049991,
+    "sha256": "9c6303ef69f7a5291b4e547bdb4095b7c30e771072e86a6d4167957f7a092fff"
+  },
+  {
+    "asset": "go1-G_202-training.tar.gz",
+    "member": "logs/formal/G_202/events.out.tfevents.1796833357.gpu10.4151274.0",
+    "bytes": 1651256,
+    "sha256": "106e36059bba8dad7dc7f5779b83990d5d95b67c03a44856b6324cb3ae8bd450"
+  },
+  {
+    "asset": "go1-G_202-training.tar.gz",
+    "member": "logs/formal/G_202/course_0250.json",
+    "bytes": 639,
+    "sha256": "8c45a886a2a223f4e8ec0f93ec95c4b9f7d884a92436f50734a056d27a1ac097"
+  },
+  {
+    "asset": "go1-G_202-training.tar.gz",
+    "member": "logs/formal/G_202/update_1000.pt",
+    "bytes": 5049991,
+    "sha256": "a912ccce1e5d35b14c8b1a17ba622318cc129540efa6159ac98f6543be251bb1"
+  },
+  {
+    "asset": "go1-G_202-training.tar.gz",
+    "member": "logs/formal/G_202/course_0750.json",
+    "bytes": 623,
+    "sha256": "50ee06b9c2fde9ef1e0780b748b1dbb872f8b37fef8c09ec93066e5ba9a11557"
+  },
+  {
+    "asset": "go1-G_202-training.tar.gz",
+    "member": "logs/formal/G_202/course_0500.json",
+    "bytes": 625,
+    "sha256": "37d530e69385532eef9b82276b5ace233cbdc50bbe851d40400931de1b20be9d"
+  },
+  {
+    "asset": "go1-G_202-training.tar.gz",
+    "member": "logs/formal/G_202/model_0.pt",
+    "bytes": 5049151,
+    "sha256": "424679c4f955ec1023d0669c9e4763e29760fccef7034915c72107041c1312e5"
+  },
+  {
+    "asset": "go1-G_202-training.tar.gz",
+    "member": "logs/formal/G_202/episodes.csv.gz",
+    "bytes": 13665298,
+    "sha256": "b84d847945d459f54f26cd0870b700607f08f090d2371bcbe0e7fd9388b27409"
+  },
+  {
+    "asset": "go1-G_202-training.tar.gz",
+    "member": "logs/formal/G_202/effective_config.json",
+    "bytes": 3231,
+    "sha256": "1f303fa460935e41929202ad04aa9d6bad6e26b94553ead050164c3e6cebd9f3"
+  },
+  {
+    "asset": "go1-G_202-training.tar.gz",
+    "member": "logs/formal/G_202/final_active_episodes.csv",
+    "bytes": 146294,
+    "sha256": "7cd3acf169e7dca668022e02909cd121220ae081dd3b8d961b56a3642c80cca5"
+  },
+  {
+    "asset": "go1-G_202-training.tar.gz",
+    "member": "logs/formal/G_202/model_999.pt",
+    "bytes": 5049763,
+    "sha256": "48b675f9feac46971c8a6a73da75d639059eb34c97410bb519e3e19981524a55"
+  },
+  {
+    "asset": "go1-G_202-training.tar.gz",
+    "member": "logs/formal/G_202/course_0000.json",
+    "bytes": 647,
+    "sha256": "bf602e7b88c361692e060c1b83a341cfbe4219bcf696dd0b68bc2703e05bcdb3"
+  },
+  {
+    "asset": "go1-G_202-training.tar.gz",
+    "member": "logs/formal/G_202/randomization.json",
+    "bytes": 16041,
+    "sha256": "6000f36da83b98012857a2bb18ad8919cddab51b9ac35e5578e013f0080d0193"
+  },
+  {
+    "asset": "go1-G_202-training.tar.gz",
+    "member": "logs/formal/G_202/training.jsonl",
+    "bytes": 639646,
+    "sha256": "d4016953f3c654bdaec160fc33126bb93cdddc871c379c9e9a2bbf892c7c8281"
+  },
+  {
+    "asset": "go1-G_202-training.tar.gz",
+    "member": "logs/formal/G_202/receipt.json",
+    "bytes": 1257,
+    "sha256": "821125e54be8149949a4a601e72c99aa899d14903c16231b549696d1a649ded0"
+  },
+  {
+    "asset": "go1-G_202-training.tar.gz",
+    "member": "logs/dispatch/formal/G_202.log",
+    "bytes": 1716556,
+    "sha256": "4aa44a4abe23511999b3bec90290f50dca730078b2894fd7cca8f6076857992f"
+  },
+  {
+    "asset": "go1-G_303-training.tar.gz",
+    "member": "logs/formal/G_303/update_0000.pt",
+    "bytes": 1686100,
+    "sha256": "4a3e7e1fd8024fc5d505971c8da8f86a81207d262b0271db9c120a51d8dca752"
+  },
+  {
+    "asset": "go1-G_303-training.tar.gz",
+    "member": "logs/formal/G_303/update_0250.pt",
+    "bytes": 5049991,
+    "sha256": "16fd3c41e5670cfc0b076e64219cea5863c0a2bed7a5757f0d76217300960ab6"
+  },
+  {
+    "asset": "go1-G_303-training.tar.gz",
+    "member": "logs/formal/G_303/course_1000.json",
+    "bytes": 631,
+    "sha256": "b7abb09cb04693f6174b267f0bf0849975707b51dc2ee58510ab1f5ecfbb84d5"
+  },
+  {
+    "asset": "go1-G_303-training.tar.gz",
+    "member": "logs/formal/G_303/events.out.tfevents.1796833986.gpu10.4156846.0",
+    "bytes": 1651260,
+    "sha256": "f3b8a772752ebea10fccd9fbcd591e6496b69dcc01a026925fbba7503c41439e"
+  },
+  {
+    "asset": "go1-G_303-training.tar.gz",
+    "member": "logs/formal/G_303/update_0500.pt",
+    "bytes": 5049991,
+    "sha256": "4106c6f1274f0e2f0968079aec06bbce08df16dbea9cf879ac10f13c28fec5cd"
+  },
+  {
+    "asset": "go1-G_303-training.tar.gz",
+    "member": "logs/formal/G_303/update_0750.pt",
+    "bytes": 5049991,
+    "sha256": "f21ef352dd69c8a1ee003185e25faafd030d7b815c057e48f20587124b5580d4"
+  },
+  {
+    "asset": "go1-G_303-training.tar.gz",
+    "member": "logs/formal/G_303/course_0250.json",
+    "bytes": 641,
+    "sha256": "c47bdebcecabc1b1a07354388ba846dab180b83f820c1429245c01e35def50d7"
+  },
+  {
+    "asset": "go1-G_303-training.tar.gz",
+    "member": "logs/formal/G_303/update_1000.pt",
+    "bytes": 5049991,
+    "sha256": "eb22dc9ddfb569a317b2ce45d920f3288734d21b150bad5af86aa7d06ba62749"
+  },
+  {
+    "asset": "go1-G_303-training.tar.gz",
+    "member": "logs/formal/G_303/course_0750.json",
+    "bytes": 635,
+    "sha256": "2846eb2a8cb7756e852dc96904d1fa7756fff6311e4391793abefcac83919701"
+  },
+  {
+    "asset": "go1-G_303-training.tar.gz",
+    "member": "logs/formal/G_303/course_0500.json",
+    "bytes": 635,
+    "sha256": "421973651fa473539b6fdedafcec95406650cf09f0509abe571e80b71830f19b"
+  },
+  {
+    "asset": "go1-G_303-training.tar.gz",
+    "member": "logs/formal/G_303/model_0.pt",
+    "bytes": 5049151,
+    "sha256": "aabaff8e1c4622e4e956515de81e328e207a8d2938644dc41d407618a3a0e05a"
+  },
+  {
+    "asset": "go1-G_303-training.tar.gz",
+    "member": "logs/formal/G_303/episodes.csv.gz",
+    "bytes": 17466677,
+    "sha256": "2f8b11d6dbaf0cfc1dbef786336fd0f41fada97033bfc79ff855660cfc0f5beb"
+  },
+  {
+    "asset": "go1-G_303-training.tar.gz",
+    "member": "logs/formal/G_303/effective_config.json",
+    "bytes": 3231,
+    "sha256": "281d18dc66b4bd2e25302532799e3ac4037a3f80bbb978c0db425107f99cd26b"
+  },
+  {
+    "asset": "go1-G_303-training.tar.gz",
+    "member": "logs/formal/G_303/final_active_episodes.csv",
+    "bytes": 145575,
+    "sha256": "85e019ee6c5f8232eac71b031b0ec132d0e77d31576e130b2620e44eb83b1257"
+  },
+  {
+    "asset": "go1-G_303-training.tar.gz",
+    "member": "logs/formal/G_303/model_999.pt",
+    "bytes": 5049763,
+    "sha256": "e2246eb43fbb2548a340aa375b55ccae89aea6ae913f5d5b032cc16409400f60"
+  },
+  {
+    "asset": "go1-G_303-training.tar.gz",
+    "member": "logs/formal/G_303/course_0000.json",
+    "bytes": 647,
+    "sha256": "bf602e7b88c361692e060c1b83a341cfbe4219bcf696dd0b68bc2703e05bcdb3"
+  },
+  {
+    "asset": "go1-G_303-training.tar.gz",
+    "member": "logs/formal/G_303/randomization.json",
+    "bytes": 16046,
+    "sha256": "def73b6e8192d858588b137e2549294f3e48aa9192445546e0a221b2fb7f8337"
+  },
+  {
+    "asset": "go1-G_303-training.tar.gz",
+    "member": "logs/formal/G_303/training.jsonl",
+    "bytes": 646897,
+    "sha256": "b88e22e66fffc5d7121433b75a1dc570e85a20b4a5d58665bfd402ac02f0e85f"
+  },
+  {
+    "asset": "go1-G_303-training.tar.gz",
+    "member": "logs/formal/G_303/receipt.json",
+    "bytes": 1256,
+    "sha256": "bcabf33792827efe5805dba54c755814d43b12dae8129158888acbfba83f0ff7"
+  },
+  {
+    "asset": "go1-G_303-training.tar.gz",
+    "member": "logs/dispatch/formal/G_303.log",
+    "bytes": 1716305,
+    "sha256": "ef9eaa13de08206b31ea8750ae94ea97ec9bf77db10000a1b4cb0112c89d0e5f"
+  },
+  {
+    "asset": "go1-grid-development.tar.gz",
+    "member": "logs/development/F_9001/update_0000.pt",
+    "bytes": 1686100,
+    "sha256": "3a8e1cdc09d2f9c7e3db9a4889667490ac24f2720b9912dca89975bea87c460e"
+  },
+  {
+    "asset": "go1-grid-development.tar.gz",
+    "member": "logs/development/F_9001/update_0250.pt",
+    "bytes": 5049991,
+    "sha256": "6c80e1f9e590d256db6f510bd275da1c5a36ad00ea7345e2fb95606cb69e7805"
+  },
+  {
+    "asset": "go1-grid-development.tar.gz",
+    "member": "logs/development/F_9001/course_1000.json",
+    "bytes": 618,
+    "sha256": "72deebc9a72a26dc0278f6a0b8655d84a8d8bbf02fa3258648589c84d4540583"
+  },
+  {
+    "asset": "go1-grid-development.tar.gz",
+    "member": "logs/development/F_9001/update_0500.pt",
+    "bytes": 5049991,
+    "sha256": "36a4ce972a14a78aae583ab5ac85411fa7bd883f499b77af9101b789d6432fd1"
+  },
+  {
+    "asset": "go1-grid-development.tar.gz",
+    "member": "logs/development/F_9001/update_0750.pt",
+    "bytes": 5049991,
+    "sha256": "2f7e93657216a2eb27b0e206082507514e7e7424cedd9e739fa0bb47a0bcde46"
+  },
+  {
+    "asset": "go1-grid-development.tar.gz",
+    "member": "logs/development/F_9001/course_0250.json",
+    "bytes": 637,
+    "sha256": "9690bcc956446ba351d5cf32633d1ca6c3c9e403fe0ef90245218b8354c751da"
+  },
+  {
+    "asset": "go1-grid-development.tar.gz",
+    "member": "logs/development/F_9001/update_1000.pt",
+    "bytes": 5049991,
+    "sha256": "a90e02631c74858c7a5b45a001b7aee5a01cab1790e815a822504bf913dc7b56"
+  },
+  {
+    "asset": "go1-grid-development.tar.gz",
+    "member": "logs/development/F_9001/course_0750.json",
+    "bytes": 617,
+    "sha256": "1cc5476c58793cf2ebe989bd9769643461b50737a0f8e5e620108f8c7b1d80e4"
+  },
+  {
+    "asset": "go1-grid-development.tar.gz",
+    "member": "logs/development/F_9001/course_0500.json",
+    "bytes": 617,
+    "sha256": "66ad2fe6ce423d5bd28b951b8ec21a2268bee2f3cdd9c5c438f434474d7b0c77"
+  },
+  {
+    "asset": "go1-grid-development.tar.gz",
+    "member": "logs/development/F_9001/model_0.pt",
+    "bytes": 5049151,
+    "sha256": "56d31ccb093a8405fdcdfbc977bd3c288d602efdcccc1d25dc3d2630b6fb685d"
+  },
+  {
+    "asset": "go1-grid-development.tar.gz",
+    "member": "logs/development/F_9001/episodes.csv.gz",
+    "bytes": 68850066,
+    "sha256": "378af518d8d1c70f104c852e36ad2d32223af195d3e5a49d5f9d60e18abc7b81"
+  },
+  {
+    "asset": "go1-grid-development.tar.gz",
+    "member": "logs/development/F_9001/effective_config.json",
+    "bytes": 3238,
+    "sha256": "59f402661380d0ec183795aad5c351240e50c17d3d248711c6758cbc0eb7ddf9"
+  },
+  {
+    "asset": "go1-grid-development.tar.gz",
+    "member": "logs/development/F_9001/final_active_episodes.csv",
+    "bytes": 145395,
+    "sha256": "0cd3e4093fd18577709020f696f5eca148ebc0e2cdfc66e357e59d77509b71a7"
+  },
+  {
+    "asset": "go1-grid-development.tar.gz",
+    "member": "logs/development/F_9001/model_999.pt",
+    "bytes": 5049763,
+    "sha256": "496c342a1ee6243afc61a989a0a4a51ba1a814f11102c2cd294376e706290ba2"
+  },
+  {
+    "asset": "go1-grid-development.tar.gz",
+    "member": "logs/development/F_9001/course_0000.json",
+    "bytes": 647,
+    "sha256": "3280f2ff1f43e506a869c57b78a88dad0fdc99d13fd85d9fc64d84de40a58485"
+  },
+  {
+    "asset": "go1-grid-development.tar.gz",
+    "member": "logs/development/F_9001/randomization.json",
+    "bytes": 16056,
+    "sha256": "dfed63073dd04dcce6ab25511935cb48575ca0cfcde2082d14c3c453f1ed179a"
+  },
+  {
+    "asset": "go1-grid-development.tar.gz",
+    "member": "logs/development/F_9001/events.out.tfevents.1796831893.gpu10.4140466.0",
+    "bytes": 1651248,
+    "sha256": "67fec2a411b9a934cae0f5b453e7ba965918fb27f41935949c8716b2176f545d"
+  },
+  {
+    "asset": "go1-grid-development.tar.gz",
+    "member": "logs/development/F_9001/training.jsonl",
+    "bytes": 641285,
+    "sha256": "00222dcc17cfd69ad2d05a5b84ff658ac882643c85f9fd93c72b32f229c525e1"
+  },
+  {
+    "asset": "go1-grid-development.tar.gz",
+    "member": "logs/development/F_9001/receipt.json",
+    "bytes": 1262,
+    "sha256": "b96d5b7a25db709cb2bff179c0771f878ffcbb19389cb090fece5b3c29027701"
+  },
+  {
+    "asset": "go1-grid-development.tar.gz",
+    "member": "logs/smoke/G-R_9001/update_0000.pt",
+    "bytes": 1686100,
+    "sha256": "b245ed10ba20d46a2bb3cf42bc82a78bde3205406d613bb44443bd543cb64deb"
+  },
+  {
+    "asset": "go1-grid-development.tar.gz",
+    "member": "logs/smoke/G-R_9001/events.out.tfevents.1796831726.gpu10.4135664.0",
+    "bytes": 4912,
+    "sha256": "e8d702442bd3f10fc68bf88cb74de144f42d8a626ca9bf08d5e4c02bca123dd1"
+  },
+  {
+    "asset": "go1-grid-development.tar.gz",
+    "member": "logs/smoke/G-R_9001/course_0003.json",
+    "bytes": 649,
+    "sha256": "b98f97220e7246b033118729f3c657e917cf01b6f248f2dd6b5c877b21e5a8c5"
+  },
+  {
+    "asset": "go1-grid-development.tar.gz",
+    "member": "logs/smoke/G-R_9001/model_0.pt",
+    "bytes": 5049151,
+    "sha256": "d6e3ec91d696edd600ac8433dbbaf19c1388242b09ba41ff9126c8f0b238624c"
+  },
+  {
+    "asset": "go1-grid-development.tar.gz",
+    "member": "logs/smoke/G-R_9001/episodes.csv.gz",
+    "bytes": 12871,
+    "sha256": "f5b1855e77380c437dedabc8250a07a876ad3d458c91c24bf79ca3eed0fb1e3d"
+  },
+  {
+    "asset": "go1-grid-development.tar.gz",
+    "member": "logs/smoke/G-R_9001/effective_config.json",
+    "bytes": 3227,
+    "sha256": "79a8a4b29c0847b04bb570b8bd7b077385918c8dfaaddb1789fe5c8c5eff3012"
+  },
+  {
+    "asset": "go1-grid-development.tar.gz",
+    "member": "logs/smoke/G-R_9001/course_0000.json",
+    "bytes": 649,
+    "sha256": "b3cc27af84099e724cacf6367f06c8582c6e1bf8b886e70254c60ad21e373d3c"
+  },
+  {
+    "asset": "go1-grid-development.tar.gz",
+    "member": "logs/smoke/G-R_9001/randomization.json",
+    "bytes": 16037,
+    "sha256": "bd60848462f20ce6fc272f2c70d3966afffd10ba13480127fa7665b8a79944be"
+  },
+  {
+    "asset": "go1-grid-development.tar.gz",
+    "member": "logs/smoke/G-R_9001/model_2.pt",
+    "bytes": 5049151,
+    "sha256": "22f842f299a8efe990fb22bb2a583f9c34801efa968c677eae4ab1636fea6c46"
+  },
+  {
+    "asset": "go1-grid-development.tar.gz",
+    "member": "logs/smoke/G-R_9001/update_0003.pt",
+    "bytes": 5049991,
+    "sha256": "4af8ddf0206fd7ffbc6674c51d175906b6c32db0d183727f164822c6e0b4bc99"
+  },
+  {
+    "asset": "go1-grid-development.tar.gz",
+    "member": "logs/smoke/G-R_9001/training.jsonl",
+    "bytes": 1961,
+    "sha256": "5515a1115911d9cd383f7df5c27a2b8ab5d79b0feada96ca705772e20dccaf01"
+  },
+  {
+    "asset": "go1-grid-development.tar.gz",
+    "member": "logs/smoke/G-R_9001/receipt.json",
+    "bytes": 1008,
+    "sha256": "bb120cb67db47090a4bff6c9828bb28cc6b1cdd3c1da559be460efb44c87a54f"
+  },
+  {
+    "asset": "go1-grid-development.tar.gz",
+    "member": "logs/smoke/B_9001/update_0000.pt",
+    "bytes": 1686100,
+    "sha256": "28723898fba1dcfbcf59c7e5d1853e79cc72fc479997597452c7d5522d1d13f0"
+  },
+  {
+    "asset": "go1-grid-development.tar.gz",
+    "member": "logs/smoke/B_9001/course_0003.json",
+    "bytes": 645,
+    "sha256": "8caf7ffd763d01c0639a34a66156e374f125a595cc5be787165871ee4c11e4c0"
+  },
+  {
+    "asset": "go1-grid-development.tar.gz",
+    "member": "logs/smoke/B_9001/model_0.pt",
+    "bytes": 5049151,
+    "sha256": "5ba7f9d8670768eced2c6c295b901181fe1b51ccafa745c204ec90291160d716"
+  },
+  {
+    "asset": "go1-grid-development.tar.gz",
+    "member": "logs/smoke/B_9001/episodes.csv.gz",
+    "bytes": 12731,
+    "sha256": "545e179869bb4c88ab8a3b1a22e5c191111e4b67458d53a45519363451a7108f"
+  },
+  {
+    "asset": "go1-grid-development.tar.gz",
+    "member": "logs/smoke/B_9001/events.out.tfevents.1796831725.gpu10.4135662.0",
+    "bytes": 4912,
+    "sha256": "a470626f2b7fb9bf29ec9ddaad0afccdcba7b501240699abe9ddb9edd1d9422b"
+  },
+  {
+    "asset": "go1-grid-development.tar.gz",
+    "member": "logs/smoke/B_9001/effective_config.json",
+    "bytes": 3227,
+    "sha256": "9b9a5545b4b0187157d0ac0b0ade891007a4f2c81c847b1d988b626e21c48f2c"
+  },
+  {
+    "asset": "go1-grid-development.tar.gz",
+    "member": "logs/smoke/B_9001/course_0000.json",
+    "bytes": 647,
+    "sha256": "fe7870eaf29652c323f14a8f152c7d63e281cca4d216522f413a91d44639b26d"
+  },
+  {
+    "asset": "go1-grid-development.tar.gz",
+    "member": "logs/smoke/B_9001/randomization.json",
+    "bytes": 16037,
+    "sha256": "bd60848462f20ce6fc272f2c70d3966afffd10ba13480127fa7665b8a79944be"
+  },
+  {
+    "asset": "go1-grid-development.tar.gz",
+    "member": "logs/smoke/B_9001/model_2.pt",
+    "bytes": 5049151,
+    "sha256": "c5bcb2a8fc6ca883f8f0c4d533a6c4f1d91532c6957b9bce690c9e0fc54cc09e"
+  },
+  {
+    "asset": "go1-grid-development.tar.gz",
+    "member": "logs/smoke/B_9001/update_0003.pt",
+    "bytes": 5049991,
+    "sha256": "c046b287c009300644c0949fd421825bb51e3fe791c07889ae8c632f8c203e53"
+  },
+  {
+    "asset": "go1-grid-development.tar.gz",
+    "member": "logs/smoke/B_9001/training.jsonl",
+    "bytes": 1979,
+    "sha256": "f50eb8f4797af1c2e9d763981e9632572b5d8dce4684cfdee86102b1e54da6da"
+  },
+  {
+    "asset": "go1-grid-development.tar.gz",
+    "member": "logs/smoke/B_9001/receipt.json",
+    "bytes": 1006,
+    "sha256": "3cc526a1532c0a97eb24d8a9396058fec5766ca302e3e7f6a2320a2954d098e6"
+  },
+  {
+    "asset": "go1-grid-development.tar.gz",
+    "member": "logs/smoke/G_9001/update_0000.pt",
+    "bytes": 1686100,
+    "sha256": "7137e730e5c852d16fb377feb31e6a5683f34e7ed51811e2a39b0ff184a3ac6d"
+  },
+  {
+    "asset": "go1-grid-development.tar.gz",
+    "member": "logs/smoke/G_9001/events.out.tfevents.1796831726.gpu10.4135663.0",
+    "bytes": 4912,
+    "sha256": "39f639affd3aad42cb6a17f8f6b98a99ac339374d06a088c48ce12129efc41d7"
+  },
+  {
+    "asset": "go1-grid-development.tar.gz",
+    "member": "logs/smoke/G_9001/course_0003.json",
+    "bytes": 647,
+    "sha256": "2814f67a3336018a93f51544e27922f010a75f865bfd23b3e0728db44e8efdf1"
+  },
+  {
+    "asset": "go1-grid-development.tar.gz",
+    "member": "logs/smoke/G_9001/model_0.pt",
+    "bytes": 5049151,
+    "sha256": "91c335d708f31cf97ba14ddf67541e50e993d5741ead21b6ff06f54d59d4c068"
+  },
+  {
+    "asset": "go1-grid-development.tar.gz",
+    "member": "logs/smoke/G_9001/episodes.csv.gz",
+    "bytes": 12801,
+    "sha256": "23a7bd450904e380edad3a629a54c774e7dc266efc7d0cc4e86e8800fe8cac39"
+  },
+  {
+    "asset": "go1-grid-development.tar.gz",
+    "member": "logs/smoke/G_9001/effective_config.json",
+    "bytes": 3227,
+    "sha256": "4a4d9ded9a8677da4412f9d2ffbfc8dcd6e91427f2845dcfc5eb588b70396edf"
+  },
+  {
+    "asset": "go1-grid-development.tar.gz",
+    "member": "logs/smoke/G_9001/course_0000.json",
+    "bytes": 647,
+    "sha256": "bf602e7b88c361692e060c1b83a341cfbe4219bcf696dd0b68bc2703e05bcdb3"
+  },
+  {
+    "asset": "go1-grid-development.tar.gz",
+    "member": "logs/smoke/G_9001/randomization.json",
+    "bytes": 16037,
+    "sha256": "bd60848462f20ce6fc272f2c70d3966afffd10ba13480127fa7665b8a79944be"
+  },
+  {
+    "asset": "go1-grid-development.tar.gz",
+    "member": "logs/smoke/G_9001/model_2.pt",
+    "bytes": 5049151,
+    "sha256": "9376fe5061a6cae4d3fbc4271472d9855f6882a2033b48f92cc964131e17ce08"
+  },
+  {
+    "asset": "go1-grid-development.tar.gz",
+    "member": "logs/smoke/G_9001/update_0003.pt",
+    "bytes": 5049991,
+    "sha256": "802d8da0549eac6aea92c39f2b0672fb69ddfe54dd31ecb318ab72797e6e5bd3"
+  },
+  {
+    "asset": "go1-grid-development.tar.gz",
+    "member": "logs/smoke/G_9001/training.jsonl",
+    "bytes": 1971,
+    "sha256": "f00efbcfce92b6062e48df190944b77745171ea68e315e2620aa4cee25f6856c"
+  },
+  {
+    "asset": "go1-grid-development.tar.gz",
+    "member": "logs/smoke/G_9001/receipt.json",
+    "bytes": 1004,
+    "sha256": "f491cc1c580d3a755b65548b2883c2bd6031f6d93c0d395a45702ce3ae5bbe56"
+  },
+  {
+    "asset": "go1-grid-development.tar.gz",
+    "member": "logs/smoke/F_9001/update_0000.pt",
+    "bytes": 1686100,
+    "sha256": "3a8e1cdc09d2f9c7e3db9a4889667490ac24f2720b9912dca89975bea87c460e"
+  },
+  {
+    "asset": "go1-grid-development.tar.gz",
+    "member": "logs/smoke/F_9001/course_0003.json",
+    "bytes": 615,
+    "sha256": "a1088dd59dcd01809d335c30f1120364ae33eeb3b29f653d2d1544975ea27121"
+  },
+  {
+    "asset": "go1-grid-development.tar.gz",
+    "member": "logs/smoke/F_9001/model_0.pt",
+    "bytes": 5049151,
+    "sha256": "e9056f1c7455360fb8762c92a79f3856315ac89cd15e3b03f9dd2f3977fcd9bf"
+  },
+  {
+    "asset": "go1-grid-development.tar.gz",
+    "member": "logs/smoke/F_9001/episodes.csv.gz",
+    "bytes": 12798,
+    "sha256": "3f1b2182c373795d34c321d4eb29b3f1faab8902c32714e0d96b013cfa0efc55"
+  },
+  {
+    "asset": "go1-grid-development.tar.gz",
+    "member": "logs/smoke/F_9001/events.out.tfevents.1796831725.gpu10.4135661.0",
+    "bytes": 4912,
+    "sha256": "03cbfa15042ce350c3d29b4f28a79509e5bf275444a67b46478f7e1f4e32ba76"
+  },
+  {
+    "asset": "go1-grid-development.tar.gz",
+    "member": "logs/smoke/F_9001/effective_config.json",
+    "bytes": 3227,
+    "sha256": "77e3b1554fc9e7ae85e0f9562ef5549531edf0eb2e33d61c9b0c77220b6cf95e"
+  },
+  {
+    "asset": "go1-grid-development.tar.gz",
+    "member": "logs/smoke/F_9001/course_0000.json",
+    "bytes": 647,
+    "sha256": "3280f2ff1f43e506a869c57b78a88dad0fdc99d13fd85d9fc64d84de40a58485"
+  },
+  {
+    "asset": "go1-grid-development.tar.gz",
+    "member": "logs/smoke/F_9001/randomization.json",
+    "bytes": 16037,
+    "sha256": "bd60848462f20ce6fc272f2c70d3966afffd10ba13480127fa7665b8a79944be"
+  },
+  {
+    "asset": "go1-grid-development.tar.gz",
+    "member": "logs/smoke/F_9001/model_2.pt",
+    "bytes": 5049151,
+    "sha256": "d2cfb011c324ac98a7613005378509b1546499cc9526b1f7eb9f6fbad94053c2"
+  },
+  {
+    "asset": "go1-grid-development.tar.gz",
+    "member": "logs/smoke/F_9001/update_0003.pt",
+    "bytes": 5049991,
+    "sha256": "a2bce13567504bd4cb269a056b7ae4ee830af872eb7db834671513f058fb3611"
+  },
+  {
+    "asset": "go1-grid-development.tar.gz",
+    "member": "logs/smoke/F_9001/training.jsonl",
+    "bytes": 2145,
+    "sha256": "002c29fec2e13ffc64155b546ab647e890f50d279b3ba0796cb7fdb284dd7536"
+  },
+  {
+    "asset": "go1-grid-development.tar.gz",
+    "member": "logs/smoke/F_9001/receipt.json",
+    "bytes": 1007,
+    "sha256": "7aa78a071e5b477fc6cb6461409c28e757a5ca5147101add1582d46da428a676"
+  },
+  {
+    "asset": "go1-grid-development.tar.gz",
+    "member": "logs/smoke_pre_dimensions/G-R_9001/events.out.tfevents.1796831566.gpu10.4133223.0",
+    "bytes": 88,
+    "sha256": "9ea11e88a7494ddb958e26218f39ff545e584c567fbb61e1c49c050e028b4d8b"
+  },
+  {
+    "asset": "go1-grid-development.tar.gz",
+    "member": "logs/smoke_pre_dimensions/B_9001/events.out.tfevents.1796831566.gpu10.4133221.0",
+    "bytes": 88,
+    "sha256": "395b661a6749683818486ca7fb7f0814c338760bdbe81d51ced5f016698223e3"
+  },
+  {
+    "asset": "go1-grid-development.tar.gz",
+    "member": "logs/smoke_pre_dimensions/G_9001/events.out.tfevents.1796831566.gpu10.4133222.0",
+    "bytes": 88,
+    "sha256": "5c2c5f1c11137d41ff47a416f0bdaf775865305afbb03901bd8d398deb4ab404"
+  },
+  {
+    "asset": "go1-grid-development.tar.gz",
+    "member": "logs/smoke_pre_dimensions/F_9001/events.out.tfevents.1796831566.gpu10.4133220.0",
+    "bytes": 88,
+    "sha256": "a85d6e6fd39e730a19febce871b367d0c6d16e657ce72def93c176ad45a05020"
+  },
+  {
+    "asset": "go1-grid-development.tar.gz",
+    "member": "logs/dispatch/development/gpu.csv",
+    "bytes": 35305,
+    "sha256": "e12bf78026df303dc8ffd29e42e905a8a43a8fcec13df02eefab9f33ce0475b8"
+  },
+  {
+    "asset": "go1-grid-development.tar.gz",
+    "member": "logs/dispatch/development/F_9001.log",
+    "bytes": 1714705,
+    "sha256": "52a071cbf9f87fc6ded1e844bf6ef51351b62ea9a30494fac19605b1195f3007"
+  },
+  {
+    "asset": "go1-grid-development.tar.gz",
+    "member": "logs/dispatch/development/receipt.json",
+    "bytes": 106,
+    "sha256": "f748961ad9898a39b963c9e8f12e2fc19424a7568680cb8293db24a150348346"
+  },
+  {
+    "asset": "go1-grid-development.tar.gz",
+    "member": "logs/dispatch/development-eval/F_9001-1000.log",
+    "bytes": 3456,
+    "sha256": "2ef9c579235c5ff3e45b210200389ef0acc8881c69940cdafc82c1dcafdd9a2c"
+  },
+  {
+    "asset": "go1-grid-development.tar.gz",
+    "member": "logs/dispatch/development-eval/F_9001-0250.log",
+    "bytes": 3456,
+    "sha256": "500033eb7bbac22ee7376c7139178e53ede5c190e2c312c4db7c8edd6ac4a640"
+  },
+  {
+    "asset": "go1-grid-development.tar.gz",
+    "member": "logs/dispatch/development-eval/F_9001-0500.log",
+    "bytes": 3455,
+    "sha256": "b8ce1fb94c458ce628e5d3439ae9f28bb086c158f13bb36d948319823c72f203"
+  },
+  {
+    "asset": "go1-grid-development.tar.gz",
+    "member": "logs/dispatch/development-eval/gpu.csv",
+    "bytes": 4377,
+    "sha256": "064f87cbe1a6744530ca430bd410f6a99f7cb3357f3f50e71f38687055575840"
+  },
+  {
+    "asset": "go1-grid-development.tar.gz",
+    "member": "logs/dispatch/development-eval/receipt.json",
+    "bytes": 327,
+    "sha256": "2f6c3eb2c9dff092d3103b756ca566e027d460aead84ae0eb669b315817439fb"
+  },
+  {
+    "asset": "go1-grid-development.tar.gz",
+    "member": "logs/dispatch/smoke/G_9001.log",
+    "bytes": 9118,
+    "sha256": "7dd14a16f8b30b5b271dda773f946a99f88e80b7eb1e605c21fcc95dc3fdfd40"
+  },
+  {
+    "asset": "go1-grid-development.tar.gz",
+    "member": "logs/dispatch/smoke/G-R_9001.log",
+    "bytes": 9117,
+    "sha256": "236168e0af118f890957a76c6dcbc527155a3d4ee6e1cb85bbd5c59fa54e43a6"
+  },
+  {
+    "asset": "go1-grid-development.tar.gz",
+    "member": "logs/dispatch/smoke/gpu.csv",
+    "bytes": 2570,
+    "sha256": "2a0bf9229588b053c72b4617b6a43a9dabbbf083670fe8fdf12a298e17a89c26"
+  },
+  {
+    "asset": "go1-grid-development.tar.gz",
+    "member": "logs/dispatch/smoke/B_9001.log",
+    "bytes": 9117,
+    "sha256": "61d5aa534e4628c3fc2f0e3414f1638c73860c8cba3cf118279625a4afdf8f7b"
+  },
+  {
+    "asset": "go1-grid-development.tar.gz",
+    "member": "logs/dispatch/smoke/F_9001.log",
+    "bytes": 9118,
+    "sha256": "e0d6f89e8416faac7983d940baf46f165b92a32c178119d2e6d034cb36132409"
+  },
+  {
+    "asset": "go1-grid-development.tar.gz",
+    "member": "logs/dispatch/smoke/receipt.json",
+    "bytes": 417,
+    "sha256": "e8813dc5e092550fec124fb5a09c2752f6e766be8b74c759be92d40fc45f2907"
+  },
+  {
+    "asset": "go1-grid-development.tar.gz",
+    "member": "logs/dispatch/smoke-eval/F_9001-0003.log",
+    "bytes": 3453,
+    "sha256": "4faebaff25c0f4dd661d5bfba468d22266cd79d34f07b63e16def8399174c71e"
+  },
+  {
+    "asset": "go1-grid-development.tar.gz",
+    "member": "logs/dispatch/smoke-eval/gpu.csv",
+    "bytes": 4319,
+    "sha256": "025ab3712e43c235cff77ca194223e9d1b7ce69dd0ea46ff3d1a7ede1e9b86d7"
+  },
+  {
+    "asset": "go1-grid-development.tar.gz",
+    "member": "logs/dispatch/smoke-eval/receipt.json",
+    "bytes": 111,
+    "sha256": "8f9a38681e74dd195f03cd9583fb6ae75865bdfb0ccc4d037ad5c5963d26391d"
+  },
+  {
+    "asset": "go1-grid-development.tar.gz",
+    "member": "logs/dispatch/smoke_pre_adapter/G_9001.log",
+    "bytes": 4814,
+    "sha256": "f542ee59d95103e6320b48cb5c5570e98d7f41a34f940378d63667f5c4348fb9"
+  },
+  {
+    "asset": "go1-grid-development.tar.gz",
+    "member": "logs/dispatch/smoke_pre_adapter/G-R_9001.log",
+    "bytes": 4812,
+    "sha256": "d3c18e755437cb190e57cd2404fb219cc4078b04ce553be4c99b626360ec4f46"
+  },
+  {
+    "asset": "go1-grid-development.tar.gz",
+    "member": "logs/dispatch/smoke_pre_adapter/gpu.csv",
+    "bytes": 9562,
+    "sha256": "363f5f9531aa53bedd3a1c273bfc7ae4e26b1e10b09a119c35c853bc75cb01d4"
+  },
+  {
+    "asset": "go1-grid-development.tar.gz",
+    "member": "logs/dispatch/smoke_pre_adapter/B_9001.log",
+    "bytes": 4814,
+    "sha256": "b5a3447bddfe162d2fa1896130a062baf58a934b4085dc3fd125b3b0883a85fe"
+  },
+  {
+    "asset": "go1-grid-development.tar.gz",
+    "member": "logs/dispatch/smoke_pre_adapter/F_9001.log",
+    "bytes": 4812,
+    "sha256": "98c08520686703803de6096c3fc9567f27060ca492c7d5579f1944190f537f4b"
+  },
+  {
+    "asset": "go1-grid-development.tar.gz",
+    "member": "logs/dispatch/smoke_pre_adapter/receipt.json",
+    "bytes": 419,
+    "sha256": "38747bf018e3d19657d7b0291480420c7083a28e175225cde1d8fcdc779e9a9f"
+  },
+  {
+    "asset": "go1-grid-development.tar.gz",
+    "member": "logs/dispatch/smoke_pre_dimensions/G_9001.log",
+    "bytes": 4639,
+    "sha256": "0f5ddf2e4bd4b35a63cb8cfd73eadc731f8947bd3d45e4909bbd47bb54a25817"
+  },
+  {
+    "asset": "go1-grid-development.tar.gz",
+    "member": "logs/dispatch/smoke_pre_dimensions/G-R_9001.log",
+    "bytes": 4639,
+    "sha256": "ea8de9fefb90f7007e2543b1fbbcf335c16cb4f3276b8e97e49768842845fb6c"
+  },
+  {
+    "asset": "go1-grid-development.tar.gz",
+    "member": "logs/dispatch/smoke_pre_dimensions/gpu.csv",
+    "bytes": 1529,
+    "sha256": "c0aba262227e73060a586ac2f0c5adb9f3e686274710c19dd16fd55d162b8b68"
+  },
+  {
+    "asset": "go1-grid-development.tar.gz",
+    "member": "logs/dispatch/smoke_pre_dimensions/B_9001.log",
+    "bytes": 4639,
+    "sha256": "c6806ca89097816dea81ff39890607c53020dbb40ffabb662e4b8115e8f7b81f"
+  },
+  {
+    "asset": "go1-grid-development.tar.gz",
+    "member": "logs/dispatch/smoke_pre_dimensions/F_9001.log",
+    "bytes": 4639,
+    "sha256": "72818df7debc6a16fcaa9130ae9090703650007552e7c37466b851deebe8ab92"
+  },
+  {
+    "asset": "go1-grid-development.tar.gz",
+    "member": "logs/dispatch/smoke_pre_dimensions/receipt.json",
+    "bytes": 418,
+    "sha256": "72eb8e1983e28f1be329e5a60ecf7b2c018ed2b0f07fe81ce77151de0e5931d4"
+  },
+  {
+    "asset": "go1-grid-development.tar.gz",
+    "member": "results/smoke/F_9001/0003/slope.json",
+    "bytes": 462,
+    "sha256": "c18851696d015b48c9c136575da106a59397348a663973a18fc8985ad7eb4aff"
+  },
+  {
+    "asset": "go1-grid-development.tar.gz",
+    "member": "results/smoke/F_9001/0003/straight_frames.png",
+    "bytes": 509348,
+    "sha256": "7f5716dbd48f4b05c66e8c1d5db73cdde58a82d42a7d2d4d642d0d7e42ee9aa0"
+  },
+  {
+    "asset": "go1-grid-development.tar.gz",
+    "member": "results/smoke/F_9001/0003/straight.csv",
+    "bytes": 700,
+    "sha256": "72f29caa655a774890ad761c3e484654d7a3404e961d899fd86322434c23a5a7"
+  },
+  {
+    "asset": "go1-grid-development.tar.gz",
+    "member": "results/smoke/F_9001/0003/straight.json",
+    "bytes": 462,
+    "sha256": "cb46fcd6d1425bcf446e0307b999ff4746677b689d8ba420f6d6f9be8fb1ac16"
+  },
+  {
+    "asset": "go1-grid-development.tar.gz",
+    "member": "results/smoke/F_9001/0003/straight_frames.npz",
+    "bytes": 33228,
+    "sha256": "cdf2e02a6afc306262dd3dbef89946850b5c1f244be6ee3e7fd712e9bc600151"
+  },
+  {
+    "asset": "go1-grid-development.tar.gz",
+    "member": "results/smoke/F_9001/0003/slope.csv",
+    "bytes": 691,
+    "sha256": "e4bb6ce2b0bb265199b1995741152933ee7cefed9b6c1c8f1dbbd09f3466a128"
+  },
+  {
+    "asset": "go1-grid-development.tar.gz",
+    "member": "results/smoke/F_9001/0003/slope_frames.npz",
+    "bytes": 33186,
+    "sha256": "0412468c4ee1ac467c9088f07b62a13aba748c63ae03be9d30c934052e5b953d"
+  },
+  {
+    "asset": "go1-grid-development.tar.gz",
+    "member": "results/smoke/F_9001/0003/slope_frames.png",
+    "bytes": 492333,
+    "sha256": "066c45443692a72f6547f5cd53f4431667ef7923b1d6d37cbb16f5b366851546"
+  },
+  {
+    "asset": "go1-grid-development.tar.gz",
+    "member": "results/development/F_9001/1000/straight.csv",
+    "bytes": 13259,
+    "sha256": "d1e84e576a39c8b6f5f068d363e61e000db73a5e0b235317f133f483ef64dbd7"
+  },
+  {
+    "asset": "go1-grid-development.tar.gz",
+    "member": "results/development/F_9001/1000/straight.json",
+    "bytes": 270,
+    "sha256": "58a1fcbd62ddda1d25f7118e1bfab7df3a889017827cfeae17ea6c16d4ed57ec"
+  },
+  {
+    "asset": "go1-grid-development.tar.gz",
+    "member": "results/development/F_9001/1000/main.json",
+    "bytes": 270,
+    "sha256": "f25f1a431e3bd805ed6938bd53e6364bdf44dea74830275f09726c706660117c"
+  },
+  {
+    "asset": "go1-grid-development.tar.gz",
+    "member": "results/development/F_9001/1000/main.csv",
+    "bytes": 175387,
+    "sha256": "88b1f9acdd72eeec044102f0a73a1e32d281ad33f1adb50243ed0699977cfd38"
+  },
+  {
+    "asset": "go1-grid-development.tar.gz",
+    "member": "results/development/F_9001/0500/straight.csv",
+    "bytes": 11629,
+    "sha256": "fbf81f8f17fb380fb3da8bd158680f67c1fcc600e4622486d17038bef053b6a6"
+  },
+  {
+    "asset": "go1-grid-development.tar.gz",
+    "member": "results/development/F_9001/0500/straight.json",
+    "bytes": 270,
+    "sha256": "31259840ed86ccd2f4916d743b5767a3b8fa00e3640e886cbd58a8e6ed234549"
+  },
+  {
+    "asset": "go1-grid-development.tar.gz",
+    "member": "results/development/F_9001/0500/main.json",
+    "bytes": 270,
+    "sha256": "a6435723d413b50178ded91ca74c4d1caeb9f726187d6f7f3cb5ab623230a89a"
+  },
+  {
+    "asset": "go1-grid-development.tar.gz",
+    "member": "results/development/F_9001/0500/main.csv",
+    "bytes": 158394,
+    "sha256": "48e1fcd6dafd6a36659682fd602c92e44454c8c1d82e3fb649b22f3c2db55b73"
+  },
+  {
+    "asset": "go1-grid-development.tar.gz",
+    "member": "results/development/F_9001/0250/straight.csv",
+    "bytes": 13341,
+    "sha256": "8c395ff8c770c4f76e89f461cbca8f954c6fed876478dfd8eb586573912c0ad0"
+  },
+  {
+    "asset": "go1-grid-development.tar.gz",
+    "member": "results/development/F_9001/0250/straight.json",
+    "bytes": 269,
+    "sha256": "c4b791f7a2a6ea26879d0200167fc4c8cadda9811585ae4551d3f9a52431ef08"
+  },
+  {
+    "asset": "go1-grid-development.tar.gz",
+    "member": "results/development/F_9001/0250/main.json",
+    "bytes": 271,
+    "sha256": "f576d6952dcc1ae0cbabfeddb493c0259887ed26dd2c86ac06d29ebac7a6d22b"
+  },
+  {
+    "asset": "go1-grid-development.tar.gz",
+    "member": "results/development/F_9001/0250/main.csv",
+    "bytes": 177776,
+    "sha256": "d3015b64ea359fb1517eaf2e2af3d3b68d46c3eb7ea5df0a7c649446ccf9682a"
+  },
+  {
+    "asset": "go1-grid-development.tar.gz",
+    "member": "logs/curriculum-red.log",
+    "bytes": 308,
+    "sha256": "a9f453040ec3dd2503d0e7c9af137e7402a54ba696f0402afa5ae55ff6b101d3"
+  },
+  {
+    "asset": "go1-grid-development.tar.gz",
+    "member": "logs/curriculum-green.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/G-R_202/0750/main.json",
+    "bytes": 335,
+    "sha256": "70f5ae1ff98d42811fd5c1ffd38a9fc0d4d35ba7e1d48710ec3c63ebcfaea552"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/G-R_202/0750/main.csv",
+    "bytes": 178015,
+    "sha256": "b0508d98c15d60e5c8427034a045457c014bbe0c85334bb74102a6f848f62b45"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/G-R_202/1000/slope.json",
+    "bytes": 467,
+    "sha256": "d6b388f6583b7edabd90a111ad16681a778deac5531901830dbee8916d1df19a"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/G-R_202/1000/straight.csv",
+    "bytes": 13391,
+    "sha256": "49c7474dd5ea5332700dd0fe23d03f161d7ec029eea81038833ed94134173788"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/G-R_202/1000/noise2.csv",
+    "bytes": 26126,
+    "sha256": "e20ccabf6e8bf3f16772bcee7d57b54987ac182fa633a2e0eb0f2546546c40f5"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/G-R_202/1000/straight.json",
+    "bytes": 334,
+    "sha256": "26057ff25d6f1fce0be05c48ddccf4fced79f8224766dbed2f6313fce950b745"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/G-R_202/1000/main.json",
+    "bytes": 335,
+    "sha256": "ad1c6f9689dd746b404d87cef2ee83761d2b2976332dc5b276e7be65663e3aca"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/G-R_202/1000/noise0.csv",
+    "bytes": 26222,
+    "sha256": "efd8e68af27190274ed6ad4978b5a07d93214b84c4399eb7e4f95eb1a9eade5f"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/G-R_202/1000/slope.csv",
+    "bytes": 8866,
+    "sha256": "18ebb52d7546e623c1a0db1f2ffaf929e7e34a5c37a532c18510a4c287db239e"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/G-R_202/1000/push.csv",
+    "bytes": 10033,
+    "sha256": "f94c1bb7a2a671cde4ebe29298d94c135483c3f9966988f26f697bb1f486b8c7"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/G-R_202/1000/noise2.json",
+    "bytes": 335,
+    "sha256": "639e0cdbaf68279ca9fb88e8a28355ab7dd950be280fd3bef703b5a256cbb3cd"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/G-R_202/1000/noise1.json",
+    "bytes": 335,
+    "sha256": "3bde56938f9c98cde8ffd58d67b5b235a0345e89c02f6a2e37458dd7fe24db62"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/G-R_202/1000/main.csv",
+    "bytes": 178340,
+    "sha256": "51d99f18039510d740fcb2ea49af51be5e0dc5dfaed735ff855ad659a0b9c961"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/G-R_202/1000/noise1.csv",
+    "bytes": 26175,
+    "sha256": "62b239f77c79ac348b2dc7fe3db6e92e797f436fa31fd1392428cc6e0d0a3d04"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/G-R_202/1000/push.json",
+    "bytes": 334,
+    "sha256": "052ffa3b4f90693bda63a04919a6b3746165d504636d97724da1d73f81142d0d"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/G-R_202/1000/noise0.json",
+    "bytes": 335,
+    "sha256": "d88df36d855d876bab8db1f0b284ccaea44e2f4f6899b4ab8b2454d585a971c9"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/G-R_202/0500/main.json",
+    "bytes": 335,
+    "sha256": "cee2cb3fdefd3d23e61ef67a64cdfdfbc0befc07a61386ed7730f9646292f1b7"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/G-R_202/0500/main.csv",
+    "bytes": 177630,
+    "sha256": "8871e0815aca5289e7b59a472148a61b55c9a1a1e0bd572a15ee2111c9084cf0"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/G-R_202/0000/main.json",
+    "bytes": 335,
+    "sha256": "31a657f053ce9a8735b9bcefbaada82b358cad6b3299bc02468c8048510a41e2"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/G-R_202/0000/main.csv",
+    "bytes": 176728,
+    "sha256": "2885dcf14157de060d7188d3d7b619a0c9185be39f34700ef4a37c57b3540267"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/G-R_202/0250/main.json",
+    "bytes": 334,
+    "sha256": "a0f7361f726304eaa469db650da211d305aff4a220e55944cb70e4669528f487"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/G-R_202/0250/main.csv",
+    "bytes": 176897,
+    "sha256": "9b4cb5f52c86a23894975858ba5009565b17490611af5599799c6fe8029e9dcf"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/F_202/0750/main.json",
+    "bytes": 335,
+    "sha256": "61c4cfc986e863cce0da99f1125047e2e946055ec3a4a4c582cf23734768ff2f"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/F_202/0750/main.csv",
+    "bytes": 177777,
+    "sha256": "f24e04c9c32c98f72d766bae69debfa83257710c3002913e9894a5c071fedfa8"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/F_202/1000/slope.json",
+    "bytes": 469,
+    "sha256": "761d38a09e5d574de40ff4ab0d891256ab01d8b82a380924bb58f381b076bc8e"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/F_202/1000/straight.csv",
+    "bytes": 13382,
+    "sha256": "39f8a66cd2ac61257ccde8c6056a3c44308c2703e5cc4e2c1c0a2e541ed7a89c"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/F_202/1000/noise2.csv",
+    "bytes": 26115,
+    "sha256": "e2ea8feaa3ff969e4dce9100c4b947d6d66b7a1a8d0a4d1548d2ebc67310eace"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/F_202/1000/straight.json",
+    "bytes": 334,
+    "sha256": "b7cbe61b196f40d998ae044113517f4064ea8e3f9707a9a49891fb94fbd063fa"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/F_202/1000/main.json",
+    "bytes": 335,
+    "sha256": "7afa17086671be952cf32d069ca938aeca910dbdbde950afca0244d659d690ea"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/F_202/1000/noise0.csv",
+    "bytes": 26143,
+    "sha256": "3a887886236dfb94aa9aecdabe28a5dffc71c7cb790b025a65a3cff10145e8b5"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/F_202/1000/slope.csv",
+    "bytes": 8851,
+    "sha256": "cbdf29ec426945001e5d884b0c45014693ecde2c31e66e2f0b049ff2cb247a4b"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/F_202/1000/push.csv",
+    "bytes": 9978,
+    "sha256": "fd28335016b0b1de54cc10b86c9fc99f638d1ddb89718339960d30f0ea39db88"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/F_202/1000/noise2.json",
+    "bytes": 335,
+    "sha256": "fcc215412db30b15239a5d5d90e2d3d9ec1d46bb703bd05d371bfda64bc25fa9"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/F_202/1000/noise1.json",
+    "bytes": 335,
+    "sha256": "6770ec21d48b6c8d43ffd863151b24cefe4872f79cf01338801443291cd74935"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/F_202/1000/main.csv",
+    "bytes": 177849,
+    "sha256": "ff3d0af25abb1e8c8ac8062641c6d76cbd81f2ff368b091adc2d6cca2d4ebbd0"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/F_202/1000/noise1.csv",
+    "bytes": 26143,
+    "sha256": "7c2381a23a190bc5141f25d85f376bd975f472ba05c280431f91e37dea076c81"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/F_202/1000/push.json",
+    "bytes": 333,
+    "sha256": "3dc8e86445b5f2506f39c0b909a3a43124f9e4afc03681382d1e63c8bee3260b"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/F_202/1000/noise0.json",
+    "bytes": 335,
+    "sha256": "83118cbc6cc4276f2f89f3cd924d4845a410adb011a69f8158c3475edee98338"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/F_202/0500/main.json",
+    "bytes": 335,
+    "sha256": "319f583607b978bf8a561b789ce19de9d13c5c5f53ef88bb85a38b77ad796442"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/F_202/0500/main.csv",
+    "bytes": 177730,
+    "sha256": "82e0e08564c317a520a67630923549af8150a3644d494c80ea43a470238724bb"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/F_202/0000/main.json",
+    "bytes": 334,
+    "sha256": "76bf3b97c60ca0c0085e4b0cb38eb3f5b0e6a46eece6af3577ae1c26c8dbd2cb"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/F_202/0000/main.csv",
+    "bytes": 176677,
+    "sha256": "529eb125bcb76a9e6d4606c7ab166bf71e33db36f68dd6d204cabe0b6c40e94e"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/F_202/0250/main.json",
+    "bytes": 335,
+    "sha256": "a4f62c1823bf42e70fa2fc810f847dd98a05475f3c5ba77e3b8e0e9cbf8c9bb8"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/F_202/0250/main.csv",
+    "bytes": 176770,
+    "sha256": "b29a7a07ff7d4c4930eaf8532e84d1397986a98c6ffaad1028e95dce98e49dc8"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/G_303/0750/main.json",
+    "bytes": 334,
+    "sha256": "a921b9595aa763f28db022f6365ace2f53cf617689247b817d69a885d81c2b20"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/G_303/0750/main.csv",
+    "bytes": 178124,
+    "sha256": "7af62373b756e48af773b9394f6679314445b0eefe2157cd2f5352ed75cec7b8"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/G_303/1000/slope.json",
+    "bytes": 469,
+    "sha256": "0b88c54dad63b83063176e593419c481b398f274491fa85ed9ce74dcd2736be5"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/G_303/1000/straight.csv",
+    "bytes": 13383,
+    "sha256": "fee6d561b6a25c2254eba3bb8ae16e27bea98a8e33c82d81fba1f83782f19bc5"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/G_303/1000/noise2.csv",
+    "bytes": 26175,
+    "sha256": "88a825b3eba07088ecc0edd36c15ceebb859244d4a468cb24c4b2064ed86e955"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/G_303/1000/straight.json",
+    "bytes": 334,
+    "sha256": "7f24479c88909d9b21e83dcfd930471db4281d84d097156617009687a6fb2916"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/G_303/1000/main.json",
+    "bytes": 335,
+    "sha256": "88dd1d857c35be0924f25fa34829b60f51b513abc56116ba5b2703c17e22d0d2"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/G_303/1000/noise0.csv",
+    "bytes": 26234,
+    "sha256": "36ac98eec48c574ab0aeeb379f128d7de42007192ee83913d45c377ced8a40ff"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/G_303/1000/slope.csv",
+    "bytes": 8891,
+    "sha256": "4f6537836052998b188c0442af02aff3ab11e5690ce30f9002d69d50192bf736"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/G_303/1000/push.csv",
+    "bytes": 10034,
+    "sha256": "e19d4e7d8791a867becb07e9ccacb58862a9c567d1a0194fbce0f6df0ad8138c"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/G_303/1000/noise2.json",
+    "bytes": 335,
+    "sha256": "c07f02a027fd6bda6da2410dda1d8a1186f9be87bb047db39831ea46afba249c"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/G_303/1000/noise1.json",
+    "bytes": 335,
+    "sha256": "1a6dadeca280fd85c0f0345da4a1a0d183e79bfd5df4ffc9f41430c2f5ceb580"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/G_303/1000/main.csv",
+    "bytes": 178214,
+    "sha256": "55840179d7a71bbeea26b69af65adcf75dd6709681c26b369eeac3ee1001669b"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/G_303/1000/noise1.csv",
+    "bytes": 26238,
+    "sha256": "5ab355e902280c9dd7ecff39a8646c66dba34658f801ae8a7442054ae1c3f066"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/G_303/1000/push.json",
+    "bytes": 334,
+    "sha256": "eae36b09f84883ec2d9da92217b70f2ae4142a57e82d0ef09c1fddd56447f439"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/G_303/1000/noise0.json",
+    "bytes": 334,
+    "sha256": "e12d1de8797d432ff1ca015e7700d7e0c5d61538785e75e10b1589c94cdd343e"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/G_303/0500/main.json",
+    "bytes": 335,
+    "sha256": "426952313f7877ae21e8e236ba970cfa7c8d065bd17ec17f64d93316b960fd85"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/G_303/0500/main.csv",
+    "bytes": 178135,
+    "sha256": "904c2d2603749b75a39a708e8d7947d28224d414d77dff6a691b824fe23ed88a"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/G_303/0000/main.json",
+    "bytes": 335,
+    "sha256": "e21675f9822e99b8cf5beab7763a8715b5b1a3c866ad00797b263ffe827b8dd3"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/G_303/0000/main.csv",
+    "bytes": 176727,
+    "sha256": "328ae6d9fecd850a9785bdd7706346d8f545034d545efc20d084793a778af9e4"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/G_303/0250/main.json",
+    "bytes": 334,
+    "sha256": "48d337dd16c586d88e5b146cc1ad7eea8bf179bc31d98210d2b83f25b5735083"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/G_303/0250/main.csv",
+    "bytes": 177550,
+    "sha256": "ac6d5ac94d90f3d29dce0a12f470c11081c439e780ed0cb5efbc983b6870351a"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/F_101/0750/main.json",
+    "bytes": 335,
+    "sha256": "2db338fea7e33ae5f47ddab5616af297bbdbd649ba6e13b54658d65b995e36d6"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/F_101/0750/main.csv",
+    "bytes": 177953,
+    "sha256": "9d651ae926733de83e35c00165602c64b19356163ddbbaa07075c208bbaa2215"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/F_101/1000/slope.json",
+    "bytes": 469,
+    "sha256": "8c984e775b3e1ce21dd9eea2e9775b475f8011b0aa8eeb143e99f8889531a207"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/F_101/1000/straight.csv",
+    "bytes": 13293,
+    "sha256": "8dbb2bf1281b54216497e1b317a8254c6899f3eb4ed2954110fa9835e4a9b565"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/F_101/1000/noise2.csv",
+    "bytes": 26087,
+    "sha256": "c3360df0240e69e45a135ad75c04136d567b0d0239cbe94395f5a87a2e36240e"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/F_101/1000/straight.json",
+    "bytes": 334,
+    "sha256": "16909a7c6783401c1a2e1eb3046bde636e48faa66b698138e236c865f2f268cf"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/F_101/1000/main.json",
+    "bytes": 335,
+    "sha256": "a7c2f4cc3445ce8a9710324e74de3e504fc71ab96ef882170b642bba7986a0a1"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/F_101/1000/noise0.csv",
+    "bytes": 26172,
+    "sha256": "7cde5e7d0a008cf73fc8f050b64937b5a7636c00ef3583dfc073b5764b331abf"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/F_101/1000/slope.csv",
+    "bytes": 8850,
+    "sha256": "6651bd08a7db8d86e26b3e0c278c49c5f95a4f712c03c1b9921aa0e8a6cfaaea"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/F_101/1000/push.csv",
+    "bytes": 9892,
+    "sha256": "01a67392c0a533be6bafe9ed113a50d5c177ee549c6b685345ed3b6822ed1413"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/F_101/1000/noise2.json",
+    "bytes": 334,
+    "sha256": "925068263ce884719185bd078dec90b8117298334233448d2ed9c32b5aaa4f16"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/F_101/1000/noise1.json",
+    "bytes": 334,
+    "sha256": "ce0fb54f202fcc2e5b4fe84811c408df14096a3beff78abb0dc870345b0209f5"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/F_101/1000/main.csv",
+    "bytes": 177903,
+    "sha256": "2b512b3deb89af5c0a425c6349a89d2479d13213e49f04816aa5faeedde69890"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/F_101/1000/noise1.csv",
+    "bytes": 26084,
+    "sha256": "cf8a448866813f00335d05bdb49cfb0f1b571d579861e619e988d626f1fd7d74"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/F_101/1000/push.json",
+    "bytes": 333,
+    "sha256": "3dd484bd7bc38425184967fa16946a77e4c53e6c874fb6bf753e7c089cd23f59"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/F_101/1000/noise0.json",
+    "bytes": 335,
+    "sha256": "0b0e87e3066c3eea375d7c35410ee1d9eb0a2edcc0baade4ba2eeaecb8b4a9bf"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/F_101/0500/main.json",
+    "bytes": 334,
+    "sha256": "a3e5b7dd02f8513350eeb2f582fd025cb04b9878fb88d63bd1cefaca5b89a5c2"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/F_101/0500/main.csv",
+    "bytes": 177781,
+    "sha256": "c0846b45ad35d7e5ea4667329975bedd4c47176d29bdd0c71c53c2dbe8ecf8a9"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/F_101/0000/main.json",
+    "bytes": 335,
+    "sha256": "1fd667a96f18ff05177d7310a4861d8c97fa6e9bb17749772f12fb66faa02ea7"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/F_101/0000/main.csv",
+    "bytes": 176936,
+    "sha256": "57d693ec45d9a9e3f66f895c35e7a7e86fef75616524173ac6bae1a36608b834"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/F_101/0250/main.json",
+    "bytes": 335,
+    "sha256": "c564e574e68c1ecbc62aaba5af563a4c178aadf10964f53f125d5ebfc3a6e983"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/F_101/0250/main.csv",
+    "bytes": 177041,
+    "sha256": "f3704ed6f52203f8fe79a25e69b0c4832833dea85d8bd85fe239042013a6f650"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/G_202/0750/main.json",
+    "bytes": 335,
+    "sha256": "162dfe3b8660cf34be819b35b7e7a01eefc516f8f166c11c6d6272be3e130cb6"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/G_202/0750/main.csv",
+    "bytes": 178414,
+    "sha256": "9eca18040211ecaf35e93d64f4b53cdf6fb2cae689fb304d3f8bacc11e19cba4"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/G_202/1000/slope.json",
+    "bytes": 469,
+    "sha256": "c76f1378d0599cb56cd5f094d94a142052f67b8e3a8c544b4212811842e798d9"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/G_202/1000/straight.csv",
+    "bytes": 13341,
+    "sha256": "7f5c7312ffd87ca16132402d82c88321e3d214f1ce1da2541ae6f4b4d866e2a9"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/G_202/1000/noise2.csv",
+    "bytes": 26023,
+    "sha256": "bab73028c45b5efd38ee19b98653eb51d9c6246e92d1622e6766b3f711ff787c"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/G_202/1000/straight.json",
+    "bytes": 334,
+    "sha256": "4767c8485b0d63b71d32ee560cbab718cb5790977f2f12cf868444e200113a0d"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/G_202/1000/main.json",
+    "bytes": 335,
+    "sha256": "ad8289c6844b4c84f36ed0e4271a62dd9dda5c22cd47b4a4bdf8869531b5fdb4"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/G_202/1000/noise0.csv",
+    "bytes": 26090,
+    "sha256": "0a9d37afc90ded813f36e9dc9a23bd70765ee5640e2110f5eb49701b36ef872d"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/G_202/1000/slope.csv",
+    "bytes": 8837,
+    "sha256": "c2a3abd7c1a74c11fd384a608760b372245e4a001cfa20f7e639e72db2d466ea"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/G_202/1000/push.csv",
+    "bytes": 9878,
+    "sha256": "9dd6c51cd049a967552e397983eb4306f774d2e7fe2338f9f85358068896f303"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/G_202/1000/noise2.json",
+    "bytes": 335,
+    "sha256": "835c9bfcfbcf5ee1ef24c017f8f93e91fcae719645ab9a2e1a39d85b20465dc3"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/G_202/1000/noise1.json",
+    "bytes": 334,
+    "sha256": "fb8413ee3570df51216502e36f3200c03bc88812fcff1c286655deb38a6d4092"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/G_202/1000/main.csv",
+    "bytes": 177868,
+    "sha256": "02ba10c97a4a595fc519da5bd5f166fcdfad4892411bcb97647972f9d52d2a62"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/G_202/1000/noise1.csv",
+    "bytes": 26132,
+    "sha256": "d1ce7c6c46e4cf6ac7943a5e34987f9e912cdfe5f2ba95d4fce3f732b35e81fa"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/G_202/1000/push.json",
+    "bytes": 334,
+    "sha256": "04be53a035b9e2f55b9e90cb88b03a5dbfb17bf16348da7fd897b216b38a09fb"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/G_202/1000/noise0.json",
+    "bytes": 335,
+    "sha256": "857780c6753a47d1351811e8a53a489be6ee164d5b75676e27d4d354c2c8a6a8"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/G_202/0500/main.json",
+    "bytes": 335,
+    "sha256": "4780bb2a0b9a709d073f58e4472505f30bbcc02b95393ae51f2df8d9b6f9488a"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/G_202/0500/main.csv",
+    "bytes": 177959,
+    "sha256": "2758cdbd41ca0144b60cacc3c0fbc5f4dd78e4dcdff997b2b3744fe1abdb0617"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/G_202/0000/main.json",
+    "bytes": 335,
+    "sha256": "800b2622a110dd00379f329455f8beed0936627791609dddab77d5589c7ac9ab"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/G_202/0000/main.csv",
+    "bytes": 176652,
+    "sha256": "5507bd5b20856bd47f96326a7f2f2ca49a167bf6666373bf1264234f657a4e0b"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/G_202/0250/main.json",
+    "bytes": 335,
+    "sha256": "816c917a394cd1f8f7e00b593958ac98f2738553a19c7b081c1772436bcddbbb"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/G_202/0250/main.csv",
+    "bytes": 177303,
+    "sha256": "62b9b4ffcadb79358ed973c0821a87b7f4107beaf097eb7a2544ce1253fe913c"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/G-R_303/0750/main.json",
+    "bytes": 335,
+    "sha256": "4eca330c58ba9e8cb7c4c12a9da5cb0f6c0811ff660aaeb7d53fc1110e660075"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/G-R_303/0750/main.csv",
+    "bytes": 178202,
+    "sha256": "94955527024149d3c05ec260b548a27c64ebcb625b96ce6863b5fcd02ebf5ab3"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/G-R_303/1000/slope.json",
+    "bytes": 469,
+    "sha256": "908e34d6b8d8e23c8ce13649ac2ac7a8a000b9175a6dcce428ac04ee3daf2363"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/G-R_303/1000/straight.csv",
+    "bytes": 13347,
+    "sha256": "76e93e04905eee15bf1cd42cdaadadb55280717ef30608fe0646cb2ccec6cb91"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/G-R_303/1000/noise2.csv",
+    "bytes": 26151,
+    "sha256": "a2d7d960e14681f4a7e1afc08b66878afab468dd905adbbbf12de68fa4919055"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/G-R_303/1000/straight.json",
+    "bytes": 334,
+    "sha256": "6362ba2168b6aea9317776162c2fe28b217dc496140491c51bbac6d85a281b61"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/G-R_303/1000/main.json",
+    "bytes": 335,
+    "sha256": "2908adf1f44f36a5a64bb65cdf8be1f71187f66ba6309f7c13be947b0f4c02c8"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/G-R_303/1000/noise0.csv",
+    "bytes": 26279,
+    "sha256": "516bb4348ff2d1855acba41de22ab860b71677c21a451d1cb644327cca210a6e"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/G-R_303/1000/slope.csv",
+    "bytes": 8865,
+    "sha256": "2c685f2b14e622fcf344ca46814c01b570ef9831120e6be8f0e18e3bd5dac3fc"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/G-R_303/1000/push.csv",
+    "bytes": 9964,
+    "sha256": "baa026bdc3a95201c6ad9a0f0cac1bafbfdf80d8289c0cbe5e93ff0122006b36"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/G-R_303/1000/noise2.json",
+    "bytes": 335,
+    "sha256": "299cd453e3b74dd8a646f99189afb2ae9cc0b5894d121cc371dd42da022c5509"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/G-R_303/1000/noise1.json",
+    "bytes": 334,
+    "sha256": "5ca36f9869f2906f0d6dd1d6ac86306872e27b439800d4478f0d99011794e95a"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/G-R_303/1000/main.csv",
+    "bytes": 178712,
+    "sha256": "f44f9b4cac2f7b3fea6e6519324b71b23c8c802b42e367d82e7c3e1b7852c24b"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/G-R_303/1000/noise1.csv",
+    "bytes": 26275,
+    "sha256": "350054502ee31e47a21a2722453badad275959312e4b6ec08d3714215e79afd1"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/G-R_303/1000/push.json",
+    "bytes": 334,
+    "sha256": "cb3d83fa3171d87d6d6b0b770969d232aa2bce4c3a36c1a400e432602e29318c"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/G-R_303/1000/noise0.json",
+    "bytes": 335,
+    "sha256": "e5012e5a9382e0f6bcaaa10eca4a74c0e994f7d57d641d07d7e6c124747955ad"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/G-R_303/0500/main.json",
+    "bytes": 335,
+    "sha256": "d2bc4fd4a542afcc480c42afed1e01f0f328568d3badccb4cb6039b695d5d36a"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/G-R_303/0500/main.csv",
+    "bytes": 177991,
+    "sha256": "2c4a57f2a2195aaddfc610e595d7bd9176870c1dc02def4ba770992b38dfbe4d"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/G-R_303/0000/main.json",
+    "bytes": 334,
+    "sha256": "df0cde8c33e8849de55badef2db0688494c335a4bf2947290ef57dcb86da4ff8"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/G-R_303/0000/main.csv",
+    "bytes": 176756,
+    "sha256": "87e22353e01d05abeeeda31a99e5692fd22d9faa32dfd6445eacf87022557745"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/G-R_303/0250/main.json",
+    "bytes": 335,
+    "sha256": "6e081754c5910f88086fad81faf757a016256e24e9be2bca38dc8e47fc2b4e64"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/G-R_303/0250/main.csv",
+    "bytes": 177492,
+    "sha256": "b0e39b4d4018577a9c17af2f36f5ea6574babb9e80756708e0452f4082152503"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/B_101/0750/main.json",
+    "bytes": 335,
+    "sha256": "297a32e86c82cf897f0d5566c86babd6d38c6ff8db50407e954375e4704649ba"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/B_101/0750/main.csv",
+    "bytes": 178612,
+    "sha256": "c6340ac8275fee266b5ec8391ba72eebd2e8075f541d3408eba07d6aebc0363d"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/B_101/1000/slope.json",
+    "bytes": 468,
+    "sha256": "e5d01a5289130336825ea623e4007da55cbe35b8b8c7e56afa29dc445cd903ac"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/B_101/1000/straight.csv",
+    "bytes": 13309,
+    "sha256": "d426cbb70f0f552fc6ccb9aeb490c821c699e61c9eeb3720c295221ef042f37a"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/B_101/1000/noise2.csv",
+    "bytes": 26116,
+    "sha256": "b9b5a71c161e7f622ba70381afe790c2051389edc2010f57557459d56b8d19fd"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/B_101/1000/straight.json",
+    "bytes": 334,
+    "sha256": "d1ec412f3b2925de6980b5c642454f545cfde8ade1a0bf3bc8bd5493432ab8b5"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/B_101/1000/main.json",
+    "bytes": 335,
+    "sha256": "5580c1174627ab10a3f759f95ef36cb394626c405117c1fbc6128e3e913a139d"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/B_101/1000/noise0.csv",
+    "bytes": 26298,
+    "sha256": "c96c000464ad03e0c2de1fa1b476c898b192fa33e696ed212f2d055f8076f957"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/B_101/1000/slope.csv",
+    "bytes": 8861,
+    "sha256": "1d2fc8039c24518ad7a0035bd325f18e4ef7a4dbc3c21cd8d4832d681700a7bc"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/B_101/1000/push.csv",
+    "bytes": 9985,
+    "sha256": "0c061dce8ded3942a787ba3eb04bc57fb31b412ceec58331ba19ea03e4d8fd3f"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/B_101/1000/noise2.json",
+    "bytes": 334,
+    "sha256": "180346b8f5dad6580fffc0fc770c40a46634e30892b1488ed20e42c114e80f19"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/B_101/1000/noise1.json",
+    "bytes": 334,
+    "sha256": "6f2bbe2212983e4d47ed429ad86896220b7bac131b3716989b7d6149cb458195"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/B_101/1000/main.csv",
+    "bytes": 178628,
+    "sha256": "c845f4536a3cd8ef31598bae4a97093717f544a095f7182bcfb97b12787fd46e"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/B_101/1000/noise1.csv",
+    "bytes": 26226,
+    "sha256": "2afe2de2cc73a0e090897b440e2a4e4ab664e36f439e01d8695557a66b0155c4"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/B_101/1000/push.json",
+    "bytes": 333,
+    "sha256": "93ef8c576f27b6d0846f670881a575f48308f009ca00ad0723a5bf261c8fb74c"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/B_101/1000/noise0.json",
+    "bytes": 335,
+    "sha256": "c3122e2d77e276e43a43a8baf1225bedea4ab22cabb62585598651cba7aeb14c"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/B_101/0500/main.json",
+    "bytes": 335,
+    "sha256": "5d79e5808bc01c5d466f221591845894c0316e7bd5cee4730977c490b50ad4b6"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/B_101/0500/main.csv",
+    "bytes": 178263,
+    "sha256": "77ec485417d8b1fe21f72499d1a1d1b4c9f310843f060a4143d0d45da80e4aac"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/B_101/0000/main.json",
+    "bytes": 334,
+    "sha256": "1ad1093b7cd44feeacfdea49b479b30f027ccf44d9a1bc3f37038424dbf77c65"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/B_101/0000/main.csv",
+    "bytes": 176856,
+    "sha256": "ecf4dff94803ae690a643612f8a6d3956afe2124904204e3877ff0dd6244234b"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/B_101/0250/main.json",
+    "bytes": 335,
+    "sha256": "0d76f80d15c42a1d03c5f5fe7b32b96f24cba7c5aa570596cf39ec0c8434fb29"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/B_101/0250/main.csv",
+    "bytes": 177128,
+    "sha256": "086ce5288eac32914b16c18177c4ebc98c256525cc55dabeef2bc52b45a1ee81"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/G-R_101/0750/main.json",
+    "bytes": 333,
+    "sha256": "ffa6639df1dabb9a094d58216053397bdd4c185bd1f94500747957b4c9594783"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/G-R_101/0750/main.csv",
+    "bytes": 177465,
+    "sha256": "ccc52938ca492fa267ceb4c6c886fe6d41d1fec1f16ecec3c617e55ace7a6455"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/G-R_101/1000/slope.json",
+    "bytes": 469,
+    "sha256": "c27265281613c83bbe9242d272e133fd7098ebe10ca343a913dcb2a0c3fbbf6e"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/G-R_101/1000/straight.csv",
+    "bytes": 13314,
+    "sha256": "4750a8ffbb8148b10e5ad5372fce2b076c232f67ca25dab23a38c68241c029e2"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/G-R_101/1000/noise2.csv",
+    "bytes": 26119,
+    "sha256": "c87aa8f74c56e0906c61a30944069930920b3f590ea9dc638b0772cd58ea43d2"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/G-R_101/1000/straight.json",
+    "bytes": 333,
+    "sha256": "66b4eafe06e9db51fdf445b23ddb7b4f9c112663a6a31322bfdea09c44542e52"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/G-R_101/1000/main.json",
+    "bytes": 335,
+    "sha256": "83cd22193c0cd521d8a1079ab0d7ef5e903cda6d2273f065890b60ef2f92ce19"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/G-R_101/1000/noise0.csv",
+    "bytes": 26207,
+    "sha256": "b7356099ec2cb885b1ec068fcb2ed14dbd273cb3cff343150be1c8c3b76003a5"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/G-R_101/1000/slope.csv",
+    "bytes": 8810,
+    "sha256": "bf5b29eb9cc339b84767695adbdd02886258ddf0c1c0141bb19ffde3388e5e18"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/G-R_101/1000/push.csv",
+    "bytes": 10054,
+    "sha256": "fe08970f5b77edf98860d9e310d5a5426e4783cabb2e85592db2b26d36f62270"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/G-R_101/1000/noise2.json",
+    "bytes": 335,
+    "sha256": "a1b5d54fc74e73744b1507f008ca8fc6b44584d0bb82697e27d2282f4ae3a978"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/G-R_101/1000/noise1.json",
+    "bytes": 335,
+    "sha256": "fea706ea69aee7091779e9ed2315fc468fbd1f2a09038f0e3db47e2eb4fb8323"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/G-R_101/1000/main.csv",
+    "bytes": 177580,
+    "sha256": "4cd3dd7fff63fe2dc2a2972a6d1b3a9017d9ba466c322701b91c415ffdcc5e5c"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/G-R_101/1000/noise1.csv",
+    "bytes": 26070,
+    "sha256": "c3cf2fe579c3398185a07263635b90fe6beae44ea8136310105894eac01aa306"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/G-R_101/1000/push.json",
+    "bytes": 334,
+    "sha256": "f76b93a028af8d3bf43a0a5b4058e66fe1f449b3b4669b46f88e7c460b75c3d7"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/G-R_101/1000/noise0.json",
+    "bytes": 335,
+    "sha256": "98c655d638a4a35c784bce40385a964ae9239260b9dd78d015b4535af03834d7"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/G-R_101/0500/main.json",
+    "bytes": 335,
+    "sha256": "6492d60a55835ec28028b0cc6cf574a0987a5630407adb3671bf7ffd5f4aa46a"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/G-R_101/0500/main.csv",
+    "bytes": 177117,
+    "sha256": "10c6183abe3313065349fc6a5fa25dd89afe0cebfb7526ca5f4f02dc94489404"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/G-R_101/0000/main.json",
+    "bytes": 335,
+    "sha256": "16b4c85f3ad98bcd229c8c45e33e126edbf151d250ddc0cc092ed0ebb762b23e"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/G-R_101/0000/main.csv",
+    "bytes": 176810,
+    "sha256": "88ce4c7046ef032b411c605ca324b1871e916d6773d71f993cfa58391b26bf69"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/G-R_101/0250/main.json",
+    "bytes": 335,
+    "sha256": "79ce3b8e62531c5efeaf06d1615533d32ebef7ee816ebd780265ef48ed0d577f"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/G-R_101/0250/main.csv",
+    "bytes": 176995,
+    "sha256": "7feeec03ef8ce0e71d0cb74368e06d41511e19df4686a02fc18ba36f639e69e1"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/B_202/0750/main.json",
+    "bytes": 334,
+    "sha256": "22932b8eed5af01f101cec7238087e7c3d286b08574cf285f31e0f8742ca0f10"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/B_202/0750/main.csv",
+    "bytes": 178000,
+    "sha256": "3fa965fedce1b40ec78328867f21e27e553f6b972031445a77ef9b086c21e2e2"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/B_202/1000/slope.json",
+    "bytes": 469,
+    "sha256": "1df7e078209ba1c4b28f5f7171892418b60aef40fb2b8c153795f28313be09f3"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/B_202/1000/straight.csv",
+    "bytes": 13384,
+    "sha256": "b6272ccb34bdf67737475ebc8d7ec5ad305b9d7b4c06dfcaeb849a7c020d7eb3"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/B_202/1000/noise2.csv",
+    "bytes": 26082,
+    "sha256": "270041cd90856dbe26332397559c664238b3d4d63727270b68b166f585281c37"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/B_202/1000/straight.json",
+    "bytes": 333,
+    "sha256": "e3335c7b56c11073802d721d4d38b9a761519feea2763eb013af83655d05f0a3"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/B_202/1000/main.json",
+    "bytes": 335,
+    "sha256": "2cc7bd1334dd3d1c0a34dc6aae914e909671d8c5afdba1b1419482df6443c42f"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/B_202/1000/noise0.csv",
+    "bytes": 26203,
+    "sha256": "1e1d15fcfb872854e0547c0b86c1c998a642311275675f9c4f5c0b30b26d699b"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/B_202/1000/slope.csv",
+    "bytes": 8882,
+    "sha256": "47c07e103867613b88f403a6c7dc0bd77eedbcea571074cfbb7babf53ef63f77"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/B_202/1000/push.csv",
+    "bytes": 10015,
+    "sha256": "c66a604df7eecb8547ee1793586e648d7ea10e9001b480c90662c623096b8cef"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/B_202/1000/noise2.json",
+    "bytes": 335,
+    "sha256": "a3b2542708cb9c234ef11b6d7225da70048d948906cc5a1850b921630d03bc31"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/B_202/1000/noise1.json",
+    "bytes": 335,
+    "sha256": "cd05b25f183caab5fdce4d0226edd14e356483d24ca6928a1c2a516a716b5564"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/B_202/1000/main.csv",
+    "bytes": 178255,
+    "sha256": "9b81586e4adadc5d72f668186f89bc545367ed04583b678ff064fa3a524dada3"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/B_202/1000/noise1.csv",
+    "bytes": 26174,
+    "sha256": "95fe959b4a31ffd7fa42f68821c25ba48ee22b31c972032b6ee45360122ff7b4"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/B_202/1000/push.json",
+    "bytes": 334,
+    "sha256": "e23ab8694e2b577549112cbe6b3300855da526859fdb476d19630f2043fef099"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/B_202/1000/noise0.json",
+    "bytes": 335,
+    "sha256": "7810a1c5ccf17ed43a6864c1bcc561cea076b10459f909b56fe4dd9e92902d50"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/B_202/0500/main.json",
+    "bytes": 335,
+    "sha256": "5fa5ac0f9e0f827b6a90a8bf3287c1523091500ced2c383af38a726f9fcc152f"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/B_202/0500/main.csv",
+    "bytes": 177703,
+    "sha256": "83b610ac1d2bf347a371141f77dda8be3da4ed43b7bc9bbe9e61daf647ada5ee"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/B_202/0000/main.json",
+    "bytes": 335,
+    "sha256": "aec798518a614f9fb0ecbd147928cba4fb5c189a5e1504958ed4162d4521f9d4"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/B_202/0000/main.csv",
+    "bytes": 176681,
+    "sha256": "1bd1cc8c0abc9f7f037df457af30b9a0240ece6704f7078528450bb1e116190b"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/B_202/0250/main.json",
+    "bytes": 335,
+    "sha256": "fb9d29d7dcebd809a320c5750afeee385df8a77a6aae4f869d4b2e37c10583d6"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/B_202/0250/main.csv",
+    "bytes": 177289,
+    "sha256": "d5d9fe0039d1c9dc60f898e95c6f315486245a8e01a050560ebcd534cee4f67a"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/G_101/0750/main.json",
+    "bytes": 335,
+    "sha256": "6773eff52cd1b6ceb33b439cea0b28821e3f3782713681ca0e274dc9ad428589"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/G_101/0750/main.csv",
+    "bytes": 178110,
+    "sha256": "f5cd12459410ea06ff1edccc03e89bfc6f8aac3e62fb7f72c81929b3e2ea772a"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/G_101/1000/slope.json",
+    "bytes": 718,
+    "sha256": "d81bc0443532577b248f28b029ca5d78f1c19f7b0bd068f82f790326aafc549d"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/G_101/1000/straight_frames.png",
+    "bytes": 504791,
+    "sha256": "190c07b314a81bc1e74731e26efea555a6072b484fc28dc32155c7057d1882e1"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/G_101/1000/straight.csv",
+    "bytes": 13309,
+    "sha256": "66da0e86e619c57b20bce9603dd72b3a22b7e0b9e7d82a94a0cfefe2cc3ce7e4"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/G_101/1000/noise2.csv",
+    "bytes": 26089,
+    "sha256": "1bb6b64a0b32028e32b664e752fc4759f8c87e5f2b0f26be0ebe5c25067ed1e0"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/G_101/1000/straight.json",
+    "bytes": 584,
+    "sha256": "a7c86933306214befc423e8c5137d4ccfdd737954303375f58cb4652d939db73"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/G_101/1000/main.json",
+    "bytes": 335,
+    "sha256": "828ab2477847f46e33a6122ba3a486caef91d3e15efcf3be9c03698cd9d789d0"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/G_101/1000/straight_frames.npz",
+    "bytes": 33958,
+    "sha256": "374596da4512edb0e96ee6180519f45391b8fb15e922c72fa42e6d6ebcf74b91"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/G_101/1000/noise0.csv",
+    "bytes": 26234,
+    "sha256": "04bfde2c3920c80784a0b0c96ea6bd704f1012398422cd30dfb753a05f55ece9"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/G_101/1000/slope.csv",
+    "bytes": 8838,
+    "sha256": "83215ad08a1fe4393a6f734d3e6bb2ac13e2655497c861fd436c7e0db5ea2dde"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/G_101/1000/slope_frames.npz",
+    "bytes": 33893,
+    "sha256": "31290686fe197a8b55968b7e2ae105fe1ad4e2f4050b0571d6e73ca4840d5572"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/G_101/1000/push.csv",
+    "bytes": 9979,
+    "sha256": "c11fd6cfc4cb2d59a715d5fcc06c4bf5b60b08c7e66b1489e99aee0178b82a08"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/G_101/1000/noise2.json",
+    "bytes": 335,
+    "sha256": "f61cbd83ffc9d4ad8e447e01ba6ce2dec2fdd683303f2b83a397086cc6aea2bd"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/G_101/1000/noise1.json",
+    "bytes": 334,
+    "sha256": "5ddbf95f1effa61b3a43be5458f683e8d70328d403b8aa77d74201562ca4872e"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/G_101/1000/main.csv",
+    "bytes": 178373,
+    "sha256": "4c5602c80779cdaff6c321d7943397516afb0f7fe3b0e080526345b58530e714"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/G_101/1000/noise1.csv",
+    "bytes": 26146,
+    "sha256": "410fcfab6de7991e0c6d98386afcd6f0eba91efa1af58802b2dacf4a55bc83ff"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/G_101/1000/push.json",
+    "bytes": 333,
+    "sha256": "b82a41e7ce25516a1661135626741d63fb07e9ef158581811884298c61c58a29"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/G_101/1000/noise0.json",
+    "bytes": 335,
+    "sha256": "f808cb0d8eeba49004ad878087afc641bdc1c3013353d90118921e937297b705"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/G_101/1000/slope_frames.png",
+    "bytes": 513279,
+    "sha256": "37743e52e063f43ccf21cd50aecad94d1d4a476ebae5cde117b39d915719f037"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/G_101/0500/main.json",
+    "bytes": 335,
+    "sha256": "7b1e1326959569d5c88e58e9384863e9607b4e0ade56cea38be0344569ed80f5"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/G_101/0500/main.csv",
+    "bytes": 177738,
+    "sha256": "236d130a0c45d71ec4b49195df9ea20274c52b027e71ef83131b0319a000950b"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/G_101/0000/main.json",
+    "bytes": 335,
+    "sha256": "86bb732ff5187b6782e124287fc01c734bc0e90a82f11b8be3a2bd6a7059e8eb"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/G_101/0000/main.csv",
+    "bytes": 176893,
+    "sha256": "15b034ad660ea0be91f25dc8678289295b36952378d83d7a290ea5a8cc2902ee"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/G_101/0250/main.json",
+    "bytes": 335,
+    "sha256": "617563a63811f4ba361400f67bb34bf1866b6b4a69cd2ff16729e06980e94c35"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/G_101/0250/main.csv",
+    "bytes": 175951,
+    "sha256": "79a53beead38b8ddc840e117f2888754f5f7f3093901df0c1a26f2f7dc2de9ab"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/F_303/0750/main.json",
+    "bytes": 335,
+    "sha256": "c1848365fb551262f1a3a133cf5ccc2a21788604abdb20618573be51d5c56f2c"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/F_303/0750/main.csv",
+    "bytes": 178025,
+    "sha256": "cd6a97d6fbc92885d6e89b163e25ca4d0b18fca86687e6449f8ddfcd68f62cc8"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/F_303/1000/slope.json",
+    "bytes": 469,
+    "sha256": "5f5c734b33689ff27f7238239d68cc03d2e57ced8d672e2813ca965aa5d08e40"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/F_303/1000/straight.csv",
+    "bytes": 13406,
+    "sha256": "54d4c49d395ab2ddb4dd5a67216201b71a011f569bd32d74de7820be844cba3f"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/F_303/1000/noise2.csv",
+    "bytes": 26114,
+    "sha256": "62780555731ce0485776b6d5db1f0c58a92415bc9757f1f2f4dae3e86b8afce0"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/F_303/1000/straight.json",
+    "bytes": 334,
+    "sha256": "69f7445e2e72d83004ed55c70d1418bbebe16ec57161267ca5ae46a6f617b30e"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/F_303/1000/main.json",
+    "bytes": 335,
+    "sha256": "dc01676b8343854fcf520fcbb6706e46d5f2d37a545973f9ee5b8ad05db47213"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/F_303/1000/noise0.csv",
+    "bytes": 26191,
+    "sha256": "f22b8c458d592ebc4a2a4a0b0835018155b4c6b011164cbb6f1ecc1a767fd029"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/F_303/1000/slope.csv",
+    "bytes": 8900,
+    "sha256": "7e9670d3358d11d1fa8f73194f4040df92c3bb7bac59ad78c499ffff61c0b9d2"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/F_303/1000/push.csv",
+    "bytes": 9983,
+    "sha256": "dce79f1e8ef2a183ccc6e868a52532e0c24000fe36bd4e2ed80da4e354898b66"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/F_303/1000/noise2.json",
+    "bytes": 335,
+    "sha256": "89267059f38b311979defa5938eedc4080ba7abdccfac5cb8716939cd68d8705"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/F_303/1000/noise1.json",
+    "bytes": 335,
+    "sha256": "2590edaf722afe92d16102200b3711eef5416ac58a16022bf35f9e79815ec085"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/F_303/1000/main.csv",
+    "bytes": 178020,
+    "sha256": "6bc889214d85cd944ed4ca7e2143315f9db57712114013a925808b39c9aa0d39"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/F_303/1000/noise1.csv",
+    "bytes": 26192,
+    "sha256": "2efaad7bf2b98b373aeedad129f50a9d9bb94ca180742a1d290ea6aca4abdae4"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/F_303/1000/push.json",
+    "bytes": 333,
+    "sha256": "b6066c1072140e08b492a05408323ee2bbe505424160b528048ccbebd8ecdd88"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/F_303/1000/noise0.json",
+    "bytes": 335,
+    "sha256": "546a403959d45c6e41c4dc4ec0c979034ae02f1986abcef06a56ec45053161d0"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/F_303/0500/main.json",
+    "bytes": 335,
+    "sha256": "baadcfa88eeccced551069563f402ba8df6ca4a2a67ac900507e112b7382b69d"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/F_303/0500/main.csv",
+    "bytes": 177721,
+    "sha256": "8c70345e4c1bc49c1c809428bd809061fc5f668e26a73318127665f52f369866"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/F_303/0000/main.json",
+    "bytes": 335,
+    "sha256": "e8031f1bcc99eb02b7b5d3a2094e63b39faaee1a71368239d7519dce8e7b27d3"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/F_303/0000/main.csv",
+    "bytes": 176737,
+    "sha256": "250b255abdc8e8a2b3b8159d943989c29b2bf4ec615ab3213143a9801193fcc6"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/F_303/0250/main.json",
+    "bytes": 335,
+    "sha256": "d927ec13567e51fb9fc7ce89ae0ab256ff1e76623258c1c350b370bc126edaaa"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/F_303/0250/main.csv",
+    "bytes": 177218,
+    "sha256": "4f540457aac2913ea854511ea569c5b0cdc7a6c7cb6b60affe9febd46f00050f"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/B_303/0750/main.json",
+    "bytes": 335,
+    "sha256": "34d9021ba9ecb32478cdac6ea2c8a80b3281a8651156a3e701721e2d47907cc3"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/B_303/0750/main.csv",
+    "bytes": 178471,
+    "sha256": "80ec02a0ed1b3cfb50c6f7b69301a99100723b6b81835bf9bd197c26964e819b"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/B_303/1000/slope.json",
+    "bytes": 469,
+    "sha256": "55186574ba9a07a7a3b2f47d9a1a2353583a0aef01ef02a9051354bc09408b89"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/B_303/1000/straight.csv",
+    "bytes": 13384,
+    "sha256": "802f1e8c3a2c37440db9e3ee6e52d4becd771d5fffd6c361d58350b586bbaaa6"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/B_303/1000/noise2.csv",
+    "bytes": 26147,
+    "sha256": "36e3bf12d224cc3d14b9417eef806f9d20b2373887688629efe21cf312a6d73c"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/B_303/1000/straight.json",
+    "bytes": 334,
+    "sha256": "ed3d4180f9fa195539c004dac2857f7c100fb11ff21f2c89909a1702b052207a"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/B_303/1000/main.json",
+    "bytes": 335,
+    "sha256": "496f27aa2a526b803d7190fdc48478aa200b63db5933bc5459f084eaf035c3b4"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/B_303/1000/noise0.csv",
+    "bytes": 26239,
+    "sha256": "8cd7f65c19f12d480ce2cf01ed3ef7c475f76562f5b90ba8098479cfa34b7fa5"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/B_303/1000/slope.csv",
+    "bytes": 8878,
+    "sha256": "abf0870d24153122254a4995cbe1dcd4c14000adda6aab926f70a64348e4896a"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/B_303/1000/push.csv",
+    "bytes": 10012,
+    "sha256": "a8fb4f40b8ad279e801db413dd3a0cbf9be89e3447eadf36536257276a73b14e"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/B_303/1000/noise2.json",
+    "bytes": 335,
+    "sha256": "b12a23eaa0dc2496427f8905b62552886df00474e995e6f614445b9f5c983f83"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/B_303/1000/noise1.json",
+    "bytes": 335,
+    "sha256": "f666c03dbcfd7b67a78ca01616774417283a474f387a6961c7d69b04d4e3f172"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/B_303/1000/main.csv",
+    "bytes": 178556,
+    "sha256": "45a73efb27c065ef53ccae520968c9ff2c3e090da4838e13acc24746cc41279e"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/B_303/1000/noise1.csv",
+    "bytes": 26232,
+    "sha256": "5156ac10d42ff8a4af5381e3a10a448b0574d00248c59363052dc8de8523c12a"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/B_303/1000/push.json",
+    "bytes": 334,
+    "sha256": "54aed8701b51b4491c3d745090ea642ee65d0607f1aa2a6098786cfc3c2e1b1c"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/B_303/1000/noise0.json",
+    "bytes": 335,
+    "sha256": "d7d20f1d81df323c8ba20cf5fcc37c52af05b3b536b69c613e2c504c5229ae01"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/B_303/0500/main.json",
+    "bytes": 335,
+    "sha256": "1a6293032d3c04fa3eb9d625ad6279be2df88e2b99135465a91097f469a9f8db"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/B_303/0500/main.csv",
+    "bytes": 178109,
+    "sha256": "3453b573358ae4e72c0c51e447df7075acc16408ab263453b7b8116c4cd844a0"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/B_303/0000/main.json",
+    "bytes": 335,
+    "sha256": "e3c1cdbf18cff42d546b1c040b3fd4beb687b024e3634424d960235cfdba5f47"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/B_303/0000/main.csv",
+    "bytes": 176759,
+    "sha256": "efc5d25229c149d7be557e210ee3da5851d5a451a3b83548a985a63427a8c138"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/B_303/0250/main.json",
+    "bytes": 335,
+    "sha256": "8bbc2f42324641173aae7c41a4fa5bfe937fe012d22b75685c21e6f866835df2"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/formal/B_303/0250/main.csv",
+    "bytes": 177565,
+    "sha256": "08d2255f491756beba58a4280fc8cd97a06ebe4721031c9955e1283faa07fedf"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/replay_g101/straight.csv",
+    "bytes": 474,
+    "sha256": "dc1c55d84eab32f66031c1ab312548b4620de348cdba18c0a1ce5c8efa5953d4"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/replay_g101/straight.json",
+    "bytes": 333,
+    "sha256": "4f9525db07460b8de70b5f11fb98d86ad467be2f61c483a268cf9382b1c0427c"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "results/replay_g101/check.json",
+    "bytes": 1497,
+    "sha256": "ddbbad2aaf535bd351238aea335ad7be1883f6d3384aa7afcc19fe91202820f1"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "logs/dispatch/verify/G_101.log",
+    "bytes": 3706,
+    "sha256": "d9fd7f34ecd1f0363783433b8db60f8a8ce07e6664d40e2d213f90785e59b8db"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "logs/dispatch/verify/gpu.csv",
+    "bytes": 2539,
+    "sha256": "fa713696bdf7874884cf8f3cd0e6d6890b751f1f96f6d1fcea2a6925d6bc2374"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "logs/dispatch/verify/receipt.json",
+    "bytes": 105,
+    "sha256": "2a42f2d72f49d17c3cf700b1d0363f1dec79d9492169cc0446019d9d2808e566"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "logs/dispatch/formal-eval/G-R_202-0000.log",
+    "bytes": 3416,
+    "sha256": "0c8cddacc6fe78cfea477f008304ba46b3d4ecef7eab31fb0e0c9f5170285799"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "logs/dispatch/formal-eval/B_101-0750.log",
+    "bytes": 3417,
+    "sha256": "f63a673e17cb27631a2bb1125c057fe1bb0681fc5650f9f00a260cfcc9d9b246"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "logs/dispatch/formal-eval/F_101-1000.log",
+    "bytes": 3653,
+    "sha256": "2d4fcdd1084bd1c2c970dc594a72847bd4831fa6a3610f2c5543b8112646fee9"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "logs/dispatch/formal-eval/G-R_101-0500.log",
+    "bytes": 3416,
+    "sha256": "6cce164ad7b50794b168f8972bd58fbb7924a2bca4d3e9c06013ef160d3d2f13"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "logs/dispatch/formal-eval/G_101-0750.log",
+    "bytes": 3417,
+    "sha256": "feca369eb80c7195c611b61ce928228e6ccb0a2cb677fd556129be7c84f0d165"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "logs/dispatch/formal-eval/B_202-0000.log",
+    "bytes": 3416,
+    "sha256": "f0b916d407ff70b32e232362991a1d861a02a0f6cd90fe64acd9a105af0661dd"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "logs/dispatch/formal-eval/G_101-0250.log",
+    "bytes": 3417,
+    "sha256": "35c683f9deab2d1d562bad9fba249f8cc30a746b0be25934635c5b601c7fb427"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "logs/dispatch/formal-eval/F_101-0250.log",
+    "bytes": 3416,
+    "sha256": "37f39848d6e7122388255edd845da8a01e3ebb494423d02e048fc79fb455cbad"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "logs/dispatch/formal-eval/F_202-0500.log",
+    "bytes": 3416,
+    "sha256": "50fdbf31f288e961f34b624f23d1eac93cd605693cff47a4a7010edbaecb5b05"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "logs/dispatch/formal-eval/B_202-1000.log",
+    "bytes": 3651,
+    "sha256": "4ec60323aae4f76b51c950c46cd68baf8ccf46b4ff98c3d2a5651ec806f319fa"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "logs/dispatch/formal-eval/G-R_303-0750.log",
+    "bytes": 3417,
+    "sha256": "a51b40217deb72ae0aa2d4ebad2519ae82f3f1a92dc502d25f063d7930fbbf44"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "logs/dispatch/formal-eval/G-R_202-0250.log",
+    "bytes": 3416,
+    "sha256": "db64e65506c33f69035935abed51be22d1f4b6f1a86bad24dd65b721c16f9a7d"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "logs/dispatch/formal-eval/G-R_101-1000.log",
+    "bytes": 3647,
+    "sha256": "e6238fe5bc659c06ae402e55221eceb0dcf211948242955a1f906deacfc18d7a"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "logs/dispatch/formal-eval/G_202-0750.log",
+    "bytes": 3417,
+    "sha256": "3f33c5c3e42af53222f3065c1798687cc66ee6d8488a992749650ca937a02228"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "logs/dispatch/formal-eval/F_202-1000.log",
+    "bytes": 3646,
+    "sha256": "a0289a65300d9a09f0fb52703142647f764907bd80153b2d970fb7b9dfb10127"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "logs/dispatch/formal-eval/B_303-1000.log",
+    "bytes": 3650,
+    "sha256": "35f97daee4fcc74f6f0c0b66b187bec10eeee14dd7128d77579f776919b75cc7"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "logs/dispatch/formal-eval/F_303-0250.log",
+    "bytes": 3416,
+    "sha256": "015d4683e2345c95a9b77f8063e8899bc2d5aaf393b6962010cbd03c32abbab4"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "logs/dispatch/formal-eval/G-R_202-1000.log",
+    "bytes": 3650,
+    "sha256": "75500a987d7fad384c2001747c2cee9c428df16f523d9c5b4367f0f4c0bd6ab1"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "logs/dispatch/formal-eval/F_303-0750.log",
+    "bytes": 3416,
+    "sha256": "cbec09a4f5f3be979f313bffeafef55ea577d28757ff7d91293417a498a63bf2"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "logs/dispatch/formal-eval/G_303-1000.log",
+    "bytes": 3651,
+    "sha256": "8ccacfc8d3aaaa973fc771f3b0a7dfc8feb6ec6c783d533740c3e454fe264485"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "logs/dispatch/formal-eval/B_101-0500.log",
+    "bytes": 3417,
+    "sha256": "8d96734e445a7f36bf2ac6b4462406d2f614bfd654997ed6930dcbfd8a245531"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "logs/dispatch/formal-eval/F_303-1000.log",
+    "bytes": 3646,
+    "sha256": "a5a9db618b2a0a36ff51619aee39e1297bb75b089c0bf92c77dcf46bf37ee11f"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "logs/dispatch/formal-eval/G_202-1000.log",
+    "bytes": 3650,
+    "sha256": "d8bb6bdf7e8ff9149617687d78f492bc8b9c0f804be023d2cfa04b79364efa49"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "logs/dispatch/formal-eval/G-R_303-1000.log",
+    "bytes": 3656,
+    "sha256": "7ce248d3b80524f67db1438432bbd892ae77a4511896cd89175e592b9d35959b"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "logs/dispatch/formal-eval/G-R_202-0750.log",
+    "bytes": 3417,
+    "sha256": "30c4f12b39c53a11cfcec95fea13f365ac1f677013ef45bab170faba8ace5bf3"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "logs/dispatch/formal-eval/G-R_101-0000.log",
+    "bytes": 3416,
+    "sha256": "c070cffe7d973306718c5b3b65e2ed74362b57ec75567b0546857835434ebaf9"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "logs/dispatch/formal-eval/B_202-0250.log",
+    "bytes": 3418,
+    "sha256": "b8c4252b65a5f5f0401269bdccb7acc17625d52ad6ff8ee05f16ddf8f5b01e32"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "logs/dispatch/formal-eval/G-R_101-0250.log",
+    "bytes": 3418,
+    "sha256": "85294d562143f0729c16527f91f569ad5c82cc65dcef35ca0a17bc447ecd863c"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "logs/dispatch/formal-eval/F_202-0750.log",
+    "bytes": 3416,
+    "sha256": "724de94c1490176749ebc2514d8d1e9c3fd99c2e99779381d1a17567229c2f0d"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "logs/dispatch/formal-eval/F_303-0500.log",
+    "bytes": 3416,
+    "sha256": "84b83e6308e860407a8ea1780ccf6d8e53b61839038a064c6ef4666cb79c32f8"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "logs/dispatch/formal-eval/F_202-0000.log",
+    "bytes": 3416,
+    "sha256": "a289b2fd54d803e49f651eb3812989ced668a32fc65655ddd1093893759a15bd"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "logs/dispatch/formal-eval/G_101-0000.log",
+    "bytes": 3416,
+    "sha256": "414797a8b4b1964816d5fb5f0cb9b26d9b8d2be063ea5dbcded2e7d1fe95f8f0"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "logs/dispatch/formal-eval/B_101-0000.log",
+    "bytes": 3416,
+    "sha256": "aafd1a43b7a4ca6932b0bacda3a8e531cb1275ae3aca57abac9d0431b2aed882"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "logs/dispatch/formal-eval/G-R_303-0500.log",
+    "bytes": 3417,
+    "sha256": "229168f897d224a9ec83362ab0153ec4bbc1dbe23d297bac9d05b4adb545b6d8"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "logs/dispatch/formal-eval/G-R_303-0000.log",
+    "bytes": 3416,
+    "sha256": "afa23d955cdca488551dfddf9d55c593f5426019c98e54d36e8a485ad666817d"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "logs/dispatch/formal-eval/B_303-0500.log",
+    "bytes": 3417,
+    "sha256": "c4bce8815df09c6baebb3e9515c2825718bcb2a0dca1b3718d728de2dbbc1a58"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "logs/dispatch/formal-eval/G_303-0000.log",
+    "bytes": 3416,
+    "sha256": "84b357c513e5d45c9fe670f42b57c462809170f4fede678de95bd26c8ae37d4a"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "logs/dispatch/formal-eval/B_101-0250.log",
+    "bytes": 3417,
+    "sha256": "10efe7a87e4dc09947e62fd9a00665e0d6e631dea61b38d652fc01d9f859e944"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "logs/dispatch/formal-eval/B_202-0500.log",
+    "bytes": 3417,
+    "sha256": "451aafdc4df29c5343101fc10ecefeb5d92d0c2434359974f71517ec275b40ba"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "logs/dispatch/formal-eval/G-R_202-0500.log",
+    "bytes": 3417,
+    "sha256": "2a591130b451d110053e1ec4e9cc0a4b86ab5b0e30908d8227a6b14f152e388d"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "logs/dispatch/formal-eval/F_101-0000.log",
+    "bytes": 3416,
+    "sha256": "cb1b0764e63e6db8a331f36b4c78800356e9a9248356dfa62040cee09c61ada2"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "logs/dispatch/formal-eval/G_303-0750.log",
+    "bytes": 3417,
+    "sha256": "c8a854cef993c5afbf71da18fab43b26dd60f85f67d218de9c835b2b58d5204e"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "logs/dispatch/formal-eval/B_303-0750.log",
+    "bytes": 3417,
+    "sha256": "a89d6a705dba49116e4fd86d4ec4b0f304e0c3dd547c6dd4ac14801e5e28237f"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "logs/dispatch/formal-eval/G_303-0500.log",
+    "bytes": 3417,
+    "sha256": "bb32ea03056fab998fc274426c1255488f20e86beaa07fe8c2d073ba164a6f8c"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "logs/dispatch/formal-eval/G_202-0500.log",
+    "bytes": 3417,
+    "sha256": "58e1d3396e77a2f9748c16ceef5eabdfc032fbef45deeb5a7f169b73f3c7c9b2"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "logs/dispatch/formal-eval/G_202-0250.log",
+    "bytes": 3416,
+    "sha256": "fd9ef2ea94a29b6eae1c554088c639a3e73f860c3b70771a73e928efc4365edc"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "logs/dispatch/formal-eval/gpu.csv",
+    "bytes": 41068,
+    "sha256": "ce139251c5099df821f2c98527861278a82403f009271126eb48b2e2b52d700e"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "logs/dispatch/formal-eval/G_101-1000.log",
+    "bytes": 3656,
+    "sha256": "ab182f212e50c9028da8af87efcf572c1305007a119940df236f946c2d2af115"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "logs/dispatch/formal-eval/G-R_303-0250.log",
+    "bytes": 3416,
+    "sha256": "413bc129417ad19f67649968642b6bee6339483559d242140fdd8ec835b56db2"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "logs/dispatch/formal-eval/B_303-0000.log",
+    "bytes": 3416,
+    "sha256": "8ae9ab7f3fd1e72942796729da778e2a5683b4e8c6d9e01b4643e4810a0681e7"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "logs/dispatch/formal-eval/F_101-0500.log",
+    "bytes": 3417,
+    "sha256": "ae472905da8908e291a07aebee278c6a53e542b46694d06fcf0b854683abfccc"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "logs/dispatch/formal-eval/G_303-0250.log",
+    "bytes": 3416,
+    "sha256": "a0f1f9f59b6de260d5852ee69123f214a7122f6a0bcb399976d323e927d39c3d"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "logs/dispatch/formal-eval/G_101-0500.log",
+    "bytes": 3417,
+    "sha256": "e84ae320b4ae93b5f6a19d9ae63d7fdcb3ae155ccb31d67694b2228a59817710"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "logs/dispatch/formal-eval/G-R_101-0750.log",
+    "bytes": 3416,
+    "sha256": "ea84e121b19026f7b4aa40aa996e9b7534d92091aecc517036b9c6a128a753e2"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "logs/dispatch/formal-eval/B_303-0250.log",
+    "bytes": 3416,
+    "sha256": "fdaf62a070a041fc008f5e932cc35c32488bd656407c2ffcb80f2b98dffc919c"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "logs/dispatch/formal-eval/F_101-0750.log",
+    "bytes": 3417,
+    "sha256": "9706706d2f69e0ff3a15b15c67b2e83eebc2785984a041571e24979d9eea809d"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "logs/dispatch/formal-eval/G_202-0000.log",
+    "bytes": 3417,
+    "sha256": "c6a475e6e1b6e8edebc18e92461df1eab2f05014f7030911a7a12d1636aa257a"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "logs/dispatch/formal-eval/F_202-0250.log",
+    "bytes": 3417,
+    "sha256": "ae650ac8c7c5bca8ab2e43a7dc042f7f3977c02ef06ad9c29c939562f1e31638"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "logs/dispatch/formal-eval/B_202-0750.log",
+    "bytes": 3417,
+    "sha256": "9cda9cf862ac5395aa83c99b1f309ad397587b1b8eec916c93e13c9660af657a"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "logs/dispatch/formal-eval/F_303-0000.log",
+    "bytes": 3416,
+    "sha256": "f97f8f2ada9e9a406ff0dd6189d2fffe5494f47d1d1b4ec97c8b7d46731294cc"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "logs/dispatch/formal-eval/B_101-1000.log",
+    "bytes": 3656,
+    "sha256": "98e1376600b94a966f66550abb227fdb7321e63541e5adca34ff5be55d6c69b0"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "logs/dispatch/formal-eval/receipt.json",
+    "bytes": 6494,
+    "sha256": "fe55541da37314c29ba31d23e9ae0a0bc82f1b7be4e49607f1c1b65116d9fd3e"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "logs/dispatch/formal/gpu.csv",
+    "bytes": 99604,
+    "sha256": "0d829b9433494727b242ed7652d73f7e877d4ff7df7fd1677582552778a62ed3"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "logs/dispatch/formal/receipt.json",
+    "bytes": 1232,
+    "sha256": "43895099e645517695a0b2a2ef0d7e16353ff661c5ee18bb5478a7a23a5e16e2"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "configs/frozen.json",
+    "bytes": 3399,
+    "sha256": "dcfe88d74afe58e93d4a727ff4cdcedf6c386f1a460fb538886b660aa74b8ba9"
+  },
+  {
+    "asset": "go1-grid-evaluations.tar.gz",
+    "member": "configs/frozen_cases.json",
+    "bytes": 176147,
+    "sha256": "c0f00496f444b0d855c285b73f984d86639322ab656253e137a7fb21173cd70e"
+  },
+  {
+    "asset": "go1-grid-upstream.tar.gz",
+    "member": "playground.tar.gz",
+    "bytes": 15824432,
+    "sha256": "6b707f7eefa0cb1bd812dd67a492537bd16453aa4c0949991c08b488ea121146"
+  },
+  {
+    "asset": "go1-grid-upstream.tar.gz",
+    "member": "NotoSansCJKsc-Regular.otf",
+    "bytes": 16437364,
+    "sha256": "2c76254f6fc379fddfce0a7e84fb5385bb135d3e399294f6eeb6680d0365b74b"
+  },
+  {
+    "asset": "go1-grid-upstream.tar.gz",
+    "member": "NotoSansCJK-LICENSE.txt",
+    "bytes": 4301,
+    "sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2"
+  },
+  {
+    "asset": "go1-grid-upstream.tar.gz",
+    "member": "unitree_go1/LICENSE",
+    "bytes": 1559,
+    "sha256": "2b794acf1e250f5545ae5a47d81e5685ea5488ce077d1087ed8be5f81e9ba5c0"
+  },
+  {
+    "asset": "go1-grid-upstream.tar.gz",
+    "member": "unitree_go1/go1.xml",
+    "bytes": 10875,
+    "sha256": "d5a7466784c8e72fd174cc7fa5a92754a1a0a6d458a1dec79e7ca0abc9525c4a"
+  },
+  {
+    "asset": "go1-grid-upstream.tar.gz",
+    "member": "unitree_go1/scene.xml",
+    "bytes": 861,
+    "sha256": "29756f129f663b91f3c11251308d8f10d36f909441a2920b10bce2dcea6fb7a6"
+  },
+  {
+    "asset": "go1-grid-upstream.tar.gz",
+    "member": "unitree_go1/assets/trunk.stl",
+    "bytes": 5619284,
+    "sha256": "051a57995dc6f892fc9bc53cd94e9a894f3dc209fd646e94d55d764150013970"
+  },
+  {
+    "asset": "go1-grid-upstream.tar.gz",
+    "member": "unitree_go1/assets/thigh.stl",
+    "bytes": 793584,
+    "sha256": "bbf7c0a441323088c59276dbec8a32e708a1c61f42d30a6f6775176366ea23f8"
+  },
+  {
+    "asset": "go1-grid-upstream.tar.gz",
+    "member": "unitree_go1/assets/calf.stl",
+    "bytes": 1447984,
+    "sha256": "ad3685e132454fd64e4ca3e5089f0d812fb53958e95c14913a22e3193e9e9ed8"
+  },
+  {
+    "asset": "go1-grid-upstream.tar.gz",
+    "member": "unitree_go1/assets/hip.stl",
+    "bytes": 1505284,
+    "sha256": "b6599b9dd2751ebd87449203223f5683a6c235268b76fcc443e00e0d974a06c0"
+  },
+  {
+    "asset": "go1-grid-upstream.tar.gz",
+    "member": "unitree_go1/assets/thigh_mirror.stl",
+    "bytes": 950834,
+    "sha256": "1a90b89de47a57cb12a2d703f6b008a6ace8a1890a381c27723296fd0d00b9d8"
+  },
+  {
+    "asset": "go1-grid-upstream.tar.gz",
+    "member": "unitree_go1/README.md",
+    "bytes": 1016,
+    "sha256": "a4b63613124da20b09f9f8c550482d670ab2b784a272a489f94e2288df43f151"
+  }
+]

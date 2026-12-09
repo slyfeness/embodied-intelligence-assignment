@@ -1,0 +1,10 @@
+{
+  "models": 12,
+  "evaluation_checkpoints": 132,
+  "main_episodes": 8640,
+  "evaluated_rows": 49200,
+  "evaluated_numerical_episodes": 0,
+  "training_ppo_steps": 1179648000,
+  "matched_push_pairs": 240,
+  "same_initial_policy_per_seed": true
+}
