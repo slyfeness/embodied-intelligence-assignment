@@ -15,3 +15,8 @@ results/FORMAL_EVAL_DONE
 results/RELEASE_PREPARED
 /report/preview/
 /red.sbatch
+
+/stage1/data/
+/stage1/logs/
+/stage1/control/
+/stage1/release/

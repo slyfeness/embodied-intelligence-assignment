@@ -1,0 +1,2138 @@
+{
+  "config_sha256": "dcfe88d74afe58e93d4a727ff4cdcedf6c386f1a460fb538886b660aa74b8ba9",
+  "source_csv": [
+    {
+      "file": "results/formal/F_101/1000/main.csv",
+      "sha256": "2b512b3deb89af5c0a425c6349a89d2479d13213e49f04816aa5faeedde69890"
+    },
+    {
+      "file": "results/formal/F_101/1000/straight.csv",
+      "sha256": "8dbb2bf1281b54216497e1b317a8254c6899f3eb4ed2954110fa9835e4a9b565"
+    },
+    {
+      "file": "results/formal/F_202/1000/main.csv",
+      "sha256": "ff3d0af25abb1e8c8ac8062641c6d76cbd81f2ff368b091adc2d6cca2d4ebbd0"
+    },
+    {
+      "file": "results/formal/F_202/1000/straight.csv",
+      "sha256": "39f8a66cd2ac61257ccde8c6056a3c44308c2703e5cc4e2c1c0a2e541ed7a89c"
+    },
+    {
+      "file": "results/formal/F_303/1000/main.csv",
+      "sha256": "6bc889214d85cd944ed4ca7e2143315f9db57712114013a925808b39c9aa0d39"
+    },
+    {
+      "file": "results/formal/F_303/1000/straight.csv",
+      "sha256": "54d4c49d395ab2ddb4dd5a67216201b71a011f569bd32d74de7820be844cba3f"
+    },
+    {
+      "file": "results/formal/B_101/1000/main.csv",
+      "sha256": "c845f4536a3cd8ef31598bae4a97093717f544a095f7182bcfb97b12787fd46e"
+    },
+    {
+      "file": "results/formal/B_101/1000/straight.csv",
+      "sha256": "d426cbb70f0f552fc6ccb9aeb490c821c699e61c9eeb3720c295221ef042f37a"
+    },
+    {
+      "file": "results/formal/B_202/1000/main.csv",
+      "sha256": "9b81586e4adadc5d72f668186f89bc545367ed04583b678ff064fa3a524dada3"
+    },
+    {
+      "file": "results/formal/B_202/1000/straight.csv",
+      "sha256": "b6272ccb34bdf67737475ebc8d7ec5ad305b9d7b4c06dfcaeb849a7c020d7eb3"
+    },
+    {
+      "file": "results/formal/B_303/1000/main.csv",
+      "sha256": "45a73efb27c065ef53ccae520968c9ff2c3e090da4838e13acc24746cc41279e"
+    },
+    {
+      "file": "results/formal/B_303/1000/straight.csv",
+      "sha256": "802f1e8c3a2c37440db9e3ee6e52d4becd771d5fffd6c361d58350b586bbaaa6"
+    },
+    {
+      "file": "results/formal/G_101/1000/main.csv",
+      "sha256": "4c5602c80779cdaff6c321d7943397516afb0f7fe3b0e080526345b58530e714"
+    },
+    {
+      "file": "results/formal/G_101/1000/straight.csv",
+      "sha256": "66da0e86e619c57b20bce9603dd72b3a22b7e0b9e7d82a94a0cfefe2cc3ce7e4"
+    },
+    {
+      "file": "results/formal/G_202/1000/main.csv",
+      "sha256": "02ba10c97a4a595fc519da5bd5f166fcdfad4892411bcb97647972f9d52d2a62"
+    },
+    {
+      "file": "results/formal/G_202/1000/straight.csv",
+      "sha256": "7f5c7312ffd87ca16132402d82c88321e3d214f1ce1da2541ae6f4b4d866e2a9"
+    },
+    {
+      "file": "results/formal/G_303/1000/main.csv",
+      "sha256": "55840179d7a71bbeea26b69af65adcf75dd6709681c26b369eeac3ee1001669b"
+    },
+    {
+      "file": "results/formal/G_303/1000/straight.csv",
+      "sha256": "fee6d561b6a25c2254eba3bb8ae16e27bea98a8e33c82d81fba1f83782f19bc5"
+    },
+    {
+      "file": "results/formal/G-R_101/1000/main.csv",
+      "sha256": "4cd3dd7fff63fe2dc2a2972a6d1b3a9017d9ba466c322701b91c415ffdcc5e5c"
+    },
+    {
+      "file": "results/formal/G-R_101/1000/straight.csv",
+      "sha256": "4750a8ffbb8148b10e5ad5372fce2b076c232f67ca25dab23a38c68241c029e2"
+    },
+    {
+      "file": "results/formal/G-R_202/1000/main.csv",
+      "sha256": "51d99f18039510d740fcb2ea49af51be5e0dc5dfaed735ff855ad659a0b9c961"
+    },
+    {
+      "file": "results/formal/G-R_202/1000/straight.csv",
+      "sha256": "49c7474dd5ea5332700dd0fe23d03f161d7ec029eea81038833ed94134173788"
+    },
+    {
+      "file": "results/formal/G-R_303/1000/main.csv",
+      "sha256": "f44f9b4cac2f7b3fea6e6519324b71b23c8c802b42e367d82e7c3e1b7852c24b"
+    },
+    {
+      "file": "results/formal/G-R_303/1000/straight.csv",
+      "sha256": "76e93e04905eee15bf1cd42cdaadadb55280717ef30608fe0646cb2ccec6cb91"
+    }
+  ],
+  "models": [
+    {
+      "model": "F_101",
+      "all": {
+        "cases": 720,
+        "passed": 395,
+        "fall": 37,
+        "numerical": 0,
+        "horizon": 683,
+        "success_rate": 0.5486111111111112,
+        "tracking_failure_with_survival": 288
+      },
+      "forward": {
+        "cases": 360,
+        "passed": 331,
+        "fall": 11,
+        "numerical": 0,
+        "horizon": 349,
+        "success_rate": 0.9194444444444444,
+        "tracking_failure_with_survival": 18
+      },
+      "backward": {
+        "cases": 360,
+        "passed": 64,
+        "fall": 26,
+        "numerical": 0,
+        "horizon": 334,
+        "success_rate": 0.17777777777777778,
+        "tracking_failure_with_survival": 270
+      },
+      "forward_0p5_to_1p5": {
+        "cases": 240,
+        "passed": 233,
+        "fall": 7,
+        "numerical": 0,
+        "horizon": 233,
+        "success_rate": 0.9708333333333333,
+        "tracking_failure_with_survival": 0
+      },
+      "positive_straight": {
+        "cases": 60,
+        "passed": 60,
+        "fall": 0,
+        "numerical": 0,
+        "horizon": 60,
+        "success_rate": 1.0,
+        "tracking_failure_with_survival": 0
+      },
+      "straight_per_speed": {
+        "0.4": {
+          "cases": 20,
+          "passed": 20,
+          "fall": 0,
+          "numerical": 0,
+          "horizon": 20,
+          "success_rate": 1.0,
+          "tracking_failure_with_survival": 0
+        },
+        "0.8": {
+          "cases": 20,
+          "passed": 20,
+          "fall": 0,
+          "numerical": 0,
+          "horizon": 20,
+          "success_rate": 1.0,
+          "tracking_failure_with_survival": 0
+        },
+        "1.2": {
+          "cases": 20,
+          "passed": 20,
+          "fall": 0,
+          "numerical": 0,
+          "horizon": 20,
+          "success_rate": 1.0,
+          "tracking_failure_with_survival": 0
+        }
+      },
+      "stationary": {
+        "agreement": 354,
+        "both_pass": 35,
+        "actual_only": 360,
+        "stationary_only": 6
+      }
+    },
+    {
+      "model": "F_202",
+      "all": {
+        "cases": 720,
+        "passed": 43,
+        "fall": 0,
+        "numerical": 0,
+        "horizon": 720,
+        "success_rate": 0.059722222222222225,
+        "tracking_failure_with_survival": 677
+      },
+      "forward": {
+        "cases": 360,
+        "passed": 21,
+        "fall": 0,
+        "numerical": 0,
+        "horizon": 360,
+        "success_rate": 0.058333333333333334,
+        "tracking_failure_with_survival": 339
+      },
+      "backward": {
+        "cases": 360,
+        "passed": 22,
+        "fall": 0,
+        "numerical": 0,
+        "horizon": 360,
+        "success_rate": 0.06111111111111111,
+        "tracking_failure_with_survival": 338
+      },
+      "forward_0p5_to_1p5": {
+        "cases": 240,
+        "passed": 0,
+        "fall": 0,
+        "numerical": 0,
+        "horizon": 240,
+        "success_rate": 0.0,
+        "tracking_failure_with_survival": 240
+      },
+      "positive_straight": {
+        "cases": 60,
+        "passed": 0,
+        "fall": 0,
+        "numerical": 0,
+        "horizon": 60,
+        "success_rate": 0.0,
+        "tracking_failure_with_survival": 60
+      },
+      "straight_per_speed": {
+        "0.4": {
+          "cases": 20,
+          "passed": 0,
+          "fall": 0,
+          "numerical": 0,
+          "horizon": 20,
+          "success_rate": 0.0,
+          "tracking_failure_with_survival": 20
+        },
+        "0.8": {
+          "cases": 20,
+          "passed": 0,
+          "fall": 0,
+          "numerical": 0,
+          "horizon": 20,
+          "success_rate": 0.0,
+          "tracking_failure_with_survival": 20
+        },
+        "1.2": {
+          "cases": 20,
+          "passed": 0,
+          "fall": 0,
+          "numerical": 0,
+          "horizon": 20,
+          "success_rate": 0.0,
+          "tracking_failure_with_survival": 20
+        }
+      },
+      "stationary": {
+        "agreement": 716,
+        "both_pass": 40,
+        "actual_only": 3,
+        "stationary_only": 1
+      }
+    },
+    {
+      "model": "F_303",
+      "all": {
+        "cases": 720,
+        "passed": 43,
+        "fall": 0,
+        "numerical": 0,
+        "horizon": 720,
+        "success_rate": 0.059722222222222225,
+        "tracking_failure_with_survival": 677
+      },
+      "forward": {
+        "cases": 360,
+        "passed": 22,
+        "fall": 0,
+        "numerical": 0,
+        "horizon": 360,
+        "success_rate": 0.06111111111111111,
+        "tracking_failure_with_survival": 338
+      },
+      "backward": {
+        "cases": 360,
+        "passed": 21,
+        "fall": 0,
+        "numerical": 0,
+        "horizon": 360,
+        "success_rate": 0.058333333333333334,
+        "tracking_failure_with_survival": 339
+      },
+      "forward_0p5_to_1p5": {
+        "cases": 240,
+        "passed": 0,
+        "fall": 0,
+        "numerical": 0,
+        "horizon": 240,
+        "success_rate": 0.0,
+        "tracking_failure_with_survival": 240
+      },
+      "positive_straight": {
+        "cases": 60,
+        "passed": 0,
+        "fall": 0,
+        "numerical": 0,
+        "horizon": 60,
+        "success_rate": 0.0,
+        "tracking_failure_with_survival": 60
+      },
+      "straight_per_speed": {
+        "0.4": {
+          "cases": 20,
+          "passed": 0,
+          "fall": 0,
+          "numerical": 0,
+          "horizon": 20,
+          "success_rate": 0.0,
+          "tracking_failure_with_survival": 20
+        },
+        "0.8": {
+          "cases": 20,
+          "passed": 0,
+          "fall": 0,
+          "numerical": 0,
+          "horizon": 20,
+          "success_rate": 0.0,
+          "tracking_failure_with_survival": 20
+        },
+        "1.2": {
+          "cases": 20,
+          "passed": 0,
+          "fall": 0,
+          "numerical": 0,
+          "horizon": 20,
+          "success_rate": 0.0,
+          "tracking_failure_with_survival": 20
+        }
+      },
+      "stationary": {
+        "agreement": 718,
+        "both_pass": 41,
+        "actual_only": 2,
+        "stationary_only": 0
+      }
+    },
+    {
+      "model": "B_101",
+      "all": {
+        "cases": 720,
+        "passed": 717,
+        "fall": 3,
+        "numerical": 0,
+        "horizon": 717,
+        "success_rate": 0.9958333333333333,
+        "tracking_failure_with_survival": 0
+      },
+      "forward": {
+        "cases": 360,
+        "passed": 357,
+        "fall": 3,
+        "numerical": 0,
+        "horizon": 357,
+        "success_rate": 0.9916666666666667,
+        "tracking_failure_with_survival": 0
+      },
+      "backward": {
+        "cases": 360,
+        "passed": 360,
+        "fall": 0,
+        "numerical": 0,
+        "horizon": 360,
+        "success_rate": 1.0,
+        "tracking_failure_with_survival": 0
+      },
+      "forward_0p5_to_1p5": {
+        "cases": 240,
+        "passed": 240,
+        "fall": 0,
+        "numerical": 0,
+        "horizon": 240,
+        "success_rate": 1.0,
+        "tracking_failure_with_survival": 0
+      },
+      "positive_straight": {
+        "cases": 60,
+        "passed": 60,
+        "fall": 0,
+        "numerical": 0,
+        "horizon": 60,
+        "success_rate": 1.0,
+        "tracking_failure_with_survival": 0
+      },
+      "straight_per_speed": {
+        "0.4": {
+          "cases": 20,
+          "passed": 20,
+          "fall": 0,
+          "numerical": 0,
+          "horizon": 20,
+          "success_rate": 1.0,
+          "tracking_failure_with_survival": 0
+        },
+        "0.8": {
+          "cases": 20,
+          "passed": 20,
+          "fall": 0,
+          "numerical": 0,
+          "horizon": 20,
+          "success_rate": 1.0,
+          "tracking_failure_with_survival": 0
+        },
+        "1.2": {
+          "cases": 20,
+          "passed": 20,
+          "fall": 0,
+          "numerical": 0,
+          "horizon": 20,
+          "success_rate": 1.0,
+          "tracking_failure_with_survival": 0
+        }
+      },
+      "stationary": {
+        "agreement": 38,
+        "both_pass": 38,
+        "actual_only": 679,
+        "stationary_only": 3
+      }
+    },
+    {
+      "model": "B_202",
+      "all": {
+        "cases": 720,
+        "passed": 403,
+        "fall": 0,
+        "numerical": 0,
+        "horizon": 720,
+        "success_rate": 0.5597222222222222,
+        "tracking_failure_with_survival": 317
+      },
+      "forward": {
+        "cases": 360,
+        "passed": 49,
+        "fall": 0,
+        "numerical": 0,
+        "horizon": 360,
+        "success_rate": 0.1361111111111111,
+        "tracking_failure_with_survival": 311
+      },
+      "backward": {
+        "cases": 360,
+        "passed": 354,
+        "fall": 0,
+        "numerical": 0,
+        "horizon": 360,
+        "success_rate": 0.9833333333333333,
+        "tracking_failure_with_survival": 6
+      },
+      "forward_0p5_to_1p5": {
+        "cases": 240,
+        "passed": 0,
+        "fall": 0,
+        "numerical": 0,
+        "horizon": 240,
+        "success_rate": 0.0,
+        "tracking_failure_with_survival": 240
+      },
+      "positive_straight": {
+        "cases": 60,
+        "passed": 0,
+        "fall": 0,
+        "numerical": 0,
+        "horizon": 60,
+        "success_rate": 0.0,
+        "tracking_failure_with_survival": 60
+      },
+      "straight_per_speed": {
+        "0.4": {
+          "cases": 20,
+          "passed": 0,
+          "fall": 0,
+          "numerical": 0,
+          "horizon": 20,
+          "success_rate": 0.0,
+          "tracking_failure_with_survival": 20
+        },
+        "0.8": {
+          "cases": 20,
+          "passed": 0,
+          "fall": 0,
+          "numerical": 0,
+          "horizon": 20,
+          "success_rate": 0.0,
+          "tracking_failure_with_survival": 20
+        },
+        "1.2": {
+          "cases": 20,
+          "passed": 0,
+          "fall": 0,
+          "numerical": 0,
+          "horizon": 20,
+          "success_rate": 0.0,
+          "tracking_failure_with_survival": 20
+        }
+      },
+      "stationary": {
+        "agreement": 358,
+        "both_pass": 41,
+        "actual_only": 362,
+        "stationary_only": 0
+      }
+    },
+    {
+      "model": "B_303",
+      "all": {
+        "cases": 720,
+        "passed": 410,
+        "fall": 0,
+        "numerical": 0,
+        "horizon": 720,
+        "success_rate": 0.5694444444444444,
+        "tracking_failure_with_survival": 310
+      },
+      "forward": {
+        "cases": 360,
+        "passed": 51,
+        "fall": 0,
+        "numerical": 0,
+        "horizon": 360,
+        "success_rate": 0.14166666666666666,
+        "tracking_failure_with_survival": 309
+      },
+      "backward": {
+        "cases": 360,
+        "passed": 359,
+        "fall": 0,
+        "numerical": 0,
+        "horizon": 360,
+        "success_rate": 0.9972222222222222,
+        "tracking_failure_with_survival": 1
+      },
+      "forward_0p5_to_1p5": {
+        "cases": 240,
+        "passed": 0,
+        "fall": 0,
+        "numerical": 0,
+        "horizon": 240,
+        "success_rate": 0.0,
+        "tracking_failure_with_survival": 240
+      },
+      "positive_straight": {
+        "cases": 60,
+        "passed": 0,
+        "fall": 0,
+        "numerical": 0,
+        "horizon": 60,
+        "success_rate": 0.0,
+        "tracking_failure_with_survival": 60
+      },
+      "straight_per_speed": {
+        "0.4": {
+          "cases": 20,
+          "passed": 0,
+          "fall": 0,
+          "numerical": 0,
+          "horizon": 20,
+          "success_rate": 0.0,
+          "tracking_failure_with_survival": 20
+        },
+        "0.8": {
+          "cases": 20,
+          "passed": 0,
+          "fall": 0,
+          "numerical": 0,
+          "horizon": 20,
+          "success_rate": 0.0,
+          "tracking_failure_with_survival": 20
+        },
+        "1.2": {
+          "cases": 20,
+          "passed": 0,
+          "fall": 0,
+          "numerical": 0,
+          "horizon": 20,
+          "success_rate": 0.0,
+          "tracking_failure_with_survival": 20
+        }
+      },
+      "stationary": {
+        "agreement": 351,
+        "both_pass": 41,
+        "actual_only": 369,
+        "stationary_only": 0
+      }
+    },
+    {
+      "model": "G_101",
+      "all": {
+        "cases": 720,
+        "passed": 716,
+        "fall": 1,
+        "numerical": 0,
+        "horizon": 719,
+        "success_rate": 0.9944444444444445,
+        "tracking_failure_with_survival": 3
+      },
+      "forward": {
+        "cases": 360,
+        "passed": 358,
+        "fall": 1,
+        "numerical": 0,
+        "horizon": 359,
+        "success_rate": 0.9944444444444445,
+        "tracking_failure_with_survival": 1
+      },
+      "backward": {
+        "cases": 360,
+        "passed": 358,
+        "fall": 0,
+        "numerical": 0,
+        "horizon": 360,
+        "success_rate": 0.9944444444444445,
+        "tracking_failure_with_survival": 2
+      },
+      "forward_0p5_to_1p5": {
+        "cases": 240,
+        "passed": 238,
+        "fall": 1,
+        "numerical": 0,
+        "horizon": 239,
+        "success_rate": 0.9916666666666667,
+        "tracking_failure_with_survival": 1
+      },
+      "positive_straight": {
+        "cases": 60,
+        "passed": 60,
+        "fall": 0,
+        "numerical": 0,
+        "horizon": 60,
+        "success_rate": 1.0,
+        "tracking_failure_with_survival": 0
+      },
+      "straight_per_speed": {
+        "0.4": {
+          "cases": 20,
+          "passed": 20,
+          "fall": 0,
+          "numerical": 0,
+          "horizon": 20,
+          "success_rate": 1.0,
+          "tracking_failure_with_survival": 0
+        },
+        "0.8": {
+          "cases": 20,
+          "passed": 20,
+          "fall": 0,
+          "numerical": 0,
+          "horizon": 20,
+          "success_rate": 1.0,
+          "tracking_failure_with_survival": 0
+        },
+        "1.2": {
+          "cases": 20,
+          "passed": 20,
+          "fall": 0,
+          "numerical": 0,
+          "horizon": 20,
+          "success_rate": 1.0,
+          "tracking_failure_with_survival": 0
+        }
+      },
+      "stationary": {
+        "agreement": 45,
+        "both_pass": 41,
+        "actual_only": 675,
+        "stationary_only": 0
+      }
+    },
+    {
+      "model": "G_202",
+      "all": {
+        "cases": 720,
+        "passed": 431,
+        "fall": 97,
+        "numerical": 0,
+        "horizon": 623,
+        "success_rate": 0.5986111111111111,
+        "tracking_failure_with_survival": 192
+      },
+      "forward": {
+        "cases": 360,
+        "passed": 74,
+        "fall": 94,
+        "numerical": 0,
+        "horizon": 266,
+        "success_rate": 0.20555555555555555,
+        "tracking_failure_with_survival": 192
+      },
+      "backward": {
+        "cases": 360,
+        "passed": 357,
+        "fall": 3,
+        "numerical": 0,
+        "horizon": 357,
+        "success_rate": 0.9916666666666667,
+        "tracking_failure_with_survival": 0
+      },
+      "forward_0p5_to_1p5": {
+        "cases": 240,
+        "passed": 1,
+        "fall": 76,
+        "numerical": 0,
+        "horizon": 164,
+        "success_rate": 0.004166666666666667,
+        "tracking_failure_with_survival": 163
+      },
+      "positive_straight": {
+        "cases": 60,
+        "passed": 0,
+        "fall": 5,
+        "numerical": 0,
+        "horizon": 55,
+        "success_rate": 0.0,
+        "tracking_failure_with_survival": 55
+      },
+      "straight_per_speed": {
+        "0.4": {
+          "cases": 20,
+          "passed": 0,
+          "fall": 1,
+          "numerical": 0,
+          "horizon": 19,
+          "success_rate": 0.0,
+          "tracking_failure_with_survival": 19
+        },
+        "0.8": {
+          "cases": 20,
+          "passed": 0,
+          "fall": 1,
+          "numerical": 0,
+          "horizon": 19,
+          "success_rate": 0.0,
+          "tracking_failure_with_survival": 19
+        },
+        "1.2": {
+          "cases": 20,
+          "passed": 0,
+          "fall": 3,
+          "numerical": 0,
+          "horizon": 17,
+          "success_rate": 0.0,
+          "tracking_failure_with_survival": 17
+        }
+      },
+      "stationary": {
+        "agreement": 326,
+        "both_pass": 39,
+        "actual_only": 392,
+        "stationary_only": 2
+      }
+    },
+    {
+      "model": "G_303",
+      "all": {
+        "cases": 720,
+        "passed": 206,
+        "fall": 0,
+        "numerical": 0,
+        "horizon": 720,
+        "success_rate": 0.2861111111111111,
+        "tracking_failure_with_survival": 514
+      },
+      "forward": {
+        "cases": 360,
+        "passed": 92,
+        "fall": 0,
+        "numerical": 0,
+        "horizon": 360,
+        "success_rate": 0.25555555555555554,
+        "tracking_failure_with_survival": 268
+      },
+      "backward": {
+        "cases": 360,
+        "passed": 114,
+        "fall": 0,
+        "numerical": 0,
+        "horizon": 360,
+        "success_rate": 0.31666666666666665,
+        "tracking_failure_with_survival": 246
+      },
+      "forward_0p5_to_1p5": {
+        "cases": 240,
+        "passed": 25,
+        "fall": 0,
+        "numerical": 0,
+        "horizon": 240,
+        "success_rate": 0.10416666666666667,
+        "tracking_failure_with_survival": 215
+      },
+      "positive_straight": {
+        "cases": 60,
+        "passed": 0,
+        "fall": 0,
+        "numerical": 0,
+        "horizon": 60,
+        "success_rate": 0.0,
+        "tracking_failure_with_survival": 60
+      },
+      "straight_per_speed": {
+        "0.4": {
+          "cases": 20,
+          "passed": 0,
+          "fall": 0,
+          "numerical": 0,
+          "horizon": 20,
+          "success_rate": 0.0,
+          "tracking_failure_with_survival": 20
+        },
+        "0.8": {
+          "cases": 20,
+          "passed": 0,
+          "fall": 0,
+          "numerical": 0,
+          "horizon": 20,
+          "success_rate": 0.0,
+          "tracking_failure_with_survival": 20
+        },
+        "1.2": {
+          "cases": 20,
+          "passed": 0,
+          "fall": 0,
+          "numerical": 0,
+          "horizon": 20,
+          "success_rate": 0.0,
+          "tracking_failure_with_survival": 20
+        }
+      },
+      "stationary": {
+        "agreement": 555,
+        "both_pass": 41,
+        "actual_only": 165,
+        "stationary_only": 0
+      }
+    },
+    {
+      "model": "G-R_101",
+      "all": {
+        "cases": 720,
+        "passed": 126,
+        "fall": 4,
+        "numerical": 0,
+        "horizon": 716,
+        "success_rate": 0.175,
+        "tracking_failure_with_survival": 590
+      },
+      "forward": {
+        "cases": 360,
+        "passed": 28,
+        "fall": 0,
+        "numerical": 0,
+        "horizon": 360,
+        "success_rate": 0.07777777777777778,
+        "tracking_failure_with_survival": 332
+      },
+      "backward": {
+        "cases": 360,
+        "passed": 98,
+        "fall": 4,
+        "numerical": 0,
+        "horizon": 356,
+        "success_rate": 0.2722222222222222,
+        "tracking_failure_with_survival": 258
+      },
+      "forward_0p5_to_1p5": {
+        "cases": 240,
+        "passed": 0,
+        "fall": 0,
+        "numerical": 0,
+        "horizon": 240,
+        "success_rate": 0.0,
+        "tracking_failure_with_survival": 240
+      },
+      "positive_straight": {
+        "cases": 60,
+        "passed": 0,
+        "fall": 0,
+        "numerical": 0,
+        "horizon": 60,
+        "success_rate": 0.0,
+        "tracking_failure_with_survival": 60
+      },
+      "straight_per_speed": {
+        "0.4": {
+          "cases": 20,
+          "passed": 0,
+          "fall": 0,
+          "numerical": 0,
+          "horizon": 20,
+          "success_rate": 0.0,
+          "tracking_failure_with_survival": 20
+        },
+        "0.8": {
+          "cases": 20,
+          "passed": 0,
+          "fall": 0,
+          "numerical": 0,
+          "horizon": 20,
+          "success_rate": 0.0,
+          "tracking_failure_with_survival": 20
+        },
+        "1.2": {
+          "cases": 20,
+          "passed": 0,
+          "fall": 0,
+          "numerical": 0,
+          "horizon": 20,
+          "success_rate": 0.0,
+          "tracking_failure_with_survival": 20
+        }
+      },
+      "stationary": {
+        "agreement": 633,
+        "both_pass": 40,
+        "actual_only": 86,
+        "stationary_only": 1
+      }
+    },
+    {
+      "model": "G-R_202",
+      "all": {
+        "cases": 720,
+        "passed": 423,
+        "fall": 0,
+        "numerical": 0,
+        "horizon": 720,
+        "success_rate": 0.5875,
+        "tracking_failure_with_survival": 297
+      },
+      "forward": {
+        "cases": 360,
+        "passed": 65,
+        "fall": 0,
+        "numerical": 0,
+        "horizon": 360,
+        "success_rate": 0.18055555555555555,
+        "tracking_failure_with_survival": 295
+      },
+      "backward": {
+        "cases": 360,
+        "passed": 358,
+        "fall": 0,
+        "numerical": 0,
+        "horizon": 360,
+        "success_rate": 0.9944444444444445,
+        "tracking_failure_with_survival": 2
+      },
+      "forward_0p5_to_1p5": {
+        "cases": 240,
+        "passed": 0,
+        "fall": 0,
+        "numerical": 0,
+        "horizon": 240,
+        "success_rate": 0.0,
+        "tracking_failure_with_survival": 240
+      },
+      "positive_straight": {
+        "cases": 60,
+        "passed": 0,
+        "fall": 0,
+        "numerical": 0,
+        "horizon": 60,
+        "success_rate": 0.0,
+        "tracking_failure_with_survival": 60
+      },
+      "straight_per_speed": {
+        "0.4": {
+          "cases": 20,
+          "passed": 0,
+          "fall": 0,
+          "numerical": 0,
+          "horizon": 20,
+          "success_rate": 0.0,
+          "tracking_failure_with_survival": 20
+        },
+        "0.8": {
+          "cases": 20,
+          "passed": 0,
+          "fall": 0,
+          "numerical": 0,
+          "horizon": 20,
+          "success_rate": 0.0,
+          "tracking_failure_with_survival": 20
+        },
+        "1.2": {
+          "cases": 20,
+          "passed": 0,
+          "fall": 0,
+          "numerical": 0,
+          "horizon": 20,
+          "success_rate": 0.0,
+          "tracking_failure_with_survival": 20
+        }
+      },
+      "stationary": {
+        "agreement": 338,
+        "both_pass": 41,
+        "actual_only": 382,
+        "stationary_only": 0
+      }
+    },
+    {
+      "model": "G-R_303",
+      "all": {
+        "cases": 720,
+        "passed": 704,
+        "fall": 0,
+        "numerical": 0,
+        "horizon": 720,
+        "success_rate": 0.9777777777777777,
+        "tracking_failure_with_survival": 16
+      },
+      "forward": {
+        "cases": 360,
+        "passed": 346,
+        "fall": 0,
+        "numerical": 0,
+        "horizon": 360,
+        "success_rate": 0.9611111111111111,
+        "tracking_failure_with_survival": 14
+      },
+      "backward": {
+        "cases": 360,
+        "passed": 358,
+        "fall": 0,
+        "numerical": 0,
+        "horizon": 360,
+        "success_rate": 0.9944444444444445,
+        "tracking_failure_with_survival": 2
+      },
+      "forward_0p5_to_1p5": {
+        "cases": 240,
+        "passed": 239,
+        "fall": 0,
+        "numerical": 0,
+        "horizon": 240,
+        "success_rate": 0.9958333333333333,
+        "tracking_failure_with_survival": 1
+      },
+      "positive_straight": {
+        "cases": 60,
+        "passed": 60,
+        "fall": 0,
+        "numerical": 0,
+        "horizon": 60,
+        "success_rate": 1.0,
+        "tracking_failure_with_survival": 0
+      },
+      "straight_per_speed": {
+        "0.4": {
+          "cases": 20,
+          "passed": 20,
+          "fall": 0,
+          "numerical": 0,
+          "horizon": 20,
+          "success_rate": 1.0,
+          "tracking_failure_with_survival": 0
+        },
+        "0.8": {
+          "cases": 20,
+          "passed": 20,
+          "fall": 0,
+          "numerical": 0,
+          "horizon": 20,
+          "success_rate": 1.0,
+          "tracking_failure_with_survival": 0
+        },
+        "1.2": {
+          "cases": 20,
+          "passed": 20,
+          "fall": 0,
+          "numerical": 0,
+          "horizon": 20,
+          "success_rate": 1.0,
+          "tracking_failure_with_survival": 0
+        }
+      },
+      "stationary": {
+        "agreement": 57,
+        "both_pass": 41,
+        "actual_only": 663,
+        "stationary_only": 0
+      }
+    }
+  ],
+  "groups": {
+    "F/all": {
+      "cases": 2160,
+      "passed": 481,
+      "fall": 37,
+      "numerical": 0,
+      "horizon": 2123,
+      "success_rate": 0.22268518518518518,
+      "tracking_failure_with_survival": 1642
+    },
+    "F/forward": {
+      "cases": 1080,
+      "passed": 374,
+      "fall": 11,
+      "numerical": 0,
+      "horizon": 1069,
+      "success_rate": 0.34629629629629627,
+      "tracking_failure_with_survival": 695
+    },
+    "F/backward": {
+      "cases": 1080,
+      "passed": 107,
+      "fall": 26,
+      "numerical": 0,
+      "horizon": 1054,
+      "success_rate": 0.09907407407407408,
+      "tracking_failure_with_survival": 947
+    },
+    "F/forward_0p5_to_1p5": {
+      "cases": 720,
+      "passed": 233,
+      "fall": 7,
+      "numerical": 0,
+      "horizon": 713,
+      "success_rate": 0.3236111111111111,
+      "tracking_failure_with_survival": 480
+    },
+    "F/positive_straight": {
+      "cases": 180,
+      "passed": 60,
+      "fall": 0,
+      "numerical": 0,
+      "horizon": 180,
+      "success_rate": 0.3333333333333333,
+      "tracking_failure_with_survival": 120
+    },
+    "B/all": {
+      "cases": 2160,
+      "passed": 1530,
+      "fall": 3,
+      "numerical": 0,
+      "horizon": 2157,
+      "success_rate": 0.7083333333333334,
+      "tracking_failure_with_survival": 627
+    },
+    "B/forward": {
+      "cases": 1080,
+      "passed": 457,
+      "fall": 3,
+      "numerical": 0,
+      "horizon": 1077,
+      "success_rate": 0.42314814814814816,
+      "tracking_failure_with_survival": 620
+    },
+    "B/backward": {
+      "cases": 1080,
+      "passed": 1073,
+      "fall": 0,
+      "numerical": 0,
+      "horizon": 1080,
+      "success_rate": 0.9935185185185185,
+      "tracking_failure_with_survival": 7
+    },
+    "B/forward_0p5_to_1p5": {
+      "cases": 720,
+      "passed": 240,
+      "fall": 0,
+      "numerical": 0,
+      "horizon": 720,
+      "success_rate": 0.3333333333333333,
+      "tracking_failure_with_survival": 480
+    },
+    "B/positive_straight": {
+      "cases": 180,
+      "passed": 60,
+      "fall": 0,
+      "numerical": 0,
+      "horizon": 180,
+      "success_rate": 0.3333333333333333,
+      "tracking_failure_with_survival": 120
+    },
+    "G/all": {
+      "cases": 2160,
+      "passed": 1353,
+      "fall": 98,
+      "numerical": 0,
+      "horizon": 2062,
+      "success_rate": 0.6263888888888889,
+      "tracking_failure_with_survival": 709
+    },
+    "G/forward": {
+      "cases": 1080,
+      "passed": 524,
+      "fall": 95,
+      "numerical": 0,
+      "horizon": 985,
+      "success_rate": 0.48518518518518516,
+      "tracking_failure_with_survival": 461
+    },
+    "G/backward": {
+      "cases": 1080,
+      "passed": 829,
+      "fall": 3,
+      "numerical": 0,
+      "horizon": 1077,
+      "success_rate": 0.7675925925925926,
+      "tracking_failure_with_survival": 248
+    },
+    "G/forward_0p5_to_1p5": {
+      "cases": 720,
+      "passed": 264,
+      "fall": 77,
+      "numerical": 0,
+      "horizon": 643,
+      "success_rate": 0.36666666666666664,
+      "tracking_failure_with_survival": 379
+    },
+    "G/positive_straight": {
+      "cases": 180,
+      "passed": 60,
+      "fall": 5,
+      "numerical": 0,
+      "horizon": 175,
+      "success_rate": 0.3333333333333333,
+      "tracking_failure_with_survival": 115
+    },
+    "G-R/all": {
+      "cases": 2160,
+      "passed": 1253,
+      "fall": 4,
+      "numerical": 0,
+      "horizon": 2156,
+      "success_rate": 0.5800925925925926,
+      "tracking_failure_with_survival": 903
+    },
+    "G-R/forward": {
+      "cases": 1080,
+      "passed": 439,
+      "fall": 0,
+      "numerical": 0,
+      "horizon": 1080,
+      "success_rate": 0.4064814814814815,
+      "tracking_failure_with_survival": 641
+    },
+    "G-R/backward": {
+      "cases": 1080,
+      "passed": 814,
+      "fall": 4,
+      "numerical": 0,
+      "horizon": 1076,
+      "success_rate": 0.7537037037037037,
+      "tracking_failure_with_survival": 262
+    },
+    "G-R/forward_0p5_to_1p5": {
+      "cases": 720,
+      "passed": 239,
+      "fall": 0,
+      "numerical": 0,
+      "horizon": 720,
+      "success_rate": 0.33194444444444443,
+      "tracking_failure_with_survival": 481
+    },
+    "G-R/positive_straight": {
+      "cases": 180,
+      "passed": 60,
+      "fall": 0,
+      "numerical": 0,
+      "horizon": 180,
+      "success_rate": 0.3333333333333333,
+      "tracking_failure_with_survival": 120
+    }
+  },
+  "models_no_positive_straight": 8,
+  "dev_straight": [
+    {
+      "update": 250,
+      "cases": 60,
+      "passed": 0,
+      "fall": 0,
+      "numerical": 0,
+      "horizon": 60,
+      "success_rate": 0.0,
+      "tracking_failure_with_survival": 60
+    },
+    {
+      "update": 500,
+      "cases": 60,
+      "passed": 0,
+      "fall": 60,
+      "numerical": 0,
+      "horizon": 0,
+      "success_rate": 0.0,
+      "tracking_failure_with_survival": 0
+    },
+    {
+      "update": 1000,
+      "cases": 60,
+      "passed": 0,
+      "fall": 1,
+      "numerical": 0,
+      "horizon": 59,
+      "success_rate": 0.0,
+      "tracking_failure_with_survival": 59
+    }
+  ],
+  "selection": "vx positive/negative, pooled balanced grid cells",
+  "train_exposure": [
+    {
+      "model": "F_101",
+      "environment_steps": 98304000,
+      "residual_steps": 0,
+      "strata": [
+        {
+          "dir": "backward",
+          "vx_bin": 0,
+          "assigned": 8223,
+          "completed": 7603,
+          "completed_full": 7110,
+          "falls": 493,
+          "steps": 7478609,
+          "boundary_active": 620,
+          "boundary_positive_steps": 619
+        },
+        {
+          "dir": "backward",
+          "vx_bin": 1,
+          "assigned": 14770,
+          "completed": 14066,
+          "completed_full": 13262,
+          "falls": 804,
+          "steps": 13771378,
+          "boundary_active": 704,
+          "boundary_positive_steps": 704
+        },
+        {
+          "dir": "backward",
+          "vx_bin": 2,
+          "assigned": 246603,
+          "completed": 245916,
+          "completed_full": 18919,
+          "falls": 226997,
+          "steps": 27207598,
+          "boundary_active": 687,
+          "boundary_positive_steps": 685
+        },
+        {
+          "dir": "forward",
+          "vx_bin": 3,
+          "assigned": 247292,
+          "completed": 246639,
+          "completed_full": 18826,
+          "falls": 227813,
+          "steps": 27677135,
+          "boundary_active": 653,
+          "boundary_positive_steps": 652
+        },
+        {
+          "dir": "forward",
+          "vx_bin": 4,
+          "assigned": 14966,
+          "completed": 14240,
+          "completed_full": 13838,
+          "falls": 402,
+          "steps": 14274351,
+          "boundary_active": 726,
+          "boundary_positive_steps": 725
+        },
+        {
+          "dir": "forward",
+          "vx_bin": 5,
+          "assigned": 8433,
+          "completed": 7727,
+          "completed_full": 7548,
+          "falls": 179,
+          "steps": 7894929,
+          "boundary_active": 706,
+          "boundary_positive_steps": 705
+        }
+      ]
+    },
+    {
+      "model": "F_202",
+      "environment_steps": 98304000,
+      "residual_steps": 0,
+      "strata": [
+        {
+          "dir": "backward",
+          "vx_bin": 0,
+          "assigned": 8592,
+          "completed": 7942,
+          "completed_full": 7163,
+          "falls": 779,
+          "steps": 7700571,
+          "boundary_active": 650,
+          "boundary_positive_steps": 650
+        },
+        {
+          "dir": "backward",
+          "vx_bin": 1,
+          "assigned": 14982,
+          "completed": 14247,
+          "completed_full": 13267,
+          "falls": 980,
+          "steps": 13838740,
+          "boundary_active": 735,
+          "boundary_positive_steps": 735
+        },
+        {
+          "dir": "backward",
+          "vx_bin": 2,
+          "assigned": 132076,
+          "completed": 131427,
+          "completed_full": 22362,
+          "falls": 109065,
+          "steps": 27715921,
+          "boundary_active": 649,
+          "boundary_positive_steps": 649
+        },
+        {
+          "dir": "forward",
+          "vx_bin": 3,
+          "assigned": 132354,
+          "completed": 131674,
+          "completed_full": 21191,
+          "falls": 110483,
+          "steps": 26987812,
+          "boundary_active": 680,
+          "boundary_positive_steps": 679
+        },
+        {
+          "dir": "forward",
+          "vx_bin": 4,
+          "assigned": 14945,
+          "completed": 14235,
+          "completed_full": 13530,
+          "falls": 705,
+          "steps": 14044985,
+          "boundary_active": 710,
+          "boundary_positive_steps": 709
+        },
+        {
+          "dir": "forward",
+          "vx_bin": 5,
+          "assigned": 8666,
+          "completed": 7994,
+          "completed_full": 7572,
+          "falls": 422,
+          "steps": 8015971,
+          "boundary_active": 672,
+          "boundary_positive_steps": 671
+        }
+      ]
+    },
+    {
+      "model": "F_303",
+      "environment_steps": 98304000,
+      "residual_steps": 0,
+      "strata": [
+        {
+          "dir": "backward",
+          "vx_bin": 0,
+          "assigned": 8496,
+          "completed": 7866,
+          "completed_full": 7290,
+          "falls": 576,
+          "steps": 7683085,
+          "boundary_active": 630,
+          "boundary_positive_steps": 630
+        },
+        {
+          "dir": "backward",
+          "vx_bin": 1,
+          "assigned": 15019,
+          "completed": 14342,
+          "completed_full": 13720,
+          "falls": 622,
+          "steps": 14135701,
+          "boundary_active": 677,
+          "boundary_positive_steps": 677
+        },
+        {
+          "dir": "backward",
+          "vx_bin": 2,
+          "assigned": 175282,
+          "completed": 174584,
+          "completed_full": 22537,
+          "falls": 152047,
+          "steps": 28356498,
+          "boundary_active": 698,
+          "boundary_positive_steps": 697
+        },
+        {
+          "dir": "forward",
+          "vx_bin": 3,
+          "assigned": 175736,
+          "completed": 175021,
+          "completed_full": 20550,
+          "falls": 154471,
+          "steps": 26114236,
+          "boundary_active": 715,
+          "boundary_positive_steps": 715
+        },
+        {
+          "dir": "forward",
+          "vx_bin": 4,
+          "assigned": 14733,
+          "completed": 14019,
+          "completed_full": 13616,
+          "falls": 403,
+          "steps": 14010293,
+          "boundary_active": 714,
+          "boundary_positive_steps": 714
+        },
+        {
+          "dir": "forward",
+          "vx_bin": 5,
+          "assigned": 8610,
+          "completed": 7948,
+          "completed_full": 7646,
+          "falls": 302,
+          "steps": 8004187,
+          "boundary_active": 662,
+          "boundary_positive_steps": 662
+        }
+      ]
+    },
+    {
+      "model": "B_101",
+      "environment_steps": 98304000,
+      "residual_steps": 0,
+      "strata": [
+        {
+          "dir": "backward",
+          "vx_bin": 0,
+          "assigned": 8537,
+          "completed": 7811,
+          "completed_full": 7688,
+          "falls": 123,
+          "steps": 8060429,
+          "boundary_active": 726,
+          "boundary_positive_steps": 726
+        },
+        {
+          "dir": "backward",
+          "vx_bin": 1,
+          "assigned": 15154,
+          "completed": 14497,
+          "completed_full": 14066,
+          "falls": 431,
+          "steps": 14465586,
+          "boundary_active": 657,
+          "boundary_positive_steps": 655
+        },
+        {
+          "dir": "backward",
+          "vx_bin": 2,
+          "assigned": 247073,
+          "completed": 246373,
+          "completed_full": 16025,
+          "falls": 230348,
+          "steps": 24464284,
+          "boundary_active": 700,
+          "boundary_positive_steps": 698
+        },
+        {
+          "dir": "forward",
+          "vx_bin": 3,
+          "assigned": 246436,
+          "completed": 245787,
+          "completed_full": 15743,
+          "falls": 230044,
+          "steps": 24380048,
+          "boundary_active": 649,
+          "boundary_positive_steps": 649
+        },
+        {
+          "dir": "forward",
+          "vx_bin": 4,
+          "assigned": 15520,
+          "completed": 14829,
+          "completed_full": 13909,
+          "falls": 920,
+          "steps": 14443101,
+          "boundary_active": 691,
+          "boundary_positive_steps": 691
+        },
+        {
+          "dir": "forward",
+          "vx_bin": 5,
+          "assigned": 13199,
+          "completed": 12526,
+          "completed_full": 12022,
+          "falls": 504,
+          "steps": 12490552,
+          "boundary_active": 673,
+          "boundary_positive_steps": 672
+        }
+      ]
+    },
+    {
+      "model": "B_202",
+      "environment_steps": 98304000,
+      "residual_steps": 0,
+      "strata": [
+        {
+          "dir": "backward",
+          "vx_bin": 0,
+          "assigned": 12990,
+          "completed": 12192,
+          "completed_full": 11487,
+          "falls": 705,
+          "steps": 12204942,
+          "boundary_active": 798,
+          "boundary_positive_steps": 796
+        },
+        {
+          "dir": "backward",
+          "vx_bin": 1,
+          "assigned": 18891,
+          "completed": 18075,
+          "completed_full": 17048,
+          "falls": 1027,
+          "steps": 17738093,
+          "boundary_active": 816,
+          "boundary_positive_steps": 815
+        },
+        {
+          "dir": "backward",
+          "vx_bin": 2,
+          "assigned": 131950,
+          "completed": 131100,
+          "completed_full": 20652,
+          "falls": 110448,
+          "steps": 25859190,
+          "boundary_active": 850,
+          "boundary_positive_steps": 850
+        },
+        {
+          "dir": "forward",
+          "vx_bin": 3,
+          "assigned": 132103,
+          "completed": 131260,
+          "completed_full": 18391,
+          "falls": 112869,
+          "steps": 24208634,
+          "boundary_active": 843,
+          "boundary_positive_steps": 843
+        },
+        {
+          "dir": "forward",
+          "vx_bin": 4,
+          "assigned": 18977,
+          "completed": 18188,
+          "completed_full": 17728,
+          "falls": 460,
+          "steps": 18293141,
+          "boundary_active": 789,
+          "boundary_positive_steps": 789
+        }
+      ]
+    },
+    {
+      "model": "B_303",
+      "environment_steps": 98304000,
+      "residual_steps": 0,
+      "strata": [
+        {
+          "dir": "backward",
+          "vx_bin": 0,
+          "assigned": 9355,
+          "completed": 8537,
+          "completed_full": 8417,
+          "falls": 120,
+          "steps": 8827607,
+          "boundary_active": 818,
+          "boundary_positive_steps": 818
+        },
+        {
+          "dir": "backward",
+          "vx_bin": 1,
+          "assigned": 20202,
+          "completed": 19402,
+          "completed_full": 18409,
+          "falls": 993,
+          "steps": 19030957,
+          "boundary_active": 800,
+          "boundary_positive_steps": 800
+        },
+        {
+          "dir": "backward",
+          "vx_bin": 2,
+          "assigned": 174932,
+          "completed": 174122,
+          "completed_full": 21727,
+          "falls": 152395,
+          "steps": 27563039,
+          "boundary_active": 810,
+          "boundary_positive_steps": 810
+        },
+        {
+          "dir": "forward",
+          "vx_bin": 3,
+          "assigned": 175276,
+          "completed": 174432,
+          "completed_full": 18777,
+          "falls": 155655,
+          "steps": 24615206,
+          "boundary_active": 844,
+          "boundary_positive_steps": 844
+        },
+        {
+          "dir": "forward",
+          "vx_bin": 4,
+          "assigned": 19769,
+          "completed": 18945,
+          "completed_full": 17692,
+          "falls": 1253,
+          "steps": 18267191,
+          "boundary_active": 824,
+          "boundary_positive_steps": 823
+        }
+      ]
+    },
+    {
+      "model": "G_101",
+      "environment_steps": 98304000,
+      "residual_steps": 0,
+      "strata": [
+        {
+          "dir": "backward",
+          "vx_bin": 0,
+          "assigned": 2610,
+          "completed": 1920,
+          "completed_full": 1904,
+          "falls": 16,
+          "steps": 2258130,
+          "boundary_active": 690,
+          "boundary_positive_steps": 690
+        },
+        {
+          "dir": "backward",
+          "vx_bin": 1,
+          "assigned": 13036,
+          "completed": 12335,
+          "completed_full": 11327,
+          "falls": 1008,
+          "steps": 11849623,
+          "boundary_active": 701,
+          "boundary_positive_steps": 700
+        },
+        {
+          "dir": "backward",
+          "vx_bin": 2,
+          "assigned": 267520,
+          "completed": 266884,
+          "completed_full": 17917,
+          "falls": 248967,
+          "steps": 26975603,
+          "boundary_active": 636,
+          "boundary_positive_steps": 636
+        },
+        {
+          "dir": "forward",
+          "vx_bin": 3,
+          "assigned": 268551,
+          "completed": 267857,
+          "completed_full": 19859,
+          "falls": 247998,
+          "steps": 29745015,
+          "boundary_active": 694,
+          "boundary_positive_steps": 694
+        },
+        {
+          "dir": "forward",
+          "vx_bin": 4,
+          "assigned": 16242,
+          "completed": 15539,
+          "completed_full": 14792,
+          "falls": 747,
+          "steps": 15311879,
+          "boundary_active": 703,
+          "boundary_positive_steps": 703
+        },
+        {
+          "dir": "forward",
+          "vx_bin": 5,
+          "assigned": 12889,
+          "completed": 12217,
+          "completed_full": 11687,
+          "falls": 530,
+          "steps": 12163750,
+          "boundary_active": 672,
+          "boundary_positive_steps": 671
+        }
+      ]
+    },
+    {
+      "model": "G_202",
+      "environment_steps": 98304000,
+      "residual_steps": 0,
+      "strata": [
+        {
+          "dir": "backward",
+          "vx_bin": 0,
+          "assigned": 10109,
+          "completed": 9258,
+          "completed_full": 9152,
+          "falls": 106,
+          "steps": 9655568,
+          "boundary_active": 851,
+          "boundary_positive_steps": 851
+        },
+        {
+          "dir": "backward",
+          "vx_bin": 1,
+          "assigned": 17731,
+          "completed": 16916,
+          "completed_full": 16104,
+          "falls": 812,
+          "steps": 16736232,
+          "boundary_active": 815,
+          "boundary_positive_steps": 814
+        },
+        {
+          "dir": "backward",
+          "vx_bin": 2,
+          "assigned": 131808,
+          "completed": 130981,
+          "completed_full": 23578,
+          "falls": 107403,
+          "steps": 28753375,
+          "boundary_active": 827,
+          "boundary_positive_steps": 824
+        },
+        {
+          "dir": "forward",
+          "vx_bin": 3,
+          "assigned": 131577,
+          "completed": 130806,
+          "completed_full": 20899,
+          "falls": 109907,
+          "steps": 26941880,
+          "boundary_active": 771,
+          "boundary_positive_steps": 770
+        },
+        {
+          "dir": "forward",
+          "vx_bin": 4,
+          "assigned": 16891,
+          "completed": 16059,
+          "completed_full": 15598,
+          "falls": 461,
+          "steps": 16216945,
+          "boundary_active": 832,
+          "boundary_positive_steps": 830
+        }
+      ]
+    },
+    {
+      "model": "G_303",
+      "environment_steps": 98304000,
+      "residual_steps": 0,
+      "strata": [
+        {
+          "dir": "backward",
+          "vx_bin": 0,
+          "assigned": 1601,
+          "completed": 1089,
+          "completed_full": 1028,
+          "falls": 61,
+          "steps": 1260241,
+          "boundary_active": 512,
+          "boundary_positive_steps": 511
+        },
+        {
+          "dir": "backward",
+          "vx_bin": 1,
+          "assigned": 17020,
+          "completed": 16249,
+          "completed_full": 15949,
+          "falls": 300,
+          "steps": 16384626,
+          "boundary_active": 771,
+          "boundary_positive_steps": 771
+        },
+        {
+          "dir": "backward",
+          "vx_bin": 2,
+          "assigned": 179569,
+          "completed": 178661,
+          "completed_full": 27161,
+          "falls": 151500,
+          "steps": 33105594,
+          "boundary_active": 908,
+          "boundary_positive_steps": 908
+        },
+        {
+          "dir": "forward",
+          "vx_bin": 3,
+          "assigned": 179128,
+          "completed": 178240,
+          "completed_full": 24481,
+          "falls": 153759,
+          "steps": 30492515,
+          "boundary_active": 888,
+          "boundary_positive_steps": 887
+        },
+        {
+          "dir": "forward",
+          "vx_bin": 4,
+          "assigned": 16970,
+          "completed": 16286,
+          "completed_full": 15945,
+          "falls": 341,
+          "steps": 16346994,
+          "boundary_active": 684,
+          "boundary_positive_steps": 684
+        },
+        {
+          "dir": "forward",
+          "vx_bin": 5,
+          "assigned": 928,
+          "completed": 595,
+          "completed_full": 578,
+          "falls": 17,
+          "steps": 714030,
+          "boundary_active": 333,
+          "boundary_positive_steps": 333
+        }
+      ]
+    },
+    {
+      "model": "G-R_101",
+      "environment_steps": 98304000,
+      "residual_steps": 0,
+      "strata": [
+        {
+          "dir": "backward",
+          "vx_bin": 0,
+          "assigned": 4190,
+          "completed": 3627,
+          "completed_full": 3223,
+          "falls": 404,
+          "steps": 3630329,
+          "boundary_active": 563,
+          "boundary_positive_steps": 561
+        },
+        {
+          "dir": "backward",
+          "vx_bin": 1,
+          "assigned": 17205,
+          "completed": 16402,
+          "completed_full": 15741,
+          "falls": 661,
+          "steps": 16382833,
+          "boundary_active": 803,
+          "boundary_positive_steps": 802
+        },
+        {
+          "dir": "backward",
+          "vx_bin": 2,
+          "assigned": 207253,
+          "completed": 206245,
+          "completed_full": 25976,
+          "falls": 180269,
+          "steps": 33038261,
+          "boundary_active": 1008,
+          "boundary_positive_steps": 1006
+        },
+        {
+          "dir": "forward",
+          "vx_bin": 3,
+          "assigned": 206337,
+          "completed": 205272,
+          "completed_full": 25198,
+          "falls": 180074,
+          "steps": 32273702,
+          "boundary_active": 1065,
+          "boundary_positive_steps": 1062
+        },
+        {
+          "dir": "forward",
+          "vx_bin": 4,
+          "assigned": 13606,
+          "completed": 12949,
+          "completed_full": 12557,
+          "falls": 392,
+          "steps": 12978875,
+          "boundary_active": 657,
+          "boundary_positive_steps": 657
+        }
+      ]
+    },
+    {
+      "model": "G-R_202",
+      "environment_steps": 98304000,
+      "residual_steps": 0,
+      "strata": [
+        {
+          "dir": "backward",
+          "vx_bin": 0,
+          "assigned": 10409,
+          "completed": 9534,
+          "completed_full": 9162,
+          "falls": 372,
+          "steps": 9672749,
+          "boundary_active": 875,
+          "boundary_positive_steps": 874
+        },
+        {
+          "dir": "backward",
+          "vx_bin": 1,
+          "assigned": 18216,
+          "completed": 17337,
+          "completed_full": 15930,
+          "falls": 1407,
+          "steps": 16595168,
+          "boundary_active": 879,
+          "boundary_positive_steps": 878
+        },
+        {
+          "dir": "backward",
+          "vx_bin": 2,
+          "assigned": 117255,
+          "completed": 116349,
+          "completed_full": 25310,
+          "falls": 91039,
+          "steps": 29931832,
+          "boundary_active": 906,
+          "boundary_positive_steps": 906
+        },
+        {
+          "dir": "forward",
+          "vx_bin": 3,
+          "assigned": 115814,
+          "completed": 114956,
+          "completed_full": 22687,
+          "falls": 92269,
+          "steps": 27782026,
+          "boundary_active": 858,
+          "boundary_positive_steps": 857
+        },
+        {
+          "dir": "forward",
+          "vx_bin": 4,
+          "assigned": 14896,
+          "completed": 14318,
+          "completed_full": 13962,
+          "falls": 356,
+          "steps": 14322225,
+          "boundary_active": 578,
+          "boundary_positive_steps": 577
+        }
+      ]
+    },
+    {
+      "model": "G-R_303",
+      "environment_steps": 98304000,
+      "residual_steps": 0,
+      "strata": [
+        {
+          "dir": "backward",
+          "vx_bin": 0,
+          "assigned": 6988,
+          "completed": 6297,
+          "completed_full": 6231,
+          "falls": 66,
+          "steps": 6669899,
+          "boundary_active": 691,
+          "boundary_positive_steps": 690
+        },
+        {
+          "dir": "backward",
+          "vx_bin": 1,
+          "assigned": 15405,
+          "completed": 14747,
+          "completed_full": 14476,
+          "falls": 271,
+          "steps": 14953320,
+          "boundary_active": 658,
+          "boundary_positive_steps": 656
+        },
+        {
+          "dir": "backward",
+          "vx_bin": 2,
+          "assigned": 149405,
+          "completed": 148729,
+          "completed_full": 24355,
+          "falls": 124374,
+          "steps": 29478785,
+          "boundary_active": 676,
+          "boundary_positive_steps": 675
+        },
+        {
+          "dir": "forward",
+          "vx_bin": 3,
+          "assigned": 149062,
+          "completed": 148383,
+          "completed_full": 21231,
+          "falls": 127152,
+          "steps": 26600796,
+          "boundary_active": 679,
+          "boundary_positive_steps": 678
+        },
+        {
+          "dir": "forward",
+          "vx_bin": 4,
+          "assigned": 15438,
+          "completed": 14756,
+          "completed_full": 14176,
+          "falls": 580,
+          "steps": 14756582,
+          "boundary_active": 682,
+          "boundary_positive_steps": 682
+        },
+        {
+          "dir": "forward",
+          "vx_bin": 5,
+          "assigned": 6297,
+          "completed": 5587,
+          "completed_full": 5338,
+          "falls": 249,
+          "steps": 5844618,
+          "boundary_active": 710,
+          "boundary_positive_steps": 710
+        }
+      ]
+    }
+  ]
+}
