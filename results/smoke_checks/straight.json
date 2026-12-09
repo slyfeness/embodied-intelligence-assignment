@@ -1,0 +1,11 @@
+{
+  "episodes": 2,
+  "checkpoint_sha256": "a2bce13567504bd4cb269a056b7ae4ee830af872eb7db834671513f058fb3611",
+  "csv_sha256": "72f29caa655a774890ad761c3e484654d7a3404e961d899fd86322434c23a5a7",
+  "seconds": 33.48793885298073,
+  "simulator": "warp",
+  "numerical": 0,
+  "render_episode": 0,
+  "frames_sha256": "cdf2e02a6afc306262dd3dbef89946850b5c1f244be6ee3e7fd712e9bc600151",
+  "png_sha256": "7f5716dbd48f4b05c66e8c1d5db73cdde58a82d42a7d2d4d642d0d7e42ee9aa0"
+}

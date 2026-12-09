@@ -1,0 +1,26 @@
+[
+  {
+    "name": "F_9001",
+    "device": "1",
+    "seconds": 46.22849806025624,
+    "exit_code": 0
+  },
+  {
+    "name": "B_9001",
+    "device": "3",
+    "seconds": 46.35622696019709,
+    "exit_code": 0
+  },
+  {
+    "name": "G_9001",
+    "device": "4",
+    "seconds": 46.66484821587801,
+    "exit_code": 0
+  },
+  {
+    "name": "G-R_9001",
+    "device": "5",
+    "seconds": 46.92926212027669,
+    "exit_code": 0
+  }
+]
