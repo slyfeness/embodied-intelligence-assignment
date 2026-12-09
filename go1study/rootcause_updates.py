@@ -59,7 +59,7 @@ def run(label, late=False, v4_plan=None):
     course_start=None
     study_version=plan.get("study_version","v4")
     course_overrides=None
-    if study_version in ("v5","v6"):
+    if study_version in ("v5","v6","v7"):
         locked=ROOT/"configs/v5_course_locked.json"
         assert digest(locked)==plan["course_sha256"]
         selection=load_json(locked)
@@ -90,7 +90,13 @@ def run(label, late=False, v4_plan=None):
         source=source or base_path(seed)
         v6_session=V6Session(label,item,source,folder)
         factory=v6_session.course_factory()
-    native_group="B1" if item["group"]=="B1-P" or item["group"].startswith("D") else item["group"]
+    if study_version=="v7":
+        from go1study.v7_session import V7Session
+        source=Path(item["source"])
+        assert digest(source)==item["source_sha256"]
+        v6_session=V7Session(label,item,source,folder)
+        factory=v6_session.course_factory()
+    native_group="B1" if item["group"] in ("B1-P","C0","A1","A2") or item["group"].startswith("D") else item["group"]
     runner,env,fixed,initial_checkpoint=construct(seed,native_group,folder,may_push=item.get("may_push",True),
                                                   source=source,course_start=course_start,course_overrides=course_overrides,
                                                   envs=item.get("environments",4096),course_factory=factory)
@@ -126,7 +132,8 @@ def run(label, late=False, v4_plan=None):
         assert alg.num_mini_batches==declared["minibatches"]
         assert bridge.num_envs==(item["environments"] if item.get("smoke") else declared["environments"])
         assert runtime["rsl_rl"]["num_steps_per_env"]==declared["steps_per_update"]
-        assert (item.get("smoke") or item["updates"]==declared["stage2_updates"]) and env.push_training
+        allowed_updates=plan["updates"] if study_version=="v7" else declared["stage2_updates"]
+        assert (item.get("smoke") or item["updates"]==allowed_updates) and env.push_training
         allowed_probability=.7 if item["may_push"] else 0.0
         assert env.course["push_episode_probability"]==allowed_probability
         runtime["rsl_rl"]["algorithm"].update(learning_rate=alg.learning_rate,num_learning_epochs=alg.num_learning_epochs)
@@ -145,7 +152,7 @@ def run(label, late=False, v4_plan=None):
         scheduler.counts[:]=course_start["counts"]
         scheduler.successes[:]=course_start["successes"]
     start_index=course_start["completed_updates"] if course_start else 0
-    ledger=EpisodeLedger(folder,scheduler,env._config.episode_length,env.dt,detailed=study_version in ("v5","v6"))
+    ledger=EpisodeLedger(folder,scheduler,env._config.episode_length,env.dt,detailed=study_version in ("v5","v6","v7"))
     original_update=alg.update
     checks=plan["checks"] if v4_plan else [0,*sorted(set([n for n in (1,5,10,25,50,100) if n<=updates]+[updates]))]
     total_force={"active_samples":0,"max_abs_force_N":0.0}

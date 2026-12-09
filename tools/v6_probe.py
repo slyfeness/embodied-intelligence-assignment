@@ -67,7 +67,7 @@ def gpu_samples(stop, rows):
         stop.wait(.5)
 
 
-def run_probe(source, train_seed, update, *, target, frontier_cap=None, runner=None, smoke=False):
+def run_probe(source, train_seed, update, *, target, frontier_cap=None, runner=None, smoke=False, seed_base=None):
     target.mkdir(parents=True,exist_ok=True)
     spec=load_json(ROOT/"configs/v6.json")
     count=2 if smoke else spec["probe_per_speed_cell"]
@@ -82,7 +82,7 @@ def run_probe(source, train_seed, update, *, target, frontier_cap=None, runner=N
     torch_device=torch.cuda.get_rng_state()
     np_rng=np.random.get_state()
     py_rng=random.getstate()
-    seeds=probe_seeds(spec["probe_seed"],train_seed,update)
+    seeds=probe_seeds(spec["probe_seed"] if seed_base is None else seed_base,train_seed,update)
     rows, cases, compile_times, execution_seconds = [], [], [], []
     observations=[]
     stop=threading.Event()

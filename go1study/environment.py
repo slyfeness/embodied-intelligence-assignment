@@ -48,11 +48,17 @@ class CourseJoystick(joystick.Joystick):
         info,obs=self._start_bits(info,state.obs)
         return state.replace(info=info,obs={**state.obs,**obs})
 
+    def sample_band(self, key, bands):
+        return random.randint(key,(),0,len(bands),dtype=jnp.int32)
+
+    def push_probability(self, band):
+        return self.course["push_episode_probability"]
+
     def _start_bits(self, fields, observed):
         info = dict(fields)
         key,band_key,speed_key,yaw_key,enable_key,time_key,duration_key,dir_key,a_key = random.split(info["study_rng"],9)
         bands=jnp.asarray(self.study["command"]["bins"],jnp.float32)
-        band=random.randint(band_key,(),0,len(bands),dtype=jnp.int32)
+        band=self.sample_band(band_key,bands)
         low,high=bands[band]
         fraction=info["study_clock"]/self.control_steps
         command_config=self.study["command"]
@@ -69,7 +75,7 @@ class CourseJoystick(joystick.Joystick):
         start_s=random.uniform(time_key,(),minval=self.course["push_time_s"][0],maxval=self.course["push_time_s"][1])
         angle=random.uniform(dir_key,(),minval=0.,maxval=2*jnp.pi)
         episode_cap=info["study_caps"][band]
-        planned=jnp.bool_(self.push_training) & random.bernoulli(enable_key,self.course["push_episode_probability"])
+        planned=jnp.bool_(self.push_training) & random.bernoulli(enable_key,self.push_probability(band))
         amplitude=jnp.where(planned,random.uniform(a_key,())*episode_cap,0.)
         info.update(
             study_rng=key, command=command, steps_until_next_cmd=jnp.int32(self._config.episode_length+1),
