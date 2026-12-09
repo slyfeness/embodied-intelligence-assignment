@@ -7,7 +7,17 @@ cpu() {
      -o "logs/v6-$1-%j.log" cache/run_cpu.sh "$1"
 }
 gpu() { bash tools/v3_launch.sh 214928 tools.v6_jobs "$@"; }
-passed() { env/bin/python -c 'import json,sys; raise SystemExit(not json.load(open(sys.argv[1]))["passed"])' "$1"; }
+passed() {
+    for i in {1..18}; do
+        if test -s "$1"; then
+            env/bin/python -c 'import json,sys; raise SystemExit(not json.load(open(sys.argv[1]))["passed"])' "$1"
+            return
+        fi
+        sleep 5
+    done
+    say "Gate result could not be read: $1"
+    return 2
+}
 stage="$1"
 if [[ "$stage" == smoke ]]; then
     say "V6 native integrated smoke: D2 and B1-P."
@@ -25,7 +35,7 @@ if [[ "$stage" == dev ]]; then
     fi
     say "V6 development gate passed."
 fi
-if [[ "$stage" == formal || "$stage" == dev ]]; then
+if [[ "$stage" == dev || "$stage" == base ]]; then
     passed results/v6_mechanism_gate.json
     say "V6 training six independent BASE policies."
     gpu base
@@ -34,7 +44,12 @@ if [[ "$stage" == formal || "$stage" == dev ]]; then
         say "V6 fewer than four eligible seeds. Stop formal comparisons."
         exit
     fi
-    for wave in 1 2 3 4 5; do
+fi
+if [[ "$stage" == formal || "$stage" == dev || "$stage" == base ]]; then
+    passed results/v6_mechanism_gate.json
+    passed results/v6_base_gate.json
+    count=$(env/bin/python -c 'import json; print(len(json.load(open("configs/v6_formal_plan.json"))["runs"]))')
+    for ((wave=1;wave<=(count+7)/8;wave++)); do
         say "V6 formal wave $wave."
         gpu formal --limit 8 --batch "wave$wave"
     done

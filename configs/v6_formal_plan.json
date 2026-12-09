@@ -1,0 +1,268 @@
+{
+  "study_version": "v6",
+  "cohort": "formal",
+  "checks": [
+    0,
+    1,
+    5,
+    10,
+    25,
+    50,
+    100,
+    200,
+    300,
+    400,
+    500,
+    600,
+    700,
+    750,
+    800,
+    900,
+    1000
+  ],
+  "runs": {
+    "B0_11011": {
+      "seed": 11011,
+      "group": "B0",
+      "may_push": true,
+      "updates": 1000,
+      "learning_rate": 3e-05,
+      "epochs": 5
+    },
+    "B1_11011": {
+      "seed": 11011,
+      "group": "B1",
+      "may_push": true,
+      "updates": 1000,
+      "learning_rate": 3e-05,
+      "epochs": 5
+    },
+    "D0_11011": {
+      "seed": 11011,
+      "group": "D0",
+      "may_push": true,
+      "updates": 1000,
+      "learning_rate": 3e-05,
+      "epochs": 5
+    },
+    "D1_11011": {
+      "seed": 11011,
+      "group": "D1",
+      "may_push": true,
+      "updates": 1000,
+      "learning_rate": 3e-05,
+      "epochs": 5
+    },
+    "D2_11011": {
+      "seed": 11011,
+      "group": "D2",
+      "may_push": true,
+      "updates": 1000,
+      "learning_rate": 3e-05,
+      "epochs": 5
+    },
+    "B1-P_11011": {
+      "seed": 11011,
+      "group": "B1-P",
+      "may_push": true,
+      "updates": 1000,
+      "learning_rate": 3e-05,
+      "epochs": 5
+    },
+    "B0_11022": {
+      "seed": 11022,
+      "group": "B0",
+      "may_push": true,
+      "updates": 1000,
+      "learning_rate": 3e-05,
+      "epochs": 5
+    },
+    "B1_11022": {
+      "seed": 11022,
+      "group": "B1",
+      "may_push": true,
+      "updates": 1000,
+      "learning_rate": 3e-05,
+      "epochs": 5
+    },
+    "D0_11022": {
+      "seed": 11022,
+      "group": "D0",
+      "may_push": true,
+      "updates": 1000,
+      "learning_rate": 3e-05,
+      "epochs": 5
+    },
+    "D1_11022": {
+      "seed": 11022,
+      "group": "D1",
+      "may_push": true,
+      "updates": 1000,
+      "learning_rate": 3e-05,
+      "epochs": 5
+    },
+    "D2_11022": {
+      "seed": 11022,
+      "group": "D2",
+      "may_push": true,
+      "updates": 1000,
+      "learning_rate": 3e-05,
+      "epochs": 5
+    },
+    "B1-P_11022": {
+      "seed": 11022,
+      "group": "B1-P",
+      "may_push": true,
+      "updates": 1000,
+      "learning_rate": 3e-05,
+      "epochs": 5
+    },
+    "B0_11033": {
+      "seed": 11033,
+      "group": "B0",
+      "may_push": true,
+      "updates": 1000,
+      "learning_rate": 3e-05,
+      "epochs": 5
+    },
+    "B1_11033": {
+      "seed": 11033,
+      "group": "B1",
+      "may_push": true,
+      "updates": 1000,
+      "learning_rate": 3e-05,
+      "epochs": 5
+    },
+    "D0_11033": {
+      "seed": 11033,
+      "group": "D0",
+      "may_push": true,
+      "updates": 1000,
+      "learning_rate": 3e-05,
+      "epochs": 5
+    },
+    "D1_11033": {
+      "seed": 11033,
+      "group": "D1",
+      "may_push": true,
+      "updates": 1000,
+      "learning_rate": 3e-05,
+      "epochs": 5
+    },
+    "D2_11033": {
+      "seed": 11033,
+      "group": "D2",
+      "may_push": true,
+      "updates": 1000,
+      "learning_rate": 3e-05,
+      "epochs": 5
+    },
+    "B1-P_11033": {
+      "seed": 11033,
+      "group": "B1-P",
+      "may_push": true,
+      "updates": 1000,
+      "learning_rate": 3e-05,
+      "epochs": 5
+    },
+    "B0_11044": {
+      "seed": 11044,
+      "group": "B0",
+      "may_push": true,
+      "updates": 1000,
+      "learning_rate": 3e-05,
+      "epochs": 5
+    },
+    "B1_11044": {
+      "seed": 11044,
+      "group": "B1",
+      "may_push": true,
+      "updates": 1000,
+      "learning_rate": 3e-05,
+      "epochs": 5
+    },
+    "D0_11044": {
+      "seed": 11044,
+      "group": "D0",
+      "may_push": true,
+      "updates": 1000,
+      "learning_rate": 3e-05,
+      "epochs": 5
+    },
+    "D1_11044": {
+      "seed": 11044,
+      "group": "D1",
+      "may_push": true,
+      "updates": 1000,
+      "learning_rate": 3e-05,
+      "epochs": 5
+    },
+    "D2_11044": {
+      "seed": 11044,
+      "group": "D2",
+      "may_push": true,
+      "updates": 1000,
+      "learning_rate": 3e-05,
+      "epochs": 5
+    },
+    "B1-P_11044": {
+      "seed": 11044,
+      "group": "B1-P",
+      "may_push": true,
+      "updates": 1000,
+      "learning_rate": 3e-05,
+      "epochs": 5
+    },
+    "B0_11055": {
+      "seed": 11055,
+      "group": "B0",
+      "may_push": true,
+      "updates": 1000,
+      "learning_rate": 3e-05,
+      "epochs": 5
+    },
+    "B1_11055": {
+      "seed": 11055,
+      "group": "B1",
+      "may_push": true,
+      "updates": 1000,
+      "learning_rate": 3e-05,
+      "epochs": 5
+    },
+    "D0_11055": {
+      "seed": 11055,
+      "group": "D0",
+      "may_push": true,
+      "updates": 1000,
+      "learning_rate": 3e-05,
+      "epochs": 5
+    },
+    "D1_11055": {
+      "seed": 11055,
+      "group": "D1",
+      "may_push": true,
+      "updates": 1000,
+      "learning_rate": 3e-05,
+      "epochs": 5
+    },
+    "D2_11055": {
+      "seed": 11055,
+      "group": "D2",
+      "may_push": true,
+      "updates": 1000,
+      "learning_rate": 3e-05,
+      "epochs": 5
+    },
+    "B1-P_11055": {
+      "seed": 11055,
+      "group": "B1-P",
+      "may_push": true,
+      "updates": 1000,
+      "learning_rate": 3e-05,
+      "epochs": 5
+    }
+  },
+  "course_sha256": "8960f06ed76a057cd287d62051d0d78dd006c04979a3dc33c41f9f9c5082d49f",
+  "v6_spec_sha256": "80818c90817f1da82cd2f2bb7062bfb0abdb9adfb1f615d7c4d354d6d6fe5c94",
+  "feedback_audit_sha256": "4a189fd77163092390cc8698f78f5a56f6d02966a0aa39063c3b9a1ef8242136"
+}
