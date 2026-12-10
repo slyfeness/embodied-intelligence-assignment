@@ -37,3 +37,8 @@ results/RELEASE_PREPARED
 /paper_course/release/
 
 /paper_course/report/*.pdf
+
+/final_analysis/control/
+/final_analysis/raw/
+/final_analysis/release/
+/final_analysis/report/*.pdf

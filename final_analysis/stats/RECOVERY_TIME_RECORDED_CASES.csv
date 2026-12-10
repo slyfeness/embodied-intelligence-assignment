@@ -1,0 +1,16 @@
+method,seed,condition,example_init_seed,recovery_start_s,recovery_window_confirmed_s,complete_replay,file
+BASE,101,0.8 / 0.0 / 1,604102,0.26,0.76,True,paper_course/data/reference_extras_101/push_episode.npz
+BASE,202,0.8 / 0.0 / 1,604106,0.9,1.4000000000000001,True,paper_course/data/reference_extras_202/push_episode.npz
+BASE,303,0.8 / 0.0 / 1,604102,0.12,0.62,True,paper_course/data/reference_extras_303/push_episode.npz
+A,101,0.8 / 0.0 / 1,604101,,,False,paper_course/data/assays/A_101_p100/push_episode.npz
+A,202,0.8 / 0.0 / 1,604104,,,True,paper_course/data/assays/A_202_p100/push_episode.npz
+A,303,0.8 / 0.0 / 1,604105,,,True,paper_course/data/assays/A_303_p100/push_episode.npz
+B,101,0.8 / 0.0 / 1,604106,0.16,0.66,True,paper_course/data/assays/B_101_p100/push_episode.npz
+B,202,0.8 / 0.0 / 1,604106,0.32,0.8200000000000001,True,paper_course/data/assays/B_202_p100/push_episode.npz
+B,303,0.8 / 0.0 / 1,604104,0.4,0.9,True,paper_course/data/assays/B_303_p100/push_episode.npz
+G,101,0.8 / 0.0 / 1,604102,0.18,0.68,True,paper_course/data/assays/G_101_p100/push_episode.npz
+G,202,0.8 / 0.0 / 1,604102,0.2,0.7000000000000001,True,paper_course/data/assays/G_202_p100/push_episode.npz
+G,303,0.8 / 0.0 / 1,604102,0.68,1.18,True,paper_course/data/assays/G_303_p100/push_episode.npz
+G-R,101,0.8 / 0.0 / 1,604102,0.24,0.74,True,paper_course/data/assays/G-R_101_p100/push_episode.npz
+G-R,202,0.8 / 0.0 / 1,604104,0.48,0.98,True,paper_course/data/assays/G-R_202_p100/push_episode.npz
+G-R,303,0.8 / 0.0 / 1,604102,0.14,0.64,True,paper_course/data/assays/G-R_303_p100/push_episode.npz

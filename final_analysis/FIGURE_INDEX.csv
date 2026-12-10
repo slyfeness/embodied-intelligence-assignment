@@ -1,0 +1,15 @@
+image,figure_title,report_page,data_source
+paper_course/figures/01_framework.png,图1　四卡采集和共享课程状态,5,paper_course/integration.py
+paper_course/figures/02_box_vs_grid.png,图2　矩形边缘分布与联合网格,6,paper_course/curriculum.py
+final_analysis/figures/F06_learning_profile.png,图3　四检查点学习曲线和三个种子的 AUC,8,stats/SCENARIO_BY_SEED.csv；stats/STRATA_GROUP.csv
+final_analysis/figures/F07_exposure.png,图4　实际控制步暴露及正权重格,9,stats/EXPOSURE_REGIONS.csv；stats/FIRST_POSITIVE_SNAPSHOT.csv
+final_analysis/figures/F01_outcomes.png,图5　五方法的互斥结局,10,stats/SCENARIO_BY_SEED.csv
+final_analysis/figures/F02_signed_speed.png,图6　十二个有符号速度档的成功、跌倒及误差,11,stats/STRATA_BY_SEED.csv；stats/STRATA_GROUP.csv
+final_analysis/figures/F03_matched_grid_delta.png,图7　匹配回合的逐格差值,12,stats/MATCHED_FINAL.csv；stats/MATCHED_CELLS.csv
+final_analysis/figures/F04_diagnostic_traces.png,图8　高速前进和后退的真实测量轨迹,13,"stats/DIAGNOSTIC_BY_EPISODE.csv；raw/{BASE,B,G}_101/steps.npz"
+final_analysis/figures/F05_diagnostic_keyframes.png,图9　高速前进工况的实际仿真关键帧,14,FRAME_INDEX.json；raw/frames/
+final_analysis/figures/F08_robustness_errors.png,图10　斜坡、推力、噪声的连续指标,16,stats/GROUP_STATS.csv；stats/PUSH_MATCHED.csv
+paper_course/figures/09_ablation.png,图11　动作变化惩罚消融,17,stats/PAIR_CI.csv；stats/SCENARIO_BY_SEED.csv
+paper_course/figures/06_area_thresholds.png,图12　不同误差阈值下的控制面积,18,stats/AREA_THRESHOLDS.csv
+paper_course/figures/10_fundamental_keyframes.png,附图 A1　平地固定测试关键帧,20,paper_course/reports/FIGURE_FRAMES_fundamental.json
+paper_course/figures/11_slope_keyframes.png,附图 A2　斜坡固定测试关键帧,20,paper_course/reports/FIGURE_FRAMES_slope.json

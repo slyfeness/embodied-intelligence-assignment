@@ -1,0 +1,8 @@
+{
+ "formal_commit":"1cdc30d98062f597e481029ce788701476d989b8",
+ "training_seeds":[101,202,303],
+ "methods":["BASE","B","G"],
+ "diagnostic":{"vx":[-2.75,-2.25,-1.75,1.75,2.25,2.75],"yaw":[-2.25,-0.25,0.25,2.25],"initializations":2,"warmup_controls":100,"min_active_speed_m_s":0.15,"min_active_yaw_rad_s":0.15,"wrong_way_m_s":0.15,"unstable_deg":25,"unstable_fraction":0.05,"representative":{"train_seed":101,"sample_offset":0,"forward":[2.75,0.25],"backward":[-2.75,0.25]}},
+ "strata":{"small_yaw_max":0.75,"medium_yaw_min":1.25,"medium_yaw_max":1.75,"high_yaw_min":2.25,"base_abs_max":1.25,"high_abs_min":1.75,"near_hold_per_cell_success_delta":0.1},
+ "analysis_notes":"Diagnostics only. Original thresholds and outcomes drive formal tables. Descriptive activity thresholds, locked before replay, distinguish meaningful motion from body sway; 0.15 m/s is 5–9% of requested speed and 0.15 rad/s is below the smallest requested magnitude. Five percent above 25 degrees marks sustained large tilting. Apply precedence numerical, fall, successful tracking, unstable, wrong direction, longitudinal still with yaw or overall still, motion with tracking error. Use valid steps after first two seconds; no post-terminal samples. Representative cases fixed from the requested grid before replay."
+}

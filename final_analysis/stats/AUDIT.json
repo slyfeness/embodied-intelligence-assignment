@@ -1,0 +1,18 @@
+{
+  "formal_episodes": 91500,
+  "archive_hashes": 2510,
+  "recalculated_prior_summary_rows": {
+    "SCENARIO_BY_SEED": 204,
+    "COMMAND_CELLS": 7344,
+    "PAIRED_DIFFS": 528,
+    "ACTUAL_EXPOSURE": 22464,
+    "AREA_THRESHOLDS": 612,
+    "TRAINING_COST": 12,
+    "EXPORT_VALIDATION": 15
+  },
+  "formal_export_models": 15,
+  "maximum_export_absolute_action_difference": 7.599592208862305e-07,
+  "primary_test_commands": 144,
+  "initializations_per_command": 10,
+  "seed_level_unit": true
+}

@@ -1,0 +1,22 @@
+[
+  {
+    "name": "Go1_Final_Course_Submission_A.zip",
+    "size": 902276365,
+    "sha256": "d25dec2eb9c44fb5689189cb819f2cdebb73b1f887b3bb2c14b3e7f13a1f303c"
+  },
+  {
+    "name": "Go1_Final_Report.pdf",
+    "size": 16663780,
+    "sha256": "fea9ce4ecbb84588625da413c6cd048865fc127695cf8835713d5286b2008a72"
+  },
+  {
+    "name": "Go1_Final_Diagnostics.tar.gz",
+    "size": 152113972,
+    "sha256": "83dc4f23f69237cf12709aab01e2d67b8325fc2aef4657f5c414af25e055925f"
+  },
+  {
+    "name": "SHA256SUMS.txt",
+    "size": 282,
+    "sha256": "58f07355ad6f1f0e2ecc641cafc7fc5af269708e33b34f744081efd6d425e456"
+  }
+]

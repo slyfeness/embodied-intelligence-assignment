@@ -1,4 +1,8 @@
-# Go1 网格自适应指令课程
+# Go1 强化学习课程作业
+
+最终 Brax 项目入口为 [最终分析与提交](final_analysis/README.md)，包含正式评估复算、高速诊断、结论和课程交付。下方保留早期 RSL-RL 项目记录。
+
+## 历史记录 · Go1 网格自适应指令课程
 
 在 MuJoCo Playground v0.2.0 上，使用 RSL-RL 3.2.0 PPO 训练 Go1。比较固定时间课程 F、矩形自适应 B、网格自适应 G 和动作变化惩罚消融 G-R。每组使用三个独立训练种子，以相同预算和冻结的全域二维指令测试衡量跟踪。本文在 Go1 仿真中实现 Rapid Locomotion 的论文规则。 [论文及复现边界](docs/LITERATURE_AND_SOURCE_AUDIT.md)
 
