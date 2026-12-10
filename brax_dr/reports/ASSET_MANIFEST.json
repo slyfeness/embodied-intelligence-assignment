@@ -1,0 +1,32 @@
+[
+  {
+    "name": "Go1_Brax_DR_101.tar.gz",
+    "size": 34100397,
+    "sha256": "75a1c0853a06e326c1e7625551f454d2943080420885127d085d3f241f6362e4"
+  },
+  {
+    "name": "Go1_Brax_DR_202.tar.gz",
+    "size": 34250123,
+    "sha256": "aa94527ddbe3606a86187e9637634e66a927fc338b2bb062f747b09746948d73"
+  },
+  {
+    "name": "Go1_Brax_DR_303.tar.gz",
+    "size": 34251776,
+    "sha256": "d85a7103251cdc8f9524af60da40f9d2ed16f37056d30981872d096c8c21691e"
+  },
+  {
+    "name": "Go1_Brax_DR_9001.tar.gz",
+    "size": 34767827,
+    "sha256": "f63cedea0811430e75383885202055d07fb2e3413bdd307f116cf992a72f3f81"
+  },
+  {
+    "name": "Go1_Brax_DR_Frozen_Protocol.tar.gz",
+    "size": 35459,
+    "sha256": "75b2309f2ea3b53b4366d3b3155d20eafd76e33ed8c2f1e41b306f44befad4d3"
+  },
+  {
+    "name": "SHA256SUMS.txt",
+    "size": 458,
+    "sha256": "4d14bf570916951ca94347d38217ac68883c1005a25f9a2d89362507e04b512b"
+  }
+]

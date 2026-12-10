@@ -25,3 +25,8 @@ results/RELEASE_PREPARED
 /brax_diagnostics/control/
 /brax_diagnostics/logs/
 /brax_diagnostics/release/
+
+/brax_dr/control/
+/brax_dr/data/
+/brax_dr/logs/
+/brax_dr/release/

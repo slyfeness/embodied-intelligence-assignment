@@ -1,0 +1,92 @@
+{
+  "seed": 9001,
+  "task": "Go1JoystickFlatTerrain",
+  "official_pin": "124a73fa3303f75a62f8fe04d329b829ed0ebdfb",
+  "nominal_env_steps": 200000000,
+  "realized_env_steps": 206438400,
+  "environments": 8192,
+  "update_env_steps": 163840,
+  "reset_period_ticks": 280,
+  "checkpoints": {
+    "25": 50135040,
+    "50": 100106240,
+    "75": 150077440,
+    "100": 206438400
+  },
+  "environment_ids": [
+    0,
+    113,
+    241,
+    379,
+    503,
+    631,
+    761,
+    887,
+    1013,
+    1151,
+    1277,
+    1409,
+    1531,
+    1657,
+    1783,
+    1913
+  ],
+  "windows": [
+    {
+      "label": "start",
+      "tick_start": 0,
+      "tick_end_exclusive": 1000,
+      "first_global_step_before": 0,
+      "last_global_step_after": 8192000
+    },
+    {
+      "label": "01",
+      "tick_start": 245,
+      "tick_end_exclusive": 1245,
+      "first_global_step_before": 2007040,
+      "last_global_step_after": 10199040
+    },
+    {
+      "label": "05",
+      "tick_start": 1221,
+      "tick_end_exclusive": 2221,
+      "first_global_step_before": 10002432,
+      "last_global_step_after": 18194432
+    },
+    {
+      "label": "10",
+      "tick_start": 2442,
+      "tick_end_exclusive": 3442,
+      "first_global_step_before": 20004864,
+      "last_global_step_after": 28196864
+    },
+    {
+      "label": "25",
+      "tick_start": 6104,
+      "tick_end_exclusive": 7104,
+      "first_global_step_before": 50003968,
+      "last_global_step_after": 58195968
+    },
+    {
+      "label": "50",
+      "tick_start": 12208,
+      "tick_end_exclusive": 13208,
+      "first_global_step_before": 100007936,
+      "last_global_step_after": 108199936
+    },
+    {
+      "label": "75",
+      "tick_start": 18311,
+      "tick_end_exclusive": 19311,
+      "first_global_step_before": 150003712,
+      "last_global_step_after": 158195712
+    },
+    {
+      "label": "end",
+      "tick_start": 24200,
+      "tick_end_exclusive": 25200,
+      "first_global_step_before": 198246400,
+      "last_global_step_after": 206438400
+    }
+  ]
+}

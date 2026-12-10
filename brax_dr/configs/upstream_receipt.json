@@ -1,0 +1,46 @@
+{
+  "official_commit": "124a73fa3303f75a62f8fe04d329b829ed0ebdfb",
+  "verified": [
+    {
+      "file": "learning/train_jax_ppo.py",
+      "git_blob_sha": "b574f89bbcfadddb4a4940146f00ec666a3e419a",
+      "sha256": "c082570f0e72bb9761fb409167c16de881172ead076b353cdc9e636eeb38982b"
+    },
+    {
+      "file": "mujoco_playground/_src/locomotion/go1/joystick.py",
+      "git_blob_sha": "df518cff2021ce29147c33eb7b095fe41a393d06",
+      "sha256": "573d88885e40db3d03d9af30f85b960a730f8fe71782cc91a9c92013684e0bca"
+    },
+    {
+      "file": "mujoco_playground/_src/wrapper.py",
+      "git_blob_sha": "13c9edec51967f9742adb9b24fd5fdf13c2a1b95",
+      "sha256": "23c072737b9895c52d61372d67f5359c77613f71a4f363f80681ac48ba79aa3d"
+    },
+    {
+      "file": "mujoco_playground/config/locomotion_params.py",
+      "git_blob_sha": "c468217cb9ef18122bd84870b080ccc3cc1c1e56",
+      "sha256": "130ddebcddeb5a4403639f3f2f3d08630146e66cbdb2e57f6184dcd08f9a01a8"
+    },
+    {
+      "file": "mujoco_playground/_src/locomotion/go1/randomize.py",
+      "git_blob_sha": "50fb73ac85a0b35e15befd05ea9116f5c010e8db",
+      "sha256": "9aa450fdeee54efa8d98f4881c22d63737ab61746078b35322ffc000de84cc5f"
+    },
+    {
+      "file": "mujoco_playground/_src/locomotion/__init__.py",
+      "git_blob_sha": "3e9134d81e122ddc268f4ca05f0e1dab04eb80e2",
+      "sha256": "c6ed4661fee4cdef7f6179f98629f04cdffbdf8c6f21b962070425946e9f8d69"
+    },
+    {
+      "file": "mujoco_playground/_src/locomotion/go1/joystick.py",
+      "git_blob_sha": "df518cff2021ce29147c33eb7b095fe41a393d06",
+      "sha256": "573d88885e40db3d03d9af30f85b960a730f8fe71782cc91a9c92013684e0bca"
+    },
+    {
+      "file": "mujoco_playground/_src/locomotion/go1/base.py",
+      "git_blob_sha": "3aaccaa1db55b9cab8e6dd6c0eb20ae4bbc792cb",
+      "sha256": "25f66f4cb683642ba9e37a72e15446b5452ed6d3ab9241f99192625b005c4e13"
+    }
+  ],
+  "tree_sha": "124a73fa3303f75a62f8fe04d329b829ed0ebdfb"
+}

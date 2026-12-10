@@ -1,0 +1,16 @@
+{
+  "development": "PASS",
+  "formal_seeds_present": 3,
+  "formal_seeds_passed": 3,
+  "phase_one": "PASS",
+  "formal_checkpoints": 12,
+  "formal_evaluation_episodes": 3120,
+  "development_evaluation_episodes": 1040,
+  "expected_assets": [
+    "training logs",
+    "native weights",
+    "motion episodes",
+    "sampled randomization"
+  ],
+  "formal_plan_sha256": "44c573adbfc7339f0589861d0f023371abda488a5107437cc0ad1057e6482246"
+}

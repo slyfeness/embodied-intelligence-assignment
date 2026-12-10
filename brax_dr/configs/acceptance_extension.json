@@ -1,0 +1,11 @@
+{
+  "physical_contact_evidence": "Median among complete tracking-success episodes has at least one 1 s window after the first 2 s with contact transitions on at least two feet",
+  "turn_and_combined_reasonable": {
+    "minimum_survival": 0.95,
+    "minimum_tracking_success": 0.9,
+    "require_signed_yaw": true,
+    "require_signed_body_speed_when_commanded": true,
+    "numerical_episodes_allowed": 0
+  },
+  "video_selection": "Final checkpoint, plus and minus 0.8 m/s, nearest to within-condition median fixed-horizon vx RMSE; ties use the lowest test seed"
+}
