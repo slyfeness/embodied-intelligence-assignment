@@ -1,0 +1,26 @@
+[
+  {
+    "image": "11_slope_frame01.png",
+    "video": "paper_course/data/assays/G_101_p100/slope.mp4",
+    "frame": 69,
+    "control_tick": 138
+  },
+  {
+    "image": "11_slope_frame02.png",
+    "video": "paper_course/data/assays/G_101_p100/slope.mp4",
+    "frame": 179,
+    "control_tick": 358
+  },
+  {
+    "image": "11_slope_frame03.png",
+    "video": "paper_course/data/assays/G_101_p100/slope.mp4",
+    "frame": 289,
+    "control_tick": 578
+  },
+  {
+    "image": "11_slope_frame04.png",
+    "video": "paper_course/data/assays/G_101_p100/slope.mp4",
+    "frame": 399,
+    "control_tick": 798
+  }
+]

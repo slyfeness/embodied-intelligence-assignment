@@ -1,0 +1,15 @@
+file,caption,source
+01_framework.png,图1　四卡采集和共享课程状态,paper_course/integration.py
+02_box_vs_grid.png,图2　矩形边缘分布与联合网格示意,paper_course/curriculum.py（示意）
+03_training_and_learning.png,图3　训练控制步奖励和固定测试学习曲线,paper_course/data/formal/*/course.jsonl；GROUP_STATS.csv
+04_course_weights.png,图4　矩形和网格的实际采样权重,ACTUAL_EXPOSURE.csv；paper_course/data/formal/*/course/*.npz
+05_final_heatmaps.png,图5　最终纵向误差、偏航误差与联合成功率,COMMAND_CELLS.csv
+06_area_thresholds.png,图6　误差阈值与有效控制面积,AREA_THRESHOLDS.csv
+07_policy_comparison.png,图7　共同任务下的基线和课程方法,GROUP_STATS.csv；SCENARIO_BY_SEED.csv
+08_robustness.png,图8　斜坡、推力与噪声场景表现,SCENARIO_BY_SEED.csv；各最终模型逐回合表
+09_ablation.png,图9　动作变化惩罚消融与对照,SCENARIO_BY_SEED.csv；PAIRED_DIFFS.csv
+10_fundamental_keyframes.png,图10　平地前进代表性实际评估回合,FIGURE_FRAMES_fundamental.json
+11_slope_keyframes.png,图11　斜坡代表性实际评估回合,FIGURE_FRAMES_slope.json
+12_effective_regions.png,图12　各格有效控制能力的跨种子一致性,COMMAND_CELLS.csv
+BOUNDARY_EFFECTIVE_REGION.png,附图　旧基线的逐种子有效控制区,BOUNDARY_CELLS.csv
+BOUNDARY_HEATMAP.png,图13　初始共同空间的旧基线边界检查,BOUNDARY.csv；BOUNDARY_CELLS.csv

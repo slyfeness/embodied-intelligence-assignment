@@ -1,0 +1,134 @@
+{
+  "target_low": -3.0,
+  "target_high": 3.0,
+  "initial_low": -1.0,
+  "initial_high": 1.0,
+  "bin_width": 0.5,
+  "neighborhood_radius": 0.5,
+  "weight_increment": 0.2,
+  "linear_threshold": 0.8,
+  "yaw_threshold": 0.5,
+  "minimum_completed_segment_steps": 50,
+  "eval_primary_episodes_per_cell": 10,
+  "eval_extra_episodes_per_case": 10,
+  "eval_seed_first": 604001,
+  "eval_stage1_case_seed_first": 590001,
+  "eval_options": {
+    "joint_rmse_thresholds": [
+      0.3,
+      0.35
+    ],
+    "failure_error": [
+      6.0,
+      6.0
+    ],
+    "slope_deg": 7.0,
+    "push_peak_n": 130.0,
+    "push_start": 250,
+    "push_ticks": 8,
+    "recovery_steps": 100,
+    "recovery_contiguous_steps": 25,
+    "recovery_speed_tol": 0.2,
+    "recovery_attitude_limit_deg": 15.0
+  },
+  "primary_cell_success_fraction": 0.8,
+  "area_thresholds": [
+    0.15,
+    0.25,
+    0.35,
+    0.45,
+    0.55,
+    0.65,
+    0.8,
+    1.0,
+    1.25,
+    1.5,
+    2.0,
+    3.0
+  ],
+  "formal_seeds": [
+    101,
+    202,
+    303
+  ],
+  "groups": [
+    "A",
+    "B",
+    "G",
+    "G-R"
+  ],
+  "phases": [
+    25,
+    50,
+    75,
+    100
+  ],
+  "protocol": "frozen before development and formal training",
+  "boundary_decision": "Retain proposed extents; existing policies have meaningful partial coverage and all 13 fundamental conditions pass.",
+  "boundary_reference": [
+    {
+      "seed": 101,
+      "receipt_sha256": "ec24b3f96a4f33b45e5e272cbb226d8a374ddbb73f8ab93ef08401aec27a45f3",
+      "results": {
+        "expanded": {
+          "episodes": 1440,
+          "success": 952,
+          "falls": 174,
+          "numerical": 0,
+          "csv_sha256": "a8231dc1056a13e621790f971868d94f22da3d5d746afc10397e0cfe762a1411"
+        },
+        "fundamental": {
+          "episodes": 260,
+          "success": 260,
+          "falls": 0,
+          "numerical": 0,
+          "csv_sha256": "7454d573efa0d2996fb3e3359343cba754ae4875bc07c643c6ef108d94f6ca0a"
+        }
+      }
+    },
+    {
+      "seed": 202,
+      "receipt_sha256": "7ae2a1b72876e224f3bb06b6d1e940ec863153a863c8152ac89163965b633b89",
+      "results": {
+        "expanded": {
+          "episodes": 1440,
+          "success": 921,
+          "falls": 149,
+          "numerical": 0,
+          "csv_sha256": "8c9dfee8f52a95ae5364026babde0b1ac14fde00627654d160430ffe87ea6039"
+        },
+        "fundamental": {
+          "episodes": 260,
+          "success": 260,
+          "falls": 0,
+          "numerical": 0,
+          "csv_sha256": "b2abdc5b425f9913e9ab51850ff0cc32adbbc856863fb3264927169a93ae703c"
+        }
+      }
+    },
+    {
+      "seed": 303,
+      "receipt_sha256": "3d7919684490aa81faac1f5dda9d860672461800ff44b26ad3bac34e4d80c279",
+      "results": {
+        "expanded": {
+          "episodes": 1440,
+          "success": 960,
+          "falls": 159,
+          "numerical": 0,
+          "csv_sha256": "1b4720489ba79509560010fd77beb92796542db22acafaf812ae4aa84c9448dc"
+        },
+        "fundamental": {
+          "episodes": 260,
+          "success": 260,
+          "falls": 0,
+          "numerical": 0,
+          "csv_sha256": "a9d36739e186baf6e70dc90474faba18c094afe9be9345aba0811390f01bff5e"
+        }
+      }
+    }
+  ],
+  "scheduled_control_steps": 1000,
+  "fallen_rmse_penalty": "Preserve observed errors; fill remaining control steps with max(observed absolute error, 6) in each channel.",
+  "interruptions": "Discard falls, timeouts, official periodic resets and natural segments shorter than 1 second; count each separately where possible.",
+  "export_action_absolute_tolerance": 2e-06
+}

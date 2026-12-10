@@ -1,0 +1,10 @@
+{
+  "formal_models": 12,
+  "formal_checkpoints": 48,
+  "formal_simulator_steps": 2477260800,
+  "reference_models": 3,
+  "evaluated_episodes": 91500,
+  "complete_export_replays": 15,
+  "export_receipts": 15,
+  "frozen_sha256": "51b00dbe4325ab8e6b1e14daab70306b1814f5fce2192546ba3641456acc288e"
+}

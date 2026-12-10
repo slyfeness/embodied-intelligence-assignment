@@ -1,0 +1,47 @@
+[
+  {
+    "path": "LICENSE",
+    "git_blob": "6f5a558a0ad6a7064ce2f68fad684fa49698ee55",
+    "sha256": "7dc66e1919dbcc2b49af464ceac3518b230e0e253d57988d418e23f01ef675b9"
+  },
+  {
+    "path": "mini_gym/envs/base/curriculum.py",
+    "git_blob": "52a317ce53ac30f2a1afef1354953326306c590f",
+    "sha256": "7931c722e42fbaf279cfd78d7fedc3aba444b2a4b92edaabea5561ace1f13a97"
+  },
+  {
+    "path": "mini_gym/envs/base/legged_robot.py",
+    "git_blob": "ccbe84e1116cfa08eb09ffdffe86761c5fe95b14",
+    "sha256": "8348db720c44cdab2b0b725493c7c57e775a43e129dfb26fdadf0ceb9e3bd550"
+  },
+  {
+    "path": "mini_gym/envs/base/legged_robot_config.py",
+    "git_blob": "399aed032f3ebd668c41a01ee10022e46656f24a",
+    "sha256": "459aa0fd3cc3837767189759254c47c4156e9e4bf6112553afc00df4a0973cf2"
+  },
+  {
+    "path": "mini_gym/envs/go1/go1_config.py",
+    "git_blob": "8fb932c09f78d8c9ffed6ef17b1dc99349bab8e3",
+    "sha256": "89916c497d1446810d266f4565507afcc2f7f6e7d744bf24fbb127fd6615559f"
+  },
+  {
+    "path": "scripts/train.py",
+    "git_blob": "d70aae407886701c8b056e6bedc9d259894355df",
+    "sha256": "865dfac32613d839884541d9f5a9ca734dbfe46a28d7078902f4f83268961581"
+  },
+  {
+    "path": "mini_gym/envs/mini_cheetah/mini_cheetah_config.py",
+    "git_blob": "e9cfc8a669b301895c0dbb1c72995799df4f30c3",
+    "sha256": "41a59f26e5bb437ebb0b32011a262e6d123bcb091fcd03f7019dd4da02766418"
+  },
+  {
+    "path": "mini_gym/envs/mini_cheetah/velocity_tracking/__init__.py",
+    "git_blob": "afe8b28f333af240d0a28689b56774725433c1aa",
+    "sha256": "1e6e2c05f83e6ea634a153b271b8a6789796ab4e0bfaf16a3ac33bad90419ba1"
+  },
+  {
+    "path": "mini_gym/envs/mini_cheetah/velocity_tracking/velocity_tracking_easy_env.py",
+    "git_blob": "8d0280baddc1ff1dbd985b3c83df3d9015f7acf0",
+    "sha256": "838cdd0b365acf544001587a4033504623e2e5f4354bf8f2b6cef58dcc2b66a6"
+  }
+]

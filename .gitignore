@@ -30,3 +30,10 @@ results/RELEASE_PREPARED
 /brax_dr/data/
 /brax_dr/logs/
 /brax_dr/release/
+
+/paper_course/data/
+/paper_course/control/
+/paper_course/logs/
+/paper_course/release/
+
+/paper_course/report/*.pdf

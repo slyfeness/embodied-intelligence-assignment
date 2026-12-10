@@ -1,0 +1,42 @@
+[
+  {
+    "name": "Go1_Course_Submission_A.zip",
+    "size": 730437565,
+    "sha256": "d8da74cc6b0d32c68ac12f6bfc836ade9824ff1e865ff1005e40f6a8d009be8b"
+  },
+  {
+    "name": "Go1_PaperCourse_A.tar.gz",
+    "size": 108222712,
+    "sha256": "04561a391d221a601c70db89fce12660ceb8b9cd87f535114f54bf44c8f0e479"
+  },
+  {
+    "name": "Go1_PaperCourse_B.tar.gz",
+    "size": 151263956,
+    "sha256": "8671594f63db265c7ad6ff90fd5790897abad159b68895fafffcf81ed4b33157"
+  },
+  {
+    "name": "Go1_PaperCourse_G.tar.gz",
+    "size": 153105310,
+    "sha256": "606241ea3b541c0f668616ce8f9aa18f626fee6dd662cd497b41f658d55ea0da"
+  },
+  {
+    "name": "Go1_PaperCourse_GR.tar.gz",
+    "size": 151257128,
+    "sha256": "c2b49960878eba27cc1c655064dd6128f726a2c7cf98cd8a81ce9ca64e77b34c"
+  },
+  {
+    "name": "Go1_PaperCourse_REPORT.pdf",
+    "size": 15585508,
+    "sha256": "ece16a3fc9e7221f030607719af8eec1be1619255bbacbd02cf4f40c95468d79"
+  },
+  {
+    "name": "Go1_PaperCourse_Reference_Development.tar.gz",
+    "size": 126701902,
+    "sha256": "65dbe32fa086b4633a77a684db6ed7ea1dc82087007002539dd06f17eb424e2d"
+  },
+  {
+    "name": "SHA256SUMS.txt",
+    "size": 663,
+    "sha256": "726f5e874e08f29bf5003d9bdf4cae9ade1cdb7de4652322db554f5c8c429c6f"
+  }
+]
